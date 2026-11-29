@@ -1,0 +1,45 @@
+# Documentation Index (Spec-Driven Development)
+
+Thư mục `docs/` là **Single Source of Truth** cho toàn bộ nền tảng luyện thi IELTS (MVP), được đồng bộ và chuyển sang Markdown từ tài liệu Google Docs & Google Sheets chính thức của nhóm.
+
+## 1. Product & Discovery (`docs/product/`)
+
+| Tài liệu | Nội dung chính |
+|---|---|
+| [product-description.md](product/product-description.md) | Mô tả sản phẩm, phạm vi MVP (P0), vấn đề giải quyết và giá trị cốt lõi |
+| [stakeholder-analysis.md](product/stakeholder-analysis.md) | Phân tích các bên liên quan (Teacher, Student, AI service, nhóm phát triển) |
+| [feasibility-report.md](product/feasibility-report.md) | Đánh giá tính khả thi kỹ thuật, chi phí, tiến độ và rủi ro |
+
+## 2. Requirements & Specifications (`docs/requirements/`)
+
+| Tài liệu | Nội dung chính |
+|---|---|
+| [srs.md](requirements/srs.md) | Đặc tả yêu cầu hệ thống (SRS), mô hình khái niệm và vòng đời Attempt |
+| [functional-requirements.md](requirements/functional-requirements.md) | Danh sách Functional Requirements theo module (`FR-AUTH`, `FR-CLS`, `FR-EXM`, `FR-ASG`, `FR-TAKE`, `FR-GRD`, `FR-DSH`, `FR-NTF`) |
+| [non-functional-requirements.md](requirements/non-functional-requirements.md) | Yêu cầu phi chức năng (`NFR-REL`, `NFR-TIME`, `NFR-SEC`, `NFR-PERF`, `NFR-USA`, `NFR-MNT`) |
+| [business-rules.md](requirements/business-rules.md) | Quy tắc nghiệp vụ (`BR-*`), phân quyền, ân hạn 30s, làm tròn band IELTS |
+| [use-case-specification.md](requirements/use-case-specification.md) | Đặc tả chi tiết 8 Use Cases (`UC-01` đến `UC-08`) và kịch bản nghiệm thu |
+| [user-stories.md](requirements/user-stories.md) | User Stories chi tiết theo vai trò và tiêu chí chấp nhận |
+
+## 3. Architecture & Design (`docs/architecture/`)
+
+| Tài liệu | Nội dung chính |
+|---|---|
+| [overall-design.md](architecture/overall-design.md) | Kiến trúc tổng thể, component responsibilities, cơ chế recovery và Sequence Diagrams |
+| [database-design.md](architecture/database-design.md) | Thiết kế CSDL PostgreSQL (ERD v1: 24 bảng, 6 domain, multi-tenant & quyền sở hữu) |
+| [class-diagram.md](architecture/class-diagram.md) | Sơ đồ lớp (Class Diagram) cho các module nghiệp vụ |
+
+## 4. Planning, Traceability & QA (`docs/planning/`)
+
+| Tài liệu | Nội dung chính |
+|---|---|
+| [sprint-plan.md](planning/sprint-plan.md) | Phân công nhân sự, Sprint Goals, DoD và danh sách Task (`T-001`..`T-047`) |
+| [traceability-matrix.md](planning/traceability-matrix.md) | Ma trận truy vết `FR/NFR ↔ Use Case ↔ Task ↔ Test Case` |
+| [testing-and-quality.md](planning/testing-and-quality.md) | Kế hoạch kiểm thử và danh sách Test Cases |
+| [change-decision-log.md](planning/change-decision-log.md) | Nhật ký thay đổi phạm vi và các quyết định kỹ thuật (`CR-*`) |
+| [development-process.md](planning/development-process.md) | Quy trình phát triển Agile/Scrum và quy ước làm việc nhóm |
+| [how-to-use-planning.md](planning/how-to-use-planning.md) | Hướng dẫn đọc và cập nhật bộ tài liệu lập kế hoạch |
+
+## 5. Assets (`docs/assets/`)
+
+Chứa các sơ đồ hình ảnh (`.png`) được trích xuất trực tiếp từ tài liệu thiết kế gốc và nhúng tương đối vào các file Markdown tương ứng.

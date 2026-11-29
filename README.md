@@ -76,3 +76,17 @@ A web platform that helps IELTS teachers manage classes, author Reading and Writ
 ## Roadmap Beyond MVP
 
 Digital SAT, IELTS Listening and Speaking, a daily practice module with streaks and flashcards, competency charts, and multi-tenant support for multiple test prep centers.
+
+## Repository Structure (SDD)
+
+This repository follows **Spec-Driven Development (SDD)** organized by domain/module rather than per-sprint folders:
+
+- [`docs/`](docs/README.md) — Single Source of Truth (Markdown specs, architecture, ERD, sprint plan, traceability matrix, and diagrams synced from Google Docs & Sheets):
+  - [`docs/product/`](docs/product/product-description.md) — Product description, stakeholder analysis, feasibility report
+  - [`docs/requirements/`](docs/requirements/srs.md) — SRS, Functional & Non-Functional Requirements, Business Rules, Use Cases, User Stories
+  - [`docs/architecture/`](docs/architecture/overall-design.md) — System architecture, sequence diagrams, ERD & database design, class diagrams
+  - [`docs/planning/`](docs/planning/sprint-plan.md) — Sprint plan, traceability matrix, QA test plan, change log, dev process
+- [`backend/`](backend/README.md) — Node.js + Prisma + PostgreSQL API organized by module (`auth`, `classroom`, `exam`, `assignment`, `attempt`, `grading`, `dashboard`)
+- [`frontend/`](frontend/README.md) — Vite + React SPA organized by feature (`auth`, `classroom`, `exam`, `exam-room`, `grading`, `dashboard`)
+- [`e2e/`](e2e/README.md) — Playwright end-to-end tests
+

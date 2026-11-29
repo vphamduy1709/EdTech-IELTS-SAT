@@ -1,0 +1,449 @@
+# **User Story Specification – Nền tảng luyện thi IELTS (MVP)**
+
+---
+
+## **1. Giới thiệu, Vai trò Người dùng & Quy ước**
+
+Tài liệu này chuyển hóa toàn bộ yêu cầu từ phân tích các bên liên quan (Stakeholder Analysis), quy tắc nghiệp vụ (Business Rules), đặc tả phần mềm (SRS bản 19/11/2026) và 8+1 Use Case thành danh sách User Story chuẩn Agile cho giai đoạn MVP của nền tảng luyện thi IELTS (kỹ năng Reading và Writing Task 2). Mỗi User Story gắn chặt với giá trị giải quyết điểm đau thực tế của giáo viên và học sinh khi thay thế quy trình rời rạc qua Zalo, Google Forms, Google Docs và Google Meet.
+
+Toàn bộ 39 User Story (31 MUST + 8 SHOULD) dưới đây bao phủ 100% phạm vi baseline gồm 43 yêu cầu chức năng (35 MUST + 8 SHOULD) và các hành vi ràng buộc từ 18 yêu cầu phi chức năng (13 MUST + 5 SHOULD). Các câu chuyện được chia thành 8 Epic tương ứng với 8 module của SRS (AUTH, CLS, EXM, ASG, TAKE, GRD, DSH, NTF), đi kèm tiêu chí nghiệm thu Given–When–Then làm cơ sở viết Issue trên GitHub, lập kế hoạch Sprint và xây dựng test tự động.
+
+### **1.1 Vai trò người dùng (Personas)**
+
+Dựa trên Stakeholder Analysis (SH-01, SH-02) và SRS mục 2.2, hệ thống phục vụ 3 vai trò người dùng chính và 1 tác nhân hệ thống ngoài:
+
+| **Vai trò** | **Định danh từ Stakeholder / SRS** | **Mục tiêu & Điểm đau cần giải quyết** |
+| --- | --- | --- |
+| Guest | Người dùng chưa đăng nhập (SRS 2.2) | Cần đăng ký đúng vai trò Teacher/Student hoặc đăng nhập nhanh, an toàn với phiên 24 giờ. |
+| Teacher | Giáo viên IELTS độc lập hoặc tại trung tâm nhỏ (SH-01) | Gom quản lý lớp, soạn đề không thiếu đáp án, giao bài có deadline và chấm Writing 4 tiêu chí về một nơi. |
+| Student | Học sinh luyện thi IELTS (SH-02) | Thi thử trên giao diện giống IELTS on Computer (≥ 1280×720), không mất bài khi mất mạng/reload, xem điểm và đáp án đúng lúc. |
+| Dịch vụ AI (Ngoài) | LLM API gợi ý chấm Writing (SH-10, SHOULD) | Hỗ trợ gợi ý band & lỗi ngữ pháp/từ vựng bất đồng bộ; không bao giờ chặn luồng chấm tay hay tự công bố điểm. |
+
+### **1.2 Quy ước đánh mã, MoSCoW và Tổng quan 8 Epic**
+
+- **Cấu trúc mã:** US-<MODULE>-<STT> (ví dụ US-TAKE-05). Mỗi story viết theo mẫu: "Là một \[Vai trò\], tôi muốn \[Hành động\], để \[Giá trị\]".
+- **Phân loại MoSCoW:** MUST (bắt buộc xong trước mốc chốt tính năng 18/12/2026); SHOULD (chỉ kéo vào Sprint 2 hoặc sau khi MUST của module liên quan đạt DoD và Sprint 1 đạt ≥ 100% kế hoạch; ưu tiên P1-1 Gợi ý AI và P1-2 Dashboard lớp).
+- **Quy tắc đề xuất \[Đề xuất\]:** Các điểm gắn nhãn \[Đề xuất\] được kế thừa từ Use Case Specification & Business Rules mục 10.2, cần nhóm xác nhận trước khi khóa bộ test tự động.
+
+| **Epic / Module** | **Use Case** | **Số US MUST** | **Số US SHOULD** | **FR bao phủ** | **Sprint chính** |
+| --- | --- | --- | --- | --- | --- |
+| F01 · AUTH – Xác thực & Phân quyền | UC-01 | 3 | 0 | FR-AUTH-01..03 (3 MUST) | Sprint 1 |
+| F02 · CLS – Lớp học & Buổi học | UC-02, UC-03 | 6 | 1 | FR-CLS-01..07 (6 MUST, 1 SHOULD) | Sprint 1 / Backlog |
+| F03 · EXM – Soạn đề Reading & Writing | UC-04 | 5 | 1 | FR-EXM-01..06 (5 MUST, 1 SHOULD) | Sprint 1 / Backlog |
+| F04 · ASG – Giao bài & Nộp bài | UC-05 | 4 | 0 | FR-ASG-01..04 (4 MUST) | Sprint 1 |
+| F05 · TAKE – Phòng thi IELTS on Computer | UC-06 | 8 | 0 | FR-TAKE-01..10 (10 MUST) | Sprint 2 |
+| F06 · GRD – Chấm bài & Kết quả | UC-07, UC-08 | 4 | 1 | FR-GRD-01..07 (6 MUST, 1 SHOULD) | Sprint 2 |
+| F07 · DSH – Trang chủ & Thống kê | UC-09 (đề xuất) | 1 | 3 | FR-DSH-01..04 (1 MUST, 3 SHOULD) | Sprint 2 / Backlog |
+| F08 · NTF – Thông báo trong ứng dụng | Mở rộng UC-05, 07 | 0 | 2 | FR-NTF-01..02 (2 SHOULD) | Backlog (P1-4) |
+| Tổng cộng (8 Epic) | UC-01..09 | 31 | 8 | 35 MUST + 8 SHOULD = 43 FR | S1: 18 FR | S2: 17 FR |
+
+## **2. Epic F01: Xác thực & Phân quyền (AUTH)**
+
+Epic AUTH thiết lập cổng vào an toàn cho Guest trở thành Teacher hoặc Student, đồng thời bảo vệ dữ liệu từng lớp học và đề thi ở tầng backend. Khác với việc chỉ ẩn nút trên giao diện, mọi API đều phải kiểm tra vai trò và quyền sở hữu trước khi trả dữ liệu (FR-AUTH-03), kèm chính sách lưu mật khẩu băm có salt và phiên đăng nhập hết hạn sau 24 giờ.
+
+**US-AUTH-01 – Đăng ký tài khoản theo vai trò  \[MUST\]**  •  Sprint: Sprint 1  •  UC-01  •  FR-AUTH-01
+
+**Là một Guest**, tôi muốn đăng ký tài khoản bằng họ tên, email duy nhất, mật khẩu tối thiểu 8 ký tự và chọn vai trò Teacher hoặc Student, để *tôi có tài khoản đúng vai trò để bắt đầu tạo lớp hoặc tham gia học ngay*.
+
+**Ràng buộc & Truy vết:** BR: BR-AUTH-01..04 | NFR: NFR-SEC-01 | Mật khẩu chỉ lưu dạng băm một chiều có salt, không ghi log plaintext
+
+- **AC1 (Đăng ký hợp lệ): Given** Guest ở trang Đăng ký với email chua@example.com chưa tồn tại; **When** Guest nhập đủ họ tên, email, mật khẩu ≥ 8 ký tự, chọn vai trò Teacher hoặc Student và bấm Đăng ký; **Then** hệ thống tạo tài khoản (lưu mật khẩu dạng băm có salt), tự động đăng nhập tạo phiên 24 giờ và chuyển tới trang chủ tương ứng vai trò.
+- **AC2 (Email trùng hoặc mật khẩu ngắn): Given** đã có tài khoản email lan@example.com; **When** Guest đăng ký bằng email lan@example.com hoặc mật khẩu 7 ký tự; **Then** hệ thống từ chối tạo tài khoản, báo lỗi tại ô tương ứng và giữ nguyên các giá trị đã nhập trừ mật khẩu.
+
+**US-AUTH-02 – Đăng nhập, đăng xuất và hết hạn phiên 24 giờ  \[MUST\]**  •  Sprint: Sprint 1  •  UC-01  •  FR-AUTH-02
+
+**Là một Teacher / Student**, tôi muốn đăng nhập bằng email/mật khẩu và đăng xuất khi rời máy, đồng thời hệ thống tự kết thúc phiên sau 24 giờ, để *bảo vệ tài khoản cá nhân và ngăn truy cập trái phép trên thiết bị dùng chung*.
+
+**Ràng buộc & Truy vết:** BR: BR-AUTH-05..06 | NFR: NFR-SEC-01 | \[Đề xuất\] Sai thông tin hiển thị thông báo chung; hết hạn khi đang thi vẫn giữ bản lưu cục bộ
+
+- **AC1 (Đăng nhập và đăng xuất): Given** người dùng đã có tài khoản hợp lệ; **When** người dùng đăng nhập đúng email/mật khẩu rồi sau đó bấm Đăng xuất; **Then** sau đăng nhập phiên hợp lệ tối đa 24 giờ; sau đăng xuất phiên kết thúc ngay và mọi trang cần đăng nhập đều bị chặn.
+- **AC2 (Sai thông tin đăng nhập): Given** người dùng ở trang Đăng nhập; **When** nhập sai email hoặc sai mật khẩu; **Then** hệ thống từ chối tạo phiên và hiển thị thông báo lỗi chung (không nêu rõ sai email hay mật khẩu).
+- **AC3 (Phiên hết hạn sau 24 giờ): Given** phiên đăng nhập đã quá 24 giờ; **When** người dùng thực hiện thao tác tiếp theo; **Then** yêu cầu bị từ chối và điều hướng về trang Đăng nhập (nếu đang làm bài thi thì bản lưu cục bộ vẫn được giữ để khôi phục sau khi đăng nhập lại).
+
+**US-AUTH-03 – Kiểm tra vai trò và quyền sở hữu tại server  \[MUST\]**  •  Sprint: Sprint 1  •  UC-01  •  FR-AUTH-03
+
+**Là một Teacher / Student**, tôi muốn hệ thống kiểm tra chặt vai trò và quyền sở hữu dữ liệu trên mọi yêu cầu gửi tới server, để *không ai có thể xem trộm danh sách học sinh, bài làm hoặc thao tác trên lớp/đề của người khác*.
+
+**Ràng buộc & Truy vết:** BR: BR-AUTH-07 | NFR: NFR-SEC-02 | Không chỉ ẩn nút trên giao diện; áp dụng cho toàn bộ endpoint
+
+- **AC1 (Student gọi API trái phép): Given** Student A không thuộc lớp IELTS-7.0; **When** Student A gọi trực tiếp API lấy danh sách học sinh hoặc bài tập của lớp IELTS-7.0, hoặc gọi API tạo lớp của Teacher; **Then** server trả lỗi không có quyền (403) và không trả dữ liệu.
+- **AC2 (Teacher truy cập lớp của Teacher khác): Given** Teacher A sở hữu lớp A, Teacher B sở hữu lớp B; **When** Teacher A gửi yêu cầu sửa hoặc xem bài nộp của lớp B; **Then** server từ chối truy cập vì không phải chủ sở hữu lớp B.
+
+## **3. Epic F02: Quản lý Lớp học & Buổi học (CLS)**
+
+Epic CLS thay thế nhóm chat Zalo và lịch gửi tay rời rạc: giáo viên tạo lớp, phát hành mã tham gia 6 ký tự (có thể làm mới), lên lịch buổi học kèm link Google Meet/Zoom dán tay; học sinh nhập mã để ghi danh nhiều lớp và xem lịch học tập trung. Tính năng nhận xét sau buổi học (FR-CLS-07) nằm ở nhóm SHOULD để mở rộng khi còn dư năng lực.
+
+**US-CLS-01 – Tạo, sửa và lưu trữ (Archive) lớp học  \[MUST\]**  •  Sprint: Sprint 1  •  UC-02  •  FR-CLS-01
+
+**Là một Teacher**, tôi muốn tạo lớp học (tên, mô tả, band mục tiêu), chỉnh sửa thông tin và lưu trữ lớp khi kết thúc khóa, để *tổ chức các lớp IELTS gọn gàng mà vẫn bảo toàn dữ liệu bài làm cũ*.
+
+**Ràng buộc & Truy vết:** BR: BR-CLS-01..02 | Câu hỏi mở UC-02: cần chốt việc lớp Archive có còn hiện với Student hay nhận mã tham gia không
+
+- **AC1 (Tạo và sửa lớp): Given** Teacher đã đăng nhập; **When** Teacher tạo lớp "IELTS 7.0 Tối 2-4" với mô tả và band mục tiêu 7.0, sau đó chỉnh sửa mô tả; **Then** lớp được lưu với mã tham gia 6 ký tự duy nhất và cập nhật thông tin mới thành công.
+- **AC2 (Lưu trữ lớp): Given** lớp đã có dữ liệu bài nộp của học sinh; **When** Teacher chọn Lưu trữ (Archive) lớp; **Then** lớp chuyển sang trạng thái lưu trữ thay vì bị xóa cứng và toàn bộ bài làm của học sinh được giữ nguyên.
+
+**US-CLS-02 – Quản lý và tạo lại mã tham gia 6 ký tự  \[MUST\]**  •  Sprint: Sprint 1  •  UC-02  •  FR-CLS-02
+
+**Là một Teacher**, tôi muốn xem mã tham gia 6 ký tự của lớp và tạo lại mã mới bất kỳ lúc nào, để *kiểm soát người mới vào lớp khi mã cũ bị chia sẻ ngoài ý muốn mà không làm ảnh hưởng học sinh cũ*.
+
+**Ràng buộc & Truy vết:** BR: BR-CLS-03 | Mã 6 ký tự là duy nhất trên hệ thống
+
+- **AC1 (Tạo lại mã tham gia): Given** lớp IELTS-7.0 đang có mã K7Q2PA và 15 học sinh; **When** Teacher bấm "Tạo mã mới"; **Then** hệ thống sinh mã mới 6 ký tự khác K7Q2PA; học sinh mới nhập K7Q2PA bị từ chối nhưng 15 học sinh cũ vẫn ở trong lớp.
+
+**US-CLS-03 – Tham gia nhiều lớp bằng mã 6 ký tự  \[MUST\]**  •  Sprint: Sprint 1  •  UC-03  •  FR-CLS-03
+
+**Là một Student**, tôi muốn nhập mã lớp 6 ký tự, kiểm tra tên lớp/giáo viên trước khi xác nhận để tham gia một hoặc nhiều lớp, để *vào đúng lớp mình theo học mà không cần giáo viên thêm từng người thủ công*.
+
+**Ràng buộc & Truy vết:** BR: BR-CLS-04..05 | Quan hệ N–N qua Enrollment; chặn ghi danh trùng lần hai
+
+- **AC1 (Tham gia lớp hợp lệ): Given** Student đã đăng nhập và có mã K7Q2PA của lớp IELTS-7.0; **When** Student nhập K7Q2PA, xem thông tin lớp/giáo viên và bấm xác nhận; **Then** hệ thống tạo Enrollment và hiển thị lớp IELTS-7.0 trong danh sách lớp của Student (kể cả khi Student đã tham gia lớp khác).
+- **AC2 (Mã sai hoặc đã tham gia): Given** Student nhập mã không tồn tại hoặc mã của lớp mình đã tham gia; **When** Student gửi mã; **Then** với mã sai/cũ báo "Mã lớp không hợp lệ"; nếu đã trong lớp thì mở trang lớp và không tạo bản ghi danh thứ hai.
+
+**US-CLS-04 – Xem danh sách học sinh và xóa học sinh khỏi lớp  \[MUST\]**  •  Sprint: Sprint 1  •  UC-02  •  FR-CLS-04
+
+**Là một Teacher**, tôi muốn xem danh sách học sinh trong lớp và xóa học sinh không còn theo học (có bước xác nhận), để *duy trì sĩ số lớp chính xác và thu hồi quyền truy cập học liệu của học sinh đã nghỉ*.
+
+**Ràng buộc & Truy vết:** BR: BR-CLS-06 | Câu hỏi mở UC-02: cần chốt việc giữ hay ẩn điểm cũ của học sinh đã bị xóa trong danh sách nộp
+
+- **AC1 (Xóa học sinh khỏi lớp): Given** Student B đang thuộc lớp IELTS-7.0; **When** Teacher mở danh sách lớp, chọn xóa Student B và xác nhận; **Then** Student B bị xóa khỏi danh sách lớp và không còn thấy lớp, bài được giao hay lịch buổi học của lớp này.
+
+**US-CLS-05 – Tạo lịch buổi học kèm link phòng học trực tuyến  \[MUST\]**  •  Sprint: Sprint 1  •  UC-02  •  FR-CLS-05
+
+**Là một Teacher**, tôi muốn tạo buổi học gồm ngày, giờ bắt đầu, giờ kết thúc và dán đường dẫn Google Meet/Zoom, để *học sinh biết giờ học và có link vào lớp tập trung mà không cần tìm lại tin nhắn Zalo*.
+
+**Ràng buộc & Truy vết:** BR: BR-CLS-07 | Không tích hợp API Meet/Zoom; kiểm tra giờ kết thúc > giờ bắt đầu và URL hợp lệ
+
+- **AC1 (Tạo buổi học hợp lệ): Given** Teacher đang quản lý lớp IELTS-7.0; **When** Teacher nhập ngày mai, 19:00–21:00 và link https://meet.google.com/abc-defg-hij; **Then** buổi học được lưu và hiển thị trong lịch học của lớp.
+- **AC2 (Dữ liệu buổi học không hợp lệ): Given** Teacher tạo buổi học mới; **When** nhập giờ kết thúc ≤ giờ bắt đầu hoặc chuỗi không phải URL hợp lệ; **Then** hệ thống không lưu buổi học và hiển thị lỗi tại ô nhập tương ứng.
+
+**US-CLS-06 – Xem lịch buổi học sắp tới và mở link phòng học  \[MUST\]**  •  Sprint: Sprint 1  •  UC-03  •  FR-CLS-06
+
+**Là một Student**, tôi muốn xem lịch các buổi học sắp tới của tất cả lớp mình tham gia và bấm trực tiếp vào link phòng học, để *vào lớp đúng giờ chỉ bằng một lần bấm từ một màn hình duy nhất*.
+
+**Ràng buộc & Truy vết:** BR: BR-CLS-08 | Chỉ hiển thị buổi học của các lớp mà Student đã ghi danh
+
+- **AC1 (Xem lịch đa lớp): Given** Student tham gia 2 lớp có buổi học 19:00 hôm nay và 20:00 ngày mai; **When** Student mở mục Lịch học; **Then** cả 2 buổi học hiển thị theo thứ tự thời gian kèm tên lớp và nút bấm mở link Meet/Zoom.
+
+**US-CLS-07 – Viết và xem nhận xét riêng sau buổi học  \[SHOULD\]**  •  Sprint: Backlog (P1-5)  •  UC-02  •  FR-CLS-07
+
+**Là một Teacher**, tôi muốn viết nhận xét riêng cho từng học sinh sau khi buổi học kết thúc để học sinh đó tự xem lại, để *thay thế việc nhắn tin phản hồi rời rạc trên Zalo sau mỗi buổi dạy*.
+
+**Ràng buộc & Truy vết:** BR: BR-CLS-09 | Chỉ mở sau khi buổi học kết thúc; quyền riêng tư chỉ Teacher và đúng Student đó xem được
+
+- **AC1 (Ghi và bảo mật nhận xét buổi học): Given** buổi học của lớp IELTS-7.0 đã kết thúc và có Student A, Student B; **When** Teacher viết nhận xét riêng cho Student A; **Then** Student A xem được nhận xét này nhưng Student B không thể xem (kể cả khi gọi API).
+
+## **4. Epic F03: Soạn đề Reading & Writing (EXM)**
+
+Epic EXM là một trong hai điểm nhấn kỹ thuật của buổi demo (UC-04). Giáo viên có thể lưu nháp đề bất kỳ lúc nào, soạn đề Reading 1–3 passage với form nhập tự biến đổi theo từng dạng câu hỏi (MCQ, TFNG/YNNG, Điền từ), tự đánh lại số câu liên tục toàn đề và bị hệ thống chặn xuất bản nếu còn bất kỳ câu nào thiếu dữ liệu hoặc đáp án.
+
+**US-EXM-01 – Tạo đề Reading với 1–3 passage và nhóm câu hỏi  \[MUST\]**  •  Sprint: Sprint 1  •  UC-04  •  FR-EXM-01
+
+**Là một Teacher**, tôi muốn tạo đề Reading gồm tiêu đề đề, 1–3 passage (giữ nguyên xuống dòng, chia đoạn khi dán) và các nhóm câu hỏi có đoạn hướng dẫn riêng, để *tái hiện đúng cấu trúc bài thi IELTS Reading chuẩn gồm nhiều đoạn văn và nhóm câu hỏi*.
+
+**Ràng buộc & Truy vết:** BR: BR-EXM-01 | Giới hạn 1–3 passage mỗi đề Reading
+
+- **AC1 (Dán passage và tạo nhóm câu): Given** Teacher chọn "Tạo đề Reading"; **When** Teacher nhập tiêu đề, dán nội dung bài đọc nhiều đoạn cho Passage 1 và thêm nhóm câu "Questions 1–5: Do the following statements agree..."; **Then** nội dung passage giữ nguyên ngắt dòng/chia đoạn và nhóm câu hiển thị đúng thứ tự dưới passage.
+
+**US-EXM-02 – Soạn câu hỏi Reading với form động theo 3 dạng câu  \[MUST\]**  •  Sprint: Sprint 1  •  UC-04  •  FR-EXM-02
+
+**Là một Teacher**, tôi muốn chọn dạng câu hỏi (Multiple Choice, TFNG/YNNG, Điền từ) để form nhập tự động thay đổi phù hợp và câu mới kế thừa dạng câu trước đó, để *nhập nhanh cả nhóm câu cùng dạng mà không thao tác thừa và không nhập sai định dạng đáp án*.
+
+**Ràng buộc & Truy vết:** BR: BR-EXM-03..04 | MCQ: 2–6 lựa chọn, 1 đúng; TFNG: chọn biến thể TFNG/YNNG; Điền từ: chỗ trống \_\_\_, giới hạn từ, nhiều đáp án
+
+- **AC1 (Form đổi theo dạng câu (Scenario SRS)): Given** Teacher đang thêm câu 6 trong nhóm câu hỏi; **When** Teacher chọn dạng "True/False/Not Given"; **Then** form hiển thị ô nhận định, lựa chọn biến thể TFNG/YNNG và 3 nút đáp án; không còn các ô nhập lựa chọn A–D.
+- **AC2 (Kế thừa dạng câu và cảnh báo đổi dạng): Given** câu 6 là dạng TFNG đã có nội dung; **When** Teacher thêm câu 7 rồi đổi lại dạng câu 6 sang Điền từ; **Then** câu 7 mặc định là TFNG; khi đổi dạng câu 6 đã có dữ liệu, hệ thống hỏi xác nhận trước khi xóa các trường không tương thích.
+
+**US-EXM-03 – Thêm, xóa, sắp xếp câu/nhóm câu và đánh số liên tục  \[MUST\]**  •  Sprint: Sprint 1  •  UC-04  •  FR-EXM-05
+
+**Là một Teacher**, tôi muốn thêm, xóa hoặc đổi thứ tự câu hỏi và nhóm câu để hệ thống tự động đánh lại số thứ tự câu liên tục trong toàn đề, để *không phải sửa số câu thủ công từ Passage 1 sang Passage 3 khi chỉnh sửa đề*.
+
+**Ràng buộc & Truy vết:** BR: BR-EXM-02 | Đánh số liên tục 1..N xuyên suốt các nhóm và các passage
+
+- **AC1 (Tự đánh lại số thứ tự câu): Given** đề Reading đang có 13 câu đánh số từ 1 đến 13; **When** Teacher xóa câu số 4 hoặc kéo đổi vị trí nhóm câu; **Then** toàn bộ các câu còn lại tự động cập nhật số thứ tự liên tục từ 1 đến 12 không bị nhảy số hay trùng số.
+
+**US-EXM-04 – Tạo đề Writing Task 2 kèm giới hạn số từ tối thiểu  \[MUST\]**  •  Sprint: Sprint 1  •  UC-04  •  FR-EXM-03
+
+**Là một Teacher**, tôi muốn tạo đề Writing Task 2 gồm tiêu đề, đề bài và cấu hình số từ tối thiểu (mặc định 250 từ), để *giao bài luận chuẩn IELTS để học sinh theo dõi tiến độ độ dài bài viết khi thi*.
+
+**Ràng buộc & Truy vết:** BR: BR-EXM-05 | Số từ tối thiểu mặc định là 250; có thể chỉnh sửa trước khi xuất bản
+
+- **AC1 (Tạo đề Writing Task 2): Given** Teacher chọn "Tạo đề Writing"; **When** Teacher nhập tiêu đề, đề bài Task 2 và giữ nguyên số từ tối thiểu mặc định; **Then** hệ thống lưu đề Writing với ngưỡng tối thiểu 250 từ.
+
+**US-EXM-05 – Lưu nháp, kiểm tra khi xuất bản và khóa sửa đáp án đề đã giao  \[MUST\]**  •  Sprint: Sprint 1  •  UC-04  •  FR-EXM-04
+
+**Là một Teacher**, tôi muốn lưu nháp đề thi bất kỳ lúc nào, chỉ xuất bản khi đủ đáp án/trường bắt buộc và khóa sửa đáp án sau khi đã giao lớp, để *tránh lọt đề lỗi tới học sinh và bảo toàn công bằng điểm số cho các bài đã nộp*.
+
+**Ràng buộc & Truy vết:** BR: BR-EXM-06..07 | Vi phạm xuất bản: đánh dấu toàn bộ câu lỗi và tự cuộn tới câu lỗi đầu tiên
+
+- **AC1 (Không xuất bản được đề thiếu đáp án (Scenario SRS)): Given** đề có 1 passage và 13 câu, câu 9 (Điền từ) chưa có đáp án được chấp nhận; **When** Teacher bấm Xuất bản; **Then** hệ thống từ chối, giữ trạng thái Nháp, đánh dấu cảnh báo câu 9 và cuộn màn hình tới câu 9.
+- **AC2 (Lưu nháp và khóa sửa sau khi giao): Given** đề Writing rỗng đề bài và đề Reading đã được giao cho lớp; **When** Teacher lưu nháp đề thiếu trường, sau đó mở đề đã giao để sửa đáp án; **Then** lưu nháp thành công; với đề đã giao, hệ thống khóa không cho sửa đáp án.
+
+**US-EXM-06 – Hỗ trợ soạn dạng câu Matching Headings  \[SHOULD\]**  •  Sprint: Backlog (P1-6)  •  UC-04  •  FR-EXM-06
+
+**Là một Teacher**, tôi muốn soạn thêm dạng câu hỏi Matching Headings cho đề Reading bên cạnh 3 dạng câu cơ bản, để *bám sát đa dạng các dạng câu hỏi xuất hiện trong đề thi IELTS Reading thực tế*.
+
+**Ràng buộc & Truy vết:** BR: BR-EXM-04 | Kiến trúc dạng câu phải mở rộng sạch, không làm thay đổi hành vi 3 dạng câu MUST
+
+- **AC1 (Thêm dạng Matching Headings không phá vỡ dạng cũ): Given** đã có đề dùng MCQ, TFNG và Điền từ; **When** Teacher tạo nhóm câu dạng Matching Headings với danh sách tiêu đề và đáp án từng đoạn; **Then** đề mới lưu và xuất bản bình thường trong khi các đề cũ vẫn giữ nguyên hiển thị và chấm điểm đúng.
+
+## **5. Epic F04: Giao bài & Theo dõi Nộp bài (ASG)**
+
+Epic ASG kết nối đề đã xuất bản với lớp học qua khung thời gian \[thời điểm mở, deadline\] và thời lượng làm bài. Hệ thống kiểm soát chặt cổng vào làm bài phía server, cung cấp 5 trạng thái bài tập rõ ràng cho học sinh và bảng theo dõi tiến độ nộp bài cho giáo viên.
+
+**US-ASG-01 – Giao đề đã xuất bản cho lớp với lịch mở và deadline  \[MUST\]**  •  Sprint: Sprint 1  •  UC-05  •  FR-ASG-01
+
+**Là một Teacher**, tôi muốn chọn một đề Đã xuất bản để giao cho lớp mình sở hữu kèm thời điểm mở, deadline và thời lượng làm bài (phút), để *thiết lập lịch kiểm tra rõ ràng thay cho việc nhắc giờ thủ công trên chat*.
+
+**Ràng buộc & Truy vết:** BR: BR-ASG-01..02 | Chặn giao đề Nháp; kiểm tra deadline > thời điểm mở và thời lượng > 0
+
+- **AC1 (Giao bài hợp lệ): Given** Teacher có đề Reading Test 1 ở trạng thái Đã xuất bản và lớp IELTS-7.0; **When** Teacher chọn giao bài với mở 19:00, deadline 22:00, thời lượng 60 phút; **Then** tạo Assignment thành công và bài xuất hiện trong danh sách bài tập của học sinh lớp IELTS-7.0.
+- **AC2 (Chặn đề Nháp hoặc sai thời gian): Given** đề đang ở trạng thái Nháp hoặc Teacher nhập deadline ≤ thời điểm mở / thời lượng ≤ 0; **When** Teacher bấm Giao bài; **Then** hệ thống từ chối tạo Assignment, nhắc xuất bản đề trước hoặc báo lỗi tại ô nhập tương ứng.
+
+**US-ASG-02 – Đóng/mở cổng làm bài tự động theo khoảng \[mở, deadline\]  \[MUST\]**  •  Sprint: Sprint 1  •  UC-05  •  FR-ASG-02
+
+**Là một Student**, tôi muốn chỉ được phép bắt đầu làm bài trong khoảng \[thời điểm mở, deadline\] và mỗi bài chỉ làm tối đa 1 lần, để *đảm bảo tính kỷ luật của bài thi và công bằng giữa các học sinh trong lớp*.
+
+**Ràng buộc & Truy vết:** BR: BR-ASG-03..04, BR-ASG-07 | \[Đề xuất\] Học sinh ghi danh sau khi giao bài vẫn thấy và làm được bài nếu còn hạn
+
+- **AC1 (Cổng đóng ngoài khung giờ (Scenario UC-05)): Given** bài Reading Test 3 có deadline 22:00 và Student B chưa bắt đầu; **When** Student B bấm Bắt đầu lúc 22:01 theo giờ hệ thống (hoặc trước thời điểm mở); **Then** hệ thống từ chối tạo Attempt và giữ nút Bắt đầu ở trạng thái khóa.
+- **AC2 (Học sinh vào lớp muộn): Given** Assignment đang trong khoảng \[mở, deadline\]; **When** Student mới nhập mã tham gia lớp; **Then** Student mới vẫn thấy Assignment ở trạng thái Đang mở và bấm Bắt đầu được 1 lần.
+
+**US-ASG-03 – Xem danh sách bài được giao kèm 5 trạng thái  \[MUST\]**  •  Sprint: Sprint 1  •  UC-05  •  FR-ASG-03
+
+**Là một Student**, tôi muốn xem danh sách toàn bộ bài được giao của lớp kèm trạng thái hiện tại (Chưa mở / Đang mở / Đã nộp / Đã chấm / Quá hạn), để *nắm ngay bài nào cần làm gấp, bài nào đang chờ chấm và bài nào đã có điểm*.
+
+**Ràng buộc & Truy vết:** BR: BR-ASG-06 | \[Đề xuất\] Điều kiện chuyển đổi 5 trạng thái theo Business Rules BR-ASG-06
+
+- **AC1 (Hiển thị đúng 5 trạng thái): Given** Student có 5 bài ở các mốc: chưa tới giờ mở; đang trong hạn chưa nộp; Writing vừa nộp chờ chấm; Reading đã nộp (tự chấm) hoặc Writing đã công bố; qua deadline chưa làm; **When** Student mở danh sách bài được giao; **Then** 5 bài hiển thị lần lượt là Chưa mở, Đang mở, Đã nộp, Đã chấm và Quá hạn.
+
+**US-ASG-04 – Theo dõi danh sách nộp bài của từng bài được giao  \[MUST\]**  •  Sprint: Sprint 1  •  UC-05  •  FR-ASG-04
+
+**Là một Teacher**, tôi muốn xem danh sách toàn bộ học sinh của lớp đối với từng Assignment: ai đã nộp, nộp lúc nào, điểm số và ai chưa nộp, để *nhanh chóng phát hiện học sinh chưa làm bài để nhắc nhở kịp thời*.
+
+**Ràng buộc & Truy vết:** BR: BR-ASG-08 | Chỉ Teacher sở hữu lớp mới xem được danh sách này
+
+- **AC1 (Bảng theo dõi nộp bài): Given** lớp có 15 học sinh, 10 em đã nộp bài Reading và 5 em chưa nộp; **When** Teacher mở chi tiết nộp bài của Assignment đó; **Then** hệ thống liệt kê đủ 15 học sinh với thời điểm nộp và band của 10 em đã nộp, cùng trạng thái chưa nộp của 5 em còn lại.
+
+## **6. Epic F05: Phòng thi Mô phỏng IELTS on Computer (TAKE)**
+
+Epic TAKE là trái tim kỹ thuật của sản phẩm (UC-06), giải quyết hai nỗi đau lớn nhất khi thi thử trên Google Forms: giao diện không giống bài thi IELTS on Computer thật và nguy cơ mất sạch bài làm khi rớt mạng hoặc vô tình tải lại trang. Toàn bộ đồng hồ, mốc kết thúc và tính hợp lệ của câu trả lời đều do server làm chủ, kết hợp lưu cục bộ ≤ 1 giây, đồng bộ ≤ 10 giây và ân hạn nộp bài 30 giây.
+
+**US-TAKE-01 – Bắt đầu Attempt với thời điểm kết thúc do server xác định và ẩn đáp án  \[MUST\]**  •  Sprint: Sprint 2  •  UC-06  •  FR-TAKE-01
+
+**Là một Student**, tôi muốn bấm Bắt đầu để hệ thống tạo Attempt ghi nhận thời điểm bắt đầu và tính mốc kết thúc theo giờ server mà không gửi kèm đáp án, để *làm bài thi công bằng đúng thời lượng quy định và không thể xem trước đáp án qua trình duyệt*.
+
+**Ràng buộc & Truy vết:** BR: BR-ASG-05, BR-TAKE-02, BR-TAKE-07 | NFR: NFR-TIME-01, NFR-SEC-02 | end\_at = min(start\_at + duration, deadline); không gửi đáp án trong payload đề
+
+- **AC1 (Chặn bởi deadline (Scenario UC-05)): Given** bài có thời lượng 60 phút và deadline 22:00; **When** Student bấm Bắt đầu lúc 21:30 theo giờ hệ thống; **Then** server tạo Attempt với thời điểm kết thúc 22:00 (còn 30 phút) và dữ liệu đề trả về hoàn toàn không chứa đáp án.
+- **AC2 (Chống đổi giờ thiết bị (Scenario SRS)): Given** Attempt có thời điểm kết thúc 10:40 theo giờ server; **When** Student chỉnh đồng hồ máy tính lùi 30 phút và gửi câu trả lời/nộp bài lúc 10:41 giờ hệ thống; **Then** đồng hồ không kéo dài thời gian và server từ chối mọi thay đổi sau 10:40.
+
+**US-TAKE-02 – Làm bài Reading trên giao diện chia đôi và thanh điều hướng câu  \[MUST\]**  •  Sprint: Sprint 2  •  UC-06  •  FR-TAKE-02, FR-TAKE-03, FR-TAKE-10
+
+**Là một Student**, tôi muốn đọc passage bên trái và trả lời câu hỏi bên phải trên màn hình chia đôi kéo giãn được, có nút đánh dấu "Xem lại" và thanh điều hướng câu ở chân trang, để *làm quen đúng thao tác và bố cục của kỳ thi IELTS Reading trên máy tính*.
+
+**Ràng buộc & Truy vết:** BR: BR-TAKE-01 | NFR: NFR-USA-01 | Hỗ trợ màn hình máy tính ≥ 1280 × 720, font không chân, 2 khung cuộn độc lập
+
+- **AC1 (Bố cục IELTS Reading on Computer): Given** Student đang trong phòng thi Reading trên trình duyệt ≥ 1280×720; **When** Student kéo thanh chia giữa passage và câu hỏi, cuộn riêng từng khung và bấm "Xem lại" ở câu 7; **Then** độ rộng hai khung thay đổi mượt, thanh chân trang hiển thị rõ trạng thái đã trả lời / chưa trả lời / xem lại và cho phép bấm nhảy tới câu bất kỳ.
+
+**US-TAKE-03 – Làm bài Writing Task 2 với đề bài chia đôi và bộ đếm từ  \[MUST\]**  •  Sprint: Sprint 2  •  UC-06  •  FR-TAKE-05
+
+**Là một Student**, tôi muốn xem đề bài Writing ở khung bên trái, gõ bài luận ở khung bên phải và theo dõi số từ cập nhật theo thời gian thực, để *kiểm soát độ dài bài viết đạt ngưỡng tối thiểu (ví dụ 250 từ) ngay trong lúc làm bài*.
+
+**Ràng buộc & Truy vết:** BR: BR-TAKE-01 | NFR: NFR-USA-01 | So sánh trực quan với số từ tối thiểu của đề thi
+
+- **AC1 (Bộ đếm từ thời gian thực): Given** Student đang làm bài Writing Task 2; **When** Student gõ hoặc xóa văn bản trong ô soạn thảo bên phải; **Then** bộ đếm từ cập nhật số từ ngay lập tức theo thời gian thực.
+
+**US-TAKE-04 – Theo dõi đồng hồ đếm ngược và cảnh báo 5 phút cuối  \[MUST\]**  •  Sprint: Sprint 2  •  UC-06  •  FR-TAKE-04
+
+**Là một Student**, tôi muốn nhìn thấy đồng hồ đếm ngược trên thanh trên cùng và thấy đồng hồ đổi màu cảnh báo khi còn từ 5 phút trở xuống, để *chủ động phân bổ thời gian kiểm tra lại các câu đánh dấu trước khi hết giờ*.
+
+**Ràng buộc & Truy vết:** BR: BR-TAKE-01..02 | NFR: NFR-TIME-01 | Thời gian đếm ngược lấy theo mốc end\_at của server
+
+- **AC1 (Cảnh báo 5 phút cuối): Given** Student đang làm bài với đồng hồ ở thanh trên cùng; **When** thời gian còn lại giảm xuống ≤ 5 phút; **Then** đồng hồ đổi sang màu cảnh báo trực quan và tiếp tục đếm chính xác tới 00:00.
+
+**US-TAKE-05 – Tự lưu câu trả lời cục bộ, làm bài khi mất mạng và tự đồng bộ  \[MUST\]**  •  Sprint: Sprint 2  •  UC-06  •  FR-TAKE-06
+
+**Là một Student**, tôi muốn mọi thay đổi bài làm tự lưu trên thiết bị trong 1 giây, tiếp tục làm bài bình thường khi mất mạng và tự đồng bộ lên server khi có mạng lại, để *không bị mất bài làm hay gián đoạn tâm lý thi khi mạng internet chập chờn*.
+
+**Ràng buộc & Truy vết:** BR: BR-TAKE-03 | NFR: NFR-REL-01, NFR-REL-02 | Lưu cục bộ ≤ 1s; đồng bộ server ≤ 10s; hiện thanh "Đang offline – bài vẫn được lưu trên máy"
+
+- **AC1 (Tự lưu trực tuyến (NFR-REL-01)): Given** Student đang làm bài Reading trực tuyến; **When** Student trả lời 5 câu hỏi; **Then** trong vòng 1 giây bản lưu trên thiết bị có đủ 5 câu và chậm nhất sau 10 giây server có đủ 5 câu.
+- **AC2 (Làm bài khi mất mạng (NFR-REL-02)): Given** Student đang làm bài và kết nối mạng bị ngắt; **When** Student trả lời thêm câu 6 đến 10 rồi có mạng trở lại; **Then** lúc mất mạng giao diện hiện thanh "Đang offline – bài vẫn được lưu trên máy" và trong vòng 10 giây sau khi có mạng lại server có đủ câu 6 đến 10.
+
+**US-TAKE-06 – Đồng bộ trước khi rời trang và khôi phục Attempt còn hạn  \[MUST\]**  •  Sprint: Sprint 2  •  UC-06  •  FR-TAKE-07
+
+**Là một Student**, tôi muốn khi lỡ tải lại trang hoặc đăng nhập trên máy khác lúc Attempt còn hạn, hệ thống khôi phục lại đúng bài làm mới nhất và thời gian còn lại theo server, để *không mất công làm lại từ đầu và không bị đặt lại đồng hồ sai quy định*.
+
+**Ràng buộc & Truy vết:** BR: BR-TAKE-04 | NFR: NFR-REL-03 | Ưu tiên bản lưu có thời điểm cập nhật sau cùng; lệch đồng hồ ≤ 2 giây
+
+- **AC1 (Khôi phục sau khi tải lại trang (Scenario SRS)): Given** bài thời lượng 60 phút, deadline 22:00, Student bắt đầu lúc 20:00 và đã trả lời câu 1–5; **When** Student tải lại trang lúc 20:20; **Then** hệ thống cố đồng bộ dữ liệu/thời gian trước khi tải lại, khôi phục đủ câu 1–5 (theo bản cập nhật sau cùng) và đồng hồ hiển thị khoảng 40 phút còn lại (lệch ≤ 2 giây).
+- **AC2 (Mở lại trên thiết bị khác): Given** Student đã đồng bộ câu 1–5 trên máy A và Attempt vẫn còn hạn; **When** Student đăng nhập trên máy B và mở lại bài thi đó; **Then** hệ thống mở đúng Attempt đang làm với câu trả lời đã đồng bộ và thời gian còn lại theo giờ server.
+
+**US-TAKE-07 – Nộp bài chủ động kèm hộp thoại xác nhận câu chưa làm / số từ  \[MUST\]**  •  Sprint: Sprint 2  •  UC-06  •  FR-TAKE-08
+
+**Là một Student**, tôi muốn bấm Nộp bài và xem hộp thoại xác nhận nêu rõ số câu chưa trả lời (Reading) hoặc số từ hiện tại (Writing) trước khi nộp hẳn, để *tránh bấm nhầm nộp bài khi còn sót câu hỏi chưa điền*.
+
+**Ràng buộc & Truy vết:** BR: BR-TAKE-05 | \[Đề xuất\] Bài Writing thiếu số từ tối thiểu vẫn cho phép nộp sau khi xác nhận
+
+- **AC1 (Xác nhận nộp bài Reading và Writing): Given** Student đang làm bài Reading còn 3 câu chưa trả lời (hoặc Writing mới viết 190/250 từ); **When** Student bấm Nộp bài; **Then** hộp thoại xác nhận hiển thị rõ "Còn 3 câu chưa trả lời" (hoặc "190/250 từ tối thiểu") để Student chọn Xác nhận nộp hoặc Quay lại làm tiếp.
+
+**US-TAKE-08 – Tự động nộp khi hết giờ và tự đóng sau 30 giây ân hạn  \[MUST\]**  •  Sprint: Sprint 2  •  UC-06  •  FR-TAKE-09
+
+**Là một Student**, tôi muốn hệ thống tự động nộp bài khi hết giờ, chấp nhận gói nộp trễ tối đa 30 giây do độ trễ mạng và tự đóng Attempt bằng bản lưu cuối cùng nếu máy bị ngắt kết nối, để *bài làm đến sát giờ hết vẫn được ghi nhận an toàn dù mạng chậm hoặc trình duyệt bị tắt đột ngột*.
+
+**Ràng buộc & Truy vết:** BR: BR-TAKE-06 | NFR: NFR-TIME-02 | Chỉ tính câu trả lời cập nhật trước end\_at; server tự đóng sau end\_at + 30s
+
+- **AC1 (Tự đóng khi đã đóng trình duyệt (Scenario UC-06)): Given** Attempt có thời điểm kết thúc 10:40 và bản đồng bộ cuối lúc 10:35; **When** Student đóng trình duyệt lúc 10:36 và không mở lại; **Then** tới 10:40:30 (sau 30 giây ân hạn), server tự động đóng Attempt bằng bản lưu lúc 10:35 và chấm điểm Reading từ bản đó.
+- **AC2 (Nộp trong 30 giây ân hạn): Given** Attempt có thời điểm kết thúc 10:40; **When** gói nộp bài tới server lúc 10:40:20 do trễ mạng; **Then** server chấp nhận nộp bài nhưng chỉ tính các câu trả lời có thời điểm cập nhật trước 10:40:00.
+
+## **7. Epic F06: Chấm bài & Kết quả (GRD)**
+
+Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy trình chấm Writing Task 2 theo 4 tiêu chí IELTS (TR, CC, LR, GRA) với quy tắc làm tròn chuẩn. Đồng thời, hệ thống bảo vệ nghiêm ngặt đáp án Reading trước deadline (NFR-SEC-02) và tách biệt gợi ý chấm AI (SHOULD) khỏi quyền quyết định điểm cuối cùng của giáo viên.
+
+**US-GRD-01 – Tự động chấm bài Reading và quy đổi band ngay khi nộp  \[MUST\]**  •  Sprint: Sprint 2  •  UC-08  •  FR-GRD-01
+
+**Là một Student**, tôi muốn bài Reading được chấm tự động ngay lúc nộp và quy đổi sang band điểm IELTS từ bảng cấu hình Academic, để *biết ngay kết quả luyện tập của mình mà không phải chờ giáo viên chấm tay từng câu*.
+
+**Ràng buộc & Truy vết:** BR: BR-GRD-01 | \[Đề xuất\] Điền từ bỏ khoảng trắng thừa hai đầu và tính sai nếu vượt giới hạn số từ
+
+- **AC1 (Chấm tự động 3 dạng câu Reading): Given** đề Reading gồm MCQ, TFNG/YNNG và Điền từ (giới hạn 2 từ, đáp án "climate change"); **When** Student nộp bài với câu điền từ "  Climate Change  " và một câu vượt 3 từ; **Then** câu "  Climate Change  " được tính đúng, câu vượt giới hạn từ hoặc bỏ trống tính sai, tổng câu đúng quy đổi sang band và chuyển bài sang trạng thái Đã chấm.
+
+**US-GRD-02 – Xem kết quả ngay và chỉ xem đáp án Reading sau deadline  \[MUST\]**  •  Sprint: Sprint 2  •  UC-08  •  FR-GRD-06
+
+**Là một Student**, tôi muốn xem ngay số câu đúng và band khi vừa nộp Reading, nhưng chỉ xem chi tiết đúng/sai từng câu kèm đáp án đúng sau khi qua deadline, để *rút kinh nghiệm từ câu sai mà không làm lộ đáp án cho các bạn cùng lớp chưa thi*.
+
+**Ràng buộc & Truy vết:** BR: BR-GRD-02 | NFR: NFR-SEC-02 | Trước deadline, API không trả về trường đáp án đúng
+
+- **AC1 (Chống lộ đáp án trước deadline (Scenario UC-08)): Given** bài Reading Test 3 có deadline 22:00 và Student D đã nộp lúc 20:15; **When** Student D mở lại bài lúc 21:00 và mở lại lần nữa lúc 22:05; **Then** lúc 21:00 chỉ thấy số câu đúng/band (payload server không chứa đáp án); lúc 22:05 thấy từng câu đúng/sai kèm đáp án đúng.
+
+**US-GRD-03 – Chấm Writing theo rubric 4 tiêu chí trên màn hình chia đôi  \[MUST\]**  •  Sprint: Sprint 2  •  UC-07  •  FR-GRD-02, FR-GRD-03, FR-GRD-04
+
+**Là một Teacher**, tôi muốn chấm bài Writing trên màn hình chia đôi (bài làm + số từ bên trái, form 4 tiêu chí TR, CC, LR, GRA bên phải) với hệ thống tự tính và làm tròn band tổng, để *chấm bài đúng chuẩn IELTS nhanh gọn mà không cần mở song song nhiều tab hoặc tự cộng chia điểm*.
+
+**Ràng buộc & Truy vết:** BR: BR-GRD-03..04 | Mỗi tiêu chí 0–9 bước 0,5 + nhận xét riêng; làm tròn .25 → .5 và .75 → +1.0
+
+- **AC1 (Tính và làm tròn band tổng IELTS): Given** Teacher đang chấm bài Writing trên màn hình chia đôi; **When** Teacher nhập TR=6.5, CC=6.5, LR=6.0, GRA=6.0 (trung bình 6.25) hoặc 7, 7, 6.5, 6.5 (trung bình 6.75); **Then** hệ thống tự động tính band tổng lần lượt là 6.5 và 7.0 và ghi nhận thông tin người chấm.
+
+**US-GRD-04 – Lưu nháp và công bố điểm Writing cho học sinh  \[MUST\]**  •  Sprint: Sprint 2  •  UC-07  •  FR-GRD-05
+
+**Là một Teacher**, tôi muốn lưu nháp kết quả chấm Writing để chấm tiếp sau và chỉ hiển thị điểm cho học sinh khi bấm Công bố, để *chủ động rà soát lại điểm cả lớp trước khi công bố chính thức*.
+
+**Ràng buộc & Truy vết:** BR: BR-GRD-05 | \[Đề xuất\] Không cho công bố nếu còn tiêu chí trong 4 tiêu chí chưa có điểm; câu hỏi mở UC-07: cho phép sửa sau công bố?
+
+- **AC1 (Ẩn điểm khi lưu nháp và hiện sau công bố (Scenario UC-07)): Given** Teacher chấm bài Writing của Student C với đủ 4 tiêu chí (band tổng 7.0) và bấm Lưu nháp; **When** Student C mở bài Writing, sau đó Teacher bấm Công bố; **Then** khi còn Nháp, Student C chỉ thấy trạng thái Đã nộp và không thấy điểm; sau khi Công bố, Student C thấy điểm 4 tiêu chí, nhận xét và band tổng 7.0.
+- **AC2 (Chặn công bố khi thiếu tiêu chí): Given** Teacher mới nhập 3/4 tiêu chí; **When** Teacher bấm Công bố; **Then** hệ thống từ chối công bố và đánh dấu tiêu chí còn thiếu điểm.
+
+**US-GRD-05 – Gợi ý chấm Writing bằng AI chạy nền không chặn chấm tay  \[SHOULD\]**  •  Sprint: Sprint 2 (P1-1)  •  UC-07  •  FR-GRD-07
+
+**Là một Teacher**, tôi muốn bấm "Gợi ý AI" để nhận band dự kiến 4 tiêu chí và danh sách lỗi ngữ pháp/từ vựng kèm trích dẫn mà vẫn chấm tay bình thường trong lúc chờ, để *rút ngắn đáng kể thời gian rà lỗi bài luận trong khi vẫn giữ toàn quyền quyết định điểm*.
+
+**Ràng buộc & Truy vết:** BR: BR-GRD-06 | NFR: NFR-PERF-02, NFR-SEC-04 | Tiếp nhận ≤ 300 ms; timeout 90s; kiểm tra định dạng/miền 0–9 bước 0,5 và tự thử lại tối đa 2 lần; mọi luồng MUST vẫn chạy khi AI tắt
+
+- **AC1 (Gợi ý AI thành công và Teacher chỉnh sửa): Given** Teacher đang mở màn hình chấm Writing và dịch vụ AI hoạt động; **When** Teacher bấm "Gợi ý AI", đợi kết quả rồi sửa điểm GRA từ 6.0 lên 6.5 trước khi công bố; **Then** hệ thống xác nhận tiếp nhận trong ≤ 300 ms, không khóa form nhập tay, hiển thị band dự kiến + lỗi kèm trích dẫn đúng định dạng và chỉ công bố khi Teacher bấm Công bố.
+- **AC2 (AI lỗi hoặc quá 90 giây (Scenario UC-07)): Given** dịch vụ AI không phản hồi hoặc trả kết quả sai định dạng quá 2 lần thử lại; **When** Teacher bấm "Gợi ý AI" và nhập điểm tay trong lúc chờ; **Then** sau tối đa 90 giây hệ thống báo thất bại kèm nút Thử lại và toàn bộ điểm Teacher đã nhập tay vẫn còn nguyên.
+
+## **8. Epic F07: Trang chủ Học sinh & Thống kê (DSH)**
+
+Epic DSH giúp học sinh không bỏ lỡ lịch học hay hạn nộp bài ngay tại trang chủ (FR-DSH-01, MUST — tương ứng UC-09 đề xuất), đồng thời cung cấp cho giáo viên và học sinh các công cụ phân tích tiến độ, dashboard lớp và xuất bảng điểm CSV ở mức SHOULD để phục vụ theo dõi chất lượng và báo cáo.
+
+**US-DSH-01 – Xem bài sắp đến hạn và buổi học sắp tới trên trang chủ  \[MUST\]**  •  Sprint: Sprint 2  •  UC-09 (đề xuất)  •  FR-DSH-01
+
+**Là một Student**, tôi muốn xem ngay danh sách bài tập sắp đến hạn và các buổi học sắp tới của mọi lớp trên trang chủ sau khi đăng nhập, để *lên kế hoạch làm bài và vào lớp học đúng giờ mà không cần mở từng lớp kiểm tra*.
+
+**Ràng buộc & Truy vết:** BR: BR-DSH-01 | Use Case Specification mục 11 đề xuất bổ sung UC-09 cho nhóm yêu cầu này
+
+- **AC1 (Hiển thị trang chủ học sinh): Given** Student tham gia 2 lớp có 2 bài Đang mở sắp hết hạn và 1 buổi học vào tối nay; **When** Student đăng nhập và vào Trang chủ; **Then** trang chủ hiển thị đầy đủ các bài sắp đến hạn (kèm deadline và trạng thái) cùng lịch buổi học sắp tới kèm link phòng học.
+
+**US-DSH-02 – Xem Dashboard tỷ lệ nộp và band trung bình của lớp  \[SHOULD\]**  •  Sprint: Sprint 2 (P1-2)  •  UC-09 (đề xuất)  •  FR-DSH-02
+
+**Là một Teacher**, tôi muốn xem dashboard của lớp hiển thị tỷ lệ nộp bài và band trung bình cho từng bài đã giao trong dưới 1 giây, để *nhận diện nhanh bài nào lớp làm yếu hoặc học sinh hay bỏ bài để điều chỉnh bài giảng*.
+
+**Ràng buộc & Truy vết:** BR: BR-DSH-02 | NFR: NFR-PERF-04 | Đo trên dữ liệu mẫu 50 học sinh × 20 bài; thuộc bước 6 kịch bản demo SRS 7.3
+
+- **AC1 (Tải dashboard lớp nhanh và chính xác): Given** lớp thuộc sở hữu của Teacher có dữ liệu nộp bài và điểm đã công bố/tự chấm; **When** Teacher mở Dashboard lớp; **Then** tỷ lệ % đã nộp và band trung bình từng Assignment hiển thị chính xác trong < 1 giây (trên tải mẫu 50 HS × 20 bài).
+
+**US-DSH-03 – Xuất bảng điểm cả lớp ra file CSV  \[SHOULD\]**  •  Sprint: Sprint 2 (P1-3)  •  UC-09 (đề xuất)  •  FR-DSH-04
+
+**Là một Teacher**, tôi muốn xuất toàn bộ bảng điểm của lớp ra file CSV, để *dễ dàng lưu trữ bằng Excel hoặc gửi báo cáo kết quả định kỳ cho trung tâm và phụ huynh*.
+
+**Ràng buộc & Truy vết:** BR: BR-DSH-02 | Chỉ Teacher sở hữu lớp được xuất CSV; giải quyết nhu cầu gián tiếp của SH-08, SH-09
+
+- **AC1 (Xuất bảng điểm CSV): Given** Teacher mở bảng điểm của lớp mình sở hữu; **When** Teacher bấm "Xuất CSV"; **Then** trình duyệt tải về file CSV chứa danh sách học sinh và điểm các Assignment tương ứng của lớp đó.
+
+**US-DSH-04 – Xem biểu đồ tiến bộ band Reading và Writing theo thời gian  \[SHOULD\]**  •  Sprint: Backlog (P1-7)  •  UC-09 (đề xuất)  •  FR-DSH-03
+
+**Là một Student / Teacher**, tôi muốn xem biểu đồ đường thể hiện band Reading và Writing qua từng bài thi của một học sinh, để *nhận thấy sự tiến bộ theo thời gian để duy trì động lực học tập và điều chỉnh chiến lược ôn luyện*.
+
+**Ràng buộc & Truy vết:** BR: BR-DSH-03 | NFR: NFR-PERF-04 | Student chỉ xem của mình; Teacher chỉ xem của học sinh thuộc lớp mình sở hữu (< 1s)
+
+- **AC1 (Hiển thị và phân quyền biểu đồ tiến bộ): Given** Student A đã hoàn thành 3 bài Reading và 2 bài Writing đã công bố; **When** Student A (hoặc Teacher của lớp) mở biểu đồ tiến bộ của Student A; **Then** biểu đồ đường hiển thị 2 chuỗi band Reading và Writing theo trục thời gian trong < 1 giây; Student khác không xem được.
+
+## **9. Epic F08: Thông báo trong Ứng dụng (NTF)**
+
+Epic NTF (SHOULD, P1-4) bổ sung biểu tượng chuông thông báo ngay trong ứng dụng web để nhắc học sinh khi có bài mới, khi bài Writing có điểm hoặc khi sắp quá deadline 24 giờ. Thông báo qua Email hoặc Zalo nằm ngoài phạm vi MVP.
+
+**US-NTF-01 – Nhận thông báo trong ứng dụng khi có bài mới hoặc có điểm Writing  \[SHOULD\]**  •  Sprint: Backlog (P1-4)  •  Mở rộng UC-05, 07  •  FR-NTF-01
+
+**Là một Student**, tôi muốn nhận thông báo trên biểu tượng chuông trong ứng dụng ngay khi giáo viên giao bài mới hoặc công bố điểm Writing, để *không bỏ sót bài tập mới và biết ngay khi bài luận của mình đã được chấm xong*.
+
+**Ràng buộc & Truy vết:** BR: BR-NTF-01 | Chỉ thông báo trong ứng dụng (in-app), không gửi Email/Zalo
+
+- **AC1 (Thông báo bài mới và điểm Writing): Given** Student thuộc lớp IELTS-7.0; **When** Teacher giao Assignment mới hoặc bấm Công bố điểm bài Writing của Student đó; **Then** biểu tượng chuông của Student hiển thị thông báo mới chưa đọc kèm liên kết tới bài tương ứng.
+
+**US-NTF-02 – Nhận nhắc hạn trong ứng dụng trước deadline 24 giờ  \[SHOULD\]**  •  Sprint: Backlog (P1-4)  •  Mở rộng UC-05  •  FR-NTF-02
+
+**Là một Student**, tôi muốn nhận thông báo nhắc hạn trên chuông khi bài được giao còn dưới 24 giờ tới deadline mà tôi chưa nộp, để *kịp thời hoàn thành bài tập trước khi cổng làm bài tự động đóng*.
+
+**Ràng buộc & Truy vết:** BR: BR-NTF-01 | Không gửi nhắc hạn cho học sinh đã nộp bài
+
+- **AC1 (Nhắc hạn dưới 24 giờ): Given** Assignment còn 18 giờ đến deadline, Student A chưa nộp và Student B đã nộp; **When** hệ thống kiểm tra nhắc hạn; **Then** Student A nhận được thông báo nhắc hạn trong ứng dụng còn Student B không nhận thông báo này.
+
+## **10. Ma trận Truy vết & Phạm vi ngoài MVP**
+
+Bảng dưới đây đối chiếu toàn bộ 39 User Story (31 MUST, 8 SHOULD) với 8 Use Case, 43 yêu cầu chức năng (FR) và các yêu cầu phi chức năng (NFR) trong SRS, đảm bảo không có yêu cầu nào bị bỏ sót trước khi bước vào kiểm thử và nghiệm thu.
+
+| **Mã US** | **Epic** | **Ưu tiên** | **Sprint** | **Use Case** | **Mã FR liên kết** | **Mã NFR chính** |
+| --- | --- | --- | --- | --- | --- | --- |
+| US-AUTH-01 | F01 · AUTH | MUST | S1 | UC-01 | FR-AUTH-01 | NFR-SEC-01 |
+| US-AUTH-02 | F01 · AUTH | MUST | S1 | UC-01 | FR-AUTH-02 | NFR-SEC-01 |
+| US-AUTH-03 | F01 · AUTH | MUST | S1 | UC-01 | FR-AUTH-03 | NFR-SEC-02 |
+| US-CLS-01 | F02 · CLS | MUST | S1 | UC-02 | FR-CLS-01 | – |
+| US-CLS-02 | F02 · CLS | MUST | S1 | UC-02 | FR-CLS-02 | – |
+| US-CLS-03 | F02 · CLS | MUST | S1 | UC-03 | FR-CLS-03 | – |
+| US-CLS-04 | F02 · CLS | MUST | S1 | UC-02 | FR-CLS-04 | – |
+| US-CLS-05 | F02 · CLS | MUST | S1 | UC-02 | FR-CLS-05 | – |
+| US-CLS-06 | F02 · CLS | MUST | S1 | UC-03 | FR-CLS-06 | – |
+| US-CLS-07 | F02 · CLS | SHOULD | Backlog | UC-02 | FR-CLS-07 | – |
+| US-EXM-01 | F03 · EXM | MUST | S1 | UC-04 | FR-EXM-01 | – |
+| US-EXM-02 | F03 · EXM | MUST | S1 | UC-04 | FR-EXM-02 | – |
+| US-EXM-03 | F03 · EXM | MUST | S1 | UC-04 | FR-EXM-05 | – |
+| US-EXM-04 | F03 · EXM | MUST | S1 | UC-04 | FR-EXM-03 | – |
+| US-EXM-05 | F03 · EXM | MUST | S1 | UC-04 | FR-EXM-04 | – |
+| US-EXM-06 | F03 · EXM | SHOULD | Backlog | UC-04 | FR-EXM-06 | – |
+| US-ASG-01 | F04 · ASG | MUST | S1 | UC-05 | FR-ASG-01 | – |
+| US-ASG-02 | F04 · ASG | MUST | S1 | UC-05 | FR-ASG-02 | – |
+| US-ASG-03 | F04 · ASG | MUST | S1 | UC-05 | FR-ASG-03 | – |
+| US-ASG-04 | F04 · ASG | MUST | S1 | UC-05 | FR-ASG-04 | – |
+| US-TAKE-01 | F05 · TAKE | MUST | S2 | UC-06 | FR-TAKE-01 | NFR-TIME-01, NFR-SEC-02 |
+| US-TAKE-02 | F05 · TAKE | MUST | S2 | UC-06 | FR-TAKE-02, 03, 10 | NFR-USA-01 |
+| US-TAKE-03 | F05 · TAKE | MUST | S2 | UC-06 | FR-TAKE-05 | NFR-USA-01 |
+| US-TAKE-04 | F05 · TAKE | MUST | S2 | UC-06 | FR-TAKE-04 | NFR-TIME-01 |
+| US-TAKE-05 | F05 · TAKE | MUST | S2 | UC-06 | FR-TAKE-06 | NFR-REL-01, NFR-REL-02 |
+| US-TAKE-06 | F05 · TAKE | MUST | S2 | UC-06 | FR-TAKE-07 | NFR-REL-03 |
+| US-TAKE-07 | F05 · TAKE | MUST | S2 | UC-06 | FR-TAKE-08 | – |
+| US-TAKE-08 | F05 · TAKE | MUST | S2 | UC-06 | FR-TAKE-09 | NFR-TIME-02 |
+| US-GRD-01 | F06 · GRD | MUST | S2 | UC-08 | FR-GRD-01 | – |
+| US-GRD-02 | F06 · GRD | MUST | S2 | UC-08 | FR-GRD-06 | NFR-SEC-02 |
+| US-GRD-03 | F06 · GRD | MUST | S2 | UC-07 | FR-GRD-02, 03, 04 | – |
+| US-GRD-04 | F06 · GRD | MUST | S2 | UC-07 | FR-GRD-05 | – |
+| US-GRD-05 | F06 · GRD | SHOULD | S2 (P1-1) | UC-07 | FR-GRD-07 | NFR-PERF-02, NFR-SEC-04 |
+| US-DSH-01 | F07 · DSH | MUST | S2 | UC-09\* | FR-DSH-01 | – |
+| US-DSH-02 | F07 · DSH | SHOULD | S2 (P1-2) | UC-09\* | FR-DSH-02 | NFR-PERF-04 |
+| US-DSH-03 | F07 · DSH | SHOULD | S2 (P1-3) | UC-09\* | FR-DSH-04 | – |
+| US-DSH-04 | F07 · DSH | SHOULD | Backlog | UC-09\* | FR-DSH-03 | NFR-PERF-04 |
+| US-NTF-01 | F08 · NTF | SHOULD | Backlog | UC-05/07\* | FR-NTF-01 | – |
+| US-NTF-02 | F08 · NTF | SHOULD | Backlog | UC-05\* | FR-NTF-02 | – |
+
+---
+
+*Tài liệu User Story Specification – EdTech IELTS & SAT (MVP) • Nhóm 11*
