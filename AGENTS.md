@@ -17,7 +17,7 @@ This file is the entry point for AI coding agents working on this repository. Re
 | Need | Read |
 | --- | --- |
 | Project constitution & non-negotiable rules | [`.specify/memory/constitution.md`](.specify/memory/constitution.md) |
-| Spec Kit feature specs (`spec.md`, `plan.md`, `tasks.md`) | `specs/<NNN-feature>/` |
+| Spec Kit feature specs (`spec.md`, `plan.md`, `tasks.md`) | [`specs/README.md`](specs/README.md) (`specs/<NNN-feature>/`) |
 | Documentation index | [`docs/README.md`](docs/README.md) |
 | Functional requirements (`FR-*`) | [`docs/requirements/functional-requirements.md`](docs/requirements/functional-requirements.md) |
 | Non-functional requirements (`NFR-*`) | [`docs/requirements/non-functional-requirements.md`](docs/requirements/non-functional-requirements.md) |
