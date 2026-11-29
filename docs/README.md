@@ -43,9 +43,11 @@ Thư mục `docs/` là **Single Source of Truth** cho toàn bộ nền tảng lu
 |---|---|
 | [sprint-plan.md](planning/sprint-plan.md) | Phân công nhân sự, Sprint Goals, DoD và danh sách Task (`T-001`..`T-047`) |
 | [traceability-matrix.md](planning/traceability-matrix.md) | Ma trận truy vết `FR/NFR ↔ Use Case ↔ Task ↔ Test Case` |
-| [testing-and-quality.md](planning/testing-and-quality.md) | Kế hoạch kiểm thử và danh sách Test Cases |
+| [testing-and-quality.md](planning/testing-and-quality.md) | Kế hoạch kiểm thử và danh sách Test Cases (`TC-001`..`TC-037`) |
+| [testing-guide.md](planning/testing-guide.md) | Hướng dẫn viết, chạy và truy vết test (Vitest, Playwright, CI) |
+| [traceability.json](planning/traceability.json) | Registry ánh xạ `TC-001`..`TC-037` với code test thật |
 | [change-decision-log.md](planning/change-decision-log.md) | Nhật ký thay đổi phạm vi và các quyết định kỹ thuật (`CR-*`) |
-| [development-process.md](planning/development-process.md) | Quy trình phát triển Agile/Scrum và quy ước làm việc nhóm |
+| [development-process.md](planning/development-process.md) | Quy trình phát triển 5 bước (Spec Kit → Code → Test → CI/PR → Nghiệm thu) |
 | [how-to-use-planning.md](planning/how-to-use-planning.md) | Hướng dẫn đọc và cập nhật bộ tài liệu lập kế hoạch |
 
 ## 5. Assets (`docs/assets/`)
