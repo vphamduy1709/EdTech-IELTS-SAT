@@ -1,0 +1,431 @@
+{
+  "$schemaVersion": "1.0",
+  "source": "docs/planning/testing-and-quality.md",
+  "testCases": [
+    {
+      "id": "TC-001",
+      "requirements": [
+        "FR-AUTH-01"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S1",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-002",
+      "requirements": [
+        "FR-AUTH-02"
+      ],
+      "feature": "F01",
+      "testType": "E2E",
+      "plannedSprint": "S1",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-003",
+      "requirements": [
+        "FR-AUTH-03"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S1",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-004",
+      "requirements": [
+        "NFR-SEC-01"
+      ],
+      "feature": "F01",
+      "testType": "Security",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-005",
+      "requirements": [
+        "FR-CLS-01",
+        "FR-CLS-04"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S1",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-006",
+      "requirements": [
+        "FR-CLS-02",
+        "FR-CLS-03"
+      ],
+      "feature": "F02",
+      "testType": "E2E",
+      "plannedSprint": "S1",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-007",
+      "requirements": [
+        "FR-CLS-05",
+        "FR-CLS-06"
+      ],
+      "feature": "F02",
+      "testType": "E2E",
+      "plannedSprint": "S1",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-008",
+      "requirements": [
+        "FR-EXM-01",
+        "FR-EXM-02"
+      ],
+      "feature": "F03",
+      "testType": "E2E",
+      "plannedSprint": "S1",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-009",
+      "requirements": [
+        "FR-EXM-03"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S1",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-010",
+      "requirements": [
+        "FR-EXM-04"
+      ],
+      "feature": "F03",
+      "testType": "Unit",
+      "plannedSprint": "S1",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-011",
+      "requirements": [
+        "FR-EXM-05"
+      ],
+      "feature": "F03",
+      "testType": "Unit",
+      "plannedSprint": "S1",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-012",
+      "requirements": [
+        "FR-ASG-01",
+        "FR-ASG-02"
+      ],
+      "feature": "F04",
+      "testType": "Integration",
+      "plannedSprint": "S1",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-013",
+      "requirements": [
+        "FR-ASG-03"
+      ],
+      "feature": "F04",
+      "testType": "E2E",
+      "plannedSprint": "S1",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-014",
+      "requirements": [
+        "FR-ASG-04"
+      ],
+      "feature": "F04",
+      "testType": "Integration",
+      "plannedSprint": "S1",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-015",
+      "requirements": [
+        "FR-TAKE-01",
+        "NFR-TIME-01"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-016",
+      "requirements": [
+        "FR-TAKE-02",
+        "FR-TAKE-03",
+        "FR-TAKE-10"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S1",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-017",
+      "requirements": [
+        "FR-TAKE-04"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-018",
+      "requirements": [
+        "FR-TAKE-05"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S1",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-019",
+      "requirements": [
+        "FR-TAKE-06",
+        "NFR-REL-01"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-020",
+      "requirements": [
+        "NFR-REL-02"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-021",
+      "requirements": [
+        "FR-TAKE-07"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-022",
+      "requirements": [
+        "FR-TAKE-08"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-023",
+      "requirements": [
+        "FR-TAKE-09",
+        "NFR-TIME-02"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-024",
+      "requirements": [
+        "NFR-USA-01"
+      ],
+      "feature": "F05",
+      "testType": "Review",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-025",
+      "requirements": [
+        "FR-GRD-01"
+      ],
+      "feature": "F06",
+      "testType": "Unit",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-026",
+      "requirements": [
+        "FR-GRD-06",
+        "NFR-SEC-02"
+      ],
+      "feature": "F06",
+      "testType": "Security",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-027",
+      "requirements": [
+        "FR-GRD-02",
+        "FR-GRD-03"
+      ],
+      "feature": "F06",
+      "testType": "E2E",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-028",
+      "requirements": [
+        "FR-GRD-04"
+      ],
+      "feature": "F06",
+      "testType": "Unit",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-029",
+      "requirements": [
+        "FR-GRD-05"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-030",
+      "requirements": [
+        "FR-DSH-01"
+      ],
+      "feature": "F07",
+      "testType": "E2E",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-031",
+      "requirements": [
+        "NFR-PERF-01"
+      ],
+      "feature": "F11",
+      "testType": "Performance",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-032",
+      "requirements": [
+        "NFR-SEC-03"
+      ],
+      "feature": "F09",
+      "testType": "Security",
+      "plannedSprint": "S1",
+      "status": "implemented",
+      "tests": [
+        ".github/workflows/secret-scan.yml"
+      ]
+    },
+    {
+      "id": "TC-033",
+      "requirements": [
+        "NFR-MNT-01"
+      ],
+      "feature": "F09",
+      "testType": "Review",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-034",
+      "requirements": [
+        "NFR-MNT-02"
+      ],
+      "feature": "F09",
+      "testType": "Review",
+      "plannedSprint": "S3",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-035",
+      "requirements": [
+        "NFR-DEP-01"
+      ],
+      "feature": "F09",
+      "testType": "Integration",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-036",
+      "requirements": [
+        "FR-GRD-07",
+        "NFR-PERF-02",
+        "NFR-SEC-04"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-037",
+      "requirements": [
+        "FR-DSH-02",
+        "FR-DSH-04",
+        "NFR-PERF-04"
+      ],
+      "feature": "F07",
+      "testType": "Performance",
+      "plannedSprint": "S2",
+      "status": "pending",
+      "tests": []
+    }
+  ]
+}
