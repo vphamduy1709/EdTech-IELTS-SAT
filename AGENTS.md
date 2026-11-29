@@ -1,0 +1,39 @@
+# Agent Guide — EdTech IELTS & SAT (MVP)
+
+This file is the entry point for AI coding agents working on this repository. Read the confirmed tech stack, repository map, and non-negotiable rules before writing or modifying code.
+
+## Confirmed Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| **Backend** | Node.js, Express, TypeScript, deployed on **Railway** |
+| **Frontend** | Vite, React, TypeScript, deployed on **Vercel** |
+| **Database** | PostgreSQL (local via Docker Compose; cloud via **Supabase**) + **Prisma** ORM |
+| **Testing** | **Vitest** (unit & integration), **Playwright** (E2E) |
+| **DevOps & CI/CD** | Docker, Docker Compose, GitHub Actions |
+
+## Repository Map (Single Source of Truth)
+
+| Need | Read |
+| --- | --- |
+| Documentation index | [`docs/README.md`](docs/README.md) |
+| Functional requirements (`FR-*`) | [`docs/requirements/functional-requirements.md`](docs/requirements/functional-requirements.md) |
+| Non-functional requirements (`NFR-*`) | [`docs/requirements/non-functional-requirements.md`](docs/requirements/non-functional-requirements.md) |
+| Business rules (`BR-*`) | [`docs/requirements/business-rules.md`](docs/requirements/business-rules.md) |
+| Use cases (`UC-01`..`UC-09`) | [`docs/requirements/use-case-specification.md`](docs/requirements/use-case-specification.md) |
+| Overall architecture & sequences | [`docs/architecture/overall-design.md`](docs/architecture/overall-design.md) |
+| Database design (ERD v1, 24 tables) | [`docs/architecture/database-design.md`](docs/architecture/database-design.md) |
+| Sprint plan & task list (`T-001`..`T-054`) | [`docs/planning/sprint-plan.md`](docs/planning/sprint-plan.md) |
+| QA test cases & traceability | [`docs/planning/testing-and-quality.md`](docs/planning/testing-and-quality.md), [`docs/planning/traceability-matrix.md`](docs/planning/traceability-matrix.md) |
+| Backend modules | [`backend/README.md`](backend/README.md) |
+| Frontend features | [`frontend/README.md`](frontend/README.md) |
+| E2E tests | [`e2e/README.md`](e2e/README.md) |
+
+## Non-Negotiable Engineering & Security Rules
+
+1. **Follow the stack:** Use TypeScript across `backend/` and `frontend/`. Backend uses Express + Prisma; Frontend uses Vite + React; unit/integration tests use Vitest; E2E tests use Playwright.
+2. **Never commit secrets:** Never commit `.env`, `.env.local`, Supabase/Railway keys, or credentials. Keep `.env.example` placeholder-only. CI runs `gitleaks` on every PR.
+3. **Server-side authority:** Never trust client-side role checks, exam timers, or answer keys. Enforce RBAC + ownership checks in backend middleware/services (`BR-AUTH`), keep server clock (`now()`) authoritative with 30s grace period (`NFR-TIME`), and never return answer keys before deadline (`NFR-SEC-02`).
+4. **Prisma & Supabase:** Put `schema.prisma` and migrations in `backend/prisma/`. Support `DATABASE_URL` (Supabase pooler) and `DIRECT_URL` (direct Postgres for migrations). Local dev runs PostgreSQL via Docker Compose.
+5. **Exam room UI:** Desktop-only (`>= 1280 x 720`), split-screen layout with independent scrolling, local auto-save (`<= 1s`, IndexedDB) and background sync (`<= 10s`).
+6. **Git workflow:** Never commit directly to `main`. Work on feature branches (`feat/...`, `fix/...`, `chore/...`), include tests (business logic coverage target `>= 60%`), and open a PR referencing the task/FR ID.

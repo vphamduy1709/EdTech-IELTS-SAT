@@ -1,6 +1,6 @@
-# Frontend (`Vite + React + Vercel`)
+# Frontend (`Vite + React + TypeScript + Vitest + Vercel`)
 
-Thư mục giao diện người dùng, tổ chức theo tính năng (feature-based).
+Thư mục giao diện người dùng (deploy trên **Vercel**), tổ chức theo tính năng (feature-based).
 
 ## Cấu trúc dự kiến
 

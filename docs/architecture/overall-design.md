@@ -4,7 +4,7 @@
 
 Modular Monolith + Layered Architecture: một backend triển khai chung, chia module theo nghiệp vụ; các module giao tiếp qua service/port và dùng chung PostgreSQL. Phù hợp nhóm nhỏ, hạ tầng miễn phí, không cần message broker riêng.
 
-Stack: React + TypeScript; Node.js + Express + TypeScript; PostgreSQL + Prisma; HTTPS REST/JSON, OpenAPI 3.1. Phòng thi dùng IndexedDB và Service Worker; worker chạy nền với trạng thái bền vững trong DB.
+Stack: Vite + React + TypeScript (Vercel); Node.js + Express + TypeScript (Railway); Supabase + PostgreSQL + Prisma; Vitest + Playwright; Docker + Docker Compose + GitHub Actions; HTTPS REST/JSON, OpenAPI 3.1. Phòng thi dùng IndexedDB và Service Worker; worker chạy nền với trạng thái bền vững trong DB.
 
 ![Hình 1. Kiến trúc logic rút gọn (SA-01 v1.2, §4.0).](../assets/overall-design-21-kix-5wvdwulhyanw.png)
 

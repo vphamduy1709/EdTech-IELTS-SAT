@@ -2,6 +2,14 @@
 
 Thư mục `docs/` là **Single Source of Truth** cho toàn bộ nền tảng luyện thi IELTS (MVP), được đồng bộ và chuyển sang Markdown từ tài liệu Google Docs & Google Sheets chính thức của nhóm.
 
+## Tech Stack đã chốt
+
+- **Backend:** Node.js + Express + TypeScript (deploy trên **Railway**)
+- **Frontend:** Vite + React + TypeScript (deploy trên **Vercel**)
+- **Database:** Supabase + PostgreSQL + Prisma ORM
+- **Testing:** Vitest (unit/integration) + Playwright (E2E)
+- **DevOps:** Docker + Docker Compose + GitHub Actions
+
 ## 1. Product & Discovery (`docs/product/`)
 
 | Tài liệu | Nội dung chính |

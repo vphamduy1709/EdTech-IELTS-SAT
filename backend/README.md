@@ -1,6 +1,6 @@
-# Backend (`Node.js + Prisma + PostgreSQL`)
+# Backend (`Node.js + Express + TypeScript + Prisma + Vitest`)
 
-Thư mục mã nguồn phía server, tổ chức theo domain/module nghiệp vụ (trùng khớp với thiết kế trong `docs/architecture/overall-design.md` và `docs/architecture/database-design.md`).
+Thư mục mã nguồn phía server (deploy trên **Railway**, kết nối **Supabase PostgreSQL** qua **Prisma**, chạy local bằng **Docker Compose**), tổ chức theo domain/module nghiệp vụ khớp với `docs/architecture/overall-design.md` và `docs/architecture/database-design.md`.
 
 ## Cấu trúc dự kiến
 
