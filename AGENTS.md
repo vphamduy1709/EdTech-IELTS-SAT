@@ -26,6 +26,7 @@ This file is the entry point for AI coding agents working on this repository. Re
 | Overall architecture & sequences | [`docs/architecture/overall-design.md`](docs/architecture/overall-design.md) |
 | Database design (ERD v1, 24 tables) | [`docs/architecture/database-design.md`](docs/architecture/database-design.md) |
 | Sprint plan & task list (`T-001`..`T-054`) | [`docs/planning/sprint-plan.md`](docs/planning/sprint-plan.md) |
+| Development process & testing guide | [`docs/planning/development-process.md`](docs/planning/development-process.md), [`docs/planning/testing-guide.md`](docs/planning/testing-guide.md) |
 | QA test cases & traceability | [`docs/planning/testing-and-quality.md`](docs/planning/testing-and-quality.md), [`docs/planning/traceability-matrix.md`](docs/planning/traceability-matrix.md), [`docs/planning/traceability.json`](docs/planning/traceability.json) |
 | Backend modules | [`backend/README.md`](backend/README.md) |
 | Frontend features | [`frontend/README.md`](frontend/README.md) |

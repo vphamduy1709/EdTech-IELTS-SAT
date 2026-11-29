@@ -1,37 +1,99 @@
-**Working with the specs**
+# Quy trình Phát triển & Kiểm thử (Development Process)
 
-How each member of Group 11 uses the feature folders in specs/. The assignment follows the RESPONSIBLE column of the Agile plan (Google Sheet): for a development task the first name builds the backend and the second builds the frontend.
+Tài liệu này mô tả quy trình làm việc chuẩn hiện tại của nhóm (**Vũ, Quang, Khánh, Quân**) từ khi nhận task trong **Sprint Planning** đến khi hoàn thành, pass CI/CD, cập nhật truy vết và nghiệm thu.
 
-## **1. What a feature folder is**
+---
 
-Each folder specs/NNN-name/ describes one development task of the plan.
+## 1. Nguồn sự thật & Cấu trúc công việc
 
-- **spec.md**: What the feature does and why: user stories, acceptance scenarios (Given / When / Then), requirements FR-…, success criteria. Before anything else.
-- **plan.md**: How it is built: files to add or change, design decisions, database rules that can refuse a request, open questions. Before you write code.
-- **data-model.md**: Which tables, columns and states the feature uses. When you touch the database or a service.
-- **contracts/api.md**: Every endpoint: who may call it, request, response, errors. When backend and frontend agree on the interface.
-- **quickstart.md**: How to check the feature by hand on a local setup. When you test or demo.
-- **tasks.md**: The ordered work list; each task names its file and how to verify it. Every day.
+| Thành phần | Vai trò | Đường dẫn |
+| --- | --- | --- |
+| **Hiến pháp & Tech Stack** | Quy ước bắt buộc cho toàn team & AI coding tools | [`.specify/memory/constitution.md`](../../.specify/memory/constitution.md), [`AGENTS.md`](../../AGENTS.md) |
+| **Kế hoạch Sprint & Task** | Danh sách `T-001..T-054`, phân công, lịch và DoD | [`sprint-plan.md`](sprint-plan.md) |
+| **Đặc tả gốc (Docs)** | SRS, FRD, NFR, Business Rules, Use Cases, ERD, API Contract | [`docs/README.md`](../README.md) |
+| **Đặc tả theo Feature (`specs/`)** | `spec.md`, `plan.md`, `tasks.md` cho từng feature (Spec Kit) | [`specs/README.md`](../../specs/README.md) |
+| **Kiểm thử & Truy vết** | 37 test case (`TC-001..TC-037`), hướng dẫn test, registry tự động | [`testing-and-quality.md`](testing-and-quality.md), [`testing-guide.md`](testing-guide.md), [`traceability.json`](traceability.json) |
 
-The rules for all features are in .specify/memory/constitution.md; the shared conventions (folder layout, API envelope, status codes, tests) are in specs/[README.md](http://README.md).
+**Tech stack đã chốt:**
+- **Backend:** Node.js + Express + TypeScript + Prisma + Vitest (deploy trên **Railway**).
+- **Frontend:** Vite + React + TypeScript + Vitest (deploy trên **Vercel**).
+- **Database:** PostgreSQL (local qua **Docker Compose**; cloud trên **Supabase**).
+- **E2E & CI/CD:** Playwright + GitHub Actions (`.github/workflows/ci.yml`, `.github/workflows/secret-scan.yml`).
+
+---
+
+## 2. Quy trình 5 bước cho mỗi Task (`T-xxx`)
+
+### Bước 1: Nhận task & Kiểm tra Spec (`specs/`)
+1. Xem task `T-xxx` được giao trong [`sprint-plan.md`](sprint-plan.md) (hoặc Google Sheet `02 Sprint Planning`), kiểm tra cột `Dependencies` và `Definition of Done`.
+2. Mở thư mục `specs/<NNN-feature>/` tương ứng (VD: `specs/001-auth/` cho `T-014`, `T-015`).
+   - Đọc `spec.md` (yêu cầu `FR-*`, `BR-*`, kịch bản nghiệm thu), `plan.md` (API/file cần tạo), `tasks.md` (danh sách việc nhỏ).
+   - Đối chiếu các `TC-xxx` liên quan trong [`testing-and-quality.md`](testing-and-quality.md).
+3. Nếu chuẩn bị làm một feature mới chưa có trong `specs/` (VD: sang Sprint 2 làm `F06`, `F07`), chạy chuỗi lệnh Spec Kit **`/speckit-specify` → `/speckit-plan` → `/speckit-tasks`** và để Product Owner (`Vũ`) duyệt `spec.md` trước khi code.
+
+### Bước 2: Tách nhánh & Triển khai theo `tasks.md`
+1. Luôn kéo `main` mới nhất và tạo nhánh riêng (tuyệt đối không code trực tiếp lên `main`):
+   ```bash
+   git checkout main && git pull origin main
+   git checkout -b feat/<tên-task-ngắn>
+   ```
+2. Bật DB local nếu làm Backend: `docker compose up -d`.
+3. Thực hiện lần lượt các mục trong `specs/<NNN-feature>/tasks.md` (có thể tự code hoặc chạy `/speckit-implement` để AI đọc `AGENTS.md` + `constitution.md` và làm theo `tasks.md`).
+4. Hoàn thành mục nào thì đánh dấu `- [x]` vào `tasks.md` trong cùng Pull Request.
+5. Nếu phát hiện spec chưa rõ hoặc cần đổi nghiệp vụ: trao đổi với PO/nhóm để chốt và cập nhật luôn `spec.md` (hoặc ghi vào [`change-decision-log.md`](change-decision-log.md)), không tự ý làm lệch spec trong im lặng.
+
+### Bước 3: Viết Test & Cập nhật Traceability *(Bắt buộc theo Testing Guide)*
+Chi tiết mẫu code và lệnh chạy xem tại **[`testing-guide.md`](testing-guide.md)**. Tóm tắt quy trình bắt buộc trong PR:
+1. **Viết test đúng nơi:**
+   - Backend (`Vitest + Supertest`): `backend/src/modules/<module>/__tests__/*.test.ts` *(bắt buộc cho mọi task Backend; coverage phần nghiệp vụ `>= 60%`)*.
+   - Frontend (`Vitest + Testing Library`): `frontend/src/features/<feature>/__tests__/*.test.tsx`.
+   - E2E (`Playwright`, `1280×720`): `e2e/tests/*.spec.ts`.
+2. **Gắn tag truy vết:** Mọi test kiểm chứng cho `TC-xxx` trong [`testing-and-quality.md`](testing-and-quality.md) phải đặt tag `[FR-*][TC-xxx]` (hoặc `[NFR-*][TC-xxx]`) trong tên `describe` / `test` và **không dùng `.skip()`, `.only()`, `.fixme()`**.
+3. **Cập nhật [`traceability.json`](traceability.json):** Đổi `status` của `TC-xxx` từ `"pending"` → `"implemented"` và điền đường dẫn file test vào `"tests"`.
+4. **Chạy kiểm tra toàn bộ ở máy trước khi push:**
+   ```bash
+   npm --prefix backend run lint && npm --prefix backend run build && npm --prefix backend run test:coverage
+   npm --prefix frontend run lint && npm --prefix frontend run build && npm --prefix frontend run test:coverage
+   npm --prefix e2e test
+   node scripts/check-traceability.mjs
+   ```
+
+### Bước 4: Mở Pull Request, Vượt cổng CI & Review
+1. Push nhánh và mở Pull Request vào `main`, phần mô tả ghi rõ mã task, FR và TC liên quan (VD: `Task: T-016 | Covers: FR-CLS-01..06, TC-005`).
+2. Chờ **5 job CI tự động** chạy xanh trên GitHub Actions:
+   - `Secret scan` (`gitleaks` — chặn lộ `.env` / secrets)
+   - `Test Traceability Check` (`node scripts/check-traceability.mjs`)
+   - `Backend` (`prisma validate`, `prisma generate`, `lint`, `build`, `test:coverage`)
+   - `Frontend` (`lint`, `build`, `test:coverage`)
+   - `E2E` (`playwright test`)
+3. Có **ít nhất 1 thành viên khác review & approve** → bấm **Merge pull request** → **Delete branch**.
+   - Khi merge vào `main`, **Vercel** tự deploy `frontend/` và **Railway** tự deploy `backend/`.
+
+### Bước 5: Nghiệm thu & Cập nhật Google Sheet
+1. Trên Google Sheet **`02 Sprint Planning`**: cập nhật `Task Status` của `T-xxx` → **`Done`**.
+2. Trên Google Sheet **`09 Testing & Quality`**: cập nhật `Test Status` (`Pass` / `Fail`), `Actual Result`, thông tin bug nếu có, và PO xác nhận `Acceptance Status = Accepted`.
+
+---
+
+## 3. Làm việc với Spec Kit & AI Coding Tools
+
+Repository đã tích hợp sẵn **Spec Kit** cho 3 công cụ AI mà nhóm sử dụng:
+- **Antigravity & Codex:** `.agents/skills/speckit-*` (Antigravity dùng `/speckit-*`, Codex dùng `$speckit-*`).
+- **Claude Code:** `.claude/skills/speckit-*` (dùng `/speckit-*`).
+
+Thứ tự lệnh khi làm 1 feature mới:
+`/speckit-specify` → `/speckit-clarify` *(nếu cần)* → `/speckit-plan` → `/speckit-tasks` → `/speckit-analyze` *(nếu cần)* → `/speckit-implement`.
+
+> **Lưu ý:** Code do AI tạo ra vẫn do thành viên sở hữu task chịu trách nhiệm: phải đọc hiểu, tự chạy test tại máy và giải trình được khi PR review.
+
+---
+
+## 4. Sơ đồ quy trình tham khảo từ giai đoạn khởi tạo
+
+*(Hai sơ đồ dưới đây được lưu từ tài liệu quy trình ban đầu trên Google Docs trước khi chốt công cụ GitHub Actions / Spec Kit / Vitest / Playwright).*
 
 ![2. The steps for one feature](../assets/develop-process-04-kix-u7xjmnjqzhiz.png)
 
 ![2. The steps for one feature](../assets/develop-process-30-kix-2dsdbockbtdd.png)
 
-## **2. The steps for one feature**
-
-1. **Approve.** The Product Owner approves spec.md; the Tech Lead approves plan.md. Questions are answered in Questions\_Human.md first (a copy to tick online: https://docs.google.com/document/d/1u6dWjH1aT0ci75inCJ-AmU0c\_M5C1oK6MFibxSVyIHA/edit). No code before both approvals.
-1. **Make cards.** The Scrum Master turns tasks.md into Trello cards: one card per phase (or per task for the long phases), with the task ids in the card title, for example "003 T021–T027 roster import, backend". The "Depends on" line at the top of tasks.md gives the order between features.
-1. **Build.** Take a card, create a branch (feat/bp1-roster-import), and do the tasks in order. Tests come first: write the test of a task, see it fail, then write the code. Tasks marked \[P\] can be done at the same time by different people.
-1. **Tick.** In the same pull request, change - \[ \] to - \[x\] for the tasks you finished in tasks.md.
-1. **Check.** The tester follows quickstart.md and the table at the end of tasks.md that maps every acceptance scenario to a test.
-1. **Change.** If the code cannot follow the spec, or the spec is wrong, do not work around it silently: open a Trello card, get the Product Owner's or Tech Lead's decision, and change the spec in the same pull request as the code (change control in CONTRIBUTING.md).
-
-A feature is done when every task is ticked, the acceptance scenarios pass, and the Definition of Done is met.
-
 ![3. With a coding assistant (optional)](../assets/develop-process-15-kix-p5t3pw2ddjdf.png)
-
-## **3. With a coding assistant (optional)**
-
-The repository contains the Spec Kit skills in .claude/skills/. A member who uses Claude Code can run /speckit-implement inside a feature branch to work through tasks.md, /speckit-analyze to check that spec, plan and tasks agree, and /speckit-converge to list what is still missing. The assistant follows the same constitution. You stay responsible for the code: read it, run the tests, and be able to explain it in the review. A member who does not use an assistant simply follows tasks.md by hand.
