@@ -1,0 +1,19 @@
+# Feature Specifications (`specs/`)
+
+Thư mục này chứa các đặc tả triển khai theo từng Feature theo quy trình **GitHub Spec Kit** (`/speckit-specify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-implement`), được trích xuất và đồng bộ trực tiếp từ nguồn sự thật tại [`docs/`](../docs/README.md).
+
+## Sprint 1 Specifications
+
+| Folder | Feature | Sprint Tasks | Owner |
+| --- | --- | --- | --- |
+| [`001-auth/`](001-auth/spec.md) | Authentication, Session 24h & Server-Side RBAC (`F01`) | `T-014`, `T-015`, `T-024` | Quang, Vũ |
+| [`002-classroom/`](002-classroom/spec.md) | Class Management, 6-Char Join Code & Sessions (`F02`) | `T-016`, `T-017`, `T-024` | Vũ, Quân |
+| [`003-exam-authoring/`](003-exam-authoring/spec.md) | Reading & Writing Task 2 Exam Authoring (`F03`) | `T-018`, `T-019`, `T-024` | Quang, Quân |
+| [`004-assignment/`](004-assignment/spec.md) | Assignments, Deadlines & 5 Statuses (`F04`) | `T-020`, `T-021`, `T-024` | Quang, Quân |
+| [`005-exam-room-ui/`](005-exam-room-ui/spec.md) | Exam Room UI (Mock Data) & Autosave Spike (`F05` — Sprint 1) | `T-013`, `T-022`, `T-023` | Khánh, Quân, Vũ |
+
+## Quy ước làm việc
+
+- Mỗi feature có 3 file cốt lõi: `spec.md`, `plan.md`, `tasks.md`.
+- Khi bắt đầu code bất kỳ task `T-xxx` nào, chỉ định AI đọc đúng thư mục `specs/<NNN-feature>/` tương ứng hoặc chạy `/speckit-implement`.
+- Sprint 2 features (`F05` full Attempt/Recovery integration, `F06` Grading, `F07` Student Home) sẽ được tạo thêm vào `specs/` khi bước vào Sprint 2.

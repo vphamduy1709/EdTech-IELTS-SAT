@@ -1,0 +1,51 @@
+# Implementation Plan: Exam Room UI (Mock Data) & Local Autosave Spike (F05 — Sprint 1)
+
+**Branch**: `005-exam-room-ui` | **Date**: 2026-11-29 | **Spec**: [spec.md](spec.md)
+
+**Input**: `specs/005-exam-room-ui/spec.md`, `docs/architecture/overall-design.md` (§1.2, §3.3), `docs/requirements/non-functional-requirements.md` (`NFR-REL-01..03`, `NFR-USA-01`)
+
+## Summary
+
+Sprint 1 triển khai 3 mảnh ghép cho phòng thi: (1) chốt wireframe & mockup IELTS on Computer (`T-013`), (2) dựng hoàn chỉnh giao diện phòng thi Reading & Writing chạy với mock data (`T-022`), và (3) thực hiện Spike kỹ thuật IndexedDB + queue đồng bộ nền + monotonic elapsed clock (`T-023`) làm nền tảng cho Sprint 2 (`T-027..T-029`).
+
+## Technical Context
+
+- **Language/Version**: TypeScript 5.8+, React 19 + Vite 6
+- **Primary Dependencies**: React, `idb` (wrapper nhẹ cho IndexedDB) hoặc IndexedDB native wrapper, Vitest + Testing Library, Playwright
+- **Storage**: Browser IndexedDB (tách theo `orgId/userId/attemptId`) cho draft cục bộ trong Spike
+- **Testing**: Vitest (word counter, split-pane state, IndexedDB queue), Playwright (`TC-016`, `TC-018` trên `1280×720`)
+- **Constraints**: Desktop `>= 1280×720`; lưu cục bộ `<= 1s`; chu kỳ flush sync nền `<= 10s`; font không chân.
+
+## Constitution Check
+
+- [x] Thuộc `frontend/src/features/exam-room/`.
+- [x] Không nhúng đáp án vào mock DTO phòng thi (`NFR-SEC-02`).
+- [x] Thiết kế local draft cô lập theo `orgId/userId/attemptId` (`overall-design.md` §3.1).
+
+## Project Structure
+
+```text
+specs/005-exam-room-ui/
+├── spec.md
+├── plan.md
+├── tasks.md
+└── spike-autosave-adr.md            # Ghi chú quyết định kỹ thuật từ Spike T-023
+
+frontend/src/features/exam-room/
+├── mockData.ts                      # Mock Reading (1-3 passages, 3 dạng câu) & Writing Task 2
+├── ExamRoomTopBar.tsx               # Tên thí sinh, đồng hồ đếm ngược (cảnh báo <= 5p), trạng thái lưu, nút Nộp bài
+├── OfflineBanner.tsx                # Banner "Đang offline..." & cảnh báo khi còn < 5 phút
+├── SplitPane.tsx                    # Thanh chia kéo đổi độ rộng, 2 pane cuộn độc lập
+├── ReadingExamRoom.tsx              # Passage trái + câu hỏi phải + footer điều hướng
+├── QuestionNavigatorFooter.tsx      # 3 trạng thái: đã trả lời / chưa trả lời / xem lại + click nhảy câu
+├── WritingExamRoom.tsx              # Đề bài trái + editor phải + word counter realtime
+├── SubmitConfirmModal.tsx           # Hiện số câu chưa làm (Reading) hoặc số từ / tối thiểu (Writing)
+├── storage/
+│   └── localDraftStore.ts           # Spike T-023: IndexedDB store + debounce <= 1s + sync queue <= 10s
+└── __tests__/
+    ├── examRoom.test.tsx
+    └── localDraftStore.test.ts
+
+e2e/tests/
+└── exam-room.spec.ts                # Playwright E2E cho TC-016, TC-018
+```

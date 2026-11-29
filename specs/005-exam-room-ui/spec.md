@@ -1,0 +1,90 @@
+# Feature Specification: Exam Room UI (Mock Data) & Local Autosave Spike (F05 — Sprint 1)
+
+**Feature Branch**: `005-exam-room-ui`
+**Created**: 2026-11-29
+**Status**: Approved for Sprint 1
+**Sprint Tasks**: `T-013` (Wireframe & Mockup — Khánh, Quân), `T-022` (Phòng thi dữ liệu giả — Quân), `T-023` (Spike tự lưu cục bộ & đồng bộ — Vũ)
+**Sources**: `docs/requirements/functional-requirements.md` (`FR-TAKE-02..06`, `FR-TAKE-08`, `FR-TAKE-10`), `docs/requirements/non-functional-requirements.md` (`NFR-USA-01`, `NFR-REL-01..02`), `docs/requirements/business-rules.md` (`BR-TAKE-01`, `BR-TAKE-03`, `BR-TAKE-05`), `docs/requirements/use-case-specification.md` (`UC-06`)
+
+> **Phạm vi Sprint 1 vs Sprint 2**: Sprint 1 tập trung hoàn thiện **UI/UX phòng thi chạy với dữ liệu giả** (`T-013`, `T-022`) và **Spike kỹ thuật lưu IndexedDB + đồng bộ nền** (`T-023`). Việc nối Attempt API thật, đồng hồ server-authoritative (`NFR-TIME-01/02`), ân hạn 30 giây và tự đóng bài nằm ở Sprint 2 (`T-027`, `T-028`, `T-029`).
+
+## User Scenarios & Testing *(mandatory)*
+
+### User Story 1 - Wireframe & High-Fidelity Mockup of Exam Room (Priority: P1 — `T-013`)
+
+Là đội ngũ phát triển (`Vũ`, `Quân`, `Khánh`, `Quang`), chúng tôi cần bộ wireframe cho toàn bộ màn hình Teacher/Student và mockup phòng thi IELTS on Computer (Reading & Writing Task 2) được cả nhóm duyệt trước khi code giao diện thật.
+
+**Why this priority**: Chốt bố cục, bảng màu, font không chân và các trạng thái giao diện (`NFR-USA-01`) để `T-015`, `T-017`, `T-019`, `T-022` triển khai đồng bộ.
+
+**Independent Test**: Review bộ wireframe/mockup so với ảnh tham chiếu IELTS on Computer (`TC-024`): có thanh trên cùng (tên thí sinh, đồng hồ, nút nộp bài), màn hình chia đôi, thanh điều hướng câu ở dưới, banner offline, modal nộp bài.
+
+**Acceptance Scenarios**:
+
+1. **Given** bộ mockup phòng thi Reading & Writing Task 2 trên Figma/ảnh thiết kế, **When** đối chiếu với `NFR-USA-01`, **Then** màn hình thiết kế cho desktop `>= 1280×720`, dùng font không chân, thể hiện rõ 4 trạng thái (bình thường, cảnh báo ≤ 5 phút, banner offline, modal xác nhận nộp bài).
+
+---
+
+### User Story 2 - Split-Screen Reading & Writing Exam Room with Mock Data (Priority: P1 — `T-022`)
+
+Là một Student, tôi muốn làm bài thi Reading (chia đôi màn hình, kéo được thanh chia, thanh điều hướng 3 trạng thái, đánh dấu xem lại) và Writing Task 2 (đề bài trái, ô soạn thảo phải, bộ đếm từ thời gian thực) với dữ liệu giả để kiểm chứng trải nghiệm giống IELTS on Computer.
+
+**Why this priority**: Phòng thi là điểm khác biệt cốt lõi của sản phẩm; chạy được ở Sprint 1 với dữ liệu giả giúp giảm rủi ro tích hợp Sprint 2.
+
+**Independent Test**: Mở phòng thi Reading ở kích thước `1280×720` → kéo thanh chia đổi độ rộng, cuộn passage và câu hỏi độc lập, chọn đáp án + gắn cờ xem lại → thanh chân trang đổi màu đúng 3 trạng thái và bấm nhảy đúng câu (`TC-016`); mở Writing gõ text → word counter cập nhật realtime (`TC-018`).
+
+**Acceptance Scenarios**:
+
+1. **Given** phòng thi Reading với mock data 1–3 passages và 3 dạng câu (`mcq_single`, `tfng`, `gap_fill`), **When** kéo thanh chia giữa 2 pane và cuộn từng bên, **Then** độ rộng thay đổi mượt mà và 2 bên cuộn độc lập (`FR-TAKE-02`).
+2. **Given** thanh điều hướng câu ở chân trang Reading, **When** học sinh trả lời câu 1, gắn cờ "Xem lại" câu 2, bỏ trống câu 3, **Then** chân trang hiển thị rõ 3 trạng thái (đã trả lời / xem lại / chưa trả lời) và bấm vào nhảy tới đúng câu (`FR-TAKE-03`, `FR-TAKE-10`, `TC-016`).
+3. **Given** đồng hồ đếm ngược trên thanh trên cùng, **When** thời gian còn `<= 5 phút`, **Then** đồng hồ đổi sang màu cảnh báo (`FR-TAKE-04`).
+4. **Given** phòng thi Writing Task 2, **When** học sinh gõ hoặc xóa nội dung trong ô soạn thảo, **Then** bộ đếm số từ cập nhật theo thời gian thực (`FR-TAKE-05`, `TC-018`) và hộp thoại xác nhận nộp bài hiển thị số từ hiện tại so với số từ tối thiểu (`BR-TAKE-05`).
+5. **Given** Reading có câu chưa trả lời, **When** bấm Nộp bài, **Then** hộp thoại xác nhận nêu rõ số câu chưa trả lời (`FR-TAKE-08`).
+
+---
+
+### User Story 3 - Local Auto-Save (<= 1s) & Background Sync Spike (Priority: P1 — `T-023`)
+
+Là một Technical Lead (`Vũ`), tôi cần một bản thử nghiệm (spike) chứng minh việc lưu thay đổi vào IndexedDB trong `<= 1 giây`, đồng bộ nền trong `<= 10 giây`, và vẫn tiếp tục lưu được khi mất mạng kèm ghi chú quyết định kỹ thuật cho Sprint 2.
+
+**Why this priority**: Rủi ro kỹ thuật lớn nhất của dự án nằm ở cơ chế chống mất bài khi rớt mạng (`NFR-REL-01`, `NFR-REL-02`).
+
+**Independent Test**: Trong bản spike, nhập thay đổi 5 câu → xác nhận IndexedDB ghi đủ trong `<= 1 giây`; tắt mạng (offline) nhập thêm → hiện banner `"Đang offline – bài vẫn được lưu trên máy"`; bật lại mạng → hàng đợi tự flush trong `<= 10 giây`.
+
+**Acceptance Scenarios**:
+
+1. **Given** người dùng thay đổi câu trả lời trong bản thử spike, **When** đo thời gian ghi xuống IndexedDB, **Then** bản ghi cục bộ hoàn tất trong `<= 1 giây` (`NFR-REL-01`).
+2. **Given** trình duyệt mất mạng (`navigator.onLine === false` hoặc request fail), **When** tiếp tục trả lời câu hỏi, **Then** dữ liệu vẫn lưu cục bộ vào queue và hiển thị thanh `"Đang offline – bài vẫn được lưu trên máy"`; khi có mạng lại thì tự động đồng bộ trong `<= 10 giây` (`NFR-REL-02`).
+
+---
+
+### Edge Cases
+
+- Màn hình nhỏ hơn `1280×720`: hiển thị thông báo khuyến nghị dùng máy tính màn hình tối thiểu `1280×720` (`NFR-USA-01`).
+- Không dùng `localStorage` cho dữ liệu bài luận/đáp án dung lượng lớn hoặc không có key cô lập — Spike (`T-023`) cần thiết kế key IndexedDB tách theo `(orgId, userId, attemptId)` (`overall-design.md` §3.1).
+- Mock data trong `T-022` **không** để logic chấm/lộ đáp án vào DTO phòng thi để tương thích ngay với `NFR-SEC-02` ở Sprint 2.
+
+## Requirements *(mandatory)*
+
+### Functional Requirements
+
+- **FR-TAKE-02**: Giao diện Reading chia đôi màn hình (passage trái, câu hỏi phải), kéo được thanh chia, mỗi bên cuộn độc lập.
+- **FR-TAKE-03**: Thanh điều hướng câu ở chân trang hiển thị 3 trạng thái và bấm nhảy câu trực tiếp.
+- **FR-TAKE-04**: Đồng hồ đếm ngược trên thanh trên cùng đổi màu cảnh báo khi còn `<= 5 phút`.
+- **FR-TAKE-05**: Giao diện Writing Task 2 gồm đề bài bên trái, ô soạn thảo bên phải, bộ đếm từ thời gian thực.
+- **FR-TAKE-06 / NFR-REL-01..02 (Spike)**: Lưu cục bộ `<= 1s` trên thiết bị, đồng bộ nền `<= 10s`, hỗ trợ làm bài offline và tự đồng bộ khi có mạng.
+- **FR-TAKE-08**: Hộp thoại xác nhận nộp bài hiển thị số câu chưa trả lời (Reading) hoặc số từ hiện tại / tối thiểu (Writing).
+- **FR-TAKE-10**: Đánh dấu "Xem lại" cho từng câu.
+- **NFR-USA-01**: Hỗ trợ máy tính `>= 1280×720`, font không chân, bố cục theo IELTS on Computer.
+
+### Key Entities (Client-Side State & Spike Storage)
+
+- **MockExamSession**: Cấu trúc đề Reading (passages, question groups, 3 loại câu hỏi) và Writing Task 2 (`prompt`, `minWords`) không chứa đáp án.
+- **LocalDraftRecord (IndexedDB)**: `{ key: "${orgId}:${userId}:${attemptId}:${questionId}", response, flagged, clientSeq, elapsedMs, syncStatus: "pending" | "synced" }`.
+
+## Success Criteria *(mandatory)*
+
+### Measurable Outcomes
+
+- **SC-001**: Bộ wireframe & mockup (`T-013`) được cả nhóm duyệt và khớp ảnh tham chiếu IELTS on Computer (`TC-024`).
+- **SC-002**: `TC-016` và `TC-018` chạy Pass trên Chrome, Edge, Firefox ở độ phân giải `1280×720`.
+- **SC-003**: Spike `T-023` có mã thử nghiệm chạy được + tài liệu quyết định kỹ thuật (`ADR` hoặc `research.md`) ghi rõ cách dùng IndexedDB, `performance.now()` monotonic clock và cơ chế retry sync cho Sprint 2.
