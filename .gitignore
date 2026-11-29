@@ -1,3 +1,26 @@
+# Environment secrets
 .env
 .env.*
 !.env.example
+
+# Dependencies
+node_modules/
+
+# Build & generated outputs
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Prisma generated client
+backend/src/generated/
+
+# Playwright artifacts
+e2e/playwright-report/
+e2e/test-results/
+playwright-report/
+test-results/
+
+# OS & editor files
+.DS_Store
+*.log
