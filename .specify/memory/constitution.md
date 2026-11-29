@@ -21,6 +21,7 @@ The desktop-only exam room (`>= 1280 x 720`, `NFR-USA-01`) MUST persist answers 
 ### V. Automated Testing & Traceability Gate
 - Backend and frontend business logic MUST have unit and integration tests using **Vitest** with a minimum business-logic coverage target of **60%** (`NFR-MNT-01`, `T-024`).
 - Critical user flows (auth, authoring/publishing guard, offline exam taking & recovery, grading) MUST be covered by **Playwright** E2E tests in `e2e/`.
+- Traced test cases (`TC-001`..`TC-037`) MUST tag `[TC-xxx]` in their test title, be registered in `docs/planning/traceability.json`, and pass `node scripts/check-traceability.mjs` in CI without `.skip`/`.only`.
 - No PR may weaken CI gates or bypass secret scanning (`gitleaks`).
 
 ## Confirmed Tech Stack & Constraints

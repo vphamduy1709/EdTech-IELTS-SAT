@@ -7,6 +7,16 @@ on:
       - main
 
 jobs:
+  traceability:
+    name: Test Traceability Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-traceability.mjs
+
   backend:
     name: Backend (lint, build, Prisma, Vitest)
     runs-on: ubuntu-latest
