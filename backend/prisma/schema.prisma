@@ -25,15 +25,15 @@ model Organization {
 }
 
 model User {
-  id          String        @id @default(uuid()) @db.Uuid
-  email       String        @unique
-  passwordHash String       @map("password_hash")
-  fullName    String        @map("full_name")
-  lastLoginAt DateTime?     @map("last_login_at") @db.Timestamptz(6)
-  createdAt   DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt   DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
-  memberships OrgMember[]
-  sessions    AuthSession[]
+  id           String        @id @default(uuid()) @db.Uuid
+  email        String        @unique
+  passwordHash String        @map("password_hash")
+  fullName     String        @map("full_name")
+  lastLoginAt  DateTime?     @map("last_login_at") @db.Timestamptz(6)
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+  memberships  OrgMember[]
+  sessions     AuthSession[]
 
   @@map("users")
 }
@@ -41,7 +41,7 @@ model User {
 model OrgMember {
   orgId    String       @map("org_id") @db.Uuid
   userId   String       @map("user_id") @db.Uuid
-  role     String       // teacher | student | admin
+  role     String // teacher | student | admin
   status   String       @default("active")
   joinedAt DateTime     @default(now()) @map("joined_at") @db.Timestamptz(6)
   org      Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)

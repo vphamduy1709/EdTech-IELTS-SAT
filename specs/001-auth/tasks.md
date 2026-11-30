@@ -9,19 +9,19 @@ description: "Task list for F01 Authentication, Session & Server-Side RBAC"
 
 ## Phase 1: Database & Middleware Foundation (`T-014`)
 
-- [ ] T001 Tạo migration ban đầu cho `organizations`, `users`, `org_members`, `auth_sessions` (kèm unique index trên `lower(email)`) trong `backend/prisma/migrations/`
-- [ ] T002 Tạo `backend/prisma/seed.ts` khởi tạo 1 organization mặc định cho MVP (`Asia/Ho_Chi_Minh`)
-- [ ] T003 [P] Cài `cookie-parser`, `zod`, `bcryptjs` (hoặc `argon2`) và cấu hình `Cache-Control: no-store` cho route auth trong `backend/src/app.ts`
-- [ ] T004 [P] Tạo middleware `originCheck` trong `backend/src/middleware/originCheck.ts` cho mutation requests
+- [x] T001 Tạo migration ban đầu cho `organizations`, `users`, `org_members`, `auth_sessions` (kèm unique index trên `lower(email)`) trong `backend/prisma/migrations/`
+- [x] T002 Tạo `backend/prisma/seed.ts` khởi tạo 1 organization mặc định cho MVP (`Asia/Ho_Chi_Minh`)
+- [x] T003 [P] Cài `cookie-parser`, `zod`, `bcryptjs` (hoặc `argon2`) và cấu hình `Cache-Control: no-store` cho route auth trong `backend/src/app.ts`
+- [x] T004 [P] Tạo middleware `originCheck` trong `backend/src/middleware/originCheck.ts` cho mutation requests
 
 ## Phase 2: Backend Auth & RBAC (`T-014` — Quang)
 
-- [ ] T005 [US1] Tạo Zod schemas (`registerSchema`, `loginSchema`) trong `backend/src/modules/auth/auth.schema.ts`
-- [ ] T006 [US1] Implement `register` (`POST /api/v1/auth/register`): hash mật khẩu có salt, tạo `users` + `org_members` + `auth_sessions` (24h), set `HttpOnly` cookie, xử lý `409`/`422`
-- [ ] T007 [US2] Implement `login` (`POST /api/v1/auth/login`): kiểm tra mật khẩu, trả lỗi chung `401`, tạo `auth_sessions` (24h), set cookie
-- [ ] T008 [US2] Implement `logout` (`POST /api/v1/auth/logout`): set `revoked_at = now()`, clear cookie, trả `204`
-- [ ] T009 [US3] Implement `authenticate` và `requireRole` middleware trong `backend/src/middleware/authenticate.ts` & `requireRole.ts` (kiểm tra session chưa hết hạn và chưa bị revoke)
-- [ ] T010 [P] [US1][US2][US3] Viết Vitest unit & integration tests trong `backend/src/modules/auth/__tests__/auth.test.ts` (bao phủ `TC-001`, `TC-003`, kiểm tra password không lưu plain text, phiên 24h)
+- [x] T005 [US1] Tạo Zod schemas (`registerSchema`, `loginSchema`) trong `backend/src/modules/auth/auth.schema.ts`
+- [x] T006 [US1] Implement `register` (`POST /api/v1/auth/register`): hash mật khẩu có salt, tạo `users` + `org_members` + `auth_sessions` (24h), set `HttpOnly` cookie, xử lý `409`/`422`
+- [x] T007 [US2] Implement `login` (`POST /api/v1/auth/login`): kiểm tra mật khẩu, trả lỗi chung `401`, tạo `auth_sessions` (24h), set cookie
+- [x] T008 [US2] Implement `logout` (`POST /api/v1/auth/logout`): set `revoked_at = now()`, clear cookie, trả `204`
+- [x] T009 [US3] Implement `authenticate` và `requireRole` middleware trong `backend/src/middleware/authenticate.ts` & `requireRole.ts` (kiểm tra session chưa hết hạn và chưa bị revoke)
+- [x] T010 [P] [US1][US2][US3] Viết Vitest unit & integration tests trong `backend/src/modules/auth/__tests__/auth.test.ts` (bao phủ `TC-001`, `TC-003`, kiểm tra password không lưu plain text, phiên 24h)
 
 ## Phase 3: Frontend Auth Pages & Role Routing (`T-015` — Vũ)
 

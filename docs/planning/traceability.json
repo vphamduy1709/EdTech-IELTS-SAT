@@ -10,8 +10,10 @@
       "feature": "F01",
       "testType": "Integration",
       "plannedSprint": "S1",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/auth/__tests__/auth.test.ts"
+      ]
     },
     {
       "id": "TC-002",
@@ -32,8 +34,10 @@
       "feature": "F01",
       "testType": "Integration",
       "plannedSprint": "S1",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/auth/__tests__/auth.test.ts"
+      ]
     },
     {
       "id": "TC-004",
