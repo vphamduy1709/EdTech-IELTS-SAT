@@ -25,11 +25,11 @@ description: "Task list for F01 Authentication, Session & Server-Side RBAC"
 
 ## Phase 3: Frontend Auth Pages & Role Routing (`T-015` — Vũ)
 
-- [ ] T011 [US2] Tạo `frontend/src/features/auth/auth.api.ts` và `AuthContext.tsx` (gửi cookie `credentials: 'include'`, xử lý logout & 401)
-- [ ] T012 [US1] Xây dựng `frontend/src/features/auth/RegisterPage.tsx` (họ tên, email, mật khẩu `>= 8` ký tự, chọn `Teacher`/`Student`, hiện lỗi tại từng ô và giữ giá trị đã nhập trừ mật khẩu)
-- [ ] T013 [US2] Xây dựng `frontend/src/features/auth/LoginPage.tsx` (báo lỗi chung khi sai thông tin)
-- [ ] T014 [US3] Xây dựng `frontend/src/components/ProtectedRoute.tsx` và cấu hình routes (`/login`, `/register`, `/teacher/*`, `/student/*`) trong `frontend/src/App.tsx`
-- [ ] T015 [P] [US1][US2] Viết Vitest tests cho form & điều hướng trong `frontend/src/features/auth/__tests__/auth.test.tsx`
+- [x] T011 [US2] Tạo `frontend/src/features/auth/auth.api.ts` và `AuthContext.tsx` (gửi cookie `credentials: 'include'`, xử lý logout & 401)
+- [x] T012 [US1] Xây dựng `frontend/src/features/auth/RegisterPage.tsx` (họ tên, email, mật khẩu `>= 8` ký tự, chọn `Teacher`/`Student`, hiện lỗi tại từng ô và giữ giá trị đã nhập trừ mật khẩu)
+- [x] T013 [US2] Xây dựng `frontend/src/features/auth/LoginPage.tsx` (báo lỗi chung khi sai thông tin)
+- [x] T014 [US3] Xây dựng `frontend/src/components/ProtectedRoute.tsx` và cấu hình routes (`/login`, `/register`, `/teacher/*`, `/student/*`) trong `frontend/src/App.tsx`
+- [x] T015 [P] [US1][US2] Viết Vitest tests cho form & điều hướng trong `frontend/src/features/auth/__tests__/auth.test.tsx`
 
 ## Phase 4: E2E & Verification (`T-024`)
 
