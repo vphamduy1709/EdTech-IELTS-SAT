@@ -9,17 +9,17 @@ description: "Task list for F02 Class Management & Schedules"
 
 ## Phase 1: Schema & Utilities (`T-016`)
 
-- [ ] T001 Thêm 3 model `Class`, `Enrollment`, `ClassSession` vào `backend/prisma/schema.prisma` và chạy `prisma migrate dev`
-- [ ] T002 [P] Viết helper `generateJoinCode()` (6 ký tự chữ hoa, bỏ `0/O/1/I/L`) trong `backend/src/modules/classroom/joinCode.ts`
-- [ ] T003 [P] Viết Zod validation schemas (targetBand, valid `http/https` meetingUrl, `endsAt > startsAt`) trong `backend/src/modules/classroom/classroom.schema.ts`
+- [x] T001 Thêm 3 model `Class`, `Enrollment`, `ClassSession` vào `backend/prisma/schema.prisma` và chạy `prisma migrate dev`
+- [x] T002 [P] Viết helper `generateJoinCode()` (6 ký tự chữ hoa, bỏ `0/O/1/I/L`) trong `backend/src/modules/classroom/joinCode.ts`
+- [x] T003 [P] Viết Zod validation schemas (targetBand, valid `http/https` meetingUrl, `endsAt > startsAt`) trong `backend/src/modules/classroom/classroom.schema.ts`
 
 ## Phase 2: Backend APIs (`T-016` — Vũ)
 
-- [ ] T004 [US1] Implement `createClass`, `listClasses`, `getClass`, `updateClass`, `archiveClass`, `regenerateJoinCode` (`API-04..09`) kèm ownership check `owner_id === req.user.id`
-- [ ] T005 [US2] Implement `previewJoin` và `joinClass` (`API-10..11`) cho `Student` (xử lý mã sai, lớp archived, đã tham gia, tham gia lại sau khi bị xóa)
-- [ ] T006 [US3] Implement `listStudents` và `removeStudent` (`API-12..13`) với xóa mềm `removed_at` (chặn xóa nếu còn Attempt `in_progress`)
-- [ ] T007 [US4] Implement `createSession` và `listUpcomingSessions` (`API-14..15`)
-- [ ] T008 [P] Viết Vitest unit & integration tests trong `backend/src/modules/classroom/__tests__/classroom.test.ts` (bao phủ `TC-005`, sinh mã 6 ký tự, phân quyền `403`/`404`)
+- [x] T004 [US1] Implement `createClass`, `listClasses`, `getClass`, `updateClass`, `archiveClass`, `regenerateJoinCode` (`API-04..09`) kèm ownership check `owner_id === req.user.id`
+- [x] T005 [US2] Implement `previewJoin` và `joinClass` (`API-10..11`) cho `Student` (xử lý mã sai, lớp archived, đã tham gia, tham gia lại sau khi bị xóa)
+- [x] T006 [US3] Implement `listStudents` và `removeStudent` (`API-12..13`) với xóa mềm `removed_at` (chặn xóa nếu còn Attempt `in_progress`)
+- [x] T007 [US4] Implement `createSession` và `listUpcomingSessions` (`API-14..15`)
+- [x] T008 [P] Viết Vitest unit & integration tests trong `backend/src/modules/classroom/__tests__/classroom.test.ts` (bao phủ `TC-005`, sinh mã 6 ký tự, phân quyền `403`/`404`)
 
 ## Phase 3: Frontend Screens (`T-017` — Quân)
 

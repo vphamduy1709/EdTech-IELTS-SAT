@@ -34,6 +34,8 @@ model User {
   updatedAt    DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
   memberships  OrgMember[]
   sessions     AuthSession[]
+  ownedClasses Class[]       @relation("ClassOwner")
+  enrollments  Enrollment[]  @relation("EnrollmentStudent")
 
   @@map("users")
 }
@@ -64,4 +66,57 @@ model AuthSession {
 
   @@index([userId])
   @@map("auth_sessions")
+}
+
+// Domain: Classroom (docs/architecture/database-design.md §5, specs/002-classroom)
+
+model Class {
+  id          String         @id @default(uuid()) @db.Uuid
+  orgId       String         @map("org_id") @db.Uuid
+  ownerId     String         @map("owner_id") @db.Uuid
+  name        String
+  description String?
+  targetBand  Decimal?       @map("target_band") @db.Decimal(2, 1)
+  joinCode    String         @unique @map("join_code") @db.VarChar(6)
+  status      String         @default("active") // active | archived
+  archivedAt  DateTime?      @map("archived_at") @db.Timestamptz(6)
+  createdAt   DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+  owner       User           @relation("ClassOwner", fields: [ownerId], references: [id])
+  enrollments Enrollment[]
+  sessions    ClassSession[]
+
+  @@index([ownerId, status])
+  @@map("classes")
+}
+
+model Enrollment {
+  id        String    @id @default(uuid()) @db.Uuid
+  classId   String    @map("class_id") @db.Uuid
+  studentId String    @map("student_id") @db.Uuid
+  joinedAt  DateTime  @default(now()) @map("joined_at") @db.Timestamptz(6)
+  removedAt DateTime? @map("removed_at") @db.Timestamptz(6)
+  removedBy String?   @map("removed_by") @db.Uuid
+  class     Class     @relation(fields: [classId], references: [id], onDelete: Cascade)
+  student   User      @relation("EnrollmentStudent", fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([classId, studentId])
+  @@index([studentId])
+  @@map("enrollments")
+}
+
+model ClassSession {
+  id         String   @id @default(uuid()) @db.Uuid
+  classId    String   @map("class_id") @db.Uuid
+  title      String?
+  startsAt   DateTime @map("starts_at") @db.Timestamptz(6)
+  endsAt     DateTime @map("ends_at") @db.Timestamptz(6)
+  meetingUrl String   @map("meeting_url")
+  createdBy  String   @map("created_by") @db.Uuid
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  class      Class    @relation(fields: [classId], references: [id], onDelete: Cascade)
+
+  @@index([classId, startsAt])
+  @@map("class_sessions")
 }

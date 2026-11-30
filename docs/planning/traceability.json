@@ -36,7 +36,8 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/auth/__tests__/auth.test.ts"
+        "backend/src/modules/auth/__tests__/auth.test.ts",
+        "backend/src/modules/classroom/__tests__/classroom.test.ts"
       ]
     },
     {
@@ -59,8 +60,10 @@
       "feature": "F02",
       "testType": "Integration",
       "plannedSprint": "S1",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/classroom/__tests__/classroom.test.ts"
+      ]
     },
     {
       "id": "TC-006",
