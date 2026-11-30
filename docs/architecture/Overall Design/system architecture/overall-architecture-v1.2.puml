@@ -1,0 +1,112 @@
+@startuml
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+left to right direction
+skinparam defaultFontSize 12
+skinparam nodesep 28
+skinparam ranksep 65
+
+actor Guest
+actor Teacher
+actor Student
+
+package "WebFrontend (CMP-01)\nReact + TypeScript / Browser" as FE {
+  component "AuthUI\nRegister / login / logout" as F_AUTH
+  component "ClassUI\nClasses / enrollment / sessions" as F_CLS
+  component "ExamEditorUI\nReading / Writing authoring" as F_EXM
+  component "AssignmentUI\nAssign / list / submissions" as F_ASG
+  component "ExamRoomUI\nReading / Writing room\nTimer / navigation / word count" as F_TAKE
+  component "AttemptSyncClient\nAutosave / flush / restore / merge" as F_SYNC
+  component "GradingUI\nWriting rubric / draft / publish\nAI suggestion (SHOULD)" as F_GRD
+  component "ResultUI\nReading / Writing results" as F_RESULT
+  component "DashboardUI\nStudent home / optional statistics" as F_DSH
+  component "NotificationUI\nBell / read status\n<<SHOULD>>" as F_NTF #FFF3DC
+  database "BrowserStorage\nIndexedDB / scoped safe snapshot" as Local
+  component "Service Worker\nCached exam shell (ASM-22)" as Cache
+  F_TAKE --> Cache : offline shell
+  F_TAKE --> F_SYNC : draft changes / flush
+  F_SYNC --> Local : persist / restore draft
+}
+
+package "Backend — Modular Monolith" as BE {
+  package "WebApi (CMP-02)\nHTTPS REST/JSON / api/v1\nSession + CSRF + validation + DTO" as API {
+    component "AuthApi" as A_AUTH
+    component "ClassApi" as A_CLS
+    component "ExamApi" as A_EXM
+    component "AssignmentApi" as A_ASG
+    component "AttemptApi" as A_TAKE
+    component "GradingApi" as A_GRD
+    component "DashboardApi" as A_DSH
+    component "NotificationApi\n<<SHOULD>>" as A_NTF #FFF3DC
+  }
+  package "Business Components" as DOMAIN {
+    component "AuthManagement" as AUTH
+    component "ClassManagement" as CLS
+    component "ExamManagement" as EXM
+    component "AssignmentManagement" as ASG
+    component "AttemptManagement" as TAKE
+    component "GradingManagement" as GRD
+    component "DashboardManagement" as DSH
+    component "NotificationManagement\n<<SHOULD>>" as NTF #FFF3DC
+  }
+  component "BackgroundJobs\nDurable scheduler / worker" as JOB
+}
+
+database "PostgreSQL\nERD v1 / 24 tables / DB clock" as DB
+cloud "AIService\n<<external, SHOULD>>" as AI
+cloud "Google Meet / Zoom\n<<external link only>>" as Meeting
+
+Guest --> F_AUTH
+Teacher --> FE : Teacher screens
+Student --> FE : Student screens
+F_CLS ..> Meeting : Student opens saved URL
+
+F_AUTH --> A_AUTH : register / login / logout
+F_CLS --> A_CLS : class / join / schedule / notes
+F_EXM --> A_EXM : draft / edit / publish
+F_ASG --> A_ASG : assign / list / submissions
+F_ASG --> A_CLS : select owned class
+F_ASG --> A_EXM : select published exam
+F_TAKE --> A_TAKE : start / resume / submit
+F_SYNC --> A_TAKE : autosave / restore sync / status
+F_GRD --> A_GRD : rubric / draft / publish / AI
+F_RESULT --> A_GRD : score / answer review
+F_DSH --> A_DSH : home / statistics / CSV
+F_NTF ..> A_NTF : list / mark read
+
+A_AUTH --> AUTH
+A_CLS --> CLS
+A_EXM --> EXM
+A_ASG --> ASG
+A_TAKE --> TAKE
+A_GRD --> GRD
+A_DSH --> DSH
+A_NTF ..> NTF
+
+AUTH --> DB
+CLS --> DB
+EXM --> DB
+ASG --> DB
+TAKE --> DB
+GRD --> DB
+NTF ..> DB
+JOB --> DB : due attempts / job state
+JOB --> TAKE : finalize due attempts
+JOB ..> GRD : AI jobs
+JOB ..> NTF : reminders / events
+GRD ..> AI : async suggestion
+
+note bottom of DSH
+  Read-only aggregation via
+  module query ports (see section 5).
+  No direct database access.
+end note
+legend bottom
+  Solid arrow: core logical call or data access
+  Dashed arrow: optional feature or external hyperlink
+  UI/API links are logical REST request/response channels.
+  All protected requests use shared WebApi middleware.
+  Backend module-to-module calls: see section 5.
+endlegend
+@enduml

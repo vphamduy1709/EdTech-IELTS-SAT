@@ -1,0 +1,84 @@
+@startuml
+hide footbox
+autonumber
+skinparam shadowing false
+skinparam maxMessageSize 100
+title SEQ-20 | Reload, device switch and session recovery
+actor Student
+boundary "ExamRoomUI [WebFrontend]" as ExamRoomUI
+boundary "AttemptSyncClient [WebFrontend]" as AttemptSyncClient
+database "BrowserStorage / IndexedDB [WebFrontend]" as Local
+participant "Service Worker cache [WebFrontend]" as Cache
+boundary "AuthUI [WebFrontend]" as AuthUI
+control "AuthApi [WebApi]" as AuthApi
+control "AuthService [AuthManagement]" as AuthService
+control "AttemptApi [WebApi]" as AttemptApi
+control "AttemptService [AttemptManagement]" as AttemptService
+
+alt reload / leave current page
+  Student -> ExamRoomUI: reload or leave
+  ExamRoomUI -> AttemptSyncClient: best-effort flush on pagehide
+  AttemptSyncClient -> Local: persist pending rows + original anchor metadata (no client remaining time authority)
+  opt network and valid session
+    AttemptSyncClient -> AttemptApi: API-29 POST /api/v1/attempts/{attemptId}/sync\nSyncInput
+    ref over AttemptSyncClient,AttemptService: SEQ-12 sync, same LWW and cutoff
+    opt ACK actually received
+      AttemptApi --> AttemptSyncClient: 200 SyncAck
+      AttemptSyncClient -> Local: reconcile acknowledged entries only
+    end
+  end
+else other device opens assignment
+  note over Student,Local: Unsynced data on old device unavailable here; server holds committed answers only.
+end
+Student -> ExamRoomUI: open existing Attempt
+alt offline cached reload on same device
+  ExamRoomUI -> Cache: load cached shell/assets
+  ExamRoomUI -> Local: load scoped safe exam and draft
+  alt cached snapshot exists and trusted elapsed continuity available
+    ExamRoomUI --> Student: restore draft; provisional timer, never grant new time
+  else cache or trusted clock unavailable
+    ExamRoomUI --> Student: preserve draft if available; lock editing until reconnected
+  end
+  note over ExamRoomUI: Cannot guarantee offline cold-reload +/-2s with lost monotonic continuity.
+else online / reconnected
+  opt session expired (401 from protected request)
+    ExamRoomUI -> Local: keep draft isolated by org/user/attempt
+    ExamRoomUI -> AuthUI: request same-account reauthentication
+    Student -> AuthUI: login credentials
+    AuthUI -> AuthApi: API-02 POST /api/v1/auth/login\nLoginInput
+    ref over AuthUI,AuthService: SEQ-01 login + active org membership
+    AuthApi --> AuthUI: 200 AuthResult + Set-Cookie (if valid)
+    alt different org/user
+      AuthUI --> Student: do not expose previous user's cached data
+    else same account
+      AuthUI --> ExamRoomUI: authenticated; original Attempt unaffected
+    end
+  end
+  opt current identity authorized for Attempt
+    ExamRoomUI -> AttemptApi: API-28 POST /api/v1/assignments/{assignmentId}/attempts\nStartInput
+    ref over ExamRoomUI,AttemptService: SEQ-11 start/resume transaction
+    alt active existing Attempt
+      AttemptApi --> ExamRoomUI: 200 AttemptSessionDto, same ID/startedAt/endsAt, canonical answers + fresh anchor
+      ExamRoomUI -> Local: read matching scoped local pending
+      Local --> ExamRoomUI: available saved data
+      ExamRoomUI -> AttemptSyncClient: compare per question using latest valid update
+      opt newer eligible local pending
+        AttemptSyncClient -> AttemptApi: API-29 POST /api/v1/attempts/{attemptId}/sync\nSyncInput
+        ref over AttemptSyncClient,AttemptService: SEQ-12 conditional upsert, ACK after commit
+        AttemptApi --> AttemptSyncClient: 200 SyncAck (if accepted at request level)
+        AttemptSyncClient -> Local: reconcile final canonical, preserve newer pending; report rejected
+      end
+      ExamRoomUI -> ExamRoomUI: reanchor countdown from serverNow/endsAt; no extension
+      ExamRoomUI --> Student: restore answers + flags + remaining time (~40 min at 20:20 for 20:00 start)
+    else existing Attempt expired/closed
+      AttemptApi --> ExamRoomUI: 409 ATTEMPT_EXPIRED / ATTEMPT_CLOSED
+      ExamRoomUI -> AttemptApi: API-31 GET /api/v1/attempts/{attemptId}/status
+      ref over ExamRoomUI,AttemptService: SEQ-12 read status
+      AttemptApi --> ExamRoomUI: 200 AttemptStatusView (authorized)
+      note over ExamRoomUI: No edit. During grace only valid pending/submit (SEQ-12/13). Closed: purge after final status.
+    else authorization or network failure
+      note over ExamRoomUI: 401/404 or network uncertainty; keep isolated draft for valid same-account reauth; purge on confirmed lost authorization.
+    end
+  end
+end
+@enduml
