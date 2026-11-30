@@ -2,6 +2,10 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 import express from "express";
 import { createAuthRouter } from "./modules/auth/auth.routes.js";
+import {
+  createClassroomRouter,
+  createClassSessionRouter,
+} from "./modules/classroom/classroom.routes.js";
 import { originCheck } from "./middleware/originCheck.js";
 import { errorHandler } from "./shared/http/error-handler.js";
 
@@ -27,6 +31,8 @@ export function createApp() {
   });
 
   app.use("/api/v1/auth", createAuthRouter());
+  app.use("/api/v1/class-sessions", createClassSessionRouter());
+  app.use("/api/v1", createClassroomRouter());
 
   app.use(errorHandler);
 
