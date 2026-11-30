@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Xem thử giao diện lớp học</title>
+    <style>
+      .classroom-preview { max-width: 1120px; margin: 40px auto; padding: 0 24px 40px; }
+      .classroom-preview-header { margin-bottom: 28px; }
+      .classroom-preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+      .classroom-preview-grid > * { min-width: 0; }
+      .classroom-preview-grid .classroom-schedule { grid-column: 1 / -1; width: 100%; max-width: none; }
+      @media (max-width: 760px) { .classroom-preview-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./classroom.tsx"></script>
+  </body>
+</html>

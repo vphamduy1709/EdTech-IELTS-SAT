@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../features/auth/useAuth.ts";
 
 interface AppLayoutProps {
@@ -29,6 +29,7 @@ export function AppLayout({ title, children }: AppLayoutProps) {
         }}
       >
         <strong>{title}</strong>
+        <nav aria-label="Điều hướng chính"><Link to={`/${user?.role}/classes`}>Lớp học</Link></nav>
         <span>
           {user?.fullName} <button onClick={onLogout}>Đăng xuất</button>
         </span>

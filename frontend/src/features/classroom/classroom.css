@@ -1,0 +1,92 @@
+.classroom-form,
+.classroom-schedule {
+  max-width: 48rem;
+  padding: 1.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.classroom-form fieldset {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.classroom-form legend {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.classroom-form input,
+.classroom-form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #64748b;
+  border-radius: 0.375rem;
+  font: inherit;
+}
+
+.classroom-form textarea {
+  resize: vertical;
+}
+
+.classroom-form button {
+  justify-self: start;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: #1d4ed8;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.classroom-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.classroom-form :focus-visible,
+.classroom-schedule a:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.classroom-error {
+  margin: 0;
+  color: #b91c1c;
+}
+
+.classroom-hint {
+  margin: 0;
+  color: #475569;
+}
+
+.classroom-schedule ul {
+  display: grid;
+  gap: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.classroom-schedule a {
+  color: #1d4ed8;
+}
+
+.classroom-page { display: grid; gap: 1.25rem; color: #0f172a; }
+.classroom-page h1, .classroom-page h2 { margin-bottom: 0.5rem; }
+.classroom-panel { padding: 1.25rem; border: 1px solid #cbd5e1; border-radius: 0.75rem; background: #fff; }
+.classroom-toolbar, .classroom-pagination { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin: 0.75rem 0; }
+.classroom-page button, .classroom-page select, .classroom-page input { font: inherit; }
+.classroom-page button { padding: 0.6rem 0.9rem; cursor: pointer; border: 1px solid #64748b; border-radius: 0.375rem; }
+.classroom-page button:disabled { cursor: default; opacity: 0.6; }
+.classroom-page input, .classroom-page select { padding: 0.6rem; border: 1px solid #64748b; border-radius: 0.375rem; }
+.classroom-page :focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+.classroom-cards { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+.classroom-cards li { padding: 1rem; border: 1px solid #e2e8f0; border-radius: 0.5rem; }
+.classroom-cards p { margin: 0.5rem 0; }
+.classroom-confirm { border-left: 4px solid #2563eb; padding: 0.5rem 1rem; margin-top: 1rem; background: #eff6ff; }

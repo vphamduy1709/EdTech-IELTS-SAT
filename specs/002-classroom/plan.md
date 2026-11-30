@@ -50,6 +50,8 @@ e2e/tests/
 
 ## API Contract Mapping (`overall-design.md` §3.2)
 
+Bản request/response JSON 0.2.0 tại [contracts/api.md](contracts/api.md) đã đồng bộ backend T-016 `9d5836c`, gồm DTO, cookie `sid`, phân trang và lỗi thực tế. Khoảng thiếu so với baseline được ghi riêng để review. Frontend dùng API client chung của AUTH, giữ pagination cho API-05/12 và ghép route `/teacher/classes`, `/student/classes` cùng trang chi tiết `/:classId`. Playwright TC-006/TC-007 dùng backend và PostgreSQL thật; xem [hướng dẫn E2E](../../e2e/README.md).
+
 - `API-04` `POST /api/v1/classes` (T) — tạo lớp + `join_code`
 - `API-05` `GET /api/v1/classes` (T/S) — Teacher xem lớp mình sở hữu; Student xem lớp đang `enrolled` (`removed_at IS NULL`)
 - `API-06` `GET /api/v1/classes/{classId}` (T/S) — chi tiết lớp (kiểm tra ownership hoặc enrollment)

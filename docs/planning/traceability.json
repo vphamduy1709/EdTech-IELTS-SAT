@@ -74,8 +74,10 @@
       "feature": "F02",
       "testType": "E2E",
       "plannedSprint": "S1",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/classroom.spec.ts"
+      ]
     },
     {
       "id": "TC-007",
@@ -86,8 +88,10 @@
       "feature": "F02",
       "testType": "E2E",
       "plannedSprint": "S1",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/classroom.spec.ts"
+      ]
     },
     {
       "id": "TC-008",

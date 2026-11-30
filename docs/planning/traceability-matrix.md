@@ -2,6 +2,8 @@
 
 > Đồng bộ từ Google Sheet `Edtech SAT & IELTS` (tab `06 Backlog & Traceability`).
 
+> Ghi nhận local T-017 ngày 01/12/2026: TC-006 (FR-CLS-02/03) và TC-007 (FR-CLS-05/06) đã có test tự động tại `e2e/tests/classroom.spec.ts`, qua Chromium/Firefox/Edge ở 1280×720 với backend và PostgreSQL thật. Registry `traceability.json` đã cập nhật `implemented`; chi tiết tại [nhật ký T-017](t-017-updates.md). Các cột nghiệm thu và trạng thái Google Sheet trong snapshot dưới đây chưa được thay đổi; còn chờ PR/CI, review wireframe và staging.
+
 | Requirement ID | Type | Module | Requirement | Priority | Related Use Case | Feature ID | Owner | Acceptance Criteria | Acceptance Status | Notes | Linked Task IDs | Task Count | Linked SP | Linked Test Case IDs | Implementation Status | Testing Status | Coverage Flag | Latest Planned End | Delivery Forecast |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | FR-AUTH-01 | FR | AUTH | Người dùng đăng ký bằng họ tên, email, mật khẩu (tối thiểu 8 ký tự) và chọn vai trò Teacher hoặc Student. Email là duy nhất. | MUST | UC-01 | F01 | Khánh | Đạt mô tả yêu cầu và kịch bản nghiệm thu của use case liên quan | Pending |  | T-014, T-015 | 2 | 5 | TC-001 | In Progress | Not Run | OK | 2026-12-02 | On plan |
