@@ -1,0 +1,39 @@
+import type { ReactNode } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../features/auth/useAuth.ts";
+
+interface AppLayoutProps {
+  title: string;
+  children: ReactNode;
+}
+
+export function AppLayout({ title, children }: AppLayoutProps) {
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
+
+  const onLogout = async () => {
+    await signOut();
+    navigate("/login", { replace: true });
+  };
+
+  return (
+    <div>
+      <header
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          padding: "12px 24px",
+          background: "#ffffff",
+          borderBottom: "1px solid #e2e8f0",
+        }}
+      >
+        <strong>{title}</strong>
+        <span>
+          {user?.fullName} <button onClick={onLogout}>Đăng xuất</button>
+        </span>
+      </header>
+      <main style={{ maxWidth: 960, margin: "32px auto", padding: "0 24px" }}>{children}</main>
+    </div>
+  );
+}

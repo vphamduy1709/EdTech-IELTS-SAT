@@ -1,0 +1,200 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import App from "../../../App.tsx";
+import { ApiError, apiFetch, setUnauthorizedHandler } from "../../../lib/api-client.ts";
+
+const STORAGE_KEY = "edtech.auth.user";
+const student = { id: "u1", fullName: "Học sinh A", email: "a@demo.com", role: "student" };
+const teacher = { id: "u2", fullName: "Cô Lan", email: "lan@demo.com", role: "teacher" };
+
+function json(status: number, body: unknown) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
+function go(path: string) {
+  window.history.pushState({}, "", path);
+}
+
+function fetchMock() {
+  return vi.mocked(globalThis.fetch);
+}
+
+beforeEach(() => {
+  window.localStorage.clear();
+  vi.stubGlobal("fetch", vi.fn());
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  setUnauthorizedHandler(null);
+});
+
+describe("[FR-AUTH-01] registration form", () => {
+  it("shows an error on each empty field and does not call the API", async () => {
+    go("/register");
+    render(<App />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Đăng ký" }));
+
+    expect(await screen.findByText("Vui lòng nhập họ và tên.")).toBeInTheDocument();
+    expect(screen.getByText("Email không đúng định dạng.")).toBeInTheDocument();
+    expect(screen.getByText("Mật khẩu phải có ít nhất 8 ký tự.")).toBeInTheDocument();
+    expect(fetchMock()).not.toHaveBeenCalled();
+  });
+
+  it("rejects a password shorter than 8 characters at the password field", async () => {
+    go("/register");
+    render(<App />);
+
+    fireEvent.change(screen.getByLabelText("Họ và tên"), { target: { value: "An" } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "an@demo.com" } });
+    fireEvent.change(screen.getByLabelText("Mật khẩu"), { target: { value: "1234567" } });
+    fireEvent.click(screen.getByRole("button", { name: "Đăng ký" }));
+
+    const pwd = screen.getByLabelText("Mật khẩu");
+    expect(await screen.findByText("Mật khẩu phải có ít nhất 8 ký tự.")).toBeInTheDocument();
+    expect(pwd).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByLabelText("Email")).not.toHaveAttribute("aria-invalid", "true");
+    expect(fetchMock()).not.toHaveBeenCalled();
+  });
+
+  it("shows a duplicate email error at the email field and keeps other values except password", async () => {
+    fetchMock().mockResolvedValueOnce(
+      json(409, {
+        error: {
+          code: "EMAIL_TAKEN",
+          message: "Email này đã được sử dụng.",
+          details: [{ pointer: "/email", message: "Email này đã được sử dụng." }],
+        },
+      }),
+    );
+    go("/register");
+    render(<App />);
+
+    fireEvent.change(screen.getByLabelText("Họ và tên"), { target: { value: "An" } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "dup@demo.com" } });
+    fireEvent.change(screen.getByLabelText("Mật khẩu"), { target: { value: "Password123!" } });
+    fireEvent.click(screen.getByRole("button", { name: "Đăng ký" }));
+
+    expect(await screen.findByText("Email này đã được sử dụng.")).toHaveAttribute(
+      "id",
+      "email-error",
+    );
+    expect(screen.getByLabelText("Họ và tên")).toHaveValue("An");
+    expect(screen.getByLabelText("Email")).toHaveValue("dup@demo.com");
+    expect(screen.getByLabelText("Mật khẩu")).toHaveValue("");
+  });
+
+  it("creates a student account, stores the session and lands on the student home", async () => {
+    fetchMock().mockResolvedValueOnce(json(201, { data: { user: student, role: "student" } }));
+    go("/register");
+    render(<App />);
+
+    fireEvent.change(screen.getByLabelText("Họ và tên"), { target: { value: student.fullName } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: student.email } });
+    fireEvent.change(screen.getByLabelText("Mật khẩu"), { target: { value: "Password123!" } });
+    fireEvent.click(screen.getByLabelText("Học sinh"));
+    fireEvent.click(screen.getByRole("button", { name: "Đăng ký" }));
+
+    expect(await screen.findByText(/Trang chủ học sinh/)).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/student");
+    expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!)).toMatchObject({ role: "student" });
+    expect(JSON.parse(fetchMock().mock.calls[0][1]!.body as string)).toMatchObject({ role: "student" });
+  });
+});
+
+describe("[FR-AUTH-02] login and logout", () => {
+  it("shows one generic message for wrong credentials without marking any field", async () => {
+    fetchMock().mockResolvedValueOnce(
+      json(401, { error: { code: "INVALID_CREDENTIALS", message: "Email hoặc mật khẩu không đúng.", details: [] } }),
+    );
+    go("/login");
+    render(<App />);
+
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: student.email } });
+    fireEvent.change(screen.getByLabelText("Mật khẩu"), { target: { value: "WrongPassword1" } });
+    fireEvent.click(screen.getByRole("button", { name: "Đăng nhập" }));
+
+    expect(await screen.findByText("Email hoặc mật khẩu không đúng.")).toBeInTheDocument();
+    expect(screen.getByLabelText("Email")).not.toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByLabelText("Mật khẩu")).not.toHaveAttribute("aria-invalid", "true");
+    expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
+  });
+
+  it("logs in a teacher and routes to the teacher home", async () => {
+    fetchMock().mockResolvedValueOnce(json(200, { data: { user: teacher, role: "teacher" } }));
+    go("/login");
+    render(<App />);
+
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: teacher.email } });
+    fireEvent.change(screen.getByLabelText("Mật khẩu"), { target: { value: "Password123!" } });
+    fireEvent.click(screen.getByRole("button", { name: "Đăng nhập" }));
+
+    expect(await screen.findByText(/Trang chủ giáo viên/)).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/teacher");
+  });
+
+  it("logs out, clears the session and blocks internal pages afterwards", async () => {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(teacher));
+    fetchMock().mockResolvedValueOnce(new Response(null, { status: 204 }));
+    go("/teacher");
+    render(<App />);
+
+    fireEvent.click(await screen.findByRole("button", { name: "Đăng xuất" }));
+
+    await waitFor(() => expect(window.location.pathname).toBe("/login"));
+    expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
+    expect(fetchMock()).toHaveBeenCalledWith(
+      "/api/v1/auth/logout",
+      expect.objectContaining({ method: "POST", credentials: "include" }),
+    );
+  });
+});
+
+describe("[FR-AUTH-03] client-side route guard (server still enforces)", () => {
+  it("sends a guest from an internal page to /login", async () => {
+    go("/teacher");
+    render(<App />);
+
+    expect(await screen.findByRole("heading", { name: "Đăng nhập" })).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/login");
+  });
+
+  it("sends a student who opens the teacher area back to the student home", async () => {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(student));
+    go("/teacher");
+    render(<App />);
+
+    expect(await screen.findByText(/Trang chủ học sinh/)).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/student");
+  });
+});
+
+describe("api-client", () => {
+  it("maps JSON Pointer details to field names and calls the unauthorized handler on 401", async () => {
+    const handler = vi.fn();
+    setUnauthorizedHandler(handler);
+    fetchMock().mockResolvedValueOnce(
+      json(422, {
+        error: {
+          code: "VALIDATION_FAILED",
+          message: "Dữ liệu không hợp lệ.",
+          details: [{ pointer: "/password", message: "Mật khẩu quá ngắn." }],
+        },
+      }),
+    );
+
+    await expect(apiFetch("/auth/register", { method: "POST", body: {} })).rejects.toMatchObject({
+      status: 422,
+      fieldErrors: { password: "Mật khẩu quá ngắn." },
+    });
+    expect(handler).not.toHaveBeenCalled();
+
+    fetchMock().mockResolvedValueOnce(json(401, { error: { code: "UNAUTHENTICATED", message: "x", details: [] } }));
+    await expect(apiFetch("/classes")).rejects.toBeInstanceOf(ApiError);
+    expect(handler).toHaveBeenCalledTimes(1);
+  });
+});
