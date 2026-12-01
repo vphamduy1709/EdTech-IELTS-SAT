@@ -129,6 +129,8 @@ Các luồng còn lại (lớp, ghi danh, lịch, dashboard, notification, revie
 
 REST/JSON · OpenAPI 3.1 · Base path /api/v1 · 44 endpoint (35 MUST, 9 SHOULD). Giữ nguyên method, path, API-ID và operationId của AC-03 v1.1.
 
+Bản JSON API lớp học (API-04–15, T-016/T-017) tại [classroom-api-contract.md](classroom-api-contract.md), kèm [OpenAPI 3.1](classroom-api.openapi.json), đã đồng bộ backend T-016 `9d5836c` (main `68716cf`). Đây là snapshot implementation; các khoảng thiếu về idempotency, phân trang API-15, no-store và ports được ghi riêng để review, không thay đổi quy ước baseline bên dưới.
+
 ### **3.1. Common conventions**
 
 | **Chủ đề** | **Quy ước** |

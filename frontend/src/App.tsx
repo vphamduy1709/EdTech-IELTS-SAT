@@ -1,4 +1,4 @@
-import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { AppLayout } from "./components/AppLayout.tsx";
 import { ProtectedRoute } from "./components/ProtectedRoute.tsx";
 import { AuthProvider } from "./features/auth/AuthContext.tsx";
@@ -6,6 +6,8 @@ import { useAuth } from "./features/auth/useAuth.ts";
 import { LoginPage } from "./features/auth/LoginPage.tsx";
 import { RegisterPage } from "./features/auth/RegisterPage.tsx";
 import { roleHome } from "./features/auth/roleHome.ts";
+import { TeacherClassesPage } from "./features/classroom/TeacherClassesPage.tsx";
+import { StudentClassesPage } from "./features/classroom/StudentClassesPage.tsx";
 
 function Landing() {
   const { user } = useAuth();
@@ -30,25 +32,35 @@ export function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route
-            path="/teacher/*"
+            path="/teacher"
             element={
               <ProtectedRoute roles={["teacher"]}>
                 <AppLayout title="Giáo viên">
-                  <p>Trang chủ giáo viên (sẽ hoàn thiện ở T-017).</p>
+                  <Outlet />
                 </AppLayout>
               </ProtectedRoute>
             }
-          />
+          >
+            <Route index element={<Navigate to="classes" replace />} />
+            <Route path="classes" element={<TeacherClassesPage />} />
+            <Route path="classes/:classId" element={<TeacherClassesPage />} />
+            <Route path="*" element={<Navigate to="/teacher/classes" replace />} />
+          </Route>
           <Route
-            path="/student/*"
+            path="/student"
             element={
               <ProtectedRoute roles={["student"]}>
                 <AppLayout title="Học sinh">
-                  <p>Trang chủ học sinh (sẽ hoàn thiện ở T-032).</p>
+                  <Outlet />
                 </AppLayout>
               </ProtectedRoute>
             }
-          />
+          >
+            <Route index element={<Navigate to="classes" replace />} />
+            <Route path="classes" element={<StudentClassesPage />} />
+            <Route path="classes/:classId" element={<StudentClassesPage />} />
+            <Route path="*" element={<Navigate to="/student/classes" replace />} />
+          </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AuthProvider>

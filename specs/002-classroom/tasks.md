@@ -23,7 +23,16 @@ description: "Task list for F02 Class Management & Schedules"
 
 ## Phase 3: Frontend Screens (`T-017` — Quân)
 
-- [ ] T009 [US1] Tạo `frontend/src/features/classroom/classroom.api.ts` nối `API-04..15`
-- [ ] T010 [US1][US3] Xây dựng `TeacherClassesPage.tsx`: danh sách lớp, tạo/sửa/archive lớp, tạo lại mã 6 ký tự, quản lý danh sách học sinh (xác nhận trước khi xóa), tạo buổi học kèm link Meet/Zoom
-- [ ] T011 [US2][US4] Xây dựng `StudentClassesPage.tsx` và `UpcomingSessionsList.tsx`: nhập mã 6 ký tự → xác nhận tên lớp & giáo viên → vào nhiều lớp; xem lịch buổi học sắp tới và bấm mở link phòng học
-- [ ] T012 [P] Viết Playwright E2E test cho `TC-006` và `TC-007` trong `e2e/tests/classroom.spec.ts`
+- [x] T009 [US1] Tạo `frontend/src/features/classroom/classroom.api.ts` nối `API-04..15`
+- [x] T010 [US1][US3] Xây dựng `TeacherClassesPage.tsx`: danh sách lớp, tạo/sửa/archive lớp, tạo lại mã 6 ký tự, quản lý danh sách học sinh (xác nhận trước khi xóa), tạo buổi học kèm link Meet/Zoom
+- [x] T011 [US2][US4] Xây dựng `StudentClassesPage.tsx` và `UpcomingSessionsList.tsx`: nhập mã 6 ký tự → xác nhận tên lớp & giáo viên → vào nhiều lớp; xem lịch buổi học sắp tới và bấm mở link phòng học
+- [x] T012 [P] Viết Playwright E2E test cho `TC-006` và `TC-007` trong `e2e/tests/classroom.spec.ts`
+
+### Tiến độ T-017 ngày 30/11–01/12/2026
+
+- T009–T012 đã triển khai và kiểm chứng local: API-04..15, Teacher/Student routes trong AUTH, form/lịch và Playwright TC-006/TC-007 dùng API + PostgreSQL thật.
+- Hợp đồng JSON/OpenAPI 0.2.0 đồng bộ backend T-016 9d5836c, giữ rõ các khoảng thiếu so với baseline. API client AUTH dùng lại, giữ pagination; frontend kiểm tra band, title nullable và lỗi theo field.
+- Frontend lint/build và 51 test qua; backend lint/build/Prisma và 42 test qua; TC-006/TC-007 + smoke qua9/9 lượt trên Chromium/Firefox/Edge1280×720. Registry đã ghi implemented cho hai TC mới.
+- Checkbox phản ánh phần code/test local, chưa phải toàn bộ T-017 được nghiệm thu. Còn peer review/CI/staging, đối chiếu wireframe T-013 và review các khoảng thiếu backend; chưa tự cập nhật Accepted hoặc Google Sheet.
+
+Chi tiết file, kết quả và các điểm cần review: [nhật ký T-017](../../docs/planning/t-017-updates.md).

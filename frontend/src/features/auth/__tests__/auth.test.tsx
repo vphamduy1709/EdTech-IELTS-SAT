@@ -24,7 +24,9 @@ function fetchMock() {
 
 beforeEach(() => {
   window.localStorage.clear();
-  vi.stubGlobal("fetch", vi.fn());
+  vi.stubGlobal("fetch", vi.fn(async (path: string) => path === "/api/v1/auth/logout"
+    ? new Response(null, { status: 204 })
+    : json(200, { data: [], pagination: { page: 1, pageSize: 10, total: 0 } })));
 });
 
 afterEach(() => {
@@ -99,8 +101,8 @@ describe("[FR-AUTH-01] registration form", () => {
     fireEvent.click(screen.getByLabelText("Học sinh"));
     fireEvent.click(screen.getByRole("button", { name: "Đăng ký" }));
 
-    expect(await screen.findByText(/Trang chủ học sinh/)).toBeInTheDocument();
-    expect(window.location.pathname).toBe("/student");
+    expect(await screen.findByRole("heading", { name: "Lớp học của tôi" })).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/student/classes");
     expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!)).toMatchObject({ role: "student" });
     expect(JSON.parse(fetchMock().mock.calls[0][1]!.body as string)).toMatchObject({ role: "student" });
   });
@@ -133,13 +135,12 @@ describe("[FR-AUTH-02] login and logout", () => {
     fireEvent.change(screen.getByLabelText("Mật khẩu"), { target: { value: "Password123!" } });
     fireEvent.click(screen.getByRole("button", { name: "Đăng nhập" }));
 
-    expect(await screen.findByText(/Trang chủ giáo viên/)).toBeInTheDocument();
-    expect(window.location.pathname).toBe("/teacher");
+    expect(await screen.findByRole("heading", { name: "Lớp học của tôi" })).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/teacher/classes");
   });
 
   it("logs out, clears the session and blocks internal pages afterwards", async () => {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(teacher));
-    fetchMock().mockResolvedValueOnce(new Response(null, { status: 204 }));
     go("/teacher");
     render(<App />);
 
@@ -168,8 +169,8 @@ describe("[FR-AUTH-03] client-side route guard (server still enforces)", () => {
     go("/teacher");
     render(<App />);
 
-    expect(await screen.findByText(/Trang chủ học sinh/)).toBeInTheDocument();
-    expect(window.location.pathname).toBe("/student");
+    expect(await screen.findByRole("heading", { name: "Lớp học của tôi" })).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/student/classes");
   });
 });
 

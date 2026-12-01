@@ -25,6 +25,23 @@ export class ApiError extends Error {
   }
 }
 
+export interface Pagination {
+  page: number;
+  pageSize: number;
+  total: number;
+}
+
+export interface ApiResponse<T> {
+  data: T;
+  pagination?: Pagination;
+}
+
+interface RequestOptions {
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+  body?: unknown;
+  headers?: Record<string, string>;
+}
+
 type UnauthorizedHandler = () => void;
 let unauthorizedHandler: UnauthorizedHandler | null = null;
 
@@ -42,21 +59,22 @@ function toFieldErrors(details: Array<{ pointer: string; message: string }>): Re
   return out;
 }
 
-export async function apiFetch<T>(
+/** Giữ nguyên envelope cho API danh sách; apiFetch vẫn tương thích với AUTH. */
+export async function apiRequest<T>(
   path: string,
-  options: { method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE"; body?: unknown } = {},
-): Promise<T | undefined> {
-  const { method = "GET", body } = options;
+  options: RequestOptions = {},
+): Promise<ApiResponse<T> | undefined> {
+  const { method = "GET", body, headers } = options;
   const res = await fetch(`${API_BASE}${path}`, {
     method,
     credentials: "include",
-    headers: body !== undefined ? { "Content-Type": "application/json" } : undefined,
+    headers: { ...(body !== undefined ? { "Content-Type": "application/json" } : {}), ...headers },
     body: body !== undefined ? JSON.stringify(body) : undefined,
   });
 
   if (res.status === 204) return undefined;
 
-  const json = (await res.json().catch(() => ({}))) as ApiErrorBody & { data?: T };
+  const json = (await res.json().catch(() => ({}))) as ApiErrorBody & ApiResponse<T>;
 
   if (!res.ok) {
     // 401 ở API đăng nhập nghĩa là sai thông tin, không phải phiên hết hạn.
@@ -71,5 +89,9 @@ export async function apiFetch<T>(
     );
   }
 
-  return json.data;
+  return json;
+}
+
+export async function apiFetch<T>(path: string, options: RequestOptions = {}): Promise<T | undefined> {
+  return (await apiRequest<T>(path, options))?.data;
 }

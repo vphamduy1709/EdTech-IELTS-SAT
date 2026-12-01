@@ -1,0 +1,1704 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "IELTS Classroom API — T-016 implementation snapshot",
+    "version": "0.2.0",
+    "description": "Đồng bộ code 9d5836c, merge main 68716cf ngày 2026-11-30. Snapshot có khoảng thiếu về idempotency, API-15 pagination, no-store và ports; không thay baseline đã duyệt. Xem classroom-api-contract.md."
+  },
+  "x-status": "implementation-snapshot-with-known-gaps",
+  "x-source-commit": "9d5836c",
+  "servers": [
+    {
+      "url": "/api/v1",
+      "description": "Cùng origin frontend; Vite proxy local, production cần API proxy."
+    }
+  ],
+  "security": [
+    {
+      "SessionCookie": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Classroom",
+      "description": "FR-CLS-01..06, BR-CLS-01..08, UC-02/03."
+    }
+  ],
+  "paths": {
+    "/classes": {
+      "post": {
+        "operationId": "createClass",
+        "summary": "Tạo lớp",
+        "tags": [
+          "Classroom"
+        ],
+        "x-api-id": "API-04",
+        "x-roles": [
+          "teacher"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Origin"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateClassInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Thành công theo implementation T-016.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeacherClassResponse"
+                },
+                "example": {
+                  "data": {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "IELTS Reading A",
+                    "description": "Reading và Writing",
+                    "targetBand": 6.5,
+                    "status": "active",
+                    "archivedAt": null,
+                    "createdAt": "2026-11-30T02:00:00.000Z",
+                    "updatedAt": "2026-11-30T02:00:00.000Z",
+                    "joinCode": "AB2CD3"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      },
+      "get": {
+        "operationId": "listClasses",
+        "summary": "Danh sách lớp",
+        "tags": [
+          "Classroom"
+        ],
+        "x-api-id": "API-05",
+        "x-roles": [
+          "teacher",
+          "student"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/pageSize"
+          },
+          {
+            "$ref": "#/components/parameters/status"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công theo implementation T-016.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassListResponse"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "33333333-3333-4333-8333-333333333333",
+                      "name": "IELTS Reading A",
+                      "description": "Reading và Writing",
+                      "targetBand": 6.5,
+                      "status": "active",
+                      "archivedAt": null,
+                      "createdAt": "2026-11-30T02:00:00.000Z",
+                      "updatedAt": "2026-11-30T02:00:00.000Z",
+                      "joinCode": "AB2CD3"
+                    }
+                  ],
+                  "pagination": {
+                    "page": 1,
+                    "pageSize": 50,
+                    "total": 1
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/classes/{classId}": {
+      "get": {
+        "operationId": "getClass",
+        "summary": "Chi tiết lớp",
+        "tags": [
+          "Classroom"
+        ],
+        "x-api-id": "API-06",
+        "x-roles": [
+          "teacher",
+          "student"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/classId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công theo implementation T-016.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassroomResponse"
+                },
+                "example": {
+                  "data": {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "IELTS Reading A",
+                    "description": "Reading và Writing",
+                    "targetBand": 6.5,
+                    "status": "active",
+                    "archivedAt": null,
+                    "createdAt": "2026-11-30T02:00:00.000Z",
+                    "updatedAt": "2026-11-30T02:00:00.000Z",
+                    "joinCode": "AB2CD3"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateClass",
+        "summary": "Sửa lớp",
+        "tags": [
+          "Classroom"
+        ],
+        "x-api-id": "API-07",
+        "x-roles": [
+          "teacher"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/classId"
+          },
+          {
+            "$ref": "#/components/parameters/Origin"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateClassInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Thành công theo implementation T-016.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeacherClassResponse"
+                },
+                "example": {
+                  "data": {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "IELTS Reading A",
+                    "description": "Reading và Writing",
+                    "targetBand": 6.5,
+                    "status": "active",
+                    "archivedAt": null,
+                    "createdAt": "2026-11-30T02:00:00.000Z",
+                    "updatedAt": "2026-11-30T02:00:00.000Z",
+                    "joinCode": "AB2CD3"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/classes/{classId}/archive": {
+      "post": {
+        "operationId": "archiveClass",
+        "summary": "Lưu trữ lớp",
+        "tags": [
+          "Classroom"
+        ],
+        "x-api-id": "API-08",
+        "x-roles": [
+          "teacher"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/classId"
+          },
+          {
+            "$ref": "#/components/parameters/Origin"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công theo implementation T-016.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeacherClassResponse"
+                },
+                "example": {
+                  "data": {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "IELTS Reading A",
+                    "description": "Reading và Writing",
+                    "targetBand": 6.5,
+                    "status": "active",
+                    "archivedAt": null,
+                    "createdAt": "2026-11-30T02:00:00.000Z",
+                    "updatedAt": "2026-11-30T02:00:00.000Z",
+                    "joinCode": "AB2CD3"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/classes/{classId}/join-code": {
+      "post": {
+        "operationId": "regenerateJoinCode",
+        "summary": "Tạo lại mã",
+        "tags": [
+          "Classroom"
+        ],
+        "x-api-id": "API-09",
+        "x-roles": [
+          "teacher"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/classId"
+          },
+          {
+            "$ref": "#/components/parameters/Origin"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công theo implementation T-016.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeacherClassResponse"
+                },
+                "example": {
+                  "data": {
+                    "id": "33333333-3333-4333-8333-333333333333",
+                    "name": "IELTS Reading A",
+                    "description": "Reading và Writing",
+                    "targetBand": 6.5,
+                    "status": "active",
+                    "archivedAt": null,
+                    "createdAt": "2026-11-30T02:00:00.000Z",
+                    "updatedAt": "2026-11-30T02:00:00.000Z",
+                    "joinCode": "AB2CD3"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        }
+      }
+    },
+    "/classes/join-preview": {
+      "post": {
+        "operationId": "previewJoin",
+        "summary": "Xem trước lớp",
+        "tags": [
+          "Classroom"
+        ],
+        "x-api-id": "API-10",
+        "x-roles": [
+          "student"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Origin"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JoinCodeInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Thành công theo implementation T-016.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JoinPreviewResponse"
+                },
+                "example": {
+                  "data": {
+                    "classId": "33333333-3333-4333-8333-333333333333",
+                    "className": "IELTS Reading A",
+                    "teacherName": "Cô Lan"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/classes/join": {
+      "post": {
+        "operationId": "joinClass",
+        "summary": "Tham gia lớp",
+        "tags": [
+          "Classroom"
+        ],
+        "x-api-id": "API-11",
+        "x-roles": [
+          "student"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Origin"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JoinCodeInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Thành công theo implementation T-016.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JoinResultResponse"
+                },
+                "example": {
+                  "data": {
+                    "created": true,
+                    "alreadyJoined": false,
+                    "classId": "33333333-3333-4333-8333-333333333333"
+                  }
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Ghi danh mới hoặc kích hoạt lại enrollment cũ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JoinResultResponse"
+                },
+                "example": {
+                  "data": {
+                    "created": true,
+                    "alreadyJoined": false,
+                    "classId": "33333333-3333-4333-8333-333333333333"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/classes/{classId}/students": {
+      "get": {
+        "operationId": "listStudents",
+        "summary": "Danh sách học sinh",
+        "tags": [
+          "Classroom"
+        ],
+        "x-api-id": "API-12",
+        "x-roles": [
+          "teacher"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/classId"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/pageSize"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công theo implementation T-016.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentListResponse"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "studentId": "22222222-2222-4222-8222-222222222222",
+                      "fullName": "Học sinh A",
+                      "email": "student@example.com",
+                      "joinedAt": "2026-11-30T03:00:00.000Z"
+                    }
+                  ],
+                  "pagination": {
+                    "page": 1,
+                    "pageSize": 50,
+                    "total": 1
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/classes/{classId}/students/{studentId}": {
+      "delete": {
+        "operationId": "removeStudent",
+        "summary": "Xóa mềm học sinh",
+        "tags": [
+          "Classroom"
+        ],
+        "x-api-id": "API-13",
+        "x-roles": [
+          "teacher"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/classId"
+          },
+          {
+            "$ref": "#/components/parameters/studentId"
+          },
+          {
+            "$ref": "#/components/parameters/Origin"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Thành công, body rỗng."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/classes/{classId}/sessions": {
+      "post": {
+        "operationId": "createSession",
+        "summary": "Tạo buổi học",
+        "tags": [
+          "Classroom"
+        ],
+        "x-api-id": "API-14",
+        "x-roles": [
+          "teacher"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/classId"
+          },
+          {
+            "$ref": "#/components/parameters/Origin"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSessionInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Thành công theo implementation T-016.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassSessionResponse"
+                },
+                "example": {
+                  "data": {
+                    "id": "44444444-4444-4444-8444-444444444444",
+                    "classId": "33333333-3333-4333-8333-333333333333",
+                    "title": null,
+                    "startsAt": "2026-12-01T11:00:00.000Z",
+                    "endsAt": "2026-12-01T12:00:00.000Z",
+                    "meetingUrl": "https://meet.google.com/abc-defg-hij",
+                    "createdBy": "11111111-1111-4111-8111-111111111111",
+                    "createdAt": "2026-11-30T03:00:00.000Z",
+                    "updatedAt": "2026-11-30T03:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/class-sessions/upcoming": {
+      "get": {
+        "operationId": "listUpcomingSessions",
+        "summary": "Lịch chưa kết thúc",
+        "tags": [
+          "Classroom"
+        ],
+        "x-api-id": "API-15",
+        "x-roles": [
+          "student"
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công theo implementation T-016.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpcomingListResponse"
+                },
+                "example": {
+                  "data": [
+                    {
+                      "id": "44444444-4444-4444-8444-444444444444",
+                      "classId": "33333333-3333-4333-8333-333333333333",
+                      "title": null,
+                      "startsAt": "2026-12-01T11:00:00.000Z",
+                      "endsAt": "2026-12-01T12:00:00.000Z",
+                      "meetingUrl": "https://meet.google.com/abc-defg-hij",
+                      "className": "IELTS Reading A"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error422"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "description": "Hiện chưa phân trang. Lấy endsAt > now(), gồm buổi đang diễn ra; sort startsAt tăng dần. Khoảng thiếu so với quy ước list §3.1 được ghi trong hợp đồng Markdown."
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "SessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "sid",
+        "description": "Opaque HttpOnly, SameSite=Lax, Secure ở production, TTL24h."
+      }
+    },
+    "parameters": {
+      "classId": {
+        "name": "classId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "description": "Sai UUID trả 404."
+      },
+      "studentId": {
+        "name": "studentId",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "description": "Sai UUID trả 404."
+      },
+      "Origin": {
+        "name": "Origin",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uri"
+        },
+        "description": "Browser tự gửi; phải khớp chính xác CORS_ORIGIN."
+      },
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string"
+        },
+        "description": "BẮT BUỘC theo baseline §3.1; backend hiện bỏ qua. optional chỉ mô tả implementation, không hủy yêu cầu baseline. Frontend vẫn gửi; server chưa replay key."
+      },
+      "page": {
+        "name": "page",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        }
+      },
+      "pageSize": {
+        "name": "pageSize",
+        "in": "query",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 50
+        }
+      },
+      "status": {
+        "name": "status",
+        "in": "query",
+        "schema": {
+          "enum": [
+            "active",
+            "archived"
+          ]
+        },
+        "description": "Teacher lọc trạng thái; Student luôn chỉ nhận active."
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "BAD_REQUEST",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "UNAUTHENTICATED",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "FORBIDDEN / ORIGIN_FORBIDDEN",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "NOT_FOUND / INVALID_JOIN_CODE",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Error409": {
+        "description": "CLASS_HAS_OPEN_WORK / CLASS_ARCHIVED / STUDENT_HAS_OPEN_ATTEMPT",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Error413": {
+        "description": "PAYLOAD_TOO_LARGE",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Error422": {
+        "description": "VALIDATION_FAILED",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "INTERNAL",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "Error503": {
+        "description": "SERVICE_UNAVAILABLE",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "TeacherClass": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "targetBand": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 9,
+                "multipleOf": 0.5
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "active",
+              "archived"
+            ]
+          },
+          "archivedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "joinCode": {
+            "type": "string",
+            "pattern": "^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "targetBand",
+          "status",
+          "archivedAt",
+          "createdAt",
+          "updatedAt",
+          "joinCode"
+        ]
+      },
+      "StudentClass": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "targetBand": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 9,
+                "multipleOf": 0.5
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "active",
+              "archived"
+            ]
+          },
+          "archivedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "targetBand",
+          "status",
+          "archivedAt",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "Classroom": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/TeacherClass"
+          },
+          {
+            "$ref": "#/components/schemas/StudentClass"
+          }
+        ]
+      },
+      "CreateClassInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Trim trước khi kiểm tra."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "targetBand": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 9,
+                "multipleOf": 0.5
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "UpdateClassInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Trim trước khi kiểm tra."
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "targetBand": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 9,
+                "multipleOf": 0.5
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [],
+        "minProperties": 1
+      },
+      "JoinCodeInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "joinCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16,
+            "description": "Trim và đổi chữ hoa; mã sai trong giới hạn body trả 404."
+          }
+        },
+        "required": [
+          "joinCode"
+        ]
+      },
+      "JoinPreview": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "classId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "className": {
+            "type": "string"
+          },
+          "teacherName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "classId",
+          "className",
+          "teacherName"
+        ]
+      },
+      "JoinResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "created": {
+            "type": "boolean"
+          },
+          "alreadyJoined": {
+            "type": "boolean"
+          },
+          "classId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "created",
+          "alreadyJoined",
+          "classId"
+        ]
+      },
+      "StudentRosterItem": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "studentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "joinedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "studentId",
+          "fullName",
+          "email",
+          "joinedAt"
+        ]
+      },
+      "CreateSessionInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^[hH][tT][tT][pP][sS]?://",
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "startsAt",
+          "endsAt",
+          "meetingUrl"
+        ],
+        "description": "endsAt > startsAt, lỗi 422 tại /endsAt. Validator chấp nhận ISO với Z hoặc offset; frontend gửi UTC."
+      },
+      "ClassSession": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "classId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^[hH][tT][tT][pP][sS]?://",
+            "maxLength": 2048
+          },
+          "createdBy": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "classId",
+          "title",
+          "startsAt",
+          "endsAt",
+          "meetingUrl",
+          "createdBy",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "UpcomingSession": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "classId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "meetingUrl": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^[hH][tT][tT][pP][sS]?://",
+            "maxLength": 2048
+          },
+          "className": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "classId",
+          "title",
+          "startsAt",
+          "endsAt",
+          "meetingUrl",
+          "className"
+        ]
+      },
+      "Pagination": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "page",
+          "pageSize",
+          "total"
+        ]
+      },
+      "ErrorDetail": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "pointer": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "pointer",
+          "message"
+        ]
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ErrorDetail"
+                }
+              }
+            },
+            "required": [
+              "code",
+              "message",
+              "details"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "TeacherClassResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/TeacherClass"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ClassroomResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Classroom"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "JoinPreviewResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/JoinPreview"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "JoinResultResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/JoinResult"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ClassSessionResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ClassSession"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "ClassListResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Classroom"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ]
+      },
+      "StudentListResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StudentRosterItem"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ]
+      },
+      "UpcomingListResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpcomingSession"
+            }
+          }
+        },
+        "required": [
+          "data"
+        ]
+      }
+    }
+  }
+}

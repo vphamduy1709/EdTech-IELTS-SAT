@@ -1,5 +1,68 @@
-# End-to-End Tests (`Playwright`)
+# End-to-End Tests — Playwright
 
-Thư mục chứa các kịch bản kiểm thử E2E bằng **Playwright** (chạy trong CI qua **GitHub Actions**): xác thực & phân quyền, soạn đề & giao bài, luồng thi mất mạng / F5 khôi phục bài làm, chấm điểm.
+Các test chạy frontend build + Express thật + PostgreSQL thật. Không mock API ứng dụng. Viewport desktop 1280×720.
 
-Tham khảo danh sách kịch bản tại [../docs/planning/testing-and-quality.md](../docs/planning/testing-and-quality.md) và [../docs/requirements/use-case-specification.md](../docs/requirements/use-case-specification.md).
+## Kịch bản
+
+- `tests/smoke.spec.ts`: trang chủ.
+- `tests/classroom.spec.ts`:
+  - **TC-006, FR-CLS-02/03**: đăng nhập Teacher/Student, tạo lớp, xem trước tên lớp/giáo viên, chỉ join sau xác nhận, tạo lại mã, mã cũ hết hiệu lực, enrollment cũ vẫn giữ, tham gia lớp thứ hai và reload.
+  - **TC-007, FR-CLS-05/06**: Teacher tạo lịch cho hai lớp, chặn giờ kết thúc không hợp lệ, Student thấy lịch của cả hai lớp theo thứ tự và mở được link. Chỉ website Meet bên ngoài được thay bằng HTML tĩnh để tránh truy cập dịch vụ thật.
+- Mỗi test tạo tài khoản/email riêng và đóng browser context sau khi chạy; không TRUNCATE, không dựa vào tài khoản có sẵn.
+- TC-007 lưu ảnh `teacher-class.png`, `student-classes.png` trong `test-results/` để kiểm tra layout. Đây là output bị gitignore, không phải wireframe đã được nhóm duyệt.
+
+## Chạy trên Windows PowerShell
+
+Từ gốc repo, cài dependency đúng lockfile và browser:
+
+```powershell
+npm --prefix backend ci
+npm --prefix frontend ci
+npm --prefix e2e ci
+npm --prefix e2e exec -- playwright install chromium firefox
+```
+
+Dùng **database E2E riêng**. Ví dụ PostgreSQL local theo Docker Compose:
+
+```powershell
+docker compose up -d db
+# Tạo một lần; nếu database đã tồn tại thì bỏ qua dòng CREATE DATABASE.
+docker compose exec -T db psql -U postgres -d postgres -c "CREATE DATABASE edtech_ielts_e2e;"
+$env:DATABASE_URL = "postgresql://postgres:postgres@localhost:5432/edtech_ielts_e2e?schema=public"
+$env:DIRECT_URL = $env:DATABASE_URL
+npm --prefix backend run prisma:generate
+npm --prefix backend run prisma:deploy
+Push-Location backend
+npm exec -- prisma db seed
+Pop-Location
+npm --prefix backend run build
+npm --prefix frontend run build
+npm --prefix e2e test
+```
+
+Có PostgreSQL đang chạy bằng cách khác thì thay hai URL bằng database kiểm thử tương ứng; không cần Docker trong chính test. Trong lần kiểm tra T-017, máy Windows chưa có Docker nên dùng PostgreSQL 16 tạm tại `D:\SE project\.tools\postgres16`, chỉ nghe `127.0.0.1:55432`, database `edtech_ielts_t017_e2e`. Không dùng Supabase/staging để chạy suite local.
+
+Playwright tự bật backend tại port4000 và frontend preview tại port4173. Tắt server đang chiếm hai port này trước khi test. `reuseExistingServer: false` giúp tránh nối nhầm server dev dùng database khác; backend nhận `CORS_ORIGIN=http://127.0.0.1:4173` từ config và Vite preview kế thừa proxy /api.
+
+Mặc định chạy Chromium và Firefox, tối đa hai worker. Kiểm tra Edge đã cài trên Windows:
+
+```powershell
+$env:PLAYWRIGHT_EDGE = "1"
+npm --prefix e2e test
+Remove-Item Env:PLAYWRIGHT_EDGE
+```
+
+Chỉ chạy classroom hoặc mở report:
+
+```powershell
+npm --prefix e2e test -- tests/classroom.spec.ts
+npm --prefix e2e run report
+```
+
+`PLAYWRIGHT_BASE_URL` dành cho môi trường ngoài đã chuẩn bị sẵn frontend/API cùng origin; khi đặt biến này, Playwright không tự bật server. Người chạy chịu trách nhiệm chọn đúng môi trường kiểm thử và dữ liệu được phép tạo.
+
+## CI và truy vết
+
+Job E2E có PostgreSQL16 riêng, cài backend/frontend/e2e, generate Prisma, migrate, seed org mặc định, build hai ứng dụng rồi chạy Chromium + Firefox. Edge được kiểm tra local qua channel msedge, không tự cài Edge lên máy người dùng.
+
+Test có tag [FR-*][TC-xxx], TC-006/TC-007 được đăng ký trong [traceability.json](../docs/planning/traceability.json). `implemented` nghĩa là đã có test tự động; nghiệm thu Accepted/CI xanh/staging cần được xác nhận riêng theo [development-process](../docs/planning/development-process.md).
