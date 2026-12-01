@@ -208,7 +208,7 @@ Lưu trạng thái hiển thị vào DB sẽ cần job cập nhật theo giờ v
 
 **Chống lộ đáp án: trước due\_at + 30s (hết ân hạn), API chỉ trả raw\_score và band. is\_correct từng câu cũng là lộ đáp án, nên chỉ trả sau mốc này (BR-GRD-02).**
 
-**Khuyến nghị cho xung đột BR-TAKE-04:** giữ baseline SRS (khôi phục bài và thời gian còn lại). Schema trên hỗ trợ sẵn mà không tốn thêm gì; phương án "làm lại từ đầu" của FRD còn cần thêm logic reset và ngược với kịch bản demo chính.
+**Quyết định cho BR-TAKE-04 (CR-08):** đã chốt theo baseline SRS (khôi phục bài làm và thời gian còn lại theo giờ server). Schema trên hỗ trợ sẵn quy tắc này mà không cần logic reset.
 
 ## **8. Domain Grading**
 
