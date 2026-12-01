@@ -49,7 +49,7 @@ Một organization mặc định; role lấy từ org\_members. UTC/timestamptz,
 
 Reliability & time. Lưu local ≤1s, sync online ≤10s; flush best effort trước reload/rời trang. endsAt = min(startedAt + duration, deadline); closeAt = endsAt + 30s. Không cho edit từ endsAt; chỉ nhận pending hợp lệ trước cutoff trong grace. Worker đóng bài bằng transaction chung, Reading chấm ngay, Writing chờ công bố.
 
-Security. Argon2id + salt; opaque session cookie HttpOnly/Secure/SameSite=Lax, hạn 24h, revoke logout. Check Origin cho mutation, role/org/owner/enrollment ở server. Không gửi answer keys trước deadline hoặc điểm Writing nháp; không cache key/token.
+Security. Argon2id + salt; opaque session cookie HttpOnly/Secure/SameSite=Lax, hạn 24h, revoke logout. Check Origin cho mutation, role/org/owner/enrollment ở server. Không gửi answer keys trước deadline + 30 giây ân hạn hoặc điểm Writing nháp; không cache key/token.
 
 Deployment & quality. Public HTTPS URL, PostgreSQL connection pool, worker không phụ thuộc request; CI test/review/secret scan, coverage nghiệp vụ ≥60%, seed demo. Mục tiêu p95 <500 ms với 50 Student × 20 Assignment; AI ACK ≤300 ms, timeout 90s, tối đa 2 retry sai format (SHOULD).
 
@@ -111,7 +111,7 @@ SEQ-13/14/16 · API-30/35/36 · FR-TAKE-08/09, FR-GRD-01/06, NFR-TIME-02, NFR-SE
 
 **Hình 7. Sequence rút gọn theo SEQ-13/14/16.**
 
-Ở endsAt khóa sửa; nhận pending clientTs < endsAt và DB admission ≤ closeAt. Worker quét lại khi restart; không cấp thêm giờ. API-35 lấy điểm; API-36 chỉ mở đáp án sau deadline Assignment. Durable receipt và race cutoff còn là blocker.
+Ở endsAt khóa sửa; nhận pending clientTs < endsAt và DB admission ≤ closeAt. Worker quét lại khi restart; không cấp thêm giờ. API-35 lấy điểm; API-36 chỉ mở đáp án sau deadline Assignment + 30 giây ân hạn (FR-GRD-06, NFR-SEC-02). Durable receipt và race cutoff còn là blocker.
 
 ### **2.6. Writing grading & AI suggestion (UC-07)**
 
@@ -129,18 +129,18 @@ Các luồng còn lại (lớp, ghi danh, lịch, dashboard, notification, revie
 
 REST/JSON · OpenAPI 3.1 · Base path /api/v1 · 44 endpoint (35 MUST, 9 SHOULD). Giữ nguyên method, path, API-ID và operationId của AC-03 v1.1.
 
-Bản JSON API lớp học (API-04–15, T-016/T-017) tại [classroom-api-contract.md](classroom-api-contract.md), kèm [OpenAPI 3.1](classroom-api.openapi.json), đã đồng bộ backend T-016 `9d5836c` (main `68716cf`). Đây là snapshot implementation; các khoảng thiếu về idempotency, phân trang API-15, no-store và ports được ghi riêng để review, không thay đổi quy ước baseline bên dưới.
+Code AUTH/CLS (T-014..T-017) đã được sửa theo API contract v1.1.1 ngày 01/12/2026 (nhánh `fix/sprint1-contract-alignment`). Snapshot 0.2.0 tại [classroom-api-contract.md](classroom-api-contract.md) chỉ còn giá trị lịch sử.
 
 ### **3.1. Common conventions**
 
 | **Chủ đề** | **Quy ước** |
 | --- | --- |
 | Authentication | Session opaque 24h, cookie HttpOnly/Secure/SameSite=Lax; Guest chỉ register/login; logout revoke. |
-| Authorization | Role từ active org\_members, org mặc định; server kiểm tra role, owner và enrollment. 403 role sai, 404 resource ngoài scope. |
+| Authorization | Role từ active org\_members, org mặc định; server kiểm tra role, owner và enrollment. 403 role sai, 404 resource ngoài scope. Bắt đầu Attempt mới khi phiên còn ít hơn thời lượng + 30s → 401 REAUTH_REQUIRED (NFR-SEC-01). |
 | Request | JSON; UUID; UTC ISO-8601; mutation cần exact trusted Origin; reject unknown fields. Body tối đa 4 MiB. |
 | Success | { "data": … }; list có pagination {page,pageSize,total}, mặc định 1/50, max 100; 204 không body; CSV UTF-8 attachment. |
 | Error | { "error": { "code": "…", "message": "…", "details": \[\] } }; details theo JSON Pointer. |
-| Idempotency | Body operationKey: API-28/29/30/37. Header Idempotency-Key: API-04/09/14/18/24/34. Cùng key khác payload → 409; recheck quyền. |
+| Idempotency | Body operationKey: API-28/29/30/37. Header Idempotency-Key: API-04/09/14/18/24/34. Cùng key khác payload → 409; recheck quyền. Key lưu ở bảng idempotency\_keys (v1.1.1). |
 | Data privacy | Cache-Control: no-store; safe exam DTO không key; điểm Writing chỉ sau publish; local draft riêng org/user/attempt. |
 
 #### **HTTP status codes (tóm tắt)**
@@ -152,7 +152,7 @@ Bản JSON API lớp học (API-04–15, T-016/T-017) tại [classroom-api-contr
 | 409 / 413 / 422 / 429 | Xung đột trạng thái / payload quá lớn / validation / rate limit. |
 | 500 / 503 | Lỗi hệ thống / dịch vụ hoặc cấu hình cần thiết không khả dụng. |
 
-Lỗi từng change trong SyncAck có thể nằm trong HTTP 200; lỗi toàn request không xử lý change. Các error code theo endpoint và JSON Schema đầy đủ xem OpenAPI YAML. Không tạo endpoint refresh/me, worker hoặc tenant admin.
+Lỗi từng change trong SyncAck có thể nằm trong HTTP 200; lỗi toàn request không xử lý change. Các error code theo endpoint và JSON Schema đầy đủ xem OpenAPI YAML. Không tạo endpoint refresh/me, worker hoặc tenant admin. Bản đầy đủ v1.1.1 (01/12/2026: REAUTH_REQUIRED, SessionView.className, API-06 trả sessions cho Teacher, API-15 endsAt > now, idempotency\_keys): [03-api-contract-v1.1.md](<Overall Design/API contract/03-api-contract-v1.1.md>).
 
 ### **3.2. Endpoint registry — AUTH, CLS, EXM**
 
@@ -244,6 +244,6 @@ SubmitInput: operationKey, changes\[\], submissionType (MANUAL/AUTO). Merge pend
 {"operationKey":"submit-001",
 "changes":\[\],"submissionType":"MANUAL"} | 200: submissionType=MANUAL; submitSource=MANUAL; result.skill=WRITING; result.status=SUBMITTED; outcomes=\[\]. |
 
-Tham chiếu kỹ thuật: 03-api-contract-v1.1.md, 03-api-contract-v1.1.openapi.yaml (99 schemas), 03-endpoint-registry-v1.1.csv; 04-sequence-diagram-v1.1.md và ZIP PlantUML; 05-cross-document-consistency-checklist-v1.1.md. Nguồn yêu cầu: EdTech Ielts & SAT final cuoi cung .docx (97 trang).
+Tham chiếu kỹ thuật: 03-api-contract-v1.1.md, 03-api-contract-v1.1.openapi.yaml (101 schemas, v1.1.1), 03-endpoint-registry-v1.1.csv; 04-sequence-diagram-v1.1.md và ZIP PlantUML; 05-cross-document-consistency-checklist-v1.1.md. Nguồn yêu cầu: EdTech Ielts & SAT final cuoi cung .docx (97 trang).
 
 Trạng thái: bản tóm lược của baseline đã duyệt; 43 FR, 18 NFR và 44 endpoint được truy vết trong bản đầy đủ. Chưa render bằng PlantUML chính thức, chưa kiểm thử triển khai, chưa đối chiếu Class Diagram bên ngoài; blocker ghi tại §1.2 và checklist.

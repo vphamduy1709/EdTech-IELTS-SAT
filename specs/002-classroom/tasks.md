@@ -31,7 +31,7 @@ description: "Task list for F02 Class Management & Schedules"
 ### Tiến độ T-017 ngày 30/11–01/12/2026
 
 - T009–T012 đã triển khai và kiểm chứng local: API-04..15, Teacher/Student routes trong AUTH, form/lịch và Playwright TC-006/TC-007 dùng API + PostgreSQL thật.
-- Hợp đồng JSON/OpenAPI 0.2.0 đồng bộ backend T-016 9d5836c, giữ rõ các khoảng thiếu so với baseline. API client AUTH dùng lại, giữ pagination; frontend kiểm tra band, title nullable và lỗi theo field.
+- (Cập nhật 01/12/2026) Snapshot 0.2.0 đã được thay bằng API contract v1.1.1; code T-016/T-017 sửa theo contract trên nhánh `fix/sprint1-contract-alignment`. API client AUTH dùng lại, giữ pagination; frontend kiểm tra band, title nullable và lỗi theo field.
 - Frontend lint/build và 51 test qua; backend lint/build/Prisma và 42 test qua; TC-006/TC-007 + smoke qua9/9 lượt trên Chromium/Firefox/Edge1280×720. Registry đã ghi implemented cho hai TC mới.
 - Checkbox phản ánh phần code/test local, chưa phải toàn bộ T-017 được nghiệm thu. Còn peer review/CI/staging, đối chiếu wireframe T-013 và review các khoảng thiếu backend; chưa tự cập nhật Accepted hoặc Google Sheet.
 

@@ -19,7 +19,7 @@ Là một Teacher, tôi muốn giao một đề thi đã xuất bản cho lớp 
 **Acceptance Scenarios**:
 
 1. **Given** Teacher chọn một lớp mình sở hữu và một đề ở trạng thái `published` (đề Reading phải có `band_scales` khớp tổng số câu), **When** nhập `opens_at`, `due_at > opens_at`, `duration_minutes > 0` và bấm Giao bài, **Then** server tạo `assignments`, set `exams.locked_at = now()` nếu chưa khóa (`BR-ASG-01`, `BR-ASG-02`).
-2. **Given** đề đang ở trạng thái `draft`, `due_at <= opens_at`, hoặc `duration_minutes <= 0`, **When** Teacher gửi yêu cầu giao bài, **Then** server từ chối (`409`/`422`) và báo lỗi rõ ràng.
+2. **Given** đề đang ở trạng thái `draft`, `due_at <= opens_at`, hoặc `duration_minutes <= 0`, **When** Teacher gửi yêu cầu giao bài, **Then** server từ chối (`409 EXAM_NOT_PUBLISHED` cho đề Nháp; `422 INVALID_ASSIGNMENT_WINDOW` cho thời gian sai; `503 READING_CONFIG_UNAVAILABLE` khi đề Reading chưa có bảng quy đổi) và báo lỗi rõ ràng.
 
 ---
 
@@ -53,7 +53,7 @@ Là một Teacher, tôi muốn xem danh sách nộp bài của từng Assignment
 
 **Acceptance Scenarios**:
 
-1. **Given** lớp có học sinh đã nộp và học sinh chưa nộp, **When** Teacher gọi `GET /api/v1/assignments/{assignmentId}/submissions`, **Then** danh sách hiển thị đầy đủ từng học sinh active với thời điểm nộp, điểm hoặc trạng thái chưa nộp (`BR-ASG-08`).
+1. **Given** lớp có học sinh đã nộp và học sinh chưa nộp, **When** Teacher gọi `GET /api/v1/assignments/{assignmentId}/submissions`, **Then** danh sách gồm học sinh đang ghi danh và cả học sinh đã nộp rồi bị xóa khỏi lớp (BR-CLS-06), mỗi dòng có `attemptId`, thời điểm nộp, điểm hoặc trạng thái chưa nộp (`BR-ASG-08`, SubmissionRow trong API contract v1.1).
 
 ---
 
@@ -75,7 +75,7 @@ Là một Teacher, tôi muốn xem danh sách nộp bài của từng Assignment
 ### Key Entities
 
 - **Assignment (`assignments`)**: `id`, `org_id`, `class_id`, `exam_id`, `assigned_by`, `opens_at`, `due_at`, `duration_minutes`, `status` (`active` | `cancelled`).
-- *(Tham chiếu đọc để tính trạng thái trong Sprint 1, logic Attempt đầy đủ ở Sprint 2)*: **Attempt (`attempts`)** (`id`, `assignment_id`, `student_id`, `status`, `submitted_at`, `band`, `result_status`).
+- *(Chỉ đọc qua port của AttemptManagement — bảng `attempts` thuộc AttemptManagement theo API contract v1.1 §7.4; thứ tự tạo bảng giữa T-020 và T-027 cần Tech Lead chốt)*: **Attempt (`attempts`)** (`id`, `assignment_id`, `student_id`, `status`, `submitted_at`, `band`, `result_status`).
 
 ## Success Criteria *(mandatory)*
 

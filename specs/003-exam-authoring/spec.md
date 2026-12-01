@@ -48,9 +48,9 @@ Là một Teacher, tôi có thể lưu Nháp bất kỳ lúc nào; nhưng chỉ 
 
 **Acceptance Scenarios**:
 
-1. **Given** đề Reading còn câu thiếu trường bắt buộc hoặc thiếu đáp án trong `question_keys`, **When** Teacher bấm Xuất bản (`POST /api/v1/exams/{examId}/publish`), **Then** server từ chối (`422` kèm danh sách JSON Pointer lỗi), đề giữ trạng thái `draft`, giao diện đánh dấu câu lỗi và cuộn tới câu lỗi đầu tiên (`BR-EXM-06`).
+1. **Given** đề Reading còn câu thiếu trường bắt buộc hoặc thiếu đáp án trong `question_keys`, **When** Teacher bấm Xuất bản (`POST /api/v1/exams/{examId}/publish`), **Then** server từ chối (`422 EXAM_INVALID`, `details[].path` trỏ tới câu lỗi), đề giữ trạng thái `draft`, giao diện đánh dấu câu lỗi và cuộn tới câu lỗi đầu tiên (`BR-EXM-06`).
 2. **Given** đề Writing có đề bài rỗng, **When** bấm Xuất bản, **Then** bị từ chối và giữ `draft`.
-3. **Given** đề đã được giao (`exams.locked_at IS NOT NULL`), **When** Teacher gửi yêu cầu sửa nội dung/câu hỏi/đáp án, **Then** server từ chối (`409`); chỉ cho phép sửa tiêu đề (`PATCH /api/v1/exams/{examId}/title`) (`BR-EXM-07`).
+3. **Given** đề đã được giao (`exams.locked_at IS NOT NULL`), **When** Teacher gửi yêu cầu sửa nội dung/câu hỏi/đáp án, **Then** server từ chối (`409 EXAM_LOCKED`); chỉ cho phép sửa tiêu đề (`PATCH /api/v1/exams/{examId}/title`) (`BR-EXM-07`).
 
 ---
 

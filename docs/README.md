@@ -35,7 +35,7 @@ Thư mục `docs/` là **Single Source of Truth** cho toàn bộ nền tảng lu
 |---|---|
 | [overall-design.md](architecture/overall-design.md) | Kiến trúc tổng thể, component responsibilities, cơ chế recovery và Sequence Diagrams |
 | [API contract v1.1](<architecture/Overall Design/API contract/03-api-contract-v1.1.md>) | Hợp đồng thiết kế chính thức mới trong main6e56c3c, kèm [OpenAPI YAML](<architecture/Overall Design/API contract/03-api-contract-v1.1.openapi.yaml>) |
-| [classroom-api-contract.md](architecture/classroom-api-contract.md) | JSON API-04–15 đồng bộ backend T-016, kèm [OpenAPI](architecture/classroom-api.openapi.json) và các khoảng thiếu so với baseline cần review |
+| [classroom-api-contract.md](architecture/classroom-api-contract.md) | Snapshot 0.2.0 (lịch sử) của backend T-016 trước khi code được sửa theo API contract v1.1.1 ngày 01/12/2026; không dùng làm hợp đồng |
 | [database-design.md](architecture/database-design.md) | Thiết kế CSDL PostgreSQL (ERD v1: 24 bảng, 6 domain, multi-tenant & quyền sở hữu) |
 | [class-diagram.md](architecture/class-diagram.md) | Sơ đồ lớp (Class Diagram) cho các module nghiệp vụ |
 
@@ -43,7 +43,7 @@ Thư mục `docs/` là **Single Source of Truth** cho toàn bộ nền tảng lu
 
 | Tài liệu | Nội dung chính |
 |---|---|
-| [sprint-plan.md](planning/sprint-plan.md) | Phân công nhân sự, Sprint Goals, DoD và danh sách Task (`T-001`..`T-047`) |
+| [sprint-plan.md](planning/sprint-plan.md) | Phân công nhân sự, Sprint Goals, DoD và danh sách Task (`T-001`..`T-054`) |
 | [traceability-matrix.md](planning/traceability-matrix.md) | Ma trận truy vết `FR/NFR ↔ Use Case ↔ Task ↔ Test Case` |
 | [testing-and-quality.md](planning/testing-and-quality.md) | Kế hoạch kiểm thử và danh sách Test Cases (`TC-001`..`TC-037`) |
 | [testing-guide.md](planning/testing-guide.md) | Hướng dẫn viết, chạy và truy vết test (Vitest, Playwright, CI) |

@@ -6,7 +6,7 @@ export interface ApiErrorBody {
   error?: {
     code?: string;
     message?: string;
-    details?: Array<{ pointer: string; message: string }>;
+    details?: Array<{ path?: string; code?: string; message: string }>;
   };
 }
 
@@ -50,10 +50,11 @@ export function setUnauthorizedHandler(handler: UnauthorizedHandler | null): voi
   unauthorizedHandler = handler;
 }
 
-function toFieldErrors(details: Array<{ pointer: string; message: string }>): Record<string, string> {
+/** details[].path là JSON Pointer (API contract v1.1 §3, ErrorDetail). */
+function toFieldErrors(details: Array<{ path?: string; message: string }>): Record<string, string> {
   const out: Record<string, string> = {};
   for (const d of details) {
-    const key = d.pointer.replace(/^\//, "");
+    const key = (d.path ?? "").replace(/^\//, "");
     if (key && !(key in out)) out[key] = d.message;
   }
   return out;

@@ -46,7 +46,7 @@ A web platform that helps IELTS teachers manage classes, author Reading and Writ
 - Writing is graded on four criteria (TR, CC, LR, GRA), each scored 0 to 9 in steps of 0.5, with written feedback.
 - The overall band is calculated and rounded using IELTS rounding rules.
 - Teachers can save grades as drafts or publish them; students see Writing scores only after publication.
-- After the deadline, students can review Reading answers with correct and incorrect markings for each question.
+- After the deadline plus a 30-second grace period, students can review Reading answers with correct and incorrect markings for each question.
 
 ### Student Home
 - Shows upcoming deadlines and upcoming class sessions.
@@ -64,7 +64,7 @@ A web platform that helps IELTS teachers manage classes, author Reading and Writ
 
 - **No lost work:** each change is saved on the device within 1 second and synced to the server within 10 seconds.
 - **Reliable timing:** the server controls the exam clock, so changing the device's clock has no effect; late submissions are accepted for up to 30 seconds to absorb network delay.
-- **Protected answers:** test data sent to students never includes answers; answers are revealed only after the deadline.
+- **Protected answers:** test data sent to students never includes answers; answers are revealed only after the deadline plus the 30-second grace period.
 - **Server-side access control:** students can only see classes they have joined, enforced by the backend and not just by hiding UI elements.
 - **AI is optional:** all core features keep working when the AI service is turned off.
 
@@ -86,6 +86,28 @@ Digital SAT, IELTS Listening and Speaking, a daily practice module with streaks 
 | **Database** | PostgreSQL (Docker Compose locally; **Supabase** in cloud) + **Prisma** ORM |
 | **Testing** | **Vitest** (unit & integration), **Playwright** (E2E) |
 | **DevOps & CI/CD** | Docker, Docker Compose, GitHub Actions |
+
+## Running Locally
+
+Prerequisites: Node.js 22 and Docker (Docker Compose runs PostgreSQL 16; any local PostgreSQL works if you adjust `DATABASE_URL`).
+
+```sh
+# 1. Database
+docker compose up -d
+
+# 2. Backend (http://localhost:4000, health check at /health)
+cp backend/.env.example backend/.env
+npm --prefix backend ci
+npm --prefix backend run prisma:deploy
+(cd backend && npx prisma db seed)   # creates the default organization
+npm --prefix backend run dev
+
+# 3. Frontend (http://localhost:5173; Vite proxies /api to the backend)
+npm --prefix frontend ci
+npm --prefix frontend run dev
+```
+
+Checks before opening a pull request are listed in [docs/planning/testing-guide.md](docs/planning/testing-guide.md); end-to-end tests need their own database, see [e2e/README.md](e2e/README.md). The API is described in the [API contract](<docs/architecture/Overall Design/API contract/03-api-contract-v1.1.md>).
 
 ## Repository Structure (SDD)
 

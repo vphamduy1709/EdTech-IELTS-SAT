@@ -1,7 +1,8 @@
 import { createHash, randomBytes } from "node:crypto";
 import type { CookieOptions } from "express";
 
-export const SESSION_COOKIE = "sid";
+// Tên cookie theo API contract v1.1 §2: `session=<opaque>; HttpOnly; Secure; SameSite=Lax; Max-Age=86400`.
+export const SESSION_COOKIE = "session";
 export const SESSION_TTL_MS = 24 * 60 * 60 * 1000; // NFR-SEC-01: 24 giờ
 
 /** Opaque token ngẫu nhiên; chỉ gửi cho client, không lưu thô trong DB. */

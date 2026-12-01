@@ -49,3 +49,11 @@ frontend/src/features/exam-room/
 e2e/tests/
 └── exam-room.spec.ts                # Playwright E2E cho TC-016, TC-018
 ```
+
+## Đồng bộ API contract v1.1.1 (01/12/2026)
+
+Nguồn: [03-api-contract-v1.1.md](<../../docs/architecture/Overall Design/API contract/03-api-contract-v1.1.md>) và OpenAPI YAML cùng thư mục.
+
+- Sprint 2 dùng API-28 `startOrResume` (201 lần đầu / 200 tiếp tục cùng Attempt, khôi phục câu trả lời và thời gian theo server — FR-TAKE-07, NFR-REL-03), API-29 `syncAnswers`, API-30 `submitAttempt`, API-31 `getAttemptStatus`.
+- Lần bắt đầu đầu tiên khi phiên còn ít hơn thời lượng + 30 giây → `401 REAUTH_REQUIRED`; UI giữ bản nháp cục bộ và yêu cầu đăng nhập lại đúng tài khoản.
+- Spike T-023 cần lưu đủ `clientId`, `clientSeq`, `anchorToken`, `elapsedMs` cho từng change đang chờ (xem `LocalDraftRecord` trong spec.md); Service Worker cache shell để tải lại khi offline (contract §7.2).

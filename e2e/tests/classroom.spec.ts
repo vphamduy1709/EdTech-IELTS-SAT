@@ -4,11 +4,11 @@ import { expect, test, type Browser, type Page } from "@playwright/test";
 test.setTimeout(60_000);
 
 // Dữ liệu riêng mỗi test/context, gọi AUTH thật; không mock route, không TRUNCATE DB.
-async function actor(browser: Browser, baseURL: string, role: "teacher" | "student") {
+async function actor(browser: Browser, baseURL: string, role: "TEACHER" | "STUDENT") {
   const context = await browser.newContext({ baseURL, viewport: { width: 1280, height: 720 } });
   const page = await context.newPage();
-  const email = `${role}-${randomUUID()}@example.com`;
-  const fullName = role === "teacher" ? "Cô Lan E2E" : "Học sinh E2E";
+  const email = `${role.toLowerCase()}-${randomUUID()}@example.com`;
+  const fullName = role === "TEACHER" ? "Cô Lan E2E" : "Học sinh E2E";
   const password = "TestPassword123!";
   const response = await context.request.post("/api/v1/auth/register", {
     headers: { Origin: new URL(baseURL).origin },
@@ -19,14 +19,14 @@ async function actor(browser: Browser, baseURL: string, role: "teacher" | "stude
   await page.getByLabel("Email", { exact: true }).fill(email);
   await page.getByLabel("Mật khẩu", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
-  await expect(page).toHaveURL(new RegExp(`/${role}/classes$`));
+  await expect(page).toHaveURL(new RegExp(`/${role.toLowerCase()}/classes$`));
   return { context, page, fullName };
 }
 
 async function createClass(page: Page, name: string) {
   await page.goto("/teacher/classes");
   await page.getByLabel("Tên lớp", { exact: true }).fill(name);
-  await page.getByLabel("Band mục tiêu").fill("6.5");
+  await page.getByLabel("Band mục tiêu").fill("6.5"); // ClassInput yêu cầu band mục tiêu
   await page.getByRole("button", { name: "Lưu lớp", exact: true }).click();
   await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
   const code = page.getByTestId("join-code");
@@ -48,8 +48,8 @@ async function join(page: Page, code: string, name: string) {
 }
 
 test("[FR-CLS-02][FR-CLS-03][TC-006] preview, confirm, regenerate code, join several classes and keep existing membership", async ({ browser, baseURL }) => {
-  const teacher = await actor(browser, baseURL!, "teacher");
-  const student = await actor(browser, baseURL!, "student");
+  const teacher = await actor(browser, baseURL!, "TEACHER");
+  const student = await actor(browser, baseURL!, "STUDENT");
   try {
     const nameA = `Reading ${randomUUID().slice(0, 8)}`;
     const nameB = `Writing ${randomUUID().slice(0, 8)}`;
@@ -67,10 +67,12 @@ test("[FR-CLS-02][FR-CLS-03][TC-006] preview, confirm, regenerate code, join sev
     await expect(student.page.getByRole("alert")).toContainText("Mã lớp không hợp lệ");
     await expect(student.page.getByRole("region", { name: "Danh sách lớp" }).getByRole("link", { name: nameA, exact: true })).toBeVisible();
 
+    // UC-03 luồng 2b: mã mới của lớp đã tham gia → báo đã tham gia, không tạo ghi danh thứ hai.
     await student.page.getByLabel("Mã lớp 6 ký tự").fill(newCode);
     await student.page.getByRole("button", { name: "Xem trước lớp" }).click();
+    await student.page.getByRole("button", { name: "Xác nhận tham gia" }).click();
     await expect(student.page.getByText("Bạn đã tham gia lớp này.", { exact: true })).toBeVisible();
-    await expect(student.page.getByRole("button", { name: "Xác nhận tham gia" })).toHaveCount(0);
+    await expect(student.page.getByRole("region", { name: "Chi tiết lớp" }).getByRole("heading", { name: nameA, exact: true })).toBeVisible();
 
     const codeB = await createClass(teacher.page, nameB);
     await join(student.page, codeB, nameB);
@@ -84,20 +86,19 @@ test("[FR-CLS-02][FR-CLS-03][TC-006] preview, confirm, regenerate code, join sev
 });
 
 test("[FR-CLS-05][FR-CLS-06][TC-007] validate session, show schedule of all enrolled classes and open meeting link", async ({ browser, baseURL }, testInfo) => {
-  const teacher = await actor(browser, baseURL!, "teacher");
-  const student = await actor(browser, baseURL!, "student");
+  const teacher = await actor(browser, baseURL!, "TEACHER");
+  const student = await actor(browser, baseURL!, "STUDENT");
   try {
     const suffix = randomUUID().slice(0, 8);
     const day = new Date(Date.now() + 2 * 86_400_000).toISOString().slice(0, 10);
     const nameA = `Reading ${suffix}`;
     const nameB = `Writing ${suffix}`;
-    for (const [name, title, start, end, url] of [
-      [nameA, "Reading practice", "18:00", "19:00", "https://meet.google.com/abc-defg-hij"],
-      [nameB, "Writing practice", "20:00", "21:00", "https://zoom.us/j/123456789"],
+    for (const [name, start, end, url] of [
+      [nameA, "18:00", "19:00", "https://meet.google.com/abc-defg-hij"],
+      [nameB, "20:00", "21:00", "https://zoom.us/j/123456789"],
     ]) {
       const code = await createClass(teacher.page, name);
       await join(student.page, code, name);
-      await teacher.page.getByLabel("Tên buổi học", { exact: true }).fill(title);
       await teacher.page.getByLabel("Bắt đầu", { exact: true }).fill(`${day}T${start}`);
       await teacher.page.getByLabel("Kết thúc", { exact: true }).fill(`${day}T${start}`);
       await teacher.page.getByLabel("Link phòng học", { exact: true }).fill(url);
@@ -106,10 +107,13 @@ test("[FR-CLS-05][FR-CLS-06][TC-007] validate session, show schedule of all enro
       await teacher.page.getByLabel("Kết thúc", { exact: true }).fill(`${day}T${end}`);
       await teacher.page.getByRole("button", { name: "Tạo buổi học", exact: true }).click();
       await expect(teacher.page.getByText("Đã tạo buổi học. Học sinh trong lớp có thể xem lịch.", { exact: true })).toBeVisible();
+      // US-CLS-05 AC1: buổi học hiện trong lịch của lớp (API-06).
+      await expect(teacher.page.getByRole("region", { name: "Lịch buổi học của lớp" }).getByRole("link", { name: new RegExp(`^Vào phòng học ${name} lúc `) })).toHaveAttribute("href", url);
     }
     await student.page.getByRole("button", { name: "Tải lại lớp và lịch" }).click();
-    const reading = student.page.getByRole("link", { name: "Vào buổi học Reading practice", exact: true });
-    const writing = student.page.getByRole("link", { name: "Vào buổi học Writing practice", exact: true });
+    const schedule = student.page.getByRole("region", { name: "Buổi học sắp tới" });
+    const reading = schedule.getByRole("link", { name: new RegExp(`^Vào phòng học ${nameA} lúc `) });
+    const writing = schedule.getByRole("link", { name: new RegExp(`^Vào phòng học ${nameB} lúc `) });
     await expect(reading).toBeVisible(); await expect(writing).toBeVisible();
     const items = student.page.getByRole("region", { name: "Buổi học sắp tới" }).getByRole("listitem");
     await expect(items.nth(0)).toContainText(nameA);

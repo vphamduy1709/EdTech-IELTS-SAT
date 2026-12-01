@@ -241,7 +241,7 @@ endlegend
 | `ExamRoomUI` | Student | `AttemptApi` | `AttemptManagement` | Start/resume, lấy đề an toàn + answers/startedAt/serverNow/endsAt, xác nhận/nộp tay hoặc client tự nộp; kết quả Reading trả theo nghiệp vụ submit | FR-TAKE-01..05, FR-TAKE-07..10, FR-GRD-01, NFR-TIME-01..02 |
 | `AttemptSyncClient` | Student (qua ExamRoomUI) | `AttemptApi` | `AttemptManagement` | Autosave, flush trước rời trang/nộp, restore, merge theo clientTs và retry theo clientSeq | FR-TAKE-06..07, FR-TAKE-09, NFR-REL-01..03, NFR-TIME-02 |
 | `GradingUI` | Teacher | `GradingApi` | `GradingManagement` | Mở bài Writing đã nộp, lưu nháp rubric, công bố, gửi yêu cầu/xem trạng thái AI (SHOULD) | FR-GRD-02..05, FR-GRD-07, NFR-PERF-02, NFR-SEC-04 |
-| `ResultUI` | Student | `GradingApi` | `GradingManagement` | Đọc điểm Reading; đáp án sau deadline; Writing chỉ hiện điểm công bố | FR-GRD-01, FR-GRD-05..06, NFR-SEC-02 |
+| `ResultUI` | Student | `GradingApi` | `GradingManagement` | Đọc điểm Reading; đáp án sau deadline + 30 giây ân hạn; Writing chỉ hiện điểm công bố | FR-GRD-01, FR-GRD-05..06, NFR-SEC-02 |
 | `DashboardUI` | Student; Teacher (SHOULD) | `DashboardApi` | `DashboardManagement` | Student home (bài sắp đến hạn, lịch sắp tới); thống kê lớp, tiến bộ, CSV (SHOULD; tiến bộ cho cả Student) | FR-DSH-01..04, NFR-PERF-04 |
 | `NotificationUI` | Student | `NotificationApi` | `NotificationManagement` | Chuông thông báo, danh sách, đánh dấu đã đọc (SHOULD) | FR-NTF-01..02, ASM-15 |
 
@@ -249,7 +249,7 @@ endlegend
 
 - `AssignmentUI` gọi ba nhóm API khác nhau: `ClassApi` và `ExamApi` để lấy dữ liệu lựa chọn, `AssignmentApi` để giao bài và theo dõi nộp. Không ghép các truy vấn này thành quyền truy cập tùy ý vào dữ liệu lớp/đề.
 - `ExamRoomUI` sở hữu các vùng giao diện Reading/Writing, timer hiển thị từ mốc server, navigation/review flag, word count và hộp thoại xác nhận. `AttemptSyncClient` chịu trách nhiệm lưu IndexedDB, khôi phục/hợp nhất local-server và tự đồng bộ qua `AttemptApi`; cả hai thuộc CMP-01. Khi nộp, ExamRoomUI phối hợp flush dữ liệu pending theo §7.3–7.4 và gọi nghiệp vụ submit. Không gọi `ExamApi` để lấy đáp án hay `GradingApi` để chấm Reading trực tiếp. `AttemptManagement` lấy đề an toàn qua ExamManagement và gọi nghiệp vụ chấm Reading của GradingManagement ở server.
-- `GradingUI` mở từ danh sách nộp của AssignmentUI; dữ liệu bài Writing/rubric được phục vụ qua GradingApi. `ResultUI` mở từ danh sách bài/kết quả, cũng gọi GradingApi nhưng response được chiếu theo quyền Student và deadline. Hai UI không dùng chung DTO có dữ liệu nháp/đáp án trái quyền.
+- `GradingUI` mở từ danh sách nộp của AssignmentUI; dữ liệu bài Writing/rubric được phục vụ qua GradingApi. `ResultUI` mở từ danh sách bài/kết quả, cũng gọi GradingApi nhưng response được chiếu theo quyền Student và mốc deadline + 30 giây ân hạn. Hai UI không dùng chung DTO có dữ liệu nháp/đáp án trái quyền.
 - `DashboardUI` gọi DashboardApi để nhận dữ liệu tổng hợp; DashboardManagement lấy dữ liệu qua read ports của các module nguồn (§5), không truy cập trực tiếp PostgreSQL và không bắt frontend gọi nhiều API để tự tổng hợp.
 - Student mở link Google Meet/Zoom từ ClassUI bằng browser, không có API tích hợp họp. AI chỉ được gọi từ GradingManagement ở backend; job xử lý nền qua BackgroundJobs. BrowserStorage chỉ lưu draft/pending data theo §6–7, không chứa answer key. Không có kết nối frontend → PostgreSQL/AIService hoặc frontend → BackgroundJobs.
 
@@ -463,7 +463,7 @@ Các mô tả sau xác định hành vi kiến trúc, chưa phải Sequence Diag
 
 Nguồn: FR-TAKE-01, FR-TAKE-07, NFR-REL-03, NFR-TIME-01..02, BR-ASG-03/05, BR-TAKE-02/04, UC-06 và ERD §7. API group vẫn là AttemptApi; đề xuất operation `startOrResume` thay tên cũ, giữ path hiện tại ở bước API Contract.
 
-1. Start: Student active enrollment, class/assignment active, giờ DB trong `[opensAt, deadline]`, chưa nộp. Transaction INSERT unique (assignment_id, student_id); chỉ lần tạo mới đặt `startedAt = dbNow`, `endsAt = min(startedAt + durationMinutes, deadline)`. `closeAt = endsAt + 30s` là mốc đóng, phân biệt `assignments.due_at` = deadline. Khi đúng deadline start có 0 giây theo biên inclusive; không edit, vào luồng đóng bài (ASM-08).
+1. Start: Student active enrollment, class/assignment active, giờ DB trong `[opensAt, deadline]`, chưa nộp. Transaction INSERT unique (assignment_id, student_id); chỉ lần tạo mới đặt `startedAt = dbNow`, `endsAt = min(startedAt + durationMinutes, deadline)`. `closeAt = endsAt + 30s` là mốc đóng, phân biệt `assignments.due_at` = deadline. Khi đúng deadline start có 0 giây theo biên inclusive; không edit, vào luồng đóng bài (ASM-08). Lần start đầu (không phải resume) yêu cầu phiên còn ít nhất durationMinutes + 30 giây, nếu không trả 401 REAUTH_REQUIRED và không tạo Attempt (NFR-SEC-01, BR-AUTH-05).
 2. Resume: tìm Attempt hiện hữu; nếu còn in_progress và `dbNow < endsAt`, trả cùng ID, startedAt, endsAt, serverNow, safe exam DTO và bản trả lời server kèm metadata cập nhật/flagged. Không tạo Attempt mới, không xóa câu trả lời/essay, không thay startedAt/endsAt. Attempt đã hết hạn: không mở lại editing, chỉ status/submit hợp lệ trong grace; đã đóng trả trạng thái/kết quả theo quyền. Request retry không tạo lần làm thứ hai.
 3. ExamRoomUI tính timer từ serverNow và monotonic elapsed (`performance.now()`), trừ độ trễ mạng ước tính qua round-trip; resync khi online/reconnect/foreground, cảnh báo 5 phút. DB time authoritative, không tin thời gian client; mục tiêu lệch ≤2s khi khôi phục online (UC-06).
 4. Trước reload/rời trang, AttemptSyncClient cố lưu local/flush pending + metadata thời gian (best effort; không đợi unload hoàn thành); khôi phục từ server và IndexedDB theo §7.3. Đổi máy nhận dữ liệu đã đồng bộ; dữ liệu chưa từng rời máy cũ chỉ khôi phục được trên máy cũ. Đăng nhập lại đúng tài khoản giữ nguyên Attempt và thời gian.
@@ -572,7 +572,7 @@ Access policy được kiểm tra trước projection; OPEN không đồng nghĩ
 
 ### 7.6. Grading và result access
 
-Reading: GradingManagement nhận snapshot và answer key qua nội bộ; MCQ/TFNG/YNNG match exact, gap fill chuẩn hóa Unicode NFC, trim, gộp khoảng trắng, đổi nháy cong thành nháy thẳng, case-insensitive (ERD §12), sai nếu vượt word limit, blank sai. Đếm rawCorrect và totalQuestions; tra `band_scales` theo `total_questions`; đề 40 câu dùng Academic, đề ngắn cần bảng riêng được nhóm chốt (ASM-12), không mặc định quy đổi tuyến tính. Không tự cung cấp bảng band cụ thể vì nguồn không có giá trị. Cấu hình phải hợp lệ trước khi cho phép giao Reading. Sau nộp Student thấy raw correct/total/band; chỉ sau assignment deadline mới có review từng câu đúng/sai và correct answer. Không gửi correctness từng câu trước deadline. Safe exam DTO luôn loại answer key, kể cả khi deadline đã qua; result-review DTO tách riêng và kiểm tra cả đã nộp lẫn deadline.
+Reading: GradingManagement nhận snapshot và answer key qua nội bộ; MCQ/TFNG/YNNG match exact, gap fill chuẩn hóa Unicode NFC, trim, gộp khoảng trắng, đổi nháy cong thành nháy thẳng, case-insensitive (ERD §12), sai nếu vượt word limit, blank sai. Đếm rawCorrect và totalQuestions; tra `band_scales` theo `total_questions`; đề 40 câu dùng Academic, đề ngắn cần bảng riêng được nhóm chốt (ASM-12), không mặc định quy đổi tuyến tính. Không tự cung cấp bảng band cụ thể vì nguồn không có giá trị. Cấu hình phải hợp lệ trước khi cho phép giao Reading. Sau nộp Student thấy raw correct/total/band; chỉ sau assignment deadline + 30 giây ân hạn (FR-GRD-06, NFR-SEC-02) mới có review từng câu đúng/sai và correct answer. Không gửi correctness từng câu trước mốc này. Safe exam DTO luôn loại answer key, kể cả khi deadline đã qua; result-review DTO tách riêng và kiểm tra cả đã nộp lẫn deadline.
 
 Writing: rubric TR, CC, LR, GRA mỗi điểm 0–9 bước 0.5, comment theo tiêu chí; lưu nháp có thể thiếu điểm. Overall = round-half-up(2 × mean)/2; dùng số học chính xác. Các ví dụ nguồn 6.125→6.0, 6.25→6.5, 6.625→6.5, 6.75→7.0. Không publish khi thiếu điểm; lưu người chấm, publish timestamp; Student chỉ thấy điểm/nhận xét khi PUBLISHED. Không sửa điểm đã công bố trong MVP (ASM-05).
 
@@ -591,14 +591,14 @@ NotificationManagement (SHOULD) nhận event AssignmentCreated/WritingGradePubli
 | Browser → WebApi | HTTPS, session cookie HttpOnly/Secure/SameSite, CSRF token hoặc kiểm tra origin chặt cho mutation, body size limit; kiểm tra input server | FR-AUTH-03, NFR-SEC-01 |
 | Authentication | Salted Argon2id hash, session opaque lưu hash token phía server, expiry 24h tuyệt đối, revoke logout; rate-limit login/join code; lỗi login chung | FR-AUTH-01..02, NFR-SEC-01 |
 | Authorization | Active org_members + role + resource ownership/membership; ID do client gửi không phải bằng chứng quyền; filter theo Student chính mình, Teacher sở hữu lớp/đề | FR-AUTH-03, FR-CLS-04, FR-ASG-04 |
-| Exam confidentiality | Separate question_keys storage + teacher/student DTO, không serialize ORM entity trực tiếp; server gate review sau deadline; không answer key trong IndexedDB, frontend bundle hoặc log | NFR-SEC-02, FR-GRD-06 |
+| Exam confidentiality | Separate question_keys storage + teacher/student DTO, không serialize ORM entity trực tiếp; server gate review sau deadline + 30 giây ân hạn; không answer key trong IndexedDB, frontend bundle hoặc log | NFR-SEC-02, FR-GRD-06 |
 | Writing confidentiality | Student không đọc draft/AI suggestion; chỉ bản PUBLISHED, session notes chỉ đúng recipient; dashboard/progress không bypass quyền | FR-GRD-05, FR-CLS-07, FR-DSH-03 |
 | Time and concurrency | DB clock, client_ts/client_seq, transaction, idempotency, cutoff/grace validation; không tin wall clock client | NFR-TIME-01..02, FR-TAKE-07..09 |
 | DB and secrets | DB chỉ backend/worker truy cập, least privilege; secrets injected từ môi trường, không commit, không log; scan mọi PR | NFR-SEC-03 |
 | External AI | Minimal payload, secret chỉ server, treat output untrusted, validate schema/range/step, render text an toàn, retry/timeout | NFR-SEC-04, NFR-PERF-02 |
 | User-authored text / meeting URLs | Escape/sanitize khi render, parameterized SQL, chỉ URL http(s) hợp lệ, không backend fetch URL; tránh XSS/SSRF | FR-CLS-05, FR-EXM-01, NFR-SEC-01 |
 
-Security bổ sung là biện pháp thiết kế, không phát sinh tính năng ngoài phạm vi. Với đề được giao lại cho lớp khác, review được mở theo deadline của chính Assignment như nguồn; rủi ro lộ đáp án giữa các assignment trùng thời gian được ghi ở RSK-05, không âm thầm đổi rule FR-GRD-06.
+Security bổ sung là biện pháp thiết kế, không phát sinh tính năng ngoài phạm vi. Với đề được giao lại cho lớp khác, review được mở sau deadline + 30 giây ân hạn của chính Assignment như nguồn (FR-GRD-06); rủi ro lộ đáp án giữa các assignment trùng thời gian được ghi ở RSK-05, không âm thầm đổi rule FR-GRD-06.
 
 ## 9. Deployment and operations
 
@@ -725,7 +725,7 @@ Mỗi dòng là một FR gốc. Việc có dòng trong ma trận là **coverage 
 | FR-GRD-03 | MUST | GRD | FE, API | 4 rubric scores/comments and validation; §7.6 |
 | FR-GRD-04 | MUST | GRD | FE | Exact rounding algorithm; §7.6 |
 | FR-GRD-05 | MUST | GRD | TAKE, FE, API | Save draft/publish, student visibility; §7.5–7.6 |
-| FR-GRD-06 | MUST | GRD | EXM, ASG, TAKE, FE, API | Deadline-gated Reading review; §7.6 |
+| FR-GRD-06 | MUST | GRD | EXM, ASG, TAKE, FE, API | Reading review gated at deadline + 30s grace; §7.6 |
 | FR-GRD-07 | SHOULD | GRD | JOB, FE, API | Async AI suggestion, human publish; §7.6 |
 | FR-DSH-01 | MUST | DSH | CLS, ASG, TAKE, GRD, API, FE | Student home due assignments/upcoming sessions; §7.7 |
 | FR-DSH-02 | SHOULD | DSH | CLS, ASG, TAKE, GRD, FE, API | Class submission rate and mean band; §7.7 |
@@ -748,7 +748,7 @@ Mỗi dòng là một FR gốc. Việc có dòng trong ma trận là **coverage 
 | NFR-PERF-03 | SHOULD | FE, API, EXM, TAKE | Minimize bundle, lazy load non-exam screens, safe DTO | Exam page load <2s on simulated 4G |
 | NFR-PERF-04 | SHOULD | DSH, API, FE | Indexed aggregated queries, no N+1 | Statistics/dashboard display <1s at 50×20 |
 | NFR-SEC-01 | MUST | AUTH, API | Salted hash, no plaintext log, 24h session | DB/log inspection, expiry/logout integration tests |
-| NFR-SEC-02 | MUST | EXM, TAKE, GRD, API | Separate DTO and review deadline gate | Inspect Student payload before/after deadline; no key/correctness before deadline |
+| NFR-SEC-02 | MUST | EXM, TAKE, GRD, API | Separate DTO and review deadline gate | Inspect Student payload before/after deadline + 30s grace; no key/correctness before deadline + 30s grace |
 | NFR-SEC-03 | MUST | All components / CI | Environment secrets, PR scanner | Secret scan runs on every PR; check repo/log |
 | NFR-SEC-04 | SHOULD | GRD, JOB | Validate AI format, bounds/step, max 2 retries | Unit/integration invalid result and retries |
 | NFR-USA-01 | MUST | FE | IELTS layout, timer/name, navigation for Reading, sans-serif | UI review against description layout; desktop 1280×720 |
@@ -822,7 +822,7 @@ Các nhóm màn hình dưới đây triển khai trong các frontend subcomponen
 | Writing exam — `ExamRoomUI` | Prompt left, plain text editor right, real-time word count, top candidate name/timer, no question nav | TAKE-04..05 |
 | Exam shared — `ExamRoomUI`, `AttemptSyncClient` | Sans-serif, desktop 1280×720, autosave/offline banner, restore local/server, best-effort flush, confirm submit, no answer key; pending/closed status | TAKE-06..09, NFR-USA-01 |
 | Teacher grading — `GradingUI` | Essay/word count left, four rubric fields/comments right, live band calculation preview (server authoritative), draft/publish, optional AI job states and explicit apply | GRD-02..05, GRD-07 |
-| Student result — `ResultUI` | Reading raw score/band, review after deadline; Writing published rubric/comments only | GRD-01, GRD-05..06 |
+| Student result — `ResultUI` | Reading raw score/band, review after deadline + 30s grace; Writing published rubric/comments only | GRD-01, GRD-05..06 |
 | Optional — `DashboardUI`, `NotificationUI` | Dashboard, progress chart, CSV action, notification bell/read status | DSH-02..04, NTF-01..02 |
 
 UI Vietnamese; exam content English. Latest Chrome/Edge/Firefox supported, Safari best effort. No mobile exam guarantee; show unsupported viewport message rather than promise faithful layout. FE local validation supports usability but server remains authoritative.
@@ -840,7 +840,7 @@ UI Vietnamese; exam content English. Latest Chrome/Edge/Firefox supported, Safar
 | AT-07 Timer/grace | Wall-clock change doesn't extend; after cutoff editing locked; grace boundary and pending validation; after grace reject new data | NFR-TIME-01..02 |
 | AT-08 Browser closed | Last valid snapshot saved 10:35, browser closes 10:36, endsAt 10:40 → auto-finalize at 10:40:30, Reading scored once | FR-TAKE-09, NFR-TIME-02 |
 | AT-09 Concurrent resume/sync/submit/job | One Attempt/final snapshot/score; late older updates cannot overwrite; equal timestamps retain canonical; duplicate submit returns same result; no changes after grace | FR-TAKE-07..09, FR-GRD-01, NFR-REL-03 |
-| AT-10 Answer security | Student gets aggregate only before deadline, correct answers and per-question review only after; no answer key in exam DTO ever | FR-GRD-06, NFR-SEC-02 |
+| AT-10 Answer security | Student gets aggregate only before deadline + 30s grace, correct answers and per-question review only after; no answer key in exam DTO ever | FR-GRD-06, NFR-SEC-02 |
 | AT-11 Writing | Round four example bands exactly; draft hidden; missing score blocks publish; published result visible | FR-GRD-03..05 |
 | AT-12 AI optional | ACK ≤300ms, invalid schema max 2 retries, timeout 90s, manual draft unaffected | FR-GRD-07, NFR-PERF-02, NFR-SEC-04 |
 | AT-13 Dashboard/notification | Student home scoped; optional denominator/mean correct; publish/assignment event idempotent, one reminder | FR-DSH-01..04, FR-NTF-01..02 |

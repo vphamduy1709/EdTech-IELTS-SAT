@@ -88,6 +88,6 @@ Sau quá trình rà soát và cắt giảm phạm vi (CR-01 đến CR-04) từ b
 | Kinh tế | Rất khả thi | Vượt ngân sách AI 10 USD (R10) | Hạ tầng 0 đồng; giữ FR-GRD-07 ở mức SHOULD; mock AI trong kiểm thử tự động; cảnh báo ở mức 5 USD. |
 | Lịch trình | Khả thi có điều kiện | Ước lượng thiếu (R1), quá tải người trên đường găng (R3), trùng lịch thi (R4) | Không đưa SHOULD vào baseline; giữ 2 ngày đệm trước 18/12; áp dụng thứ tự cắt giảm dự phòng nếu trễ. |
 | Vận hành | Khả thi cao | Hạ tầng miễn phí chậm/lỗi khi demo (R5) | Kiểm thử tải 50 HS × 20 bài; chạy thử staging 1 giờ trước bảo vệ; chuẩn bị sẵn video demo \~7 phút. |
-| Pháp lý & Bảo mật | Khả thi | Lộ đáp án trước deadline; lộ khóa bí mật trong repo (R9) | Kiểm soát đáp án tại backend (NFR-SEC-02); quét bí mật tự động trên mọi PR (NFR-SEC-03). |
+| Pháp lý & Bảo mật | Khả thi | Lộ đáp án trước deadline + 30 giây ân hạn; lộ khóa bí mật trong repo (R9) | Kiểm soát đáp án tại backend (NFR-SEC-02); quét bí mật tự động trên mọi PR (NFR-SEC-03). |
 
 **Khuyến nghị quyết định: Phê duyệt triển khai dự án theo phạm vi MVP đã rút gọn (35 FR MUST, 13 NFR MUST)**, ưu tiên hoàn thành dứt điểm luồng cốt lõi từ quản lý lớp – soạn đề – giao bài – phòng thi – chấm bài trước khi cân nhắc kéo các tính năng SHOULD (FR-GRD-07, FR-DSH-02) vào cuối Sprint 2.

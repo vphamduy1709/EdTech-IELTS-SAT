@@ -18,12 +18,12 @@ const validRegister = {
   fullName: "Nguyễn Văn A",
   email: "lan@example.com",
   password: "Password123!",
-  role: "teacher",
+  role: "TEACHER",
 };
 
-function sidCookie(setCookie: unknown): string | undefined {
+function sessionCookie(setCookie: unknown): string | undefined {
   const list = setCookie as string[] | undefined;
-  return list?.find((c) => c.startsWith("sid="));
+  return list?.find((c) => c.startsWith("session="));
 }
 
 beforeEach(async () => {
@@ -31,21 +31,38 @@ beforeEach(async () => {
 });
 
 describe("[FR-AUTH-01][TC-001] registration", () => {
-  it("creates a teacher, sets an HttpOnly session cookie and returns the role", async () => {
+  it("creates a teacher, sets an HttpOnly session cookie and returns AuthResult", async () => {
     const app = createApp();
     const res = await request(app).post(REGISTER).set("Origin", ORIGIN).send(validRegister);
 
     expect(res.status).toBe(201);
-    expect(res.body.data.user).toMatchObject({ email: "lan@example.com", role: "teacher" });
-    expect(res.body.data.user).not.toHaveProperty("passwordHash");
+    const org = await prisma.organization.findFirstOrThrow();
+    expect(res.body.data.user).toEqual({
+      id: expect.any(String),
+      fullName: "Nguyễn Văn A",
+      email: "lan@example.com",
+      role: "TEACHER",
+      organizationId: org.id,
+      timezone: "Asia/Ho_Chi_Minh",
+    });
+    expect(Date.parse(res.body.data.expiresAt)).not.toBeNaN();
+    expect(Object.keys(res.body.data).sort()).toEqual(["expiresAt", "user"]);
 
-    const cookie = sidCookie(res.headers["set-cookie"]);
+    const cookie = sessionCookie(res.headers["set-cookie"]);
     expect(cookie).toBeDefined();
     expect(cookie).toMatch(/HttpOnly/i);
     expect(cookie).toMatch(/SameSite=Lax/i);
+    expect(cookie).toMatch(/Max-Age=86400/i);
   });
 
-  it("rejects a duplicate email regardless of case with 409 pointing at /email", async () => {
+  it("stores the role in org_members as the ERD value", async () => {
+    const app = createApp();
+    await request(app).post(REGISTER).set("Origin", ORIGIN).send({ ...validRegister, role: "STUDENT" });
+    const member = await prisma.orgMember.findFirstOrThrow();
+    expect(member.role).toBe("student");
+  });
+
+  it("rejects a duplicate email regardless of case with 409 EMAIL_IN_USE at /email", async () => {
     const app = createApp();
     await request(app).post(REGISTER).set("Origin", ORIGIN).send(validRegister);
 
@@ -55,12 +72,12 @@ describe("[FR-AUTH-01][TC-001] registration", () => {
       .send({ ...validRegister, email: "LAN@example.com" });
 
     expect(res.status).toBe(409);
-    expect(res.body.error.code).toBe("EMAIL_TAKEN");
-    expect(res.body.error.details[0].pointer).toBe("/email");
+    expect(res.body.error.code).toBe("EMAIL_IN_USE");
+    expect(res.body.error.details[0].path).toBe("/email");
     expect(await prisma.user.count()).toBe(1);
   });
 
-  it("rejects a password shorter than 8 characters with 422 pointing at /password", async () => {
+  it("rejects a password shorter than 8 characters with 422 VALIDATION_ERROR at /password", async () => {
     const app = createApp();
     const res = await request(app)
       .post(REGISTER)
@@ -68,20 +85,33 @@ describe("[FR-AUTH-01][TC-001] registration", () => {
       .send({ ...validRegister, password: "1234567" });
 
     expect(res.status).toBe(422);
-    expect(res.body.error.code).toBe("VALIDATION_FAILED");
-    expect(res.body.error.details[0].pointer).toBe("/password");
+    expect(res.body.error.code).toBe("VALIDATION_ERROR");
+    expect(res.body.error.details[0]).toMatchObject({ path: "/password", code: expect.any(String) });
     expect(await prisma.user.count()).toBe(0);
   });
 
-  it("rejects unknown fields with 422", async () => {
+  it("rejects unknown fields and lowercase roles with 422", async () => {
+    const app = createApp();
+    const extra = await request(app)
+      .post(REGISTER)
+      .set("Origin", ORIGIN)
+      .send({ ...validRegister, isAdmin: true });
+    expect(extra.status).toBe(422);
+    expect(extra.body.error.details.map((d: { path: string }) => d.path)).toContain("/isAdmin");
+
+    const lower = await request(app).post(REGISTER).set("Origin", ORIGIN).send({ ...validRegister, role: "teacher" });
+    expect(lower.status).toBe(422);
+  });
+
+  it("returns 400 MALFORMED_REQUEST for invalid JSON", async () => {
     const app = createApp();
     const res = await request(app)
       .post(REGISTER)
       .set("Origin", ORIGIN)
-      .send({ ...validRegister, isAdmin: true });
-
-    expect(res.status).toBe(422);
-    expect(res.body.error.details.map((d: { pointer: string }) => d.pointer)).toContain("/isAdmin");
+      .set("Content-Type", "application/json")
+      .send("{not json");
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe("MALFORMED_REQUEST");
   });
 });
 
@@ -98,18 +128,19 @@ describe("[NFR-SEC-01] password storage and session lifetime", () => {
   it("creates a session that expires 24 hours after creation and stores only a token hash", async () => {
     const app = createApp();
     const res = await request(app).post(REGISTER).set("Origin", ORIGIN).send(validRegister);
-    const cookieValue = sidCookie(res.headers["set-cookie"])!.split(";")[0].slice("sid=".length);
+    const cookieValue = sessionCookie(res.headers["set-cookie"])!.split(";")[0].slice("session=".length);
 
     const session = await prisma.authSession.findFirstOrThrow();
     const lifetimeMs = session.expiresAt.getTime() - session.createdAt.getTime();
     expect(Math.abs(lifetimeMs - 24 * 60 * 60 * 1000)).toBeLessThan(5_000);
     expect(session.tokenHash).toHaveLength(64);
     expect(session.tokenHash).not.toBe(cookieValue);
+    expect(new Date(res.body.data.expiresAt).getTime()).toBe(session.expiresAt.getTime());
   });
 });
 
 describe("[FR-AUTH-02] login and logout", () => {
-  it("logs in with correct credentials and returns the role", async () => {
+  it("logs in with correct credentials and returns the role from membership", async () => {
     await createUser({ email: "student@demo.com", role: "student" });
     const app = createApp();
 
@@ -119,11 +150,12 @@ describe("[FR-AUTH-02] login and logout", () => {
       .send({ email: "STUDENT@demo.com", password: TEST_PASSWORD });
 
     expect(res.status).toBe(200);
-    expect(res.body.data.role).toBe("student");
-    expect(sidCookie(res.headers["set-cookie"])).toBeDefined();
+    expect(res.body.data.user.role).toBe("STUDENT");
+    expect(res.body.data.user.timezone).toBe("Asia/Ho_Chi_Minh");
+    expect(sessionCookie(res.headers["set-cookie"])).toBeDefined();
   });
 
-  it("returns the same generic 401 for wrong password and unknown email", async () => {
+  it("returns the same generic 401 INVALID_CREDENTIALS for wrong password and unknown email", async () => {
     await createUser({ email: "student@demo.com", role: "student" });
     const app = createApp();
 
@@ -137,9 +169,9 @@ describe("[FR-AUTH-02] login and logout", () => {
       .send({ email: "nobody@demo.com", password: "WrongPassword1" });
 
     expect(wrongPassword.status).toBe(401);
-    expect(unknownEmail.status).toBe(401);
+    expect(wrongPassword.body.error.code).toBe("INVALID_CREDENTIALS");
     expect(wrongPassword.body).toEqual(unknownEmail.body);
-    expect(sidCookie(wrongPassword.headers["set-cookie"])).toBeUndefined();
+    expect(sessionCookie(wrongPassword.headers["set-cookie"])).toBeUndefined();
   });
 
   it("revokes the session on logout so the old cookie no longer works", async () => {
@@ -154,7 +186,7 @@ describe("[FR-AUTH-02] login and logout", () => {
     expect(again.status).toBe(401);
   });
 
-  it("sends Cache-Control: no-store on auth responses", async () => {
+  it("sends Cache-Control: no-store on API responses", async () => {
     const app = createApp();
     const res = await request(app)
       .post(LOGIN)
@@ -214,14 +246,17 @@ describe("[FR-AUTH-03][TC-003] server-side authentication and role checks", () =
     expect(res.body.error.code).toBe("FORBIDDEN");
   });
 
-  it("returns 403 for a mutation sent from a foreign Origin", async () => {
+  it("returns 403 CSRF_REJECTED for a mutation from a foreign or missing Origin", async () => {
     const app = createApp();
-    const res = await request(app)
+    const foreign = await request(app)
       .post(LOGIN)
       .set("Origin", "https://evil.example")
       .send({ email: "x@x.com", password: "whatever" });
+    expect(foreign.status).toBe(403);
+    expect(foreign.body.error.code).toBe("CSRF_REJECTED");
 
-    expect(res.status).toBe(403);
-    expect(res.body.error.code).toBe("ORIGIN_FORBIDDEN");
+    const missing = await request(app).post(LOGIN).send({ email: "x@x.com", password: "whatever" });
+    expect(missing.status).toBe(403);
+    expect(missing.body.error.code).toBe("CSRF_REJECTED");
   });
 });

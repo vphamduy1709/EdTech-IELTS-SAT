@@ -1,10 +1,12 @@
 openapi: 3.1.0
 info:
   title: IELTS Learning Platform — API Contract
-  version: 1.1.0
+  version: 1.1.1
   description: 'Draft for review. Sole requirements source: EdTech Ielts & SAT final cuoi cung .docx (97 pages);
     approved SA-01 v1.2. CD-02 excluded; internal method names are coordination proposals. Same 44 HTTP routes.
-    No live URL asserted.'
+    No live URL asserted. v1.1.1 (01/12/2026): REAUTH_REQUIRED on first start (NFR-SEC-01); SessionView.className;
+    API-15 endsAt > serverNow; API-06 Teacher sessions (FR-CLS-05); answer release at deadline + 30s grace
+    (FR-GRD-06, NFR-SEC-02); idempotency_keys store for Idempotency-Key/operationKey.'
 servers:
 - url: /api/v1
   description: Same-origin base path
@@ -1212,7 +1214,9 @@ paths:
       description: 'Teacher owner hoặc Student member còn quyền lịch sử
 
 
-        Archive chỉ đọc; Student bị remove mất quyền; không trả joinCode cho Student.'
+        Archive chỉ đọc; Student bị remove mất quyền; không trả joinCode cho Student. Teacher owner nhận thêm
+        `sessions`: mọi buổi học của lớp, order startsAt tăng dần rồi id, không phân trang (nested aggregate), để
+        xem lịch buổi học của lớp (FR-CLS-05, US-CLS-05 AC1). Student không nhận `sessions`.'
       x-endpoint-id: API-06
       x-frontend: '`ClassUI.getClass()`'
       x-controller: '`ClassApi.getClass()`'
@@ -1221,6 +1225,7 @@ paths:
       x-requirements:
       - FR-CLS-01
       - FR-CLS-03
+      - FR-CLS-05
       x-priority: MUST
       x-sequence-coverage: Pending Sequence Diagram v1.1
       responses:
@@ -1232,7 +1237,7 @@ paths:
                 type: object
                 properties:
                   data:
-                    $ref: '#/components/schemas/ClassView'
+                    $ref: '#/components/schemas/ClassDetailView'
                 required:
                 - data
                 additionalProperties: false
@@ -3201,6 +3206,7 @@ paths:
                 data:
                   id: 10000000-0000-4000-8000-000000000001
                   classId: 10000000-0000-4000-8000-000000000001
+                  className: IELTS 7.0
                   startsAt: '2026-12-08T13:00:00Z'
                   endsAt: '2026-12-08T14:00:00Z'
                   meetingUrl: https://meet.google.com/example
@@ -3472,7 +3478,8 @@ paths:
       description: 'Student; active memberships
 
 
-        startsAt >= serverNow, order tăng dần; không gọi API họp.'
+        Buổi học chưa kết thúc (endsAt > serverNow; buổi đang diễn ra vẫn hiện để Student bấm link, UC-03 bước 5),
+        order startsAt tăng dần rồi id; mỗi dòng có className (US-CLS-06 AC1); không gọi API họp.'
       x-endpoint-id: API-15
       x-frontend: '`ClassUI.listUpcomingSessions()`'
       x-controller: '`ClassApi.listUpcomingSessions()`'
@@ -6865,7 +6872,9 @@ paths:
         now trong [opensAt,deadline], 201; existing in_progress trước endsAt: 200 same ID/startedAt/endsAt, safe
         exam + canonical answers. Retry cùng key không tạo lần mới, recheck auth/state và trả snapshot hiện tại;
         không replay thời gian cũ. Đúng deadline first start 0s, anchorToken=null, không edit; expired/closed 409.
-        FR-TAKE-07/NFR-REL-03.'
+        FR-TAKE-07/NFR-REL-03. Chỉ khi tạo Attempt mới (không áp dụng cho resume): nếu auth_sessions.expires_at <
+        DB now + durationMinutes + 30s thì trả 401 REAUTH_REQUIRED và không tạo Attempt (NFR-SEC-01, BR-AUTH-05,
+        FRD §2.3); UI yêu cầu đăng nhập lại đúng tài khoản rồi gọi lại API-28.'
       x-endpoint-id: API-28
       x-frontend: '`ExamRoomUI.startOrResume()`'
       x-controller: '`AttemptApi.startOrResume()`'
@@ -7087,7 +7096,7 @@ paths:
                 const: no-store
               description: No shared or browser HTTP caching of API data.
         '401':
-          description: UNAUTHENTICATED
+          description: UNAUTHENTICATED; REAUTH_REQUIRED
           content:
             application/json:
               schema:
@@ -7098,6 +7107,12 @@ paths:
                     error:
                       code: UNAUTHENTICATED
                       message: unauthenticated
+                      details: []
+                REAUTH_REQUIRED:
+                  value:
+                    error:
+                      code: REAUTH_REQUIRED
+                      message: session ends before attempt duration plus 30s grace; sign in again
                       details: []
           headers:
             Cache-Control:
@@ -9189,8 +9204,8 @@ paths:
       description: 'Student owner, authorized history; submitted Reading
 
 
-        serverNow > assignment.deadline (strict); only then per-question key/correctness; safe exam không bao giờ
-        có key.'
+        serverNow > assignment.deadline + 30s grace (strict; FR-GRD-06, NFR-SEC-02, BR-GRD-02); only then per-question
+        key/correctness; safe exam không bao giờ có key.'
       x-endpoint-id: API-36
       x-frontend: '`ResultUI.getReadingReview()`'
       x-controller: '`GradingApi.getReadingReview()`'
@@ -11553,6 +11568,52 @@ components:
       oneOf:
       - $ref: '#/components/schemas/StudentClass'
       - $ref: '#/components/schemas/TeacherClass'
+    TeacherClassDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        teacherId:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+        description:
+          type: string
+        targetBand:
+          type: number
+          minimum: 0
+          maximum: 9
+          multipleOf: 0.5
+        archivedAt:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+        joinCode:
+          type: string
+          pattern: ^[A-Za-z0-9]{6}$
+        sessions:
+          type: array
+          items:
+            $ref: '#/components/schemas/SessionView'
+      required:
+      - id
+      - teacherId
+      - name
+      - description
+      - targetBand
+      - archivedAt
+      - joinCode
+      - sessions
+      additionalProperties: false
+    ClassDetailView:
+      oneOf:
+      - $ref: '#/components/schemas/StudentClass'
+      - $ref: '#/components/schemas/TeacherClassDetail'
     JoinCodeInput:
       type: object
       properties:
@@ -11648,6 +11709,10 @@ components:
         classId:
           type: string
           format: uuid
+        className:
+          type: string
+          minLength: 1
+          maxLength: 255
         startsAt:
           type: string
           format: date-time
@@ -11661,6 +11726,7 @@ components:
       required:
       - id
       - classId
+      - className
       - startsAt
       - endsAt
       - meetingUrl

@@ -9,8 +9,8 @@ description: "Task list for F04 Assignments & Deadlines"
 
 ## Phase 1: Schema & Validation (`T-020`)
 
-- [ ] T001 Thêm model `Assignment` (và khung bảng `Attempt` tối thiểu để query trạng thái nộp) vào `backend/prisma/schema.prisma` và chạy `prisma migrate dev`
-- [ ] T002 [P] Viết Zod validation schema cho `createAssignment` (`dueAt > opensAt`, `durationMinutes > 0`) trong `backend/src/modules/assignment/assignment.schema.ts`
+- [ ] T001 Thêm model `Assignment` vào `backend/prisma/schema.prisma` và chạy `prisma migrate dev`; đọc `attempts` qua port của AttemptManagement (API contract v1.1 §7.4; thứ tự tạo bảng với T-027 do Tech Lead chốt)
+- [ ] T002 [P] Viết Zod validation schema cho `createAssignment` theo `AssignmentInput` (`deadline > opensAt`, `durationMinutes > 0`; `deadline` lưu vào `assignments.due_at`) trong `backend/src/modules/assignment/assignment.schema.ts`
 
 ## Phase 2: Backend Assignment APIs (`T-020` — Quang)
 

@@ -4,7 +4,7 @@ import { ClassForm } from "../src/features/classroom/ClassForm.tsx";
 import type { ClassFormValues } from "../src/features/classroom/ClassForm.tsx";
 import { SessionForm } from "../src/features/classroom/SessionForm.tsx";
 import { UpcomingSessionsList } from "../src/features/classroom/UpcomingSessionsList.tsx";
-import type { UpcomingSession } from "../src/features/classroom/UpcomingSessionsList.tsx";
+import type { SessionView } from "../src/features/classroom/classroom.api.ts";
 import "../src/index.css";
 
 const tomorrow = new Date();
@@ -18,10 +18,10 @@ function ClassroomPreview() {
     targetBand: "6.5",
   });
   const [message, setMessage] = useState("");
-  const [sessions, setSessions] = useState<UpcomingSession[]>([{
+  const [sessions, setSessions] = useState<SessionView[]>([{
     id: "sample-session",
+    classId: "sample-class",
     className: "IELTS Reading A",
-    title: "Reading practice",
     startsAt: tomorrow.toISOString(),
     endsAt: new Date(tomorrow.getTime() + 60 * 60 * 1000).toISOString(),
     meetingUrl: "https://meet.google.com/",
@@ -41,8 +41,8 @@ function ClassroomPreview() {
           setMessage(`Đã lưu thử lớp ${values.name}.`);
         }} />
         <SessionForm onSave={async (values) => {
-          setSessions((current) => [...current, { ...values, id: crypto.randomUUID(), className: classValues.name }]);
-          setMessage(`Đã thêm buổi ${values.title} vào lịch mẫu.`);
+          setSessions((current) => [...current, { ...values, id: crypto.randomUUID(), classId: "sample-class", className: classValues.name }]);
+          setMessage("Đã thêm buổi học vào lịch mẫu.");
         }} />
         <UpcomingSessionsList sessions={sessions} />
       </div>

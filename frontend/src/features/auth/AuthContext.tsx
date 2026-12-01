@@ -17,7 +17,9 @@ function readStoredUser(): AuthUser | null {
       typeof parsed.id === "string" &&
       typeof parsed.fullName === "string" &&
       typeof parsed.email === "string" &&
-      (parsed.role === "teacher" || parsed.role === "student" || parsed.role === "admin")
+      (parsed.role === "TEACHER" || parsed.role === "STUDENT") &&
+      typeof parsed.organizationId === "string" &&
+      typeof parsed.timezone === "string"
     ) {
       return parsed as AuthUser;
     }

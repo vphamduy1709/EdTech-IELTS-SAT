@@ -217,9 +217,9 @@ end\_at = min(start\_at + duration, deadline)
 
 **2. Xóa học sinh khỏi lớp (`FR-CLS-04, ASG-04`):** Đã chốt ngày 28/11/2026, xem BR-CLS-06.
 
-**3. Chỉnh sửa Assignment (`FR-ASG-01, 02`):** Sau khi đã giao bài, Teacher có được phép gia hạn deadline hoặc hủy bài đã giao không?
+**3. Chỉnh sửa Assignment (`FR-ASG-01, 02`):** Đã chốt ngày 01/12/2026 theo API contract v1.1: không hỗ trợ gia hạn deadline hoặc hủy bài đã giao trong MVP.
 
-**4. Sửa điểm Writing sau công bố (`FR-GRD-05`):** Sau khi đã công bố điểm Writing, Teacher có được phép sửa lại điểm không, và hệ thống có cần đánh dấu/thông báo cho Student khi điểm thay đổi không?
+**4. Sửa điểm Writing sau công bố (`FR-GRD-05`):** Đã chốt ngày 01/12/2026 theo API contract v1.1: không sửa điểm sau khi công bố trong MVP.
 
 **5. Quy tắc làm tròn điểm Writing (`FR-GRD-04`):** Kiểm chứng quy tắc làm tròn .25 → .5 / .75 → +1.0 so với quy chuẩn chính thức của IDP/British Council cho từng kỹ năng đơn lẻ (Writing Task 2) trước khi khóa Unit Test.
 

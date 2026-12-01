@@ -34,7 +34,7 @@ export function App() {
           <Route
             path="/teacher"
             element={
-              <ProtectedRoute roles={["teacher"]}>
+              <ProtectedRoute roles={["TEACHER"]}>
                 <AppLayout title="Giáo viên">
                   <Outlet />
                 </AppLayout>
@@ -49,7 +49,7 @@ export function App() {
           <Route
             path="/student"
             element={
-              <ProtectedRoute roles={["student"]}>
+              <ProtectedRoute roles={["STUDENT"]}>
                 <AppLayout title="Học sinh">
                   <Outlet />
                 </AppLayout>

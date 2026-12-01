@@ -12,3 +12,8 @@ Thư mục mã nguồn phía server (deploy trên **Railway**, kết nối **Sup
 - `src/modules/attempt/`: Phòng thi server-side clock, auto-save sync, grace period 30s, auto-submit (`TAKE`).
 - `src/modules/grading/`: Chấm Reading tự động, chấm Writing 4 tiêu chí (TR, CC, LR, GRA), quy đổi band (`GRD`).
 - `src/modules/dashboard/`: Tổng hợp trang chủ học sinh và thống kê (`DSH`).
+
+## Trạng thái so với API contract v1.1.1 (01/12/2026)
+
+- Đã có: AUTH API-01..03 và CLS API-04..15 theo [API contract](<../docs/architecture/Overall Design/API contract/03-api-contract-v1.1.md>); `Idempotency-Key` cho API-04/09/14 lưu ở bảng `idempotency_keys`; `audit_logs` cho API-09/13; `Cache-Control: no-store` cho mọi API.
+- Chưa triển khai: `429 RATE_LIMITED` (nhóm chưa chốt ngưỡng). Ports chặn archive/xóa học sinh (`classroom/ports.ts`) vẫn trả `false` cho tới khi có T-020/T-027.

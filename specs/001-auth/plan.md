@@ -63,7 +63,18 @@ e2e/tests/
 
 ## API Contract Mapping (`overall-design.md` §3.2)
 
-- `API-01` `POST /api/v1/auth/register` (Guest): `{ fullName, email, password, role }` → `201 { data: { user, role } }` + Set-Cookie; `409` duplicate email; `422` validation details theo JSON Pointer.
-- `API-02` `POST /api/v1/auth/login` (Guest): `{ email, password }` → `200 { data: { user, role } }` + Set-Cookie; `401` invalid credentials (generic message).
+- `API-01` `POST /api/v1/auth/register` (Guest): `{ fullName, email, password, role: "TEACHER" | "STUDENT" }` → `201 { data: { user: UserSummary, expiresAt } }` + Set-Cookie `session`; `409 EMAIL_IN_USE`; `422 VALIDATION_ERROR` với `details[].path` (JSON Pointer).
+- `API-02` `POST /api/v1/auth/login` (Guest): `{ email, password }` → `200 { data: { user: UserSummary, expiresAt } }` + Set-Cookie `session`; `401 INVALID_CREDENTIALS` (thông báo chung).
 - `API-03` `POST /api/v1/auth/logout` (Teacher/Student): revoke `auth_sessions` (`revoked_at = now()`), clear cookie → `204`.
-- *(Frontend session hydration)*: Có thể trả user session hiện tại qua `GET /api/v1/auth/session` (hoặc lưu thông tin hiển thị an toàn kết hợp xử lý `401` khi gọi API; lưu ý `overall-design.md` ghi chú ưu tiên không lộ thông tin nhạy cảm và giữ `Cache-Control: no-store`).
+- *(Frontend session hydration)*: **Không tạo endpoint refresh/me** (API contract v1.1 §2). Frontend lưu `UserSummary` để hiển thị/điều hướng và xử lý `401` từ API; mọi response API có `Cache-Control: no-store`.
+
+## Đồng bộ API contract v1.1.1 (01/12/2026)
+
+Nguồn: [03-api-contract-v1.1.md](<../../docs/architecture/Overall Design/API contract/03-api-contract-v1.1.md>) và OpenAPI YAML cùng thư mục.
+
+- Cookie `session=<opaque>; HttpOnly; SameSite=Lax; Max-Age=86400`; `Secure` khi chạy production (constitution §III).
+- Role trên wire `TEACHER` / `STUDENT`; `org_members.role` vẫn lưu `teacher` / `student` theo ERD.
+- `UserSummary = { id, fullName, email, role, organizationId, timezone }`; `AuthResult = { user, expiresAt }`.
+- Lỗi: `{ error: { code, message, details: [{ path, code, message }] } }`; mã `MALFORMED_REQUEST` (400), `UNAUTHENTICATED` / `INVALID_CREDENTIALS` (401), `FORBIDDEN` / `CSRF_REJECTED` (403), `EMAIL_IN_USE` (409), `PAYLOAD_TOO_LARGE` (413), `VALIDATION_ERROR` (422), `INTERNAL_ERROR` (500).
+- Giới hạn: tên ≤ 255, mật khẩu 8–1024 khi đăng ký. `Cache-Control: no-store` cho mọi API.
+- Chưa triển khai: `429 RATE_LIMITED` (nhóm chưa chốt ngưỡng).

@@ -5,8 +5,8 @@ import { z } from "zod";
 import { ApiError } from "../../lib/api-client.ts";
 import "./classroom.css";
 
+// SessionInput (API contract v1.1): chỉ thời gian và link, không có tên buổi học trên wire.
 const sessionSchema = z.object({
-  title: z.string().trim().max(200, "Tên buổi học tối đa 200 ký tự."),
   startsAt: z.string().min(1, "Chọn giờ bắt đầu.").refine((value) => Number.isFinite(new Date(value).getTime()), "Giờ bắt đầu không hợp lệ."),
   endsAt: z.string().min(1, "Chọn giờ kết thúc.").refine((value) => Number.isFinite(new Date(value).getTime()), "Giờ kết thúc không hợp lệ."),
   meetingUrl: z.string().trim().max(2048, "Link phòng học tối đa 2.048 ký tự.").refine((value) => {
@@ -31,7 +31,7 @@ export function SessionForm({ onSave }: SessionFormProps) {
   const [saveError, setSaveError] = useState("");
   const { register, reset, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm<SessionFormValues>({
     resolver: zodResolver(sessionSchema),
-    defaultValues: { title: "", startsAt: "", endsAt: "", meetingUrl: "" },
+    defaultValues: { startsAt: "", endsAt: "", meetingUrl: "" },
   });
 
   const save = handleSubmit(async (values) => {
@@ -41,7 +41,7 @@ export function SessionForm({ onSave }: SessionFormProps) {
       reset();
     } catch (error) {
       if (error instanceof ApiError) {
-        for (const field of ["title", "startsAt", "endsAt", "meetingUrl"] as const) {
+        for (const field of ["startsAt", "endsAt", "meetingUrl"] as const) {
           if (error.fieldErrors[field]) setError(field, { message: error.fieldErrors[field] });
         }
       }
@@ -53,10 +53,6 @@ export function SessionForm({ onSave }: SessionFormProps) {
     <form className="classroom-form" onSubmit={save} noValidate aria-label="Tạo buổi học">
       <fieldset disabled={isSubmitting}>
         <legend>Tạo buổi học</legend>
-        <label htmlFor={`${id}-title`}>Tên buổi học</label>
-        <input id={`${id}-title`} {...register("title")} maxLength={200} aria-invalid={!!errors.title} aria-describedby={errors.title ? `${id}-title-error` : undefined} />
-        {errors.title && <p className="classroom-error" id={`${id}-title-error`}>{errors.title.message}</p>}
-
         <p className="classroom-hint">Chọn giờ theo múi giờ trên thiết bị của bạn.</p>
         <label htmlFor={`${id}-start`}>Bắt đầu</label>
         <input id={`${id}-start`} type="datetime-local" {...register("startsAt")} aria-invalid={!!errors.startsAt} aria-describedby={errors.startsAt ? `${id}-start-error` : undefined} required />

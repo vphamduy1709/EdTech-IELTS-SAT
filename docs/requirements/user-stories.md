@@ -298,7 +298,7 @@ Epic TAKE là trái tim kỹ thuật của sản phẩm (UC-06), giải quyết 
 
 ## **7. Epic F06: Chấm bài & Kết quả (GRD)**
 
-Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy trình chấm Writing Task 2 theo 4 tiêu chí IELTS (TR, CC, LR, GRA) với quy tắc làm tròn chuẩn. Đồng thời, hệ thống bảo vệ nghiêm ngặt đáp án Reading trước deadline (NFR-SEC-02) và tách biệt gợi ý chấm AI (SHOULD) khỏi quyền quyết định điểm cuối cùng của giáo viên.
+Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy trình chấm Writing Task 2 theo 4 tiêu chí IELTS (TR, CC, LR, GRA) với quy tắc làm tròn chuẩn. Đồng thời, hệ thống bảo vệ nghiêm ngặt đáp án Reading trước deadline + 30 giây ân hạn (NFR-SEC-02) và tách biệt gợi ý chấm AI (SHOULD) khỏi quyền quyết định điểm cuối cùng của giáo viên.
 
 **US-GRD-01 – Tự động chấm bài Reading và quy đổi band ngay khi nộp  \[MUST\]**  •  Sprint: Sprint 2  •  UC-08  •  FR-GRD-01
 
@@ -308,13 +308,13 @@ Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy
 
 - **AC1 (Chấm tự động 3 dạng câu Reading): Given** đề Reading gồm MCQ, TFNG/YNNG và Điền từ (giới hạn 2 từ, đáp án "climate change"); **When** Student nộp bài với câu điền từ "  Climate Change  " và một câu vượt 3 từ; **Then** câu "  Climate Change  " được tính đúng, câu vượt giới hạn từ hoặc bỏ trống tính sai, tổng câu đúng quy đổi sang band và chuyển bài sang trạng thái Đã chấm.
 
-**US-GRD-02 – Xem kết quả ngay và chỉ xem đáp án Reading sau deadline  \[MUST\]**  •  Sprint: Sprint 2  •  UC-08  •  FR-GRD-06
+**US-GRD-02 – Xem kết quả ngay và chỉ xem đáp án Reading sau deadline + 30 giây ân hạn  \[MUST\]**  •  Sprint: Sprint 2  •  UC-08  •  FR-GRD-06
 
-**Là một Student**, tôi muốn xem ngay số câu đúng và band khi vừa nộp Reading, nhưng chỉ xem chi tiết đúng/sai từng câu kèm đáp án đúng sau khi qua deadline, để *rút kinh nghiệm từ câu sai mà không làm lộ đáp án cho các bạn cùng lớp chưa thi*.
+**Là một Student**, tôi muốn xem ngay số câu đúng và band khi vừa nộp Reading, nhưng chỉ xem chi tiết đúng/sai từng câu kèm đáp án đúng sau khi qua deadline + 30 giây ân hạn, để *rút kinh nghiệm từ câu sai mà không làm lộ đáp án cho các bạn cùng lớp chưa thi*.
 
-**Ràng buộc & Truy vết:** BR: BR-GRD-02 | NFR: NFR-SEC-02 | Trước deadline, API không trả về trường đáp án đúng
+**Ràng buộc & Truy vết:** BR: BR-GRD-02 | NFR: NFR-SEC-02 | Trước deadline + 30 giây ân hạn, API không trả về trường đáp án đúng hay đúng/sai từng câu
 
-- **AC1 (Chống lộ đáp án trước deadline (Scenario UC-08)): Given** bài Reading Test 3 có deadline 22:00 và Student D đã nộp lúc 20:15; **When** Student D mở lại bài lúc 21:00 và mở lại lần nữa lúc 22:05; **Then** lúc 21:00 chỉ thấy số câu đúng/band (payload server không chứa đáp án); lúc 22:05 thấy từng câu đúng/sai kèm đáp án đúng.
+- **AC1 (Chống lộ đáp án trước deadline + 30 giây ân hạn (Scenario UC-08)): Given** bài Reading Test 3 có deadline 22:00 và Student D đã nộp lúc 20:15; **When** Student D mở lại bài lúc 21:00 và mở lại lần nữa lúc 22:05; **Then** lúc 21:00 chỉ thấy số câu đúng/band (payload server không chứa đáp án); lúc 22:05 thấy từng câu đúng/sai kèm đáp án đúng.
 
 **US-GRD-03 – Chấm Writing theo rubric 4 tiêu chí trên màn hình chia đôi  \[MUST\]**  •  Sprint: Sprint 2  •  UC-07  •  FR-GRD-02, FR-GRD-03, FR-GRD-04
 
@@ -328,7 +328,7 @@ Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy
 
 **Là một Teacher**, tôi muốn lưu nháp kết quả chấm Writing để chấm tiếp sau và chỉ hiển thị điểm cho học sinh khi bấm Công bố, để *chủ động rà soát lại điểm cả lớp trước khi công bố chính thức*.
 
-**Ràng buộc & Truy vết:** BR: BR-GRD-05 | \[Đề xuất\] Không cho công bố nếu còn tiêu chí trong 4 tiêu chí chưa có điểm; câu hỏi mở UC-07: cho phép sửa sau công bố?
+**Ràng buộc & Truy vết:** BR: BR-GRD-05 | \[Đề xuất\] Không cho công bố nếu còn tiêu chí trong 4 tiêu chí chưa có điểm; không sửa điểm sau khi công bố (đã chốt theo API contract v1.1)
 
 - **AC1 (Ẩn điểm khi lưu nháp và hiện sau công bố (Scenario UC-07)): Given** Teacher chấm bài Writing của Student C với đủ 4 tiêu chí (band tổng 7.0) và bấm Lưu nháp; **When** Student C mở bài Writing, sau đó Teacher bấm Công bố; **Then** khi còn Nháp, Student C chỉ thấy trạng thái Đã nộp và không thấy điểm; sau khi Công bố, Student C thấy điểm 4 tiêu chí, nhận xét và band tổng 7.0.
 - **AC2 (Chặn công bố khi thiếu tiêu chí): Given** Teacher mới nhập 3/4 tiêu chí; **When** Teacher bấm Công bố; **Then** hệ thống từ chối công bố và đánh dấu tiêu chí còn thiếu điểm.

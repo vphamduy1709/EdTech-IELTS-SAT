@@ -22,7 +22,7 @@ export function RegisterPage() {
     formState: { errors, isSubmitting },
   } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerFormSchema),
-    defaultValues: { fullName: "", email: "", password: "", role: "student" },
+    defaultValues: { fullName: "", email: "", password: "", role: "STUDENT" },
   });
 
   if (user) return <Navigate to={roleHome(user.role)} replace />;
@@ -81,10 +81,10 @@ export function RegisterPage() {
         <fieldset style={{ border: 0, padding: 0, marginBottom: 16 }}>
           <legend>Vai trò</legend>
           <label style={{ marginRight: 16 }}>
-            <input type="radio" value="teacher" {...register("role")} /> Giáo viên
+            <input type="radio" value="TEACHER" {...register("role")} /> Giáo viên
           </label>
           <label>
-            <input type="radio" value="student" {...register("role")} /> Học sinh
+            <input type="radio" value="STUDENT" {...register("role")} /> Học sinh
           </label>
           {errors.role && (
             <p id="role-error" role="alert" style={{ color: "#b91c1c", margin: "4px 0 0" }}>

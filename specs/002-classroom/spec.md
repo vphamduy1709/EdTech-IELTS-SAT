@@ -67,7 +67,8 @@ Là một Teacher, tôi muốn tạo lịch buổi học kèm link Google Meet/Z
 **Acceptance Scenarios**:
 
 1. **Given** Teacher tạo buổi học cho lớp mình sở hữu, **When** `ends_at <= starts_at` hoặc `meeting_url` không phải URL hợp lệ, **Then** server trả `422` báo lỗi tại ô tương ứng (`BR-CLS-07`).
-2. **Given** Student đã tham gia 2 lớp có buổi học sắp tới, **When** gọi `GET /api/v1/class-sessions/upcoming`, **Then** nhận danh sách buổi học sắp tới (sắp xếp theo `starts_at`) của các lớp mình có `enrollments.removed_at IS NULL` và lớp chưa bị ẩn (`BR-CLS-08`).
+2. **Given** Student đã tham gia 2 lớp có buổi học sắp tới, **When** gọi `GET /api/v1/class-sessions/upcoming`, **Then** nhận danh sách buổi học chưa kết thúc (`ends_at > now`, gồm buổi đang diễn ra), có `className`, sắp xếp theo `starts_at` rồi `id`, có phân trang, của các lớp mình có `enrollments.removed_at IS NULL` và lớp chưa bị ẩn (`BR-CLS-08`, API contract v1.1.1).
+3. **Given** Teacher sở hữu lớp đã có buổi học, **When** mở chi tiết lớp (`GET /api/v1/classes/{classId}`), **Then** nhận thêm `sessions` gồm mọi buổi học của lớp để xem lịch (`FR-CLS-05`, US-CLS-05 AC1).
 
 ---
 

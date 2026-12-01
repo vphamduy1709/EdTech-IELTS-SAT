@@ -120,3 +120,37 @@ model ClassSession {
   @@index([classId, startsAt])
   @@map("class_sessions")
 }
+
+// Domain: Platform (database-design.md §9). Ghi audit cho thao tác nhạy cảm (API contract v1.1 §7.1:
+// tạo lại mã lớp, xóa học sinh, công bố điểm). Khóa đa hình entity_type + entity_id, không khóa ngoại.
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  orgId      String   @map("org_id") @db.Uuid
+  actorId    String   @map("actor_id") @db.Uuid
+  action     String
+  entityType String   @map("entity_type")
+  entityId   String   @map("entity_id") @db.Uuid
+  diff       Json?
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([entityType, entityId])
+  @@map("audit_logs")
+}
+
+// Bổ sung ngoài 24 bảng ERD v1 (quyết định nhóm 01/12/2026, API contract v1.1.1 §2, §7.4):
+// lưu Idempotency-Key / operationKey để replay response và trả 409 khi cùng key khác payload.
+model IdempotencyKey {
+  id          String   @id @default(uuid()) @db.Uuid
+  orgId       String   @map("org_id") @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  operation   String // API-ID, ví dụ API-04
+  resource    String // id tài nguyên cha trong path, rỗng nếu không có
+  key         String   @db.VarChar(128)
+  requestHash String   @map("request_hash") @db.VarChar(64)
+  statusCode  Int      @map("status_code")
+  response    Json?
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@unique([orgId, userId, operation, resource, key])
+  @@map("idempotency_keys")
+}
