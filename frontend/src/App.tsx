@@ -8,6 +8,7 @@ import { RegisterPage } from "./features/auth/RegisterPage.tsx";
 import { roleHome } from "./features/auth/roleHome.ts";
 import { TeacherClassesPage } from "./features/classroom/TeacherClassesPage.tsx";
 import { StudentClassesPage } from "./features/classroom/StudentClassesPage.tsx";
+import { MockExamRoomPage } from "./features/exam-room/MockExamRoomPage.tsx";
 
 function Landing() {
   const { user } = useAuth();
@@ -60,6 +61,16 @@ export function App() {
             <Route path="classes" element={<StudentClassesPage />} />
             <Route path="classes/:classId" element={<StudentClassesPage />} />
             <Route path="*" element={<Navigate to="/student/classes" replace />} />
+          </Route>
+          <Route
+            element={
+              <ProtectedRoute roles={["STUDENT"]}>
+                <Outlet />
+              </ProtectedRoute>
+            }
+          >
+            <Route path="/student/exam-room/reading" element={<MockExamRoomPage skill="reading" />} />
+            <Route path="/student/exam-room/writing" element={<MockExamRoomPage skill="writing" />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

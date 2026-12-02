@@ -25,6 +25,19 @@ Frontend dùng `/api/v1` cùng origin qua proxy Vite (API contract v1.1 §2), co
 
 Xem [API contract v1.1.1](<../docs/architecture/Overall Design/API contract/03-api-contract-v1.1.md>) và [cách chạy TC-006/TC-007](../e2e/README.md).
 
+## Phòng thi mô phỏng T-022
+
+Khởi động backend và frontend theo hướng dẫn ở trên, đăng nhập bằng tài khoản Student rồi mở một trong hai đường dẫn:
+
+- Reading — `/student/exam-room/reading` · hai bài đọc, 12 câu, đồng hồ 60 phút.
+- Writing — `/student/exam-room/writing` · Task 2, tối thiểu 250 từ, đồng hồ 40 phút.
+
+Ở màn hình từ 1280 × 720, mỗi khung có thanh cuộn riêng. Kéo thanh chia hoặc dùng phím mũi tên khi thanh chia có focus. Reading đặt điều hướng theo bài đọc ở chân trang. Màu cam đỏ, nền trắng ngà, thẻ trắng và nhãn Reading xanh / Writing tím lấy từ hai ảnh tham chiếu Student. Bố cục phòng thi chuyên biệt dùng thanh trên với tên thí sinh, đồng hồ và nút nộp bài, cùng chân trang điều hướng Reading.
+
+Đồng hồ, lưu tạm và nộp bài dùng trạng thái trong phiên trình duyệt. Có thể thao tác offline khi trang đang mở. Tải lại hoặc rời phòng sẽ mất bài làm. Đồng hồ dừng ở 00:00 và bản demo vẫn cho phép nộp thủ công. Writing đếm các cụm ký tự phân tách bằng khoảng trắng và cho phép nộp dưới 250 từ sau khi cảnh báo.
+
+Sprint 2 sẽ dùng API-28 để khôi phục Attempt và lấy mốc giờ server, API-29 để đồng bộ bản nháp, API-30 để nộp và API-31 để xác nhận trạng thái. IndexedDB, khóa nhập liệu khi hết giờ, ân hạn và yêu cầu đăng nhập lại theo thời lượng phiên thuộc tích hợp Sprint 2.
+
 ## Triển khai Vercel
 
 `vercel.json` chuyển `/api/*` sang backend Railway để trình duyệt gọi API cùng origin (cookie `SameSite=Lax`, kiểm tra `Origin` chính xác theo API contract v1.1 §2). Trước khi deploy, thay `RAILWAY_BACKEND_URL_PLACEHOLDER.up.railway.app` bằng domain backend thật và đặt `CORS_ORIGIN` của backend bằng domain Vercel.

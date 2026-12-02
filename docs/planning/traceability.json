@@ -202,8 +202,10 @@
       "feature": "F05",
       "testType": "E2E",
       "plannedSprint": "S1",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/exam-room.spec.ts"
+      ]
     },
     {
       "id": "TC-017",
@@ -224,8 +226,10 @@
       "feature": "F05",
       "testType": "E2E",
       "plannedSprint": "S1",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/exam-room.spec.ts"
+      ]
     },
     {
       "id": "TC-019",

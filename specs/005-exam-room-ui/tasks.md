@@ -20,9 +20,9 @@ description: "Task list for F05 Exam Room UI (Mock Data) & Autosave Spike (Sprin
 
 ## Phase 3: Exam Room UI with Mock Data (`T-022` — Quân)
 
-- [ ] T006 [US2] Tạo `frontend/src/features/exam-room/mockData.ts` chứa 1 đề Reading (2 passages, đủ 3 dạng `mcq_single`, `tfng`, `gap_fill`) và 1 đề Writing Task 2 (`minWords = 250`) không chứa đáp án
-- [ ] T007 [P] [US2] Xây dựng `ExamRoomTopBar.tsx` (tên thí sinh, đồng hồ đổi màu khi `<= 5 phút`, chỉ báo trạng thái lưu) và `OfflineBanner.tsx`
-- [ ] T008 [P] [US2] Xây dựng `SplitPane.tsx` (kéo thanh chia đổi độ rộng, 2 bên cuộn độc lập)
-- [ ] T009 [US2] Xây dựng `ReadingExamRoom.tsx` và `QuestionNavigatorFooter.tsx` (hiển thị 3 trạng thái đã trả lời / chưa trả lời / đánh dấu xem lại, bấm nhảy câu trực tiếp)
-- [ ] T010 [US2] Xây dựng `WritingExamRoom.tsx` (đề bài trái, editor phải, bộ đếm từ realtime) và `SubmitConfirmModal.tsx`
-- [ ] T011 [P] [US2] Viết Vitest tests trong `frontend/src/features/exam-room/__tests__/examRoom.test.tsx` và Playwright E2E tests (`TC-016`, `TC-018`) trong `e2e/tests/exam-room.spec.ts`
+- [x] T006 [US2] Tạo `frontend/src/features/exam-room/mockData.ts` chứa 1 đề Reading (2 passages, đủ 3 dạng `mcq_single`, `tfng`, `gap_fill`) và 1 đề Writing Task 2 (`minWords = 250`) không chứa đáp án
+- [x] T007 [P] [US2] Xây dựng `ExamRoomTopBar.tsx` (tên thí sinh, đồng hồ đổi màu khi `<= 5 phút`, chỉ báo trạng thái lưu) và `OfflineBanner.tsx`
+- [x] T008 [P] [US2] Xây dựng `SplitPane.tsx` (kéo thanh chia đổi độ rộng, 2 bên cuộn độc lập)
+- [x] T009 [US2] Xây dựng `ReadingExamRoom.tsx` và `QuestionNavigatorFooter.tsx` (hiển thị 3 trạng thái đã trả lời / chưa trả lời / đánh dấu xem lại, bấm nhảy câu trực tiếp)
+- [x] T010 [US2] Xây dựng `WritingExamRoom.tsx` (đề bài trái, editor phải, bộ đếm từ realtime) và `SubmitConfirmModal.tsx`
+- [x] T011 [P] [US2] Viết Vitest tests trong `frontend/src/features/exam-room/__tests__/examRoom.test.tsx` và Playwright E2E tests (`TC-016`, `TC-018`) trong `e2e/tests/exam-room.spec.ts`
