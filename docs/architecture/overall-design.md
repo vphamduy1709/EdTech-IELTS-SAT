@@ -123,13 +123,13 @@ SEQ-15/17 · API-32–34/37–38 · FR-GRD-02..05/07, NFR-PERF-02, NFR-SEC-04
 
 TR/CC/LR/GRA: 0–9 bước 0,5; trung bình làm tròn nửa band, .25/.75 làm tròn lên. AI ≤300ms ACK, timeout 90s, tối đa 2 retry kết quả sai format; chấm tay vẫn chạy, AI không tự công bố. Writing draft ẩn; publish cập nhật resultStatus=GRADED cùng audit trong transaction.
 
-Các luồng còn lại (lớp, ghi danh, lịch, dashboard, notification, review chi tiết) nằm trong 04-sequence-diagram-v1.1.md và ZIP PlantUML; coverage đầy đủ 44/44 thuộc bản kỹ thuật, không phải sáu hình trên.
+Các luồng còn lại (lớp, ghi danh, lịch, dashboard, notification, review chi tiết) nằm trong 04-sequence-diagram-v1.1.md; coverage đầy đủ 44/44 thuộc bản kỹ thuật, không phải sáu hình trên.
 
 ## **3. API Contract — v1.1**
 
 REST/JSON · OpenAPI 3.1 · Base path /api/v1 · 44 endpoint (35 MUST, 9 SHOULD). Giữ nguyên method, path, API-ID và operationId của AC-03 v1.1.
 
-Code AUTH/CLS (T-014..T-017) đã được sửa theo API contract v1.1.1 ngày 01/12/2026 (nhánh `fix/sprint1-contract-alignment`). Snapshot 0.2.0 tại [classroom-api-contract.md](classroom-api-contract.md) chỉ còn giá trị lịch sử.
+Code AUTH/CLS (T-014..T-017) đã được sửa theo API contract v1.1.1 ngày 01/12/2026 (nhánh `fix/sprint1-contract-alignment`).
 
 ### **3.1. Common conventions**
 

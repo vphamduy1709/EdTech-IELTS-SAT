@@ -50,7 +50,7 @@ e2e/tests/
 
 ## API Contract Mapping (`overall-design.md` §3.2)
 
-Request/response theo API contract v1.1.1 (xem [contracts/api.md](contracts/api.md) và mục "Đồng bộ API contract v1.1.1" bên dưới); code T-016/T-017 đã sửa theo contract ngày 01/12/2026. Frontend dùng API client chung của AUTH, giữ pagination cho API-05/12 và ghép route `/teacher/classes`, `/student/classes` cùng trang chi tiết `/:classId`. Playwright TC-006/TC-007 dùng backend và PostgreSQL thật; xem [hướng dẫn E2E](../../e2e/README.md).
+Request/response theo API contract v1.1.1 (xem mục "Đồng bộ API contract v1.1.1" bên dưới); code T-016/T-017 đã sửa theo contract ngày 01/12/2026. Frontend dùng API client chung của AUTH, giữ pagination cho API-05/12 và ghép route `/teacher/classes`, `/student/classes` cùng trang chi tiết `/:classId`. Playwright TC-006/TC-007 dùng backend và PostgreSQL thật; xem [hướng dẫn E2E](../../e2e/README.md).
 
 - `API-04` `POST /api/v1/classes` (T) — tạo lớp + `join_code`
 - `API-05` `GET /api/v1/classes` (T/S) — Teacher xem lớp mình sở hữu; Student xem lớp đang `enrolled` (`removed_at IS NULL`)

@@ -23,7 +23,7 @@ Sau khi khởi tạo DB, chạy migration/seed và bật backend theo [README g�
 
 Frontend dùng `/api/v1` cùng origin qua proxy Vite (API contract v1.1 §2), cookie `session` được gửi bằng `credentials: include`. Backend local cần `CORS_ORIGIN=http://localhost:5173` khớp URL browser. Nếu dùng `127.0.0.1` hoặc port khác, cấu hình Origin backend tương ứng.
 
-Xem [API contract v1.1.1](<../docs/architecture/Overall Design/API contract/03-api-contract-v1.1.md>), [nhật ký T-017](../docs/planning/t-017-updates.md), và [cách chạy TC-006/TC-007](../e2e/README.md).
+Xem [API contract v1.1.1](<../docs/architecture/Overall Design/API contract/03-api-contract-v1.1.md>) và [cách chạy TC-006/TC-007](../e2e/README.md).
 
 ## Triển khai Vercel
 

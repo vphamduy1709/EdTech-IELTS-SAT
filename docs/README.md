@@ -35,7 +35,6 @@ Thư mục `docs/` là **Single Source of Truth** cho toàn bộ nền tảng lu
 |---|---|
 | [overall-design.md](architecture/overall-design.md) | Kiến trúc tổng thể, component responsibilities, cơ chế recovery và Sequence Diagrams |
 | [API contract v1.1](<architecture/Overall Design/API contract/03-api-contract-v1.1.md>) | Hợp đồng thiết kế chính thức mới trong main6e56c3c, kèm [OpenAPI YAML](<architecture/Overall Design/API contract/03-api-contract-v1.1.openapi.yaml>) |
-| [classroom-api-contract.md](architecture/classroom-api-contract.md) | Snapshot 0.2.0 (lịch sử) của backend T-016 trước khi code được sửa theo API contract v1.1.1 ngày 01/12/2026; không dùng làm hợp đồng |
 | [database-design.md](architecture/database-design.md) | Thiết kế CSDL PostgreSQL (ERD v1: 24 bảng, 6 domain, multi-tenant & quyền sở hữu) |
 | [class-diagram.md](architecture/class-diagram.md) | Sơ đồ lớp (Class Diagram) cho các module nghiệp vụ |
 
@@ -50,7 +49,6 @@ Thư mục `docs/` là **Single Source of Truth** cho toàn bộ nền tảng lu
 | [traceability.json](planning/traceability.json) | Registry ánh xạ `TC-001`..`TC-037` với code test thật |
 | [change-decision-log.md](planning/change-decision-log.md) | Nhật ký thay đổi phạm vi và các quyết định kỹ thuật (`CR-*`) |
 | [development-process.md](planning/development-process.md) | Quy trình phát triển 5 bước (Spec Kit → Code → Test → CI/PR → Nghiệm thu) |
-| [t-017-updates.md](planning/t-017-updates.md) | Nhật ký thay đổi, hợp đồng dữ liệu bổ sung và kết quả kiểm tra trên nhánh T-017 |
 | [how-to-use-planning.md](planning/how-to-use-planning.md) | Hướng dẫn đọc và cập nhật bộ tài liệu lập kế hoạch |
 
 ## 5. Assets (`docs/assets/`)
