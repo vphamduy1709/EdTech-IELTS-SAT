@@ -36,6 +36,7 @@ model User {
   sessions     AuthSession[]
   ownedClasses Class[]       @relation("ClassOwner")
   enrollments  Enrollment[]  @relation("EnrollmentStudent")
+  ownedExams   Exam[]        @relation("ExamOwner")
 
   @@map("users")
 }
@@ -118,6 +119,105 @@ model ClassSession {
 
   @@index([classId, startsAt])
   @@map("class_sessions")
+}
+
+// Domain: Content (docs/architecture/database-design.md §6, specs/003-exam-authoring)
+// Ba UNIQUE(..., position) là ràng buộc DEFERRABLE và các CHECK nằm trong migration SQL (Prisma không biểu diễn được).
+
+model Exam {
+  id          String        @id @default(uuid()) @db.Uuid
+  orgId       String        @map("org_id") @db.Uuid
+  ownerId     String        @map("owner_id") @db.Uuid
+  title       String        @db.VarChar(255)
+  skill       String // reading | writing
+  status      String        @default("draft") // draft | published
+  bandScaleId String?       @map("band_scale_id") @db.Uuid
+  publishedAt DateTime?     @map("published_at") @db.Timestamptz(6)
+  lockedAt    DateTime?     @map("locked_at") @db.Timestamptz(6)
+  deletedAt   DateTime?     @map("deleted_at") @db.Timestamptz(6)
+  createdAt   DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+  owner       User          @relation("ExamOwner", fields: [ownerId], references: [id])
+  bandScale   BandScale?    @relation(fields: [bandScaleId], references: [id], onDelete: Restrict)
+  sections    ExamSection[]
+  questions   Question[]
+
+  @@index([ownerId, status])
+  @@map("exams")
+}
+
+model ExamSection {
+  id       String          @id @default(uuid()) @db.Uuid
+  examId   String          @map("exam_id") @db.Uuid
+  kind     String // reading_passage | writing_task
+  position Int
+  title    String          @default("")
+  body     String          @default("")
+  settings Json?
+  exam     Exam            @relation(fields: [examId], references: [id], onDelete: Cascade)
+  groups   QuestionGroup[]
+
+  @@unique([examId, position])
+  @@map("exam_sections")
+}
+
+model QuestionGroup {
+  id            String      @id @default(uuid()) @db.Uuid
+  sectionId     String      @map("section_id") @db.Uuid
+  position      Int
+  instructions  String      @default("")
+  sharedContent Json?       @map("shared_content")
+  section       ExamSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  questions     Question[]
+
+  @@unique([sectionId, position])
+  @@map("question_groups")
+}
+
+model Question {
+  id        String        @id @default(uuid()) @db.Uuid
+  examId    String        @map("exam_id") @db.Uuid
+  groupId   String        @map("group_id") @db.Uuid
+  position  Int
+  number    Int
+  type      String // mcq_single | tfng | gap_fill | matching_heading | essay
+  content   Json
+  points    Int           @default(1)
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+  exam      Exam          @relation(fields: [examId], references: [id], onDelete: Cascade)
+  group     QuestionGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  key       QuestionKey?
+
+  @@unique([groupId, position])
+  @@index([examId, number])
+  @@map("questions")
+}
+
+// Đáp án tách bảng: API phía Student không được đọc bảng này (BR-TAKE-07, NFR-SEC-02).
+model QuestionKey {
+  questionId  String   @id @map("question_id") @db.Uuid
+  answer      Json
+  explanation String?
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  question    Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@map("question_keys")
+}
+
+// Thuộc sở hữu GradingManagement (API contract v1.1 §7.4); module exam không đọc bảng này.
+model BandScale {
+  id             String  @id @default(uuid()) @db.Uuid
+  orgId          String? @map("org_id") @db.Uuid // NULL = mặc định hệ thống
+  code           String
+  skill          String
+  totalQuestions Int     @map("total_questions")
+  mapping        Json // [{ min, max, band }]
+  isDefault      Boolean @default(false) @map("is_default")
+  exams          Exam[]
+
+  @@unique([orgId, code])
+  @@map("band_scales")
 }
 
 // Domain: Platform (database-design.md §9). Ghi audit cho thao tác nhạy cảm (API contract v1.1 §7.1:

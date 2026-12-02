@@ -3,12 +3,9 @@ import type { Request, Response } from "express";
 import { authenticate } from "../../middleware/authenticate.js";
 import { requireRole } from "../../middleware/requireRole.js";
 import { asyncHandler } from "../../shared/http/error-handler.js";
-import { errors } from "../../shared/http/errors.js";
 import { readIdempotencyKey, runIdempotent } from "../../shared/http/idempotency.js";
-import { isUuid } from "../../shared/http/uuid.js";
-import { paginationQuery } from "../../shared/http/pagination.js";
+import { currentUser, parsePage, uuidParam } from "../../shared/http/request.js";
 import { validateBody } from "../../shared/http/validate.js";
-import type { AuthUser } from "../auth/auth.types.js";
 import { type ClassroomPorts, defaultClassroomPorts } from "./ports.js";
 import {
   archiveClass,
@@ -32,26 +29,6 @@ import {
   sessionErrorCode,
   updateClassSchema,
 } from "./classroom.schema.js";
-
-/** Lấy id từ path; sai định dạng UUID được coi như không tìm thấy (404). */
-function uuidParam(req: Request, name: string): string {
-  const value = req.params[name];
-  if (typeof value !== "string" || !isUuid(value)) throw errors.notFound();
-  return value;
-}
-
-function currentUser(req: Request): AuthUser {
-  if (!req.user) throw errors.unauthenticated();
-  return req.user;
-}
-
-function parsePage(req: Request) {
-  const parsed = paginationQuery.safeParse(req.query);
-  if (!parsed.success) {
-    throw errors.validation([{ path: "/query", code: "INVALID_QUERY", message: "Tham số phân trang không hợp lệ." }]);
-  }
-  return parsed.data;
-}
 
 /** Router gắn tại /api/v1/classes (API-04..14). */
 export function createClassroomRouter(ports: ClassroomPorts = defaultClassroomPorts): Router {
