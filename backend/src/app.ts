@@ -7,6 +7,7 @@ import {
   createClassroomRouter,
   createClassSessionRouter,
 } from "./modules/classroom/classroom.routes.js";
+import { createExamRouter } from "./modules/exam/exam.routes.js";
 import { originCheck } from "./middleware/originCheck.js";
 import { errorHandler } from "./shared/http/error-handler.js";
 
@@ -40,6 +41,7 @@ export function createApp() {
   app.use("/api/v1/auth", createAuthRouter());
   app.use("/api/v1/class-sessions", createClassSessionRouter());
   app.use("/api/v1/classes", createClassroomRouter());
+  app.use("/api/v1/exams", createExamRouter());
 
   app.use(errorHandler);
 

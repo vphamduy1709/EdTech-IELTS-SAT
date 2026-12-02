@@ -6,7 +6,7 @@
 
 ## Summary
 
-Triển khai module Soạn đề (`T-018` backend, `T-019` frontend): thêm 6 bảng Content vào Prisma (`exams`, `exam_sections`, `question_groups`, `questions`, `question_keys`, `band_scales`), seed `band_scales` Academic mặc định, cài đặt 6 endpoint `API-18..23`, và xây dựng form soạn đề Reading/Writing đổi theo dạng câu + cảnh báo xuất bản.
+Triển khai module Soạn đề (`T-018` backend, `T-019` frontend): thêm 6 bảng Content vào Prisma (`exams`, `exam_sections`, `question_groups`, `questions`, `question_keys`, `band_scales`), seed `band_scales` Academic 40 câu, cài đặt 6 endpoint `API-18..23`, và xây dựng form soạn đề Reading/Writing đổi theo dạng câu + cảnh báo xuất bản.
 
 ## Technical Context
 
@@ -28,14 +28,21 @@ Triển khai module Soạn đề (`T-018` backend, `T-019` frontend): thêm 6 b�
 backend/
 ├── prisma/
 │   ├── schema.prisma              # Exam, ExamSection, QuestionGroup, Question, QuestionKey, BandScale
-│   └── seed.ts                    # Bổ sung seed band_scales mặc định (Academic 40 câu + bảng mẫu khác)
+│   ├── band-scales.ts             # Dữ liệu band_scales Academic 40 câu
+│   └── seed.ts                    # Seed org mặc định và band_scales
 └── src/modules/exam/
     ├── exam.routes.ts             # API-18..23
     ├── exam.controller.ts
-    ├── exam.service.ts            # Save draft, renumber questions, validate & publish, lock check
-    ├── exam.schema.ts             # Zod draft schema (lỏng) & publish schema (chặt theo từng type)
+    ├── exam.service.ts            # 6 use case API-18..23
+    ├── exam.schema.ts             # Zod schema Nháp (lỏng)
+    ├── exam.draft.ts              # Kiểm tra quan hệ trong cây, đánh số câu
+    ├── exam.publish.ts            # Kiểm tra chặt khi xuất bản
+    ├── exam.mapper.ts             # Wire DTO <-> JSONB ERD
+    ├── exam.policy.ts             # Ownership, khóa dòng exams
     └── __tests__/
-        └── exam.test.ts           # TC-009, TC-010, TC-011
+        ├── exam.test.ts           # API: TC-009, TC-010, TC-011
+        ├── exam.unit.test.ts      # Hàm thuần TC-010, TC-011; bảng band
+        └── exam.db.test.ts        # Chạy song song, ràng buộc DB
 
 frontend/src/features/exam/
 ├── exam.api.ts
@@ -67,3 +74,12 @@ Nguồn: [03-api-contract-v1.1.md](<../../docs/architecture/Overall Design/API c
 - Field wire camelCase: `minWords` (mặc định 250), `wordLimit`, `acceptedAnswers`, `correctOptionId`, `correctValue`; DTO đề dùng `examId`, `contentLocked`.
 - API-18 bắt buộc `Idempotency-Key`. API-21 thay toàn bộ cây nháp, UUID node mới do client sinh; đề đã giao → `409 EXAM_LOCKED`; nháp sai cấu trúc → `422 INVALID_DRAFT`.
 - API-22 thiếu trường/đáp án → `422 EXAM_INVALID`, `details[].path` trỏ tới câu lỗi. API-23 chỉ sửa tiêu đề, được phép khi đề đã khóa.
+
+## Quyết định khi triển khai T-018 (02/12/2026)
+
+- **Band scale:** T-018 chỉ tạo và seed bảng `band_scales` (Academic 40 câu; mức 0–9 là band ước tính, 1→1.0, 2→1.5, 3→2.0, 4→2.5). Bảng thuộc GradingManagement (contract §7.4); module exam không đọc và để `band_scale_id` NULL. T-020 tra theo số câu qua Grading port.
+- **Mã lỗi API-21:** sai JSON schema → `VALIDATION_ERROR`; sai quan hệ trong cây (ID trùng hoặc thuộc đề khác, sai skill, đáp án không thuộc lựa chọn hoặc biến thể) → `INVALID_DRAFT`; `MATCHING_HEADINGS` hoặc `headingOptions` khác rỗng → `QUESTION_TYPE_DISABLED`.
+- **Lưu đề đã xuất bản nhưng chưa giao:** đề về `DRAFT`, xóa `published_at` (contract API-21).
+- **Câu Điền từ khi xuất bản:** đúng một chỗ trống, là `___` trong `content` hoặc `{{q:<questionId>}}` trong `sharedContent` cùng nhóm; mỗi đáp án không rỗng và không vượt `wordLimit`.
+- **Nháp trắc nghiệm:** `options` là `null` hoặc 2–6 phần tử (contract `MultipleChoiceDraft`); T-019 khởi tạo 2 ô trống, text được rỗng.
+- **Khóa đề:** module exam chặn sửa khi `locked_at` có giá trị; T-020 set `locked_at` và cần khóa dòng `exams` (`FOR UPDATE`) trong cùng transaction.

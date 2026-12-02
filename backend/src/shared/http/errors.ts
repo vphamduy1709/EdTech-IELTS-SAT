@@ -47,6 +47,8 @@ export const errors = {
     ),
   activeAttemptExists: () =>
     new AppError(409, "ACTIVE_ATTEMPT_EXISTS", "Học sinh còn bài làm chưa đóng, không thể xóa khỏi lớp."),
+  examLocked: () =>
+    new AppError(409, "EXAM_LOCKED", "Đề đã được giao nên nội dung và đáp án bị khóa; chỉ sửa được tiêu đề."),
   validation: (details: ErrorDetail[], code = "VALIDATION_ERROR") =>
     new AppError(422, code, "Dữ liệu không hợp lệ.", details),
   serviceUnavailable: (message: string) => new AppError(503, "SERVICE_UNAVAILABLE", message),

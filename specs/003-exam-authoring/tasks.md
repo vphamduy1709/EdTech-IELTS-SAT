@@ -9,16 +9,16 @@ description: "Task list for F03 Exam Authoring"
 
 ## Phase 1: Schema & Validation (`T-018`)
 
-- [ ] T001 Thêm 6 model (`Exam`, `ExamSection`, `QuestionGroup`, `Question`, `QuestionKey`, `BandScale`) vào `backend/prisma/schema.prisma` và chạy `prisma migrate dev`
-- [ ] T002 Cập nhật `backend/prisma/seed.ts` tạo bảng quy đổi `band_scales` mặc định (IELTS Academic Reading 40 câu + bảng mẫu cho đề ít câu hơn)
-- [ ] T003 [P] Viết Zod validation schemas cho chế độ Nháp (lỏng) và Xuất bản (chặt cho `mcq_single`, `tfng`, `gap_fill`, `essay`) trong `backend/src/modules/exam/exam.schema.ts`
+- [x] T001 Thêm 6 model (`Exam`, `ExamSection`, `QuestionGroup`, `Question`, `QuestionKey`, `BandScale`) vào `backend/prisma/schema.prisma` và chạy `prisma migrate dev`
+- [x] T002 Cập nhật `backend/prisma/seed.ts` tạo `band_scales` IELTS Academic Reading 40 câu theo số liệu nhóm cung cấp (không tự chế bảng cho đề ít câu hơn, contract §7.1, ASM-12)
+- [x] T003 [P] Viết Zod validation schemas cho chế độ Nháp (lỏng) và Xuất bản (chặt cho `mcq_single`, `tfng`, `gap_fill`, `essay`) trong `backend/src/modules/exam/exam.schema.ts`
 
 ## Phase 2: Backend Exam APIs (`T-018` — Quang)
 
-- [ ] T004 [US1][US2] Implement `createExam`, `listExams`, `getExam` (`API-18..20`) kèm kiểm tra `owner_id === req.user.id` và mặc định `min_words = 250` cho Writing
-- [ ] T005 [US1][US3] Implement `saveDraft` (`API-21`): lưu cây section/group/question/key trong 1 transaction, tự đánh số câu `number` liên tục toàn đề, trả `409` nếu `locked_at != null`
-- [ ] T006 [US3] Implement `publishExam` (`API-22`) và `updateTitle` (`API-23`): trả `422` chi tiết từng câu thiếu trường/đáp án
-- [ ] T007 [P] Viết Vitest unit & integration tests trong `backend/src/modules/exam/__tests__/exam.test.ts` (bao phủ `TC-009`, `TC-010`, `TC-011`, kiểm tra khóa đề sau giao bài)
+- [x] T004 [US1][US2] Implement `createExam`, `listExams`, `getExam` (`API-18..20`) kèm kiểm tra `owner_id === req.user.id` và mặc định `min_words = 250` cho Writing
+- [x] T005 [US1][US3] Implement `saveDraft` (`API-21`): lưu cây section/group/question/key trong 1 transaction, tự đánh số câu `number` liên tục toàn đề, trả `409` nếu `locked_at != null`
+- [x] T006 [US3] Implement `publishExam` (`API-22`) và `updateTitle` (`API-23`): trả `422` chi tiết từng câu thiếu trường/đáp án
+- [x] T007 [P] Viết Vitest unit & integration tests trong `backend/src/modules/exam/__tests__/exam.test.ts` (bao phủ `TC-009`, `TC-010`, `TC-011`, kiểm tra khóa đề sau giao bài)
 
 ## Phase 3: Frontend Exam Authoring UI (`T-019` — Quân)
 

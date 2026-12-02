@@ -113,8 +113,10 @@
       "feature": "F03",
       "testType": "Integration",
       "plannedSprint": "S1",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/exam/__tests__/exam.test.ts"
+      ]
     },
     {
       "id": "TC-010",
@@ -124,8 +126,11 @@
       "feature": "F03",
       "testType": "Unit",
       "plannedSprint": "S1",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/exam/__tests__/exam.test.ts",
+        "backend/src/modules/exam/__tests__/exam.unit.test.ts"
+      ]
     },
     {
       "id": "TC-011",
@@ -135,8 +140,11 @@
       "feature": "F03",
       "testType": "Unit",
       "plannedSprint": "S1",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/exam/__tests__/exam.test.ts",
+        "backend/src/modules/exam/__tests__/exam.unit.test.ts"
+      ]
     },
     {
       "id": "TC-012",

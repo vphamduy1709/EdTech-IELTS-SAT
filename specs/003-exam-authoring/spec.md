@@ -58,6 +58,8 @@ Là một Teacher, tôi có thể lưu Nháp bất kỳ lúc nào; nhưng chỉ 
 
 - Đáp án tách riêng vào bảng `question_keys` (1–1 với `questions`) để API phía Student không bao giờ vô tình lộ đáp án (`BR-TAKE-07`).
 - Đề Reading dạng `gap_fill`: chấp nhận nhiều đáp án đúng (`accepted: string[]`), so khớp không phân biệt hoa/thường và có `max_words`.
+- Khi xuất bản, mỗi câu `gap_fill` có đúng một chỗ trống (`___` trong câu hoặc `{{q:<questionId>}}` trong nội dung chung của nhóm) và không đáp án nào vượt `max_words` (đáp án như vậy luôn bị chấm sai, `BR-GRD-01`).
+- Lưu nội dung đề đã xuất bản nhưng chưa giao đưa đề về `draft`; phải xuất bản lại trước khi giao.
 - `FR-EXM-06` (`matching_heading`) là `SHOULD`, **chưa triển khai trong Sprint 1** (nhưng cấu trúc `content` JSONB đã sẵn sàng để mở rộng).
 
 ## Requirements *(mandatory)*
