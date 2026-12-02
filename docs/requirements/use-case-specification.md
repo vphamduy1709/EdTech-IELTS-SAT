@@ -255,7 +255,7 @@ Scenario: Không xuất bản được đề thiếu đáp án
 
 **Câu hỏi còn mở**
 
-- Teacher có được gia hạn deadline hoặc hủy bài đã giao không? SRS chưa có yêu cầu này.
+- Đã chốt ngày 01/12/2026 theo API contract v1.1: không hỗ trợ gia hạn deadline hoặc hủy bài đã giao trong MVP.
 
 **Tiêu chí nghiệm thu (đề xuất)**
 
@@ -395,7 +395,7 @@ Trung bình được làm tròn về nửa band gần nhất; .25 làm tròn lê
 
 **Câu hỏi còn mở**
 
-- Sau khi công bố, Teacher có được sửa điểm không, và học sinh có được báo khi điểm thay đổi không?
+- Đã chốt ngày 01/12/2026 theo API contract v1.1: không sửa điểm sau khi công bố trong MVP.
 
 **Tiêu chí nghiệm thu (đề xuất)**
 

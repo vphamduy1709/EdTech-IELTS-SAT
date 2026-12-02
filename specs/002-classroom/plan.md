@@ -50,7 +50,7 @@ e2e/tests/
 
 ## API Contract Mapping (`overall-design.md` §3.2)
 
-Bản request/response JSON 0.2.0 tại [contracts/api.md](contracts/api.md) đã đồng bộ backend T-016 `9d5836c`, gồm DTO, cookie `sid`, phân trang và lỗi thực tế. Khoảng thiếu so với baseline được ghi riêng để review. Frontend dùng API client chung của AUTH, giữ pagination cho API-05/12 và ghép route `/teacher/classes`, `/student/classes` cùng trang chi tiết `/:classId`. Playwright TC-006/TC-007 dùng backend và PostgreSQL thật; xem [hướng dẫn E2E](../../e2e/README.md).
+Request/response theo API contract v1.1.1 (xem [contracts/api.md](contracts/api.md) và mục "Đồng bộ API contract v1.1.1" bên dưới); code T-016/T-017 đã sửa theo contract ngày 01/12/2026. Frontend dùng API client chung của AUTH, giữ pagination cho API-05/12 và ghép route `/teacher/classes`, `/student/classes` cùng trang chi tiết `/:classId`. Playwright TC-006/TC-007 dùng backend và PostgreSQL thật; xem [hướng dẫn E2E](../../e2e/README.md).
 
 - `API-04` `POST /api/v1/classes` (T) — tạo lớp + `join_code`
 - `API-05` `GET /api/v1/classes` (T/S) — Teacher xem lớp mình sở hữu; Student xem lớp đang `enrolled` (`removed_at IS NULL`)
@@ -64,3 +64,17 @@ Bản request/response JSON 0.2.0 tại [contracts/api.md](contracts/api.md) đ�
 - `API-13` `DELETE /api/v1/classes/{classId}/students/{studentId}` (T) — xóa mềm (`removed_at = now()`), chặn `409` nếu còn Attempt mở
 - `API-14` `POST /api/v1/classes/{classId}/sessions` (T) — tạo buổi học (`ends_at > starts_at`, valid URL)
 - `API-15` `GET /api/v1/class-sessions/upcoming` (S) — lịch buổi học sắp tới của mọi lớp đã tham gia
+
+## Đồng bộ API contract v1.1.1 (01/12/2026)
+
+Nguồn: [03-api-contract-v1.1.md](<../../docs/architecture/Overall Design/API contract/03-api-contract-v1.1.md>) và OpenAPI YAML cùng thư mục.
+
+- `ClassInput = { name (1–255), description, targetBand (0–9, bước 0.5) }` bắt buộc cả ba; `ClassPatch` các field tùy chọn, không nhận null.
+- DTO: `StudentClass = { id, teacherId, name, description, targetBand, archivedAt }`; `TeacherClass` thêm `joinCode`; API-06 cho Teacher owner trả `TeacherClassDetail` thêm `sessions` (US-CLS-05 AC1).
+- API-04/09/14 bắt buộc header `Idempotency-Key` (lưu ở bảng `idempotency_keys`): cùng key cùng payload trả lại response cũ; khác payload → `409 IDEMPOTENCY_CONFLICT`.
+- API-07 lớp đã lưu trữ → `409 CLASS_ARCHIVED`. API-08 → `204` (lặp lại vẫn `204`), còn việc đang mở → `409 CLASS_BUSY`.
+- API-09 → `200 { joinCode }`, ghi `audit_logs`. API-10/11 body `{ code }`; API-10 → `{ className, teacherName }`; API-11 → `200 { class: StudentClass, enrollmentId, alreadyJoined }`.
+- API-12 → `{ studentId, fullName, joinedAt }` (không có email). API-13 → `204` (đã xóa vẫn `204`), còn Attempt chưa đóng → `409 ACTIVE_ATTEMPT_EXISTS`, ghi `audit_logs`.
+- API-14 `SessionInput = { startsAt, endsAt, meetingUrl }` (không có title), lỗi `422 INVALID_SESSION_TIME` / `INVALID_MEETING_URL`; trả `SessionView = { id, classId, className, startsAt, endsAt, meetingUrl }`.
+- API-15: buổi chưa kết thúc (`endsAt > now`), sort `startsAt` rồi `id`, có `pagination`.
+- Router lớp học mount tại `/api/v1/classes`; `Cache-Control: no-store` cho mọi API. Chưa triển khai: `429 RATE_LIMITED`.

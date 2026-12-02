@@ -29,6 +29,7 @@
 | Attempt | attempts, attempt\_answers | Câu trả lời 1 dòng / câu hỏi |
 | WritingGrade | grades, grade\_items | Tiêu chí lưu dạng dòng |
 | *(bổ sung)* | organizations, auth\_sessions, band\_scales, notifications, ai\_jobs, audit\_logs, media\_files, grade\_annotations | Hạ tầng tenant, phiên, quy đổi band, AI, audit |
+| *(bổ sung 01/12/2026, ngoài 24 bảng v1)* | idempotency\_keys | Lưu Idempotency-Key / operationKey theo API contract v1.1.1 §2 (xem §9) |
 
 Tab DDL (PostgreSQL) chứa script tạo bảng đầy đủ; tab này giải thích lý do thiết kế.
 
@@ -149,7 +150,7 @@ ERD domain Content · 6 bảng
 
 | type | questions.content (Student thấy) | question\_keys.answer |
 | --- | --- | --- |
-| mcq\_single | {"stem": "…", "options": \[{"key": "A", "text": "…"}, …\]} (2–6 lựa chọn) | {"correct": "B"} |
+| mcq\_single | {"stem": "…", "options": \[{"id": "<uuid>", "key": "A", "text": "…"}, …\]} (2–6 lựa chọn; `id` ổn định là định danh trên wire, `key` là nhãn hiển thị, theo API contract v1.1 §7.1) | {"correct": "B"} |
 | tfng | {"statement": "…", "variant": "TFNG"} (hoặc YNNG) | {"correct": "NOT\_GIVEN"} |
 | gap\_fill | {"text": "The \_\_\_ was built in 1890", "max\_words": 2} | {"accepted": \["bridge", "the bridge"\]} |
 | matching\_heading *(SHOULD)* | {"paragraph": "B"}; danh sách heading nằm ở question\_groups.shared\_content | {"correct": "iv"} |
@@ -188,7 +189,7 @@ attempts (viền xanh) là bảng trung tâm: UNIQUE(assignment\_id, student\_id
 
 1. **Bắt đầu:** INSERT … ON CONFLICT (assignment\_id, student\_id) DO NOTHING. Bấm 2 lần, mở 2 tab hay đăng nhập máy khác vẫn chỉ có 1 attempt; nếu đã có và còn in\_progress thì trả về chính nó (BR-ASG-03, FR-TAKE-07).
 1. **Tính giờ:** started\_at = now(), ends\_at = least(started\_at + duration, due\_at) (BR-ASG-05). Server trả ends\_at kèm server\_now; client tính độ lệch rồi đếm bằng performance.now(), nên đổi giờ máy không có tác dụng (BR-TAKE-02).
-1. **Autosave:** client ghi IndexedDB trong ≤ 1 giây, gửi batch ≤ 10 giây gồm question\_id, response, flagged, client\_ts, client\_seq. client\_ts là giờ đã hiệu chỉnh theo độ lệch server, không phải giờ máy thô.
+1. **Autosave:** client ghi IndexedDB trong ≤ 1 giây, gửi batch ≤ 10 giây (API-29). Mỗi change gồm clientId, clientSeq, anchorToken do server ký, elapsedMs (đồng hồ đơn điệu của trình duyệt), questionId, câu trả lời và cờ xem lại. **Client không gửi thời gian**: server tính client\_ts = mốc giờ DB trong anchorToken + elapsedMs, từ chối mốc tương lai so với giờ DB lúc nhận (NFR-TIME-01, API contract v1.1 §7.2).
 1. **Ghi có điều kiện:** ON CONFLICT (attempt\_id, question\_id) DO UPDATE … WHERE excluded.client\_ts > attempt\_answers.client\_ts. Gói đến sai thứ tự hay từ máy cũ không ghi đè bản mới hơn, đúng quy tắc "bản cập nhật sau cùng thắng" (NFR-REL-03).
 1. **Ân hạn 30 giây:** server từ chối mọi thay đổi khi now() > ends\_at + 30s. Trong ân hạn chỉ nhận thay đổi có client\_ts < ends\_at (BR-TAKE-06, ASM-09).
 1. **Tự đóng bài:** job nền mỗi 15–30 giây chọn attempt in\_progress có ends\_at + 30s < now() (partial index) bằng FOR UPDATE SKIP LOCKED, đóng với submit\_source = server\_close rồi chấm.
@@ -208,7 +209,7 @@ Lưu trạng thái hiển thị vào DB sẽ cần job cập nhật theo giờ v
 
 **Chống lộ đáp án: trước due\_at + 30s (hết ân hạn), API chỉ trả raw\_score và band. is\_correct từng câu cũng là lộ đáp án, nên chỉ trả sau mốc này (BR-GRD-02).**
 
-**Khuyến nghị cho xung đột BR-TAKE-04:** giữ baseline SRS (khôi phục bài và thời gian còn lại). Schema trên hỗ trợ sẵn mà không tốn thêm gì; phương án "làm lại từ đầu" của FRD còn cần thêm logic reset và ngược với kịch bản demo chính.
+**Quyết định cho BR-TAKE-04 (CR-08):** đã chốt theo baseline SRS (khôi phục bài làm và thời gian còn lại theo giờ server). Schema trên hỗ trợ sẵn quy tắc này mà không cần logic reset.
 
 ## **8. Domain Grading**
 
@@ -232,7 +233,7 @@ Mỗi grades có 4 dòng grade\_items (mỗi tiêu chí 1 dòng) và có thể c
 - **grades gắn với (attempt, câu essay)**, không chỉ attempt: MVP là 1–1, đề có Task 1 + Task 2 có 2 bản chấm.
 - **Band tổng tính ở app** theo BR-GRD-04 (đã có 4 ví dụ kiểm thử chuẩn) rồi lưu vào overall\_band. Khi công bố, sao sang attempts.band để dashboard chỉ đọc 1 bảng.
 - **Công bố trong 1 transaction:** kiểm tra đủ 4 tiêu chí có band (BR-GRD-05), set status = published, attempts.result\_status = graded, tạo thông báo cho Student.
-- **Sửa điểm sau công bố** (câu hỏi mở 10.3 \#4): đề xuất cho phép, tăng version, ghi audit\_logs (giá trị cũ/mới) và báo Student.
+- **Sửa điểm sau công bố** (câu hỏi mở 10.3 \#4): đã chốt theo API contract v1.1 — không hỗ trợ trong MVP (API-33/34 trả 409 GRADE\_ALREADY\_PUBLISHED). Cột version giữ cho Phase 2.
 - **AI chỉ ghi vào ai\_band / ai\_comment**, không bao giờ ghi band hay status (BR-AUTH-08). Teacher bấm "Chấp nhận" thì app mới sao sang band.
 - **Nhận xét inline:** offset tính trên bài đã nộp, vốn bất biến sau submit, nên không bị trôi. Chuẩn hóa xuống dòng (\r\n → \n) lúc nộp và lưu quoted\_text để đối chiếu.
 
@@ -245,6 +246,7 @@ Postgres kiêm luôn hàng đợi job nền cho MVP; không cần Redis hay mess
 | ai\_jobs *(SHOULD)* | id, org\_id, type (grade\_writing; sau: parse\_exam, score\_speaking), status (queued / running / succeeded / failed / timeout), target\_type, target\_id, requested\_by, input\_hash, model, prompt\_version, result jsonb, error, retry\_count, tokens\_in, tokens\_out, cost\_usd, queued\_at, started\_at, finished\_at | index(status, queued\_at); index(target\_type, target\_id) |
 | notifications *(SHOULD)* | id, org\_id, user\_id, type, payload jsonb, dedupe\_key, read\_at, created\_at | UNIQUE(user\_id, dedupe\_key); index(user\_id, created\_at DESC) |
 | audit\_logs | id, org\_id, actor\_id, action, entity\_type, entity\_id, diff jsonb, created\_at | index(entity\_type, entity\_id) |
+| idempotency\_keys *(bổ sung 01/12/2026)* | id, org\_id, user\_id, operation (API-ID), resource, key varchar(128), request\_hash, status\_code, response jsonb, created\_at | UNIQUE(org\_id, user\_id, operation, resource, key) |
 | media\_files *(Phase 2)* | id, org\_id, owner\_id, kind, storage\_key, mime\_type, size\_bytes, duration\_ms, checksum, status, created\_at | UNIQUE(storage\_key) |
 
 ![ERD domain Platform · 4 bảng](../assets/database-design-09-kix-fjxzz2iaupsi.png)
@@ -259,6 +261,7 @@ Bốn bảng này không có khóa ngoại với nhau. ai\_jobs và audit\_logs 
 - **input\_hash** = hash(prompt\_version + bài làm). Bấm lại khi bài không đổi thì trả kết quả cũ, không tốn tiền.
 - **tokens\_\*****, cost\_usd** để theo dõi ngân sách AI dưới 10 USD của dự án; Phase 2 dùng để tính quota AI theo gói của từng tenant.
 - **dedupe\_key** ví dụ due24h:<assignment\_id>: job nhắc hạn chạy nhiều lần cũng không gửi trùng (BR-NTF-01).
+- **idempotency\_keys** (bổ sung ngoài 24 bảng v1 theo quyết định nhóm 01/12/2026): ghi trong cùng transaction với mutation; cùng key + cùng payload trả lại response đã lưu, cùng key + khác payload trả 409 IDEMPOTENCY\_CONFLICT (API contract v1.1.1 §2). Chính sách dọn dẹp chưa chốt. Journal sequence/receipt từng change của API-29/30 vẫn chưa có bảng.
 - **audit\_logs** ghi các thao tác nhạy cảm: công bố/sửa điểm, xóa học sinh, đổi deadline, tạo lại mã lớp.
 - **media\_files chỉ lưu metadata;** file nằm trên object storage. Phase 2 dùng cho audio Speaking/Listening, hình biểu đồ Writing Task 1 và file .docx nhập đề.
 

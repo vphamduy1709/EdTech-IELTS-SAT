@@ -23,7 +23,7 @@
 |---|---|---|---|---|
 | SEQ-00 | Shared HTTP pipeline | UC-01..08; UC-09 design extension | Internal/shared | FR-AUTH-03; NFR-SEC-01/02/03; NFR-MNT-02 |
 | SEQ-01 | Register, login and logout | UC-01 | API-01, API-02, API-03 | FR-AUTH-01..03; NFR-SEC-01 |
-| SEQ-02 | Create, list and edit class | UC-02 / UC-03 | API-04, API-05, API-06, API-07 | FR-CLS-01/03; FR-AUTH-03 |
+| SEQ-02 | Create, list and edit class | UC-02 / UC-03 | API-04, API-05, API-06, API-07 | FR-CLS-01/03/05; FR-AUTH-03 |
 | SEQ-03 | Archive, join code, roster and remove | UC-02 | API-08, API-09, API-12, API-13 | FR-CLS-01/02/04; BR-CLS-02/03/06 |
 | SEQ-04 | Join class by code | UC-03 | API-10, API-11 | FR-CLS-02/03; BR-CLS-04/05 |
 | SEQ-05 | Class sessions and meeting link | UC-02 / UC-03 | API-14, API-15 | FR-CLS-05/06 |
@@ -1102,7 +1102,7 @@ end
 
 **Use case:** UC-06. **Trace:** FR-TAKE-01..05/07/10; FR-ASG-02; NFR-REL-03; NFR-TIME-01/02; NFR-SEC-02; NFR-USA-01.
 
-API-28 retries return a fresh authorized snapshot, never replay old time. Example 20:00 start, 20:20 reload, endsAt 21:00, ~40 min. Online target ±2s.
+API-28 retries return a fresh authorized snapshot, never replay old time. First start (not resume) requires the current session to remain valid for at least durationMinutes + 30s; otherwise 401 REAUTH_REQUIRED and no Attempt is created (NFR-SEC-01, BR-AUTH-05, FRD §2.3). Example 20:00 start, 20:20 reload, endsAt 21:00, ~40 min. Online target ±2s.
 
 ```plantuml
 @startuml
@@ -1639,7 +1639,7 @@ GradingService -> AssignmentPort: assignment deadline + DB time
 AssignmentPort --> GradingService: scoped result
 GradingService -> AttemptPort: own submitted Reading answers/correctness
 AttemptPort --> GradingService: scoped result
-alt Student owns submitted Reading; DB now strictly after assignment deadline
+alt Student owns submitted Reading; DB now strictly after assignment deadline + 30s grace
   GradingService -> ExamPort: read question_keys after release guard
   ExamPort --> GradingService: authorized keys
   GradingService -> GradingStore: assemble authorized review from frozen answers, correctness and keys; no direct cross-owner query
@@ -2185,7 +2185,7 @@ Coverage nghĩa là có tham chiếu thiết kế hoặc kế hoạch kiểm ch�
 | NFR-REL-02 | MUST | SEQ-12/13/14/20; T-API-07 | Offline banner, continue, reconnect, auto close |
 | NFR-REL-03 | MUST | SEQ-11/12/13/20; T-API-06/08/09/10 | Same Attempt/time, LWW and five answers retained; offline cold reload gap |
 | NFR-SEC-01 | MUST | SEQ-00/01/20; T-API-01 | Salted hash, 24h session, no plaintext/log, revoked/expired session |
-| NFR-SEC-02 | MUST | SEQ-11/12/13/14/16/18/20; T-API-12 | No keys before assignment deadline; safe exam never key |
+| NFR-SEC-02 | MUST | SEQ-11/12/13/14/16/18/20; T-API-12 | No keys before assignment deadline + 30s grace; safe exam never key |
 | NFR-SEC-03 | MUST | SA §8/9; T-API-16 | Secret scan, environment variables |
 | NFR-SEC-04 | SHOULD | SEQ-17; T-API-14 | Schema/range validation, max 2 retries invalid output |
 | NFR-TIME-01 | MUST | SEQ-11/12/13/20; T-API-11 | DB clock, immutable endsAt, wall-clock manipulation test |
@@ -2227,7 +2227,7 @@ Blockers/Risks:
 | T-API-07/08 | 12/20 | local ≤1s, online ≤10s; two clients independent seq; old packet superseded; equal timestamp keep committed; null clear & flag preserved |
 | T-API-09/10 | 01/20 | 401 isolated draft; same-account login resumes; different account cannot see; offline cold reload conditional (B-01) |
 | T-API-11 | 12/13/14 | clientTs < endsAt; receipt <= closeAt; no new admission after grace; race finalize once; crash replay blocked (B-02) |
-| T-API-12 | 11/12/13/16 | no answer keys before assignment deadline; safe exam always no keys; pending Writing hidden |
+| T-API-12 | 11/12/13/16 | no answer keys before assignment deadline + 30s grace; safe exam always no keys; pending Writing hidden |
 | T-API-13 | 15/16 | rubric round half-up, draft remains pending; publish atomic and visible |
 | T-API-14 | 17 | 200 reused success, 202 queued/running; mock invalid retry max 2, timeout 90s, manual unaffected |
 | T-API-15 | 18/19 | scoped statistics, CSV escaping, dedupe notifications |

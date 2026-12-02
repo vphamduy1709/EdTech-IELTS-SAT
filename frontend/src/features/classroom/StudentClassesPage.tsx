@@ -12,6 +12,7 @@ export function StudentClassesPage() {
   const { classId } = useParams();
   const navigate = useNavigate();
   const [page, setPage] = useState(1);
+  const [sessionPage, setSessionPage] = useState(1);
   const [revision, setRevision] = useState(0);
   const [joinCode, setJoinCode] = useState("");
   const [preview, setPreview] = useState<api.JoinPreview | null>(null);
@@ -20,10 +21,11 @@ export function StudentClassesPage() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const loadClasses = useCallback(() => api.listClasses({ page, pageSize: 10 }), [page]);
-  const loadSessions = useCallback(() => api.listUpcomingSessions(), []);
+  const loadSessions = useCallback(() => api.listUpcomingSessions({ page: sessionPage, pageSize: 10 }), [sessionPage]);
   const classes = useResource(loadClasses, revision);
   const sessions = useResource(loadSessions, revision);
 
+  // UC-03 bước 2: tìm lớp theo mã, hiện tên lớp và tên giáo viên để xác nhận.
   async function showPreview(event: FormEvent) {
     event.preventDefault();
     if (busy) return;
@@ -32,25 +34,13 @@ export function StudentClassesPage() {
     if (code.length !== 6) { setError("Nhập mã lớp gồm 6 ký tự."); return; }
     setBusy(true);
     try {
-      const next = await api.previewJoin(code);
-      let alreadyMember = classes.data?.data.some((cls) => cls.id === next.classId) ?? false;
-      if (!alreadyMember) {
-        // Lớp có thể nằm ở trang danh sách khác. API-06 chỉ cho Student có enrollment xem.
-        try {
-          await api.getClass(next.classId);
-          alreadyMember = true;
-        } catch (reason) {
-          if (!(reason instanceof ApiError && reason.status === 404)) throw reason;
-        }
-      }
-      if (alreadyMember) {
-        setMessage("Bạn đã tham gia lớp này.");
-        navigate(`/student/classes/${next.classId}`);
-      } else { setPreview(next); setPreviewCode(code); }
+      setPreview(await api.previewJoin(code));
+      setPreviewCode(code);
     } catch (reason) { setError(reason instanceof Error ? reason.message : "Không thể xem trước lớp."); }
     finally { setBusy(false); }
   }
 
+  // UC-03 bước 3; luồng 2b: đã ở trong lớp thì báo đã tham gia và mở trang lớp, không ghi danh lần hai.
   async function confirmJoin() {
     if (!preview || busy) return;
     setBusy(true); setError("");
@@ -58,10 +48,10 @@ export function StudentClassesPage() {
       const result = await api.joinClass(previewCode);
       setMessage(result.alreadyJoined ? "Bạn đã tham gia lớp này." : "Đã tham gia lớp thành công.");
       setPreview(null); setJoinCode(""); setPage(1); setRevision((n) => n + 1);
-      navigate(`/student/classes/${result.classId}`);
+      navigate(`/student/classes/${result.class.id}`);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Không thể tham gia lớp.");
-      // Mã vừa đổi hoặc lớp vừa archive: bắt buộc xem trước lại, không giữ xác nhận cũ.
+      // Mã vừa đổi hoặc lớp vừa lưu trữ: bắt buộc xem trước lại, không giữ xác nhận cũ.
       if (reason instanceof ApiError && reason.status === 404) setPreview(null);
     } finally { setBusy(false); }
   }
@@ -74,7 +64,7 @@ export function StudentClassesPage() {
         <form onSubmit={(event) => { void showPreview(event); }}>
           <label htmlFor="join-code">Mã lớp 6 ký tự</label>
           <div className="classroom-toolbar">
-            <input id="join-code" value={joinCode} maxLength={16} autoComplete="off" disabled={busy} aria-invalid={!!error} aria-describedby={error ? "join-error" : undefined} onChange={(e) => { setJoinCode(e.target.value); setPreview(null); setError(""); }} />
+            <input id="join-code" value={joinCode} maxLength={32} autoComplete="off" disabled={busy} aria-invalid={!!error} aria-describedby={error ? "join-error" : undefined} onChange={(e) => { setJoinCode(e.target.value); setPreview(null); setError(""); }} />
             <button type="submit" disabled={busy}>{busy ? "Đang xử lý…" : "Xem trước lớp"}</button>
           </div>
         </form>
@@ -93,14 +83,17 @@ export function StudentClassesPage() {
         {classes.error && <p role="alert" className="classroom-error">{classes.error}</p>}
         {classes.data && <>
           {classes.data.data.length ? <ul className="classroom-cards">{classes.data.data.map((cls) => <li key={cls.id}>
-            <Link to={`/student/classes/${cls.id}`}>{cls.name}</Link><p>Band mục tiêu: {cls.targetBand ?? "Chưa đặt"}</p>
+            <Link to={`/student/classes/${cls.id}`}>{cls.name}</Link><p>Band mục tiêu: {cls.targetBand}</p>
           </li>)}</ul> : <p>Bạn chưa tham gia lớp nào trên trang này.</p>}
           <PaginationControls label="Phân trang lớp" pagination={classes.data.pagination} onPage={setPage} disabled={classes.loading} />
         </>}
       </section>
       {sessions.loading && <p role="status">Đang tải lịch học…</p>}
       {sessions.error && <p role="alert" className="classroom-error">{sessions.error}</p>}
-      {sessions.data && <UpcomingSessionsList sessions={sessions.data} />}
+      {sessions.data && <>
+        <UpcomingSessionsList sessions={sessions.data.data} />
+        <PaginationControls label="Phân trang lịch học" pagination={sessions.data.pagination} onPage={setSessionPage} disabled={sessions.loading} />
+      </>}
     </div>
   );
 }
@@ -112,8 +105,8 @@ function StudentClassDetail({ classId }: { classId: string }) {
     {detail.loading && <p role="status">Đang tải thông tin lớp…</p>}
     {detail.error && <p role="alert" className="classroom-error">{detail.error}</p>}
     {detail.data && <><h2>{detail.data.name}</h2><p>{detail.data.description || "Chưa có mô tả."}</p>
-      <p>Band mục tiêu: {detail.data.targetBand ?? "Chưa đặt"}</p>
-      {detail.data.status === "archived" && <p>Lớp đã được lưu trữ.</p>}
+      <p>Band mục tiêu: {detail.data.targetBand}</p>
+      {detail.data.archivedAt && <p>Lớp đã được lưu trữ.</p>}
     </>}
   </section>;
 }

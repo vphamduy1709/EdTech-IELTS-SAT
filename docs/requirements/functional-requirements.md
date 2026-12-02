@@ -389,8 +389,8 @@ Thứ tự làm SHOULD khi còn dư năng lực (Product Description mục 1.3):
 | --- | --- | --- | --- |
 | 1 | Đã chốt ngày 28/11/2026: lớp lưu trữ ẩn khỏi danh sách lớp đang học, mã hết hiệu lực; học sinh vẫn xem lại bài và kết quả cũ (BR-CLS-02). | UC-02 | FR-CLS-01, 02 |
 | 2 | Đã chốt ngày 28/11/2026: Teacher vẫn giữ điểm cũ, học sinh không còn thấy lớp; không xóa được khi còn Attempt chưa đóng (BR-CLS-06). | UC-02 | FR-CLS-04, ASG-04 |
-| 3 | Teacher có được gia hạn deadline hoặc hủy bài đã giao không? SRS chưa có yêu cầu này. | UC-05 | FR-ASG-01, 02 |
-| 4 | Sau khi công bố, Teacher có được sửa điểm không, và học sinh có được báo khi điểm thay đổi không? | UC-07 | FR-GRD-05 |
+| 3 | Đã chốt ngày 01/12/2026 theo API contract v1.1: không hỗ trợ gia hạn deadline hoặc hủy bài đã giao trong MVP. | UC-05 | FR-ASG-01, 02 |
+| 4 | Đã chốt ngày 01/12/2026 theo API contract v1.1: không sửa điểm Writing sau khi công bố trong MVP. | UC-07 | FR-GRD-05 |
 | 5 | Xác nhận các quy tắc "(đề xuất)" của Use Case Specification: thông báo đăng nhập chung, học sinh vào lớp muộn, Writing thiếu số từ vẫn nộp, chuẩn hóa câu điền từ, chặn công bố khi thiếu tiêu chí. | Use Case Specification | AUTH-02, ASG-02, TAKE-08, GRD-01, GRD-05 |
 | 6 | Đã chốt ngày 28/11/2026: 8 tuần gồm 3 tuần khởi tạo và 5 tuần phát triển (23/11 – 25/12/2026); SRS mục 1.1 và 2.4 đã cập nhật. | So sánh SRS và Kế hoạch dự án | SRS |
 | 7 | Quy tắc làm tròn FR-GRD-04 là quy tắc của band tổng 4 kỹ năng; nên đối chiếu với cách tính điểm Writing của IDP/BC trước khi chốt unit test. | Rà soát FR-GRD-04 | FR-GRD-04 |

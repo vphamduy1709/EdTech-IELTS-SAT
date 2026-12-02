@@ -1,12 +1,13 @@
 export interface ErrorDetail {
-  /** JSON Pointer tới field lỗi, ví dụ "/email". */
-  pointer: string;
+  /** JSON Pointer tới field lỗi, ví dụ "/email" (API contract v1.1 §3, schema ErrorDetail). */
+  path?: string;
+  code: string;
   message: string;
 }
 
 /**
  * Lỗi nghiệp vụ có mã ổn định để frontend xử lý.
- * Format response theo overall-design.md §3.1: { error: { code, message, details } }.
+ * Format response theo API contract v1.1 §2–3: { error: { code, message, details } }.
  */
 export class AppError extends Error {
   constructor(
@@ -21,20 +22,32 @@ export class AppError extends Error {
 }
 
 export const errors = {
+  malformed: () => new AppError(400, "MALFORMED_REQUEST", "Yêu cầu không hợp lệ."),
   unauthenticated: () => new AppError(401, "UNAUTHENTICATED", "Bạn cần đăng nhập để tiếp tục."),
   invalidCredentials: () =>
     new AppError(401, "INVALID_CREDENTIALS", "Email hoặc mật khẩu không đúng."),
   forbidden: () => new AppError(403, "FORBIDDEN", "Bạn không có quyền thực hiện thao tác này."),
-  originForbidden: () =>
-    new AppError(403, "ORIGIN_FORBIDDEN", "Yêu cầu không đến từ nguồn được phép."),
+  csrfRejected: () =>
+    new AppError(403, "CSRF_REJECTED", "Yêu cầu không đến từ nguồn được phép."),
   notFound: () => new AppError(404, "NOT_FOUND", "Không tìm thấy tài nguyên."),
   invalidJoinCode: () => new AppError(404, "INVALID_JOIN_CODE", "Mã lớp không hợp lệ."),
-  emailTaken: () =>
-    new AppError(409, "EMAIL_TAKEN", "Email này đã được sử dụng.", [
-      { pointer: "/email", message: "Email này đã được sử dụng." },
+  emailInUse: () =>
+    new AppError(409, "EMAIL_IN_USE", "Email này đã được sử dụng.", [
+      { path: "/email", code: "EMAIL_IN_USE", message: "Email này đã được sử dụng." },
     ]),
-  validation: (details: ErrorDetail[]) =>
-    new AppError(422, "VALIDATION_FAILED", "Dữ liệu không hợp lệ.", details),
-  serviceUnavailable: (message: string) =>
-    new AppError(503, "SERVICE_UNAVAILABLE", message),
+  idempotencyConflict: () =>
+    new AppError(409, "IDEMPOTENCY_CONFLICT", "Idempotency-Key đã được dùng cho một yêu cầu khác."),
+  classArchived: (message = "Lớp đã lưu trữ, không thể thay đổi.") =>
+    new AppError(409, "CLASS_ARCHIVED", message),
+  classBusy: () =>
+    new AppError(
+      409,
+      "CLASS_BUSY",
+      "Lớp còn bài giao chưa qua deadline hoặc bài làm chưa đóng, không thể lưu trữ.",
+    ),
+  activeAttemptExists: () =>
+    new AppError(409, "ACTIVE_ATTEMPT_EXISTS", "Học sinh còn bài làm chưa đóng, không thể xóa khỏi lớp."),
+  validation: (details: ErrorDetail[], code = "VALIDATION_ERROR") =>
+    new AppError(422, code, "Dữ liệu không hợp lệ.", details),
+  serviceUnavailable: (message: string) => new AppError(503, "SERVICE_UNAVAILABLE", message),
 };

@@ -128,7 +128,8 @@ npm --prefix frontend run lint
 npm --prefix frontend run build
 npm --prefix frontend run test:coverage
 
-# 4. Kiểm tra E2E (Playwright tự bật bản build frontend ở cổng 4173)
+# 4. Kiểm tra E2E: cần PostgreSQL riêng cho E2E, backend đã migrate/seed/build và frontend đã build.
+#    Playwright tự bật backend ở cổng 4000 và frontend preview ở cổng 4173 (xem e2e/README.md).
 npm --prefix e2e test
 
 # 5. Kiểm tra truy vết TC-xxx <-> file test

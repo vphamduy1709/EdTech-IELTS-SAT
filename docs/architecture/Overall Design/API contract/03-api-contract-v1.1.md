@@ -3,7 +3,7 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | AC-03 |
-| Version | 1.1 — Draft for review |
+| Version | 1.1.1 — Draft for review (bổ sung 01/12/2026, xem change log §1) |
 | Ngày | 26/11/2026 |
 | Nguồn yêu cầu duy nhất | `EdTech Ielts & SAT final cuoi cung .docx` (97 trang) |
 | Baseline | SA-01 v1.2 đã duyệt; ERD v1 trong description |
@@ -13,11 +13,18 @@
 ## 1. Scope và change log
 Giữ 44 API-ID và method/path, 35 MUST + 9 SHOULD, 8 API group, 11 component, 10 frontend subcomponent. 43 FR (35 MUST/8 SHOULD), 18 NFR (13 MUST/5 SHOULD). FR-TAKE-07 chuyển sang recovery; NFR-REL-03 MUST được bổ sung. API-28 đổi operationId thành startOrResume; API-25/26/39 đổi canStartOrResume; API-28..31 thay wire protocol. Auth role theo org_members; DB state và band_scales theo ERD. Không thêm tenant admin, deadline extension, grade correction, upload/media, AI parser, SAT hoặc endpoint nội bộ. Không chỉnh baseline cũ. SRS trang 9–14, UC-06 trang 16/51–52, BR-TAKE-04/06 trang 35, ERD §2–12. UC-05 metadata lệch trong nguồn: giữ Teacher ASG, UC-06 Student TAKE như SA ASM-26.
 
+**Change log v1.1.1 (01/12/2026).** Giữ nguyên 44 API-ID, method/path, operationId. Bổ sung theo yêu cầu trong repo:
+1. API-28: 401 `REAUTH_REQUIRED` khi bắt đầu Attempt mới mà phiên còn ít hơn thời lượng làm bài + 30 giây (NFR-SEC-01, BR-AUTH-05, FRD §2.3, UC-01 B2b).
+2. `SessionView.className` bắt buộc (US-CLS-06 AC1, US-DSH-01 AC1); API-15 trả buổi học chưa kết thúc (`endsAt > serverNow`) để Student mở link khi buổi đã bắt đầu (FR-CLS-06, UC-03 bước 5).
+3. API-06: Teacher owner nhận thêm `sessions` của lớp (schema `TeacherClassDetail`) để xem lịch buổi học của lớp (FR-CLS-05, US-CLS-05 AC1).
+4. API-36, §7.2, §7.3, T-API-12: đáp án và đúng/sai từng câu chỉ trả sau `deadline + 30s` ân hạn (FR-GRD-06, NFR-SEC-02, BR-GRD-02).
+5. Idempotency: thêm bảng `idempotency_keys` để lưu và replay `Idempotency-Key`/`operationKey` (§2, §7.4, §9).
+
 ## 2. Conventions và HTTP security
 - `/api/v1`, same-origin HTTPS, UTF-8 JSON, UUID, camelCase, UPPER_SNAKE_CASE enums; timestamps ISO 8601 UTC, hiển thị theo organizations.timezone. PostgreSQL là nguồn giờ duy nhất. Không tin org/role/user ID từ body. Guest không là DB role; Teacher/Student lấy từ active membership org mặc định. Check org xuyên quan hệ cha, role và ownership trên mọi request; 403 role sai, 404 ngoài scope. Không trả raw DB entity.
-- Cookie `session=<opaque>; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=86400`; token hash, expiry tuyệt đối 24h, revoke logout. Mutation kể cả Guest: exact trusted Origin, reject thiếu/null/sai; no CORS wildcard. API Cache-Control:no-store; local safe snapshot riêng org/user/attempt; không cache key, token, điểm nháp. Reauth đúng user sau expiry giữ bản local; logout chủ động cảnh báo/flush rồi xóa. Không endpoint refresh/me.
+- Cookie `session=<opaque>; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=86400`; token hash, expiry tuyệt đối 24h, revoke logout. Mutation kể cả Guest: exact trusted Origin, reject thiếu/null/sai; no CORS wildcard. API Cache-Control:no-store; local safe snapshot riêng org/user/attempt; không cache key, token, điểm nháp. Reauth đúng user sau expiry giữ bản local; logout chủ động cảnh báo/flush rồi xóa. Không endpoint refresh/me. Bắt đầu Attempt mới cần phiên còn ít nhất durationMinutes + 30s, nếu không API-28 trả 401 REAUTH_REQUIRED (NFR-SEC-01, BR-AUTH-05).
 - Success `{ "data": ... }`; list có `pagination:{page,pageSize,total}`, default 1/50, max pageSize 100; authorization/filter trước pagination, stable sort theo field nghiệp vụ + ID, page ngoài phạm vi mảng rỗng. Nested aggregate/CSV không phân trang. 204 no body; CSV UTF-8, Content-Disposition attachment. Error `{ "error": { "code": "...", "message": "...", "details": [] } }`; details JSON Pointer, không log/echo secret. Unknown fields reject; body max 4 MiB, 413; name/title max 255, password 8–1024 khi register; JSON sai/media sai 400; validation 422. Join code normalize trim/uppercase, generated excludes 0/O/1/I/L; 429 Retry-After, backoff; không tạo key mới nếu outcome chưa rõ. Feature disabled 404 sau auth; Matching Headings disabled 422. Các giới hạn là assumption từ baseline cũ.
-- Idempotency body operationKey cho API-28/29/30/37; header Idempotency-Key cho API-04/09/14/18/24/34. Scope org/user/operation/resource, canonical payload hash, same key khác payload 409. Recheck quyền; API-28 retry trả snapshot hiện thời với giờ/anchor mới (201 chỉ lần tạo, 200 nếu resume); API-29 ACK phản ánh outcome đã ghi và canonical mới nhất nếu retry còn hợp lệ, không ghi lại; API-30 replay outcome đã commit nếu còn quyền. Journal/receipt durability chưa được ERD duyệt (ASM-24); không cam kết replay sau crash khi chưa giải quyết persistence. Unique/FK/status/lock chống lặp mutation tối thiểu; không replay token session.
+- Idempotency body operationKey cho API-28/29/30/37; header Idempotency-Key cho API-04/09/14/18/24/34. Scope org/user/operation/resource, canonical payload hash, same key khác payload 409. Recheck quyền; API-28 retry trả snapshot hiện thời với giờ/anchor mới (201 chỉ lần tạo, 200 nếu resume); API-29 ACK phản ánh outcome đã ghi và canonical mới nhất nếu retry còn hợp lệ, không ghi lại; API-30 replay outcome đã commit nếu còn quyền. v1.1.1: key được lưu bền vững trong bảng `idempotency_keys` (bổ sung ngoài 24 bảng ERD v1 theo quyết định nhóm 01/12/2026): scope org/user/operation/resource, hash payload chuẩn hóa, status + body của response thành công, ghi trong cùng transaction với mutation; request trùng key chờ transaction trước commit rồi nhận lại đúng response đó. Journal sequence/receipt cho từng change (clientId/clientSeq của API-29/30) vẫn chưa có bảng (ASM-24). Unique/FK/status/lock chống lặp mutation tối thiểu; không replay token session.
 
 ## 3. Error contract
 HTTP codes và mã lỗi từng endpoint được sinh từ YAML ở §5. Lỗi per-change trong 200 khác lỗi toàn request: malformed/auth/closed/grace expired/idempotency conflict reject toàn request; lỗi row riêng trả outcome REJECTED, không silently truncate. 503 khi thiếu cấu hình band hoặc dịch vụ hệ thống; UI status trước retry submit. 401 expiry không đồng nghĩa xóa bài.
@@ -30,7 +37,7 @@ HTTP codes và mã lỗi từng endpoint được sinh từ YAML ở §5. Lỗi 
 | API-03 | `POST /api/v1/auth/logout` | `logout` | Teacher / Student | MUST | FR-AUTH-02 |
 | API-04 | `POST /api/v1/classes` | `createClass` | Teacher | MUST | FR-CLS-01 |
 | API-05 | `GET /api/v1/classes` | `listClasses` | Teacher / Student | MUST | FR-CLS-01, FR-CLS-03 |
-| API-06 | `GET /api/v1/classes/{classId}` | `getClass` | Teacher / Student | MUST | FR-CLS-01, FR-CLS-03 |
+| API-06 | `GET /api/v1/classes/{classId}` | `getClass` | Teacher / Student | MUST | FR-CLS-01, FR-CLS-03, FR-CLS-05 |
 | API-07 | `PATCH /api/v1/classes/{classId}` | `updateClass` | Teacher | MUST | FR-CLS-01 |
 | API-08 | `POST /api/v1/classes/{classId}/archive` | `archiveClass` | Teacher | MUST | FR-CLS-01 |
 | API-09 | `POST /api/v1/classes/{classId}/join-code` | `regenerateJoinCode` | Teacher | MUST | FR-CLS-02 |
@@ -258,11 +265,11 @@ Headers: `Cache-Control`
 
 **Frontend → controller → service:** `ClassUI.getClass()` → `ClassApi.getClass()` → `ClassService.getClass()`.
 
-**Actor:** Teacher / Student. **Trace:** FR-CLS-01, FR-CLS-03.
+**Actor:** Teacher / Student. **Trace:** FR-CLS-01, FR-CLS-03, FR-CLS-05.
 
 Teacher owner hoặc Student member còn quyền lịch sử
 
-Archive chỉ đọc; Student bị remove mất quyền; không trả joinCode cho Student.
+Archive chỉ đọc; Student bị remove mất quyền; không trả joinCode cho Student. Teacher owner nhận thêm `sessions`: mọi buổi học của lớp, order startsAt tăng dần rồi id, không phân trang (nested aggregate), để xem lịch buổi học của lớp (FR-CLS-05, US-CLS-05 AC1). Student không nhận `sessions`.
 
 | Parameter | Location | Required | Schema / description |
 |---|---|---|---|
@@ -271,7 +278,7 @@ Archive chỉ đọc; Student bị remove mất quyền; không trả joinCode c
 **Request body:** none.
 
 **200 — Success**
-`application/json`; schema: `{"type": "object", "properties": {"data": {"$ref": "#/components/schemas/ClassView"}}, "required": ["data"], "additionalProperties": false}`
+`application/json`; schema: `{"type": "object", "properties": {"data": {"$ref": "#/components/schemas/ClassDetailView"}}, "required": ["data"], "additionalProperties": false}`
 ```json
 {
   "data": {
@@ -555,6 +562,7 @@ ERD/SA v1.2: Lưu class_sessions.starts_at/ends_at timestamptz; title nội bộ
   "data": {
     "id": "10000000-0000-4000-8000-000000000001",
     "classId": "10000000-0000-4000-8000-000000000001",
+    "className": "IELTS 7.0",
     "startsAt": "2026-12-08T13:00:00Z",
     "endsAt": "2026-12-08T14:00:00Z",
     "meetingUrl": "https://meet.google.com/example"
@@ -573,7 +581,7 @@ Headers: `Cache-Control`
 
 Student; active memberships
 
-startsAt >= serverNow, order tăng dần; không gọi API họp.
+Buổi học chưa kết thúc (endsAt > serverNow; buổi đang diễn ra vẫn hiện để Student bấm link, UC-03 bước 5), order startsAt tăng dần rồi id; mỗi dòng có className (US-CLS-06 AC1); không gọi API họp.
 
 | Parameter | Location | Required | Schema / description |
 |---|---|---|---|
@@ -1230,9 +1238,9 @@ Headers: `Cache-Control`
 
 **Frontend → controller → service:** `ExamRoomUI.startOrResume()` → `AttemptApi.startOrResume()` → `AttemptService.startOrResume()`.
 
-**Actor:** Student. **Trace:** FR-TAKE-01, FR-TAKE-04, FR-TAKE-07, FR-ASG-02, NFR-REL-03, NFR-TIME-01, NFR-TIME-02.
+**Actor:** Student. **Trace:** FR-TAKE-01, FR-TAKE-04, FR-TAKE-07, FR-ASG-02, NFR-REL-03, NFR-TIME-01, NFR-TIME-02, NFR-SEC-01.
 
-Student active enrollment, active class/assignment. First start unique assignment/student, DB now trong [opensAt,deadline], 201; existing in_progress trước endsAt: 200 same ID/startedAt/endsAt, safe exam + canonical answers. Retry cùng key không tạo lần mới, recheck auth/state và trả snapshot hiện tại; không replay thời gian cũ. Đúng deadline first start 0s, anchorToken=null, không edit; expired/closed 409. FR-TAKE-07/NFR-REL-03.
+Student active enrollment, active class/assignment. First start unique assignment/student, DB now trong [opensAt,deadline], 201; existing in_progress trước endsAt: 200 same ID/startedAt/endsAt, safe exam + canonical answers. Retry cùng key không tạo lần mới, recheck auth/state và trả snapshot hiện tại; không replay thời gian cũ. Đúng deadline first start 0s, anchorToken=null, không edit; expired/closed 409. FR-TAKE-07/NFR-REL-03. Chỉ khi tạo Attempt mới (không áp dụng cho resume): nếu phiên hiện tại có auth_sessions.expires_at < DB now + durationMinutes + 30s thì trả 401 REAUTH_REQUIRED và không tạo Attempt (NFR-SEC-01, BR-AUTH-05, FRD §2.3); UI yêu cầu đăng nhập lại đúng tài khoản rồi gọi lại API-28.
 
 | Parameter | Location | Required | Schema / description |
 |---|---|---|---|
@@ -1365,7 +1373,7 @@ Headers: `Cache-Control`
 ```
 Headers: `Cache-Control`
 
-**Errors:** `400` MALFORMED_REQUEST; `401` UNAUTHENTICATED; `403` FORBIDDEN; CSRF_REJECTED; `404` NOT_FOUND; `409` ASSIGNMENT_NOT_OPEN; ATTEMPT_CLOSED; ATTEMPT_EXPIRED; IDEMPOTENCY_CONFLICT; CLASS_ARCHIVED; `413` PAYLOAD_TOO_LARGE; `422` VALIDATION_ERROR; `429` RATE_LIMITED; `500` INTERNAL_ERROR; `503` SERVICE_UNAVAILABLE.
+**Errors:** `400` MALFORMED_REQUEST; `401` UNAUTHENTICATED; REAUTH_REQUIRED; `403` FORBIDDEN; CSRF_REJECTED; `404` NOT_FOUND; `409` ASSIGNMENT_NOT_OPEN; ATTEMPT_CLOSED; ATTEMPT_EXPIRED; IDEMPOTENCY_CONFLICT; CLASS_ARCHIVED; `413` PAYLOAD_TOO_LARGE; `422` VALIDATION_ERROR; `429` RATE_LIMITED; `500` INTERNAL_ERROR; `503` SERVICE_UNAVAILABLE.
 
 ### API-29 — `POST /api/v1/attempts/{attemptId}/sync` — `syncAnswers` (MUST)
 
@@ -1745,7 +1753,7 @@ Headers: `Cache-Control`
 
 Student owner, authorized history; submitted Reading
 
-serverNow > assignment.deadline (strict); only then per-question key/correctness; safe exam không bao giờ có key.
+serverNow > assignment.deadline + 30s grace (strict; FR-GRD-06, NFR-SEC-02, BR-GRD-02); only then per-question key/correctness; safe exam không bao giờ có key.
 
 | Parameter | Location | Required | Schema / description |
 |---|---|---|---|
@@ -2431,6 +2439,83 @@ Schema ở đây và YAML được sinh cùng dữ liệu. JSON Schema dùng $re
 }
 ```
 
+### TeacherClassDetail
+```json
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "teacherId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "description": {
+      "type": "string"
+    },
+    "targetBand": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 9,
+      "multipleOf": 0.5
+    },
+    "archivedAt": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "joinCode": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9]{6}$"
+    },
+    "sessions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/SessionView"
+      }
+    }
+  },
+  "required": [
+    "id",
+    "teacherId",
+    "name",
+    "description",
+    "targetBand",
+    "archivedAt",
+    "joinCode",
+    "sessions"
+  ],
+  "additionalProperties": false
+}
+```
+
+### ClassDetailView
+```json
+{
+  "oneOf": [
+    {
+      "$ref": "#/components/schemas/StudentClass"
+    },
+    {
+      "$ref": "#/components/schemas/TeacherClassDetail"
+    }
+  ]
+}
+```
+
 ### JoinCodeInput
 ```json
 {
@@ -2585,6 +2670,11 @@ Schema ở đây và YAML được sinh cùng dữ liệu. JSON Schema dùng $re
       "type": "string",
       "format": "uuid"
     },
+    "className": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
     "startsAt": {
       "type": "string",
       "format": "date-time"
@@ -2602,6 +2692,7 @@ Schema ở đây và YAML được sinh cùng dữ liệu. JSON Schema dùng $re
   "required": [
     "id",
     "classId",
+    "className",
     "startsAt",
     "endsAt",
     "meetingUrl"
@@ -5986,13 +6077,13 @@ Schema ở đây và YAML được sinh cùng dữ liệu. JSON Schema dùng $re
 ## 7. Business protocols
 
 ### 7.1. Identity, classroom, content and assignment
-- Register creates users + org_members + auth_sessions atomic. Login checks active default org membership. Session role always derived from server, user email globally unique lower(email). Teacher owner via classes.owner_id/exams.owner_id; Student access via active enrollments, own Attempt and permitted archived history. Archive/remove guarded per ASM-01/02/07; rejoin reactivates same row. Audit for regenerate code, remove Student and publish grade; no secret/essay in audit. ClassSession title internal default as above; note only after ends_at; notes unique per session/student. No meeting integration.
+- Register creates users + org_members + auth_sessions atomic. Login checks active default org membership. Session role always derived from server, user email globally unique lower(email). Teacher owner via classes.owner_id/exams.owner_id; Student access via active enrollments, own Attempt and permitted archived history. Archive/remove guarded per ASM-01/02/07; rejoin reactivates same row. Audit for regenerate code, remove Student and publish grade; no secret/essay in audit. ClassSession title internal default as above; API-15 lists sessions with ends_at > DB now, each with className; API-06 adds all sessions of the class for its Teacher owner; note only after ends_at; notes unique per session/student. No meeting integration.
 - Whole-tree draft accepts incomplete data; publish validates Reading 1–3 passages, ≥1 question, mandatory fields and key per question, Writing non-empty prompt/minWords positive. UI inherits type, confirms destructive type switch, highlights invalid questions and jumps to first; server renumbers continuously. `passages` → `exam_sections` reading_passage; writing → one writing_task section + internal question_group + one essay question (stable `essayQuestionId` in SafeWritingExam). Type mapping MULTIPLE_CHOICE→mcq_single, TRUE_FALSE_NOT_GIVEN (TFNG/YNNG variant)→tfng, GAP_FILL→gap_fill, MATCHING_HEADINGS→matching_heading. Stable wire option/heading UUIDs mapped to ERD JSONB keys (persist ID alongside display key A/B/... or roman heading; no positional remapping after lock). `sharedContent` maps question_groups.shared_content; placeholder must refer to same group, each blank one gap_fill; no answers in shared text metadata. Teacher keys in question_keys only; Student safe DTO no JOIN key. Exam draft UUIDs for new nodes, validate ownership, transaction renumber; lock after assignment except title. Matching Headings optional; no new route.
 - `AssignmentInput.deadline`→assignments.due_at; opensAt/durationMinutes map directly. Validate deadline > opensAt, duration positive, Teacher owner class/exam same org, active class, published exam, band scale for exact question count. Band configuration stable while assigned; no linear normalization or fabricated band scale. No extension/cancel API. Late join eligible in open window. StudentAssignment projection: GRADED if result graded; SUBMITTED if closed pending; OPEN if in_progress including grace or eligible time window with no attempt; NOT_OPEN before opensAt; OVERDUE after deadline if never started. canStartOrResume derived separately; active access mandatory. Archive history read-only; no new start. Teacher submissions may read draft grades but Student never does.
 
 ### 7.2. Attempt protocol — FR-TAKE-01/04/06/07/08/09/10, NFR-REL-01..03, NFR-TIME-01..02, BR-TAKE-02..06
 
-**Time / first start / resume:** API-28 takes operationKey; transaction unique `(assignment_id,student_id)`; first start sets startedAt from DB and endsAt=min(startedAt+duration,deadline), closeAt=endsAt+30s; 201 first create; 200 existing in_progress before endsAt, same ID/times and all committed answers/flags. Never clear answers or grant extra time. Retry with same key doesn't create a second Attempt. At exactly deadline first start permitted with 0s; no editing or new anchor; submit/worker closes. Existing expired/closed 409, client reads API-31. Both create/resume return safe exam only. Example: start 20:00, 60 minutes, deadline 22:00; reload 20:20, same five answers, endsAt 21:00 and remaining ~40 min (online ≤2s error). Assignment deadline controls answer release, not endsAt.
+**Time / first start / resume:** API-28 takes operationKey; transaction unique `(assignment_id,student_id)`; first start sets startedAt from DB and endsAt=min(startedAt+duration,deadline), closeAt=endsAt+30s; 201 first create; 200 existing in_progress before endsAt, same ID/times and all committed answers/flags. Never clear answers or grant extra time. Retry with same key doesn't create a second Attempt. First start (not resume) requires the current session to remain valid for at least durationMinutes + 30s; otherwise 401 REAUTH_REQUIRED and no Attempt is created (NFR-SEC-01, BR-AUTH-05, FRD §2.3). At exactly deadline first start permitted with 0s; no editing or new anchor; submit/worker closes. Existing expired/closed 409, client reads API-31. Both create/resume return safe exam only. Example: start 20:00, 60 minutes, deadline 22:00; reload 20:20, same five answers, endsAt 21:00 and remaining ~40 min (online ≤2s error). Assignment deadline + 30s grace controls answer release (FR-GRD-06, NFR-SEC-02), not endsAt.
 
 **Anchor (wire decision, ASM-API-09):** anchorToken is an opaque signed server-issued token, contains org/user/attempt, anchor issue DB time and endsAt, integrity protected; no secrets in JSON. Return serverNow equal to anchor issue DB time when issued; estimate network RTT and use monotonic elapsed for countdown. Fresh token from API-28/31 (also API-29 while edit allowed); null at/after endsAt or closed. The token is not an auth session; every use requires current valid cookie and ownership; bind to same attempt and immutable cutoff; old valid anchors may be used for previously recorded pending changes until closeAt, including after reauth. ClientId UUID identifies a browser/client instance, persisted with pending entries, sequence strictly increases per client; new device has independent sequence. Pending entries preserve original token and elapsedMs; server derives clientTs = signed issue time + elapsedMs. Server validates signature/scope/cutoff, no future clientTs beyond admission DB time, nonnegative elapsed, and question/type. DB admission uses trusted DB clock, not client wall-clock. Timestamp precision milliseconds; `serverUpdatedAt` is separate commit timestamp. Signed anchors reduce clock manipulation but cannot prove honesty of elapsedMs on tampered offline browser. Never trust client-supplied remainingTime or use it to update startedAt/endsAt. Offline cold reload with lost monotonic continuity: restore cached local answers, lock edits until reliable anchor available; not a proven full offline timer solution. Token signing key and journal retention pending operational agreement; no new ERD table assumed.
 
@@ -6002,14 +6093,14 @@ Schema ở đây và YAML được sinh cùng dữ liệu. JSON Schema dùng $re
 
 **Submit / worker:** API-30 final pending rows (including offline changes), same validation and LWW; lock editor at endsAt. In `[endsAt, closeAt]` accept only pending created strictly before endsAt and DB admission ≤ closeAt (BR-TAKE-06; ERD ≤ differs, SA ASM-09 uses strict). Exactly at endsAt edit rejected; no new admission after closeAt (409 GRACE_EXPIRED). Before cutoff manual intent maps MANUAL; AUTO intent valid only at/after endsAt, reject premature AUTO via 422 VALIDATION_ERROR; in grace manual confirmation may finish pending, maps CLIENT_TIMEOUT because cutoff already reached. Worker maps SERVER_CLOSE. API submissionType projection MANUAL or AUTO; submitSource distinguishes three DB sources. Finalize once transaction with Reading scoring or Writing pending. Invalid rows rejected individually; return explicit outcomes and result, UI warns lost edits; blank/under minWords allowed with confirmation. For concurrent submit vs worker, serialize using Attempt lock, recheck state; admission receipt timestamp and pending journal must survive queue/crash; worker drains timely admitted operations before closing, but no indefinite waits. At closeAt editing and new admissions prohibited even if worker late; DB transaction rechecks valid receipt, first successful finalization wins; already closed same operationKey authorized replay, different key 409, API-31 recover outcome. Worker retries overdue attempts on restart; no public scheduler endpoint. Exact durable receipt/operation persistence unresolved under ERD v1 (ASM-24); cannot guarantee crash-safe boundary until schema approved.
 
-**Status mapping:** DB attempts.status in_progress/submitted → API status IN_PROGRESS/SUBMITTED; result_status pending/graded → PENDING/GRADED. submit_source manual/client_timeout/server_close → MANUAL/CLIENT_TIMEOUT/SERVER_CLOSE. API-31 answers only while in_progress including grace, canEdit only before endsAt, null anchor when no editing; closed result provided, answers empty. StudentResultDto status SUBMITTED for Writing pending, GRADED for scored Reading/published Writing. WritingGrade status DRAFT/PUBLISHED is separate, no Attempt PUBLISHED state. StudentAssignment status distinct from DB state. DB now source for all checks; issue token fresh on status only when permitted. No leaked keys before deadline.
+**Status mapping:** DB attempts.status in_progress/submitted → API status IN_PROGRESS/SUBMITTED; result_status pending/graded → PENDING/GRADED. submit_source manual/client_timeout/server_close → MANUAL/CLIENT_TIMEOUT/SERVER_CLOSE. API-31 answers only while in_progress including grace, canEdit only before endsAt, null anchor when no editing; closed result provided, answers empty. StudentResultDto status SUBMITTED for Writing pending, GRADED for scored Reading/published Writing. WritingGrade status DRAFT/PUBLISHED is separate, no Attempt PUBLISHED state. StudentAssignment status distinct from DB state. DB now source for all checks; issue token fresh on status only when permitted. No leaked keys before deadline + 30s grace.
 
 ### 7.3. Grading, AI, dashboard, notification
-- Reading MCQ/TFNG/YNNG exact; gap fill NFC, trim, collapse whitespace, curly apostrophe to straight, case-insensitive; over word limit incorrect, blank wrong. Grade frozen answers; is_correct/score stored, raw_score/max_score/band projected; lookup band_scales for exact total_questions, config supplied by group; no fabricated conversion. API-35 summary only. API-36 own submitted Reading and DB now strictly > assignment.deadline; only then key/correctness. Student safe exam DTO never key even after deadline.
+- Reading MCQ/TFNG/YNNG exact; gap fill NFC, trim, collapse whitespace, curly apostrophe to straight, case-insensitive; over word limit incorrect, blank wrong. Grade frozen answers; is_correct/score stored, raw_score/max_score/band projected; lookup band_scales for exact total_questions, config supplied by group; no fabricated conversion. API-35 summary only. API-36 own submitted Reading and DB now strictly > assignment.deadline + 30s grace (FR-GRD-06, NFR-SEC-02); only then key/correctness. Student safe exam DTO never key even after deadline.
 - Writing essay normalized CRLF→LF on submit; shared FE/BE word count (server recomputes, whitespace baseline; edge cases test). grades/grade_items unique rubric TR/CC/LR/GRA, scores 0–9 step .5; draft may incomplete; publish requires four, exact arithmetic roundHalfUp(2*mean)/2; examples 6.125→6, 6.25→6.5, 6.625→6.5, 6.75→7. Publish writes grader_id, published_at, band projection, result_status graded and audit atomic; draft pending. No post-publish edit. Optional AI notes only; no inline Teacher annotation API. AI queued→PENDING, running→RUNNING, succeeded→SUCCEEDED, failed/timeout→FAILED; ≤300ms ack, 90s total, ≤2 retry invalid output, score/quote validate; reuse succeeded same org/target/requester/input hash and prompt version, active same job reused, manual retry failed new key. Never auto apply official rubric; manual unaffected. cost_usd/tokens budget <10 USD; warning at $5 per feasibility report, provider not selected; mock test.
 - Dashboard ASM-14: denominator distinct active enrollment at read UNION students submitted to assignment; not historical snapshot, may change after rejoin/removal; numerator submitted incl AUTO, zero denominator null, mean visible bands only. Teacher owner can see historical submitted, Student only own allowed history. Progress sorted submittedAt; CSV fixed fields assignmentId,studentId,fullName,skill,submittedAt,band; empty unpublished, formula prefix neutralization, quote UTF-8. Notification in-app assignment/published Writing/deadline <24h once per recipient/assignment, only authorized active enrollment; dedupe_key unique and transaction/durable event; markRead idempotent. No email/Zalo.
 
-### 7.4. ERD mapping and ownership (24 tables)
+### 7.4. ERD mapping and ownership (24 tables ERD v1 + idempotency_keys)
 | Domain / tables | Owner | Contract linkage |
 |---|---|---|
 | organizations, users, org_members, auth_sessions | AuthManagement | API-01..03; scope every protected route |
@@ -6023,6 +6114,7 @@ Schema ở đây và YAML được sinh cùng dữ liệu. JSON Schema dùng $re
 | notifications | NotificationManagement | API-43/44; dedupe |
 | audit_logs | WebApi (shared audit writer) | API-09/13/34 internal transaction |
 | media_files | ExamManagement (reserved Phase 2) | No MVP API |
+| idempotency_keys (v1.1.1, ngoài ERD v1) | WebApi (shared idempotency store) | Header Idempotency-Key API-04/09/14/18/24/34; body operationKey API-28/29/30/37; replay response và 409 IDEMPOTENCY_CONFLICT |
 DashboardManagement read ports only; BackgroundJobs internal scheduling. WebFrontend owns local data, WebApi HTTP projection. No extra approved ERD tables; changes require ERD owner review.
 
 ### 7.5. Contract acceptance tests (planned, not executed)
@@ -6030,16 +6122,16 @@ DashboardManagement read ports only; BackgroundJobs internal scheduling. WebFron
 |---|---|---|
 | T-API-01 | 01–03 register/login/logout | Org membership atomic, cookie 24h, duplicate 409, bad credentials 401, revoked 401 |
 | T-API-02 | all protected | Cross-org/class/actor rejected, no leaked data, Origin mismatch 403 |
-| T-API-03 | 04–17 class/notes | Code invalidation, duplicate/rejoin same enrollment, archive/remove active guards, note after session only |
+| T-API-03 | 04–17 class/notes | Code invalidation, duplicate/rejoin same enrollment, archive/remove active guards, note after session only; API-06 Teacher sessions, API-15 className and in-progress sessions |
 | T-API-04 | 18–24 author/publish/assign | Incomplete draft allowed, publish invalid field path, continuous numbers, lock content, correct scale or 503 |
 | T-API-05 | 25/26/39 projection | OPEN during grace, canStartOrResume false, no draft/key |
 | T-API-06 | 28 first start and reload | 201 then 200 same ID/times, five answers retained, 20:20 remaining 40min ±2s online |
 | T-API-07 | 29/31 offline and reconnect | local ≤1s; server ≤10s connected; same Attempt, no timer extension |
 | T-API-08 | 28/29/31 two devices | older packet SUPERSEDED; equal different payload TIMESTAMP_CONFLICT; independent client seq; cleared value null and flag persisted |
-| T-API-09 | 02/28/29/31 session expiry | 401 retains local scoped; same user reauth resume, different user denied |
+| T-API-09 | 02/28/29/31 session expiry | 401 retains local scoped; same user reauth resume, different user denied; first start with session < duration + 30s → 401 REAUTH_REQUIRED, no Attempt |
 | T-API-10 | 28/29/31 offline reload | cache/draft restore, no new timer; lock if no trustworthy anchor; exact offline timer acceptance remains open |
 | T-API-11 | 29/30/31 time & race | wall-clock edit no extension; strict cutoff; receipt closeAt inclusive, after grace reject; concurrent worker finalizes once, crash replay test blocked pending journal |
-| T-API-12 | 28/30/31/35/36 | no correctness/key before deadline, safe exam always no key, Writing draft hidden |
+| T-API-12 | 28/30/31/35/36 | no correctness/key before deadline + 30s grace, safe exam always no key, Writing draft hidden |
 | T-API-13 | 32–34 | four rubric scores required publish, half-band examples, draft pending, audit/publish atomic |
 | T-API-14 | 37/38 | reused job, 202≤300ms, 90s timeout, 2 retry invalid, manual unaffected, budget |
 | T-API-15 | 39–44 | scoped dashboard denominator/mean, CSV safety, notification dedup |
@@ -6058,7 +6150,7 @@ DashboardManagement read ports only; BackgroundJobs internal scheduling. WebFron
 | FR-CLS-02 | MUST | API-09 |
 | FR-CLS-03 | MUST | API-05, API-06, API-10, API-11 |
 | FR-CLS-04 | MUST | API-12, API-13 |
-| FR-CLS-05 | MUST | API-14 |
+| FR-CLS-05 | MUST | API-06, API-14 |
 | FR-CLS-06 | MUST | API-15 |
 | FR-CLS-07 | SHOULD | API-16, API-17 |
 | FR-EXM-01 | MUST | API-18, API-20, API-21 |
@@ -6101,7 +6193,7 @@ DashboardManagement read ports only; BackgroundJobs internal scheduling. WebFron
 | NFR-TIME-02 | MUST | API-29/30/31 + BackgroundJobs; T-API-11 |
 | NFR-PERF-01 | MUST | API-02/28/29/30; p95 load; T-API-16 |
 | NFR-PERF-02 | SHOULD | API-37/38; T-API-14 |
-| NFR-SEC-01 | MUST | API-01..03; salted hash/expiry; T-API-01 |
+| NFR-SEC-01 | MUST | API-01..03, API-28 (REAUTH_REQUIRED); salted hash/expiry; T-API-01, T-API-09 |
 | NFR-SEC-02 | MUST | API-28..31/35/36; T-API-12 |
 | NFR-SEC-03 | MUST | CI secret scan/config; T-API-16 |
 | NFR-SEC-04 | SHOULD | API-37/38; T-API-14 |
@@ -6135,19 +6227,20 @@ All SA v1.2 ASM-01..26 apply. Do not carry over CD-specific assumptions from old
 | ASM-API-01 | Keep 44 route identities, rename startOrResume only; operation/controller/service metadata handoff, external CD not verified. |
 | ASM-API-02 | Same-origin cookie/Origin/no additional auth endpoint; role/org from active membership, timezone response. |
 | ASM-API-03 | Pagination, envelopes, limits, validation and error conventions §2. |
-| ASM-API-04 | Scoped idempotency keys; fresh start/resume snapshot on retry, immutable submit result replay; journal durability not approved. |
+| ASM-API-04 | Scoped idempotency keys stored in `idempotency_keys` (v1.1.1); fresh start/resume snapshot on retry, immutable submit result replay; per-change sequence/receipt journal still not approved. |
 | ASM-API-05 | Stable node/option IDs in JSONB, sharedContent template, stable essayQuestionId; no physical extra table; session title generated default. |
 | ASM-API-06 | Full-row LWW per question, per-client seq not global, equal timestamp retains commit; explicit outcome ACK instead of contiguous prefix. |
 | ASM-API-07 | AI poll every ~2s, reuse succeeded 200/queued 202, failure projected FAILED; feature flags deployment-side. |
 | ASM-API-08 | CSV, notes, dashboard read-time denominator according to SA ASM-14/15. |
 | ASM-API-09 | Signed opaque anchorToken, DB issue timestamp + elapsedMs, fresh on online status/resume; clientId UUID, no wall-clock trust; token not session. |
 | ASM-API-10 | DB state and source projected separately; submissionType retained for client intent/compatibility, submitSource captures persisted distinction. |
+| ASM-API-11 | v1.1.1: REAUTH_REQUIRED on first start; SessionView.className; API-15 endsAt > serverNow; API-06 Teacher sessions; answer release at deadline + 30s; idempotency_keys store. |
 
-**Blockers / unresolved:** (1) ERD v1 lacks durable receipt/idempotency/sequence journal; signed anchor removes need for separate anchor table but key lifecycle and sequence/receipt persistence still need Tech Lead + ERD owner approval before migration. No claim full crash-safe replay or race handling implemented. (2) Offline cold reload without trusted elapsed continuity preserves answers but may lock editing; cannot guarantee exact ±2s or full offline recovery acceptance; cross-device unsynced data impossible to recover; tampered client timestamps cannot be proven. (3) exact band_scales values and question count config not supplied; API-24 Reading returns 503 READING_CONFIG_UNAVAILABLE if missing. (4) worker free hosting, latency, NFR, browser tests not verified. (5) overlapping assignment deadlines for reused exams may leak keys after earlier deadline; preserve per-assignment rule, avoid overlap until PO decision. (6) no post-publish correction/deadline extension/removal while active; retain approved SA assumptions rather than ERD proposals. (7) external Class Diagram not supplied, coordinate methods/types and DB mappings; no file edits. (8) ERD v1 may require identity for answer update journal and enrollment history; no extra table treated as approved.
+**Blockers / unresolved:** (1) ERD v1 lacks durable receipt/sequence journal (idempotency keys now stored in `idempotency_keys`, v1.1.1); signed anchor removes need for separate anchor table but key lifecycle and sequence/receipt persistence still need Tech Lead + ERD owner approval before migration. No claim full crash-safe replay or race handling implemented. (2) Offline cold reload without trusted elapsed continuity preserves answers but may lock editing; cannot guarantee exact ±2s or full offline recovery acceptance; cross-device unsynced data impossible to recover; tampered client timestamps cannot be proven. (3) exact band_scales values and question count config not supplied; API-24 Reading returns 503 READING_CONFIG_UNAVAILABLE if missing. (4) worker free hosting, latency, NFR, browser tests not verified. (5) overlapping assignment deadlines for reused exams may leak keys after earlier deadline; preserve per-assignment rule, avoid overlap until PO decision. (6) no post-publish correction/deadline extension/removal while active; retain approved SA assumptions rather than ERD proposals. (7) external Class Diagram not supplied, coordinate methods/types and DB mappings; no file edits. (8) ERD v1 may require identity for answer update journal and enrollment history; no extra table treated as approved.
 
 **Handoff to Sequence Diagram v1.1:** preserve all 44 HTTP routes, API-28 startOrResume, 25/26/39 canStartOrResume, 28..31 new recovery/LWW fields, auth org scope and reauth, grade DB projection; SEQ-11/12/13/14 recovery/submit/worker, SEQ-00/01 auth, SEQ-10/18 status, add SEQ-20 recovery if useful. Include API-37 reuse 200/202 and worker. Do not use old reset/revision contract. No claims of coverage until sequence updated. Class owner align same Attempt ID, immutable time, org role, canonical answer metadata, full row update and method names; no Class Diagram edits.
 
 
-**Static validation:** 44/44 unchanged method/path/API-ID; 44 unique operationIds; 99 JSON schemas; 513 request/response/error examples valid by Draft 2020-12 + format checker; 5/5 negative payloads rejected. Source requirements: 43 FR/18 NFR exact IDs/priorities. Not full OpenAPI validation, runtime integration test, or external Class Diagram alignment.
+**Static validation:** 44/44 unchanged method/path/API-ID; 44 unique operationIds; 101 JSON schemas (v1.1.1); 516 request/response/error examples valid by Draft 2020-12 + format checker (re-run 01/12/2026); 5/5 negative payloads rejected. Source requirements: 43 FR/18 NFR exact IDs/priorities. Not full OpenAPI validation, runtime integration test, or external Class Diagram alignment.
 
 **Review gate:** AC-03 v1.1 awaiting approval. Sequence Diagram remains untouched.

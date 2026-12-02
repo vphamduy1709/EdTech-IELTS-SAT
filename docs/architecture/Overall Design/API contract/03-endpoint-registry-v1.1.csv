@@ -4,7 +4,7 @@ API-02,POST,/api/v1/auth/login,login,Guest,MUST,`AuthUI.login()`,`AuthApi.login(
 API-03,POST,/api/v1/auth/logout,logout,Teacher / Student,MUST,`AuthUI.logout()`,`AuthApi.logout()`,`AuthService.logout()`,FR-AUTH-02,,PENDING_SEQUENCE_V1.1,UNVERIFIED_EXTERNAL_CD
 API-04,POST,/api/v1/classes,createClass,Teacher,MUST,`ClassUI.createClass()`,`ClassApi.createClass()`,`ClassService.createClass()`,FR-CLS-01,,PENDING_SEQUENCE_V1.1,UNVERIFIED_EXTERNAL_CD
 API-05,GET,/api/v1/classes,listClasses,Teacher / Student,MUST,`ClassUI.listClasses()`; `AssignmentUI.loadClassOptions()` (Teacher),`ClassApi.listClasses()`,`ClassService.listClasses()`,"FR-CLS-01, FR-CLS-03",,PENDING_SEQUENCE_V1.1,UNVERIFIED_EXTERNAL_CD
-API-06,GET,/api/v1/classes/{classId},getClass,Teacher / Student,MUST,`ClassUI.getClass()`,`ClassApi.getClass()`,`ClassService.getClass()`,"FR-CLS-01, FR-CLS-03",,PENDING_SEQUENCE_V1.1,UNVERIFIED_EXTERNAL_CD
+API-06,GET,/api/v1/classes/{classId},getClass,Teacher / Student,MUST,`ClassUI.getClass()`,`ClassApi.getClass()`,`ClassService.getClass()`,"FR-CLS-01, FR-CLS-03, FR-CLS-05",,PENDING_SEQUENCE_V1.1,UNVERIFIED_EXTERNAL_CD
 API-07,PATCH,/api/v1/classes/{classId},updateClass,Teacher,MUST,`ClassUI.updateClass()`,`ClassApi.updateClass()`,`ClassService.updateClass()`,FR-CLS-01,,PENDING_SEQUENCE_V1.1,UNVERIFIED_EXTERNAL_CD
 API-08,POST,/api/v1/classes/{classId}/archive,archiveClass,Teacher,MUST,`ClassUI.archiveClass()`,`ClassApi.archiveClass()`,`ClassService.archiveClass()`,FR-CLS-01,,PENDING_SEQUENCE_V1.1,UNVERIFIED_EXTERNAL_CD
 API-09,POST,/api/v1/classes/{classId}/join-code,regenerateJoinCode,Teacher,MUST,`ClassUI.regenerateJoinCode()`,`ClassApi.regenerateJoinCode()`,`ClassService.regenerateJoinCode()`,FR-CLS-02,,PENDING_SEQUENCE_V1.1,UNVERIFIED_EXTERNAL_CD

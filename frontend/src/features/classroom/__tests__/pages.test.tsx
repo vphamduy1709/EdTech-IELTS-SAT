@@ -4,104 +4,124 @@ import App from "../../../App.tsx";
 import * as api from "../classroom.api.ts";
 import { ApiError } from "../../../lib/api-client.ts";
 
-vi.mock("../classroom.api.ts");
-const cls: api.Classroom = { id: "class-a", name: "IELTS A", description: "Reading", targetBand: 6.5, status: "active", archivedAt: null, createdAt: "2026-11-30T00:00:00Z", updatedAt: "2026-11-30T00:00:00Z", joinCode: "AB2CD3" };
-const roster: api.StudentRosterItem = { studentId: "s1", fullName: "An", email: "an@example.com", joinedAt: "2026-11-30T00:00:00Z" };
+vi.mock("../classroom.api.ts", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../classroom.api.ts")>();
+  const mocked = Object.fromEntries(Object.keys(actual).map((key) => [key, vi.fn()]));
+  return { ...mocked, isTeacherDetail: actual.isTeacherDetail };
+});
+
+const session: api.SessionView = { id: "s1", classId: "class-a", className: "IELTS A", startsAt: "2026-12-08T11:00:00Z", endsAt: "2026-12-08T12:00:00Z", meetingUrl: "https://zoom.us/j/1" };
+const cls: api.TeacherClassDetail = { id: "class-a", teacherId: "t1", name: "IELTS A", description: "Reading", targetBand: 6.5, archivedAt: null, joinCode: "AB2CD3", sessions: [session] };
+const studentCls: api.StudentClass = { id: "class-a", teacherId: "t1", name: "IELTS A", description: "Reading", targetBand: 6.5, archivedAt: null };
+const roster: api.StudentRosterItem = { studentId: "s1", fullName: "An", joinedAt: "2026-11-30T00:00:00Z" };
 const pagination = { page: 1, pageSize: 10, total: 1 };
-function open(role: "teacher" | "student", path = `/${role}/classes`) {
-  localStorage.setItem("edtech.auth.user", JSON.stringify({ id: "user", fullName: "User", email: "user@example.com", role }));
+function open(role: "TEACHER" | "STUDENT", path = `/${role.toLowerCase()}/classes`) {
+  localStorage.setItem("edtech.auth.user", JSON.stringify({ id: "user", fullName: "User", email: "user@example.com", role, organizationId: "org", timezone: "Asia/Ho_Chi_Minh" }));
   window.history.replaceState({}, "", path);
   return render(<App />);
 }
 beforeEach(() => {
-  vi.resetAllMocks();
   vi.mocked(api.listClasses).mockResolvedValue({ data: [cls], pagination });
   vi.mocked(api.getClass).mockImplementation((id) => id === cls.id ? Promise.resolve(cls) : Promise.reject(new ApiError(404, "NOT_FOUND", "Không tìm thấy lớp.", {})));
   vi.mocked(api.listStudents).mockResolvedValue({ data: [roster], pagination });
-  vi.mocked(api.listUpcomingSessions).mockResolvedValue([]);
-  vi.mocked(api.previewJoin).mockResolvedValue({ classId: "class-b", className: "IELTS B", teacherName: "Cô Lan" });
+  vi.mocked(api.listUpcomingSessions).mockResolvedValue({ data: [], pagination: { ...pagination, total: 0 } });
+  vi.mocked(api.previewJoin).mockResolvedValue({ className: "IELTS B", teacherName: "Cô Lan" });
 });
-afterEach(() => { cleanup(); localStorage.clear(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); localStorage.clear(); vi.resetAllMocks(); vi.restoreAllMocks(); });
 
 describe("[FR-CLS-01][FR-CLS-02][FR-CLS-04][FR-CLS-05] Teacher page integration", () => {
-  it("creates a class with numeric band, then opens its detail", async () => {
+  it("creates a class with ClassInput and an Idempotency-Key, then opens its detail", async () => {
     vi.mocked(api.createClass).mockResolvedValue(cls);
-    open("teacher");
+    open("TEACHER");
     fireEvent.change(screen.getByLabelText("Tên lớp"), { target: { value: "IELTS A" } });
     fireEvent.change(screen.getByLabelText("Band mục tiêu"), { target: { value: "6.5" } });
     fireEvent.click(screen.getByRole("button", { name: "Lưu lớp" }));
-    await waitFor(() => expect(api.createClass).toHaveBeenCalledWith({ name: "IELTS A", description: "", targetBand: 6.5 }));
+    await waitFor(() => expect(api.createClass).toHaveBeenCalledWith({ name: "IELTS A", description: "", targetBand: 6.5 }, expect.any(String)));
     expect(await screen.findByTestId("join-code")).toHaveTextContent("AB2CD3");
     expect(window.location.pathname).toBe("/teacher/classes/class-a");
   });
 
-  it("saves edits and creates an untitled session with UTC times", async () => {
-    vi.mocked(api.updateClass).mockResolvedValue(cls);
-    vi.mocked(api.createSession).mockResolvedValue({} as api.ClassSession);
-    open("teacher", "/teacher/classes/class-a");
-    await screen.findByTestId("join-code");
-    fireEvent.change(screen.getByLabelText("Tên lớp"), { target: { value: "IELTS sửa" } });
-    fireEvent.change(screen.getByLabelText("Band mục tiêu"), { target: { value: "" } });
+  it("reuses the same Idempotency-Key when the network fails before an answer", async () => {
+    vi.mocked(api.createClass).mockRejectedValueOnce(new TypeError("Failed to fetch")).mockResolvedValueOnce(cls);
+    open("TEACHER");
+    fireEvent.change(screen.getByLabelText("Tên lớp"), { target: { value: "IELTS A" } });
+    fireEvent.change(screen.getByLabelText("Band mục tiêu"), { target: { value: "6.5" } });
     fireEvent.click(screen.getByRole("button", { name: "Lưu lớp" }));
-    await waitFor(() => expect(api.updateClass).toHaveBeenCalledWith("class-a", { name: "IELTS sửa", description: "Reading", targetBand: null }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Failed to fetch");
+    fireEvent.click(screen.getByRole("button", { name: "Lưu lớp" }));
+    await screen.findByTestId("join-code");
+    const [first, second] = vi.mocked(api.createClass).mock.calls;
+    expect(second[1]).toBe(first[1]);
+  });
+
+  it("shows the class schedule from API-06, saves edits and creates a session", async () => {
+    vi.mocked(api.updateClass).mockResolvedValue(cls);
+    vi.mocked(api.createSession).mockResolvedValue(session);
+    open("TEACHER", "/teacher/classes/class-a");
+    await screen.findByTestId("join-code");
+    const schedule = screen.getByRole("region", { name: "Lịch buổi học của lớp" });
+    expect(within(schedule).getByRole("link")).toHaveAttribute("href", session.meetingUrl);
+    fireEvent.change(screen.getByLabelText("Tên lớp"), { target: { value: "IELTS sửa" } });
+    fireEvent.click(screen.getByRole("button", { name: "Lưu lớp" }));
+    await waitFor(() => expect(api.updateClass).toHaveBeenCalledWith("class-a", { name: "IELTS sửa", description: "Reading", targetBand: 6.5 }));
     await screen.findByTestId("join-code");
     fireEvent.change(screen.getByLabelText("Bắt đầu"), { target: { value: "2026-12-01T18:00" } });
     fireEvent.change(screen.getByLabelText("Kết thúc"), { target: { value: "2026-12-01T19:00" } });
     fireEvent.change(screen.getByLabelText("Link phòng học"), { target: { value: "https://zoom.us/j/123" } });
     fireEvent.click(screen.getByRole("button", { name: "Tạo buổi học" }));
-    await waitFor(() => expect(api.createSession).toHaveBeenCalledWith("class-a", { title: undefined, startsAt: new Date("2026-12-01T18:00").toISOString(), endsAt: new Date("2026-12-01T19:00").toISOString(), meetingUrl: "https://zoom.us/j/123" }));
+    await waitFor(() => expect(api.createSession).toHaveBeenCalledWith("class-a", { startsAt: new Date("2026-12-01T18:00").toISOString(), endsAt: new Date("2026-12-01T19:00").toISOString(), meetingUrl: "https://zoom.us/j/123" }, expect.any(String)));
   });
 
   it("requires confirmation to remove, preserves roster on 409, then refreshes after success", async () => {
     const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
-    vi.mocked(api.removeStudent).mockRejectedValueOnce(new ApiError(409, "STUDENT_HAS_OPEN_ATTEMPT", "Học sinh còn bài làm chưa đóng.", {}));
-    open("teacher", "/teacher/classes/class-a");
+    vi.mocked(api.removeStudent).mockRejectedValueOnce(new ApiError(409, "ACTIVE_ATTEMPT_EXISTS", "Học sinh còn bài làm chưa đóng.", {}));
+    open("TEACHER", "/teacher/classes/class-a");
     const button = await screen.findByRole("button", { name: "Xóa An" });
     fireEvent.click(button);
     expect(api.removeStudent).not.toHaveBeenCalled();
     confirm.mockReturnValue(true);
     fireEvent.click(button);
     expect(await screen.findByRole("alert")).toHaveTextContent("Học sinh còn bài làm chưa đóng.");
-    expect(screen.getByText(roster.email)).toBeInTheDocument();
+    expect(screen.getByText("An")).toBeInTheDocument();
     vi.mocked(api.removeStudent).mockResolvedValue(undefined);
     vi.mocked(api.listStudents).mockResolvedValue({ data: [], pagination: { ...pagination, total: 0 } });
     fireEvent.click(screen.getByRole("button", { name: "Xóa An" }));
     expect(await screen.findByText("Lớp chưa có học sinh.")).toBeInTheDocument();
   });
 
-  it("refreshes a regenerated code and disables actions on archived classes", async () => {
+  it("refreshes a regenerated code and makes archived classes read-only", async () => {
     vi.spyOn(window, "confirm").mockReturnValue(true);
-    vi.mocked(api.regenerateJoinCode).mockResolvedValue({ ...cls, joinCode: "K7Q2PA" });
-    vi.mocked(api.archiveClass).mockResolvedValue({ ...cls, status: "archived" });
-    open("teacher", "/teacher/classes/class-a");
+    vi.mocked(api.regenerateJoinCode).mockResolvedValue({ joinCode: "K7Q2PA" });
+    vi.mocked(api.archiveClass).mockResolvedValue(undefined);
+    open("TEACHER", "/teacher/classes/class-a");
     await screen.findByTestId("join-code");
     vi.mocked(api.getClass).mockResolvedValue({ ...cls, joinCode: "K7Q2PA" });
     fireEvent.click(screen.getByRole("button", { name: "Tạo lại mã" }));
     await waitFor(() => expect(screen.getByTestId("join-code")).toHaveTextContent("K7Q2PA"));
-    vi.mocked(api.getClass).mockResolvedValue({ ...cls, joinCode: "K7Q2PA", status: "archived" });
+    expect(api.regenerateJoinCode).toHaveBeenCalledWith("class-a", expect.any(String));
+    vi.mocked(api.getClass).mockResolvedValue({ ...cls, joinCode: "K7Q2PA", archivedAt: "2026-12-01T00:00:00Z" });
     fireEvent.click(screen.getByRole("button", { name: "Lưu trữ lớp" }));
-    expect(await screen.findByText("Lớp đã lưu trữ, không thể tạo buổi học mới.")).toBeInTheDocument();
+    expect(await screen.findByText("Lớp đã lưu trữ: chỉ xem lại, không sửa thông tin hay tạo buổi học mới.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Tạo lại mã" })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Tạo buổi học" })).not.toBeInTheDocument();
   });
 
-  it("loads later pages and resets pagination on status filter changes", async () => {
+  it("loads later pages of classes", async () => {
     vi.mocked(api.listClasses).mockResolvedValue({ data: [cls], pagination: { ...pagination, total: 21 } });
-    open("teacher");
+    open("TEACHER");
     const pages = await screen.findByRole("navigation", { name: "Phân trang lớp" });
     fireEvent.click(within(pages).getByRole("button", { name: "Trang sau" }));
-    await waitFor(() => expect(api.listClasses).toHaveBeenLastCalledWith({ page: 2, pageSize: 10, status: undefined }));
-    fireEvent.change(screen.getByLabelText("Trạng thái lớp"), { target: { value: "archived" } });
-    await waitFor(() => expect(api.listClasses).toHaveBeenLastCalledWith({ page: 1, pageSize: 10, status: "archived" }));
+    await waitFor(() => expect(api.listClasses).toHaveBeenLastCalledWith({ page: 2, pageSize: 10 }));
   });
 });
 
 describe("[FR-CLS-03][FR-CLS-06] Student page integration", () => {
   it("requires a valid-length code, previews teacher, and only joins after confirmation", async () => {
     vi.mocked(api.joinClass).mockImplementation(async () => {
-      vi.mocked(api.getClass).mockResolvedValue({ ...cls, id: "class-b", name: "IELTS B" });
-      return { classId: "class-b", created: true, alreadyJoined: false };
+      vi.mocked(api.getClass).mockResolvedValue({ ...studentCls, id: "class-b", name: "IELTS B" });
+      return { class: { ...studentCls, id: "class-b", name: "IELTS B" }, enrollmentId: "e1", alreadyJoined: false };
     });
-    open("student");
+    open("STUDENT");
     fireEvent.click(screen.getByRole("button", { name: "Xem trước lớp" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Nhập mã lớp gồm 6 ký tự.");
     expect(api.previewJoin).not.toHaveBeenCalled();
@@ -115,20 +135,21 @@ describe("[FR-CLS-03][FR-CLS-06] Student page integration", () => {
     expect(window.location.pathname).toBe("/student/classes/class-b");
   });
 
-  it("opens an existing membership without submitting another join", async () => {
-    vi.mocked(api.previewJoin).mockResolvedValue({ classId: cls.id, className: cls.name, teacherName: "Cô Lan" });
-    open("student");
-    await screen.findByRole("link", { name: cls.name });
+  it("reports an existing membership from the join result and opens the class (UC-03 2b)", async () => {
+    vi.mocked(api.getClass).mockResolvedValue(studentCls);
+    vi.mocked(api.previewJoin).mockResolvedValue({ className: cls.name, teacherName: "Cô Lan" });
+    vi.mocked(api.joinClass).mockResolvedValue({ class: studentCls, enrollmentId: "e1", alreadyJoined: true });
+    open("STUDENT");
     fireEvent.change(screen.getByLabelText("Mã lớp 6 ký tự"), { target: { value: "AB2CD3" } });
     fireEvent.click(screen.getByRole("button", { name: "Xem trước lớp" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Xác nhận tham gia" }));
     expect(await screen.findByText("Bạn đã tham gia lớp này.")).toBeInTheDocument();
-    expect(api.joinClass).not.toHaveBeenCalled();
     expect(window.location.pathname).toBe("/student/classes/class-a");
   });
 
   it("invalidates confirmation if a code changes and shows a 404 from the join race", async () => {
     vi.mocked(api.joinClass).mockRejectedValue(new ApiError(404, "INVALID_JOIN_CODE", "Mã lớp không hợp lệ.", {}));
-    open("student");
+    open("STUDENT");
     fireEvent.change(screen.getByLabelText("Mã lớp 6 ký tự"), { target: { value: "AB2CD3" } });
     fireEvent.click(screen.getByRole("button", { name: "Xem trước lớp" }));
     await screen.findByText("Giáo viên: Cô Lan");
@@ -141,21 +162,19 @@ describe("[FR-CLS-03][FR-CLS-06] Student page integration", () => {
     expect(screen.queryByRole("button", { name: "Xác nhận tham gia" })).not.toBeInTheDocument();
   });
 
-  it("recognizes an existing class even when it is outside the current list page", async () => {
-    vi.mocked(api.listClasses).mockResolvedValue({ data: [], pagination: { ...pagination, total: 0 } });
-    vi.mocked(api.previewJoin).mockResolvedValue({ classId: cls.id, className: cls.name, teacherName: "Cô Lan" });
-    open("student");
-    fireEvent.change(screen.getByLabelText("Mã lớp 6 ký tự"), { target: { value: "AB2CD3" } });
-    fireEvent.click(screen.getByRole("button", { name: "Xem trước lớp" }));
-    expect(await screen.findByText("Bạn đã tham gia lớp này.")).toBeInTheDocument();
-    expect(api.getClass).toHaveBeenCalledWith(cls.id);
-    expect(api.joinClass).not.toHaveBeenCalled();
+  it("shows paginated upcoming sessions with the class name", async () => {
+    vi.mocked(api.listUpcomingSessions).mockResolvedValue({ data: [session], pagination: { page: 1, pageSize: 10, total: 11 } });
+    open("STUDENT");
+    const schedule = await screen.findByRole("region", { name: "Buổi học sắp tới" });
+    expect(within(schedule).getByRole("heading", { name: "IELTS A" })).toBeInTheDocument();
+    fireEvent.click(within(screen.getByRole("navigation", { name: "Phân trang lịch học" })).getByRole("button", { name: "Trang sau" }));
+    await waitFor(() => expect(api.listUpcomingSessions).toHaveBeenLastCalledWith({ page: 2, pageSize: 10 }));
   });
 
   it("shows empty states and allows retrying a failed schedule load", async () => {
     vi.mocked(api.listClasses).mockResolvedValue({ data: [], pagination: { ...pagination, total: 0 } });
     vi.mocked(api.listUpcomingSessions).mockRejectedValueOnce(new Error("Mất kết nối lịch học."));
-    open("student");
+    open("STUDENT");
     expect(await screen.findByText("Bạn chưa tham gia lớp nào trên trang này.")).toBeInTheDocument();
     expect(await screen.findByRole("alert")).toHaveTextContent("Mất kết nối lịch học.");
     fireEvent.click(screen.getByRole("button", { name: "Tải lại lớp và lịch" }));
@@ -163,14 +182,14 @@ describe("[FR-CLS-03][FR-CLS-06] Student page integration", () => {
   });
 
   it("ignores a stale detail response when navigating to another class", async () => {
-    let resolveFirst!: (value: api.Classroom) => void;
-    vi.mocked(api.getClass).mockImplementation((id) => id === "class-a" ? new Promise((resolve) => { resolveFirst = resolve; }) : Promise.resolve({ ...cls, id, name: "IELTS B" }));
-    vi.mocked(api.listClasses).mockResolvedValue({ data: [cls, { ...cls, id: "class-b", name: "IELTS B" }], pagination: { ...pagination, total: 2 } });
-    open("student", "/student/classes/class-a");
+    let resolveFirst!: (value: api.StudentClass) => void;
+    vi.mocked(api.getClass).mockImplementation((id) => id === "class-a" ? new Promise((resolve) => { resolveFirst = resolve; }) : Promise.resolve({ ...studentCls, id, name: "IELTS B" }));
+    vi.mocked(api.listClasses).mockResolvedValue({ data: [studentCls, { ...studentCls, id: "class-b", name: "IELTS B" }], pagination: { ...pagination, total: 2 } });
+    open("STUDENT", "/student/classes/class-a");
     fireEvent.click(await screen.findByRole("link", { name: "IELTS B" }));
     const detail = await screen.findByRole("region", { name: "Chi tiết lớp" });
     expect(await within(detail).findByRole("heading", { name: "IELTS B" })).toBeInTheDocument();
-    await act(async () => resolveFirst(cls));
+    await act(async () => resolveFirst(studentCls));
     expect(within(detail).queryByRole("heading", { name: "IELTS A" })).not.toBeInTheDocument();
   });
 });

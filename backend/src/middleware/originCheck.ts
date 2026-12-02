@@ -4,8 +4,8 @@ import { errors } from "../shared/http/errors.js";
 const MUTATION_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
 /**
- * Với mutation, Origin phải khớp chính xác CORS_ORIGIN (overall-design.md §3.1).
- * Giảm rủi ro CSRF kết hợp với cookie SameSite=Lax.
+ * Mutation (kể cả Guest) phải có Origin khớp chính xác CORS_ORIGIN; thiếu/null/sai → 403 CSRF_REJECTED
+ * (API contract v1.1 §2). Giảm rủi ro CSRF kết hợp với cookie SameSite=Lax.
  */
 export function originCheck(req: Request, _res: Response, next: NextFunction) {
   if (!MUTATION_METHODS.has(req.method)) {
@@ -14,7 +14,7 @@ export function originCheck(req: Request, _res: Response, next: NextFunction) {
   }
   const allowed = process.env.CORS_ORIGIN ?? "http://localhost:5173";
   if (req.get("origin") !== allowed) {
-    next(errors.originForbidden());
+    next(errors.csrfRejected());
     return;
   }
   next();

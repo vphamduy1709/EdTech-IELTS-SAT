@@ -1,6 +1,7 @@
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import express from "express";
+import type { NextFunction, Request, Response } from "express";
 import { createAuthRouter } from "./modules/auth/auth.routes.js";
 import {
   createClassroomRouter,
@@ -20,8 +21,14 @@ export function createApp() {
     }),
   );
   app.use(cookieParser());
-  app.use(express.json({ limit: "4mb" })); // overall-design.md §3.1: body tối đa 4 MiB
+  app.use(express.json({ limit: "4mb" })); // API contract v1.1 §2: body tối đa 4 MiB, vượt → 413
   app.use(originCheck);
+
+  // API contract v1.1 §2: mọi response API là Cache-Control: no-store.
+  app.use("/api", (_req: Request, res: Response, next: NextFunction) => {
+    res.setHeader("Cache-Control", "no-store");
+    next();
+  });
 
   app.get("/health", (_req, res) => {
     res.status(200).json({
@@ -32,7 +39,7 @@ export function createApp() {
 
   app.use("/api/v1/auth", createAuthRouter());
   app.use("/api/v1/class-sessions", createClassSessionRouter());
-  app.use("/api/v1", createClassroomRouter());
+  app.use("/api/v1/classes", createClassroomRouter());
 
   app.use(errorHandler);
 

@@ -52,7 +52,7 @@ export async function loginCookie(
     .set("Origin", process.env.CORS_ORIGIN ?? "http://localhost:5173")
     .send({ email, password });
   const setCookie = res.headers["set-cookie"] as unknown as string[] | undefined;
-  const sid = setCookie?.find((c) => c.startsWith("sid="));
-  if (!sid) throw new Error("login did not return sid cookie");
+  const sid = setCookie?.find((c) => c.startsWith("session="));
+  if (!sid) throw new Error("login did not return session cookie");
   return sid.split(";")[0];
 }

@@ -96,3 +96,14 @@ Các test local không chứng minh các khoảng thiếu trên đã được x�
 - Đã đọc phần CLS và conventions/schema catalog trong hợp đồng/OpenAPI chính thức mới. Bản này khác backend đang chạy ở cookie session/sid, code/joinCode, DTO lớp, join result, archive204/200, roster email và session/lịch. Bảng đối chiếu nằm ở cuối [hợp đồng snapshot](../architecture/classroom-api-contract.md).
 - Snapshot0.2.0 chỉ ghi hành vi implementation, không được dùng thay OpenAPI chính thức. Các test local xác nhận tương thích T-016, chưa chứng minh tuân thủ hợp đồng chính thức mới.
 - PR được mở draft để nhóm review các khác biệt và thống nhất hướng sửa trước khi merge. Không tự đổi backend, wire contract chính thức hoặc tiêu chí nghiệm thu trong bước commit/push này.
+
+## 7. Cập nhật 01/12/2026 — sửa code theo API contract v1.1.1
+
+Theo quyết định của nhóm, code T-016/T-017 được sửa theo hợp đồng chính thức thay vì giữ snapshot 0.2.0 (nhánh `fix/sprint1-contract-alignment`):
+
+- Cookie `session`; role `TEACHER`/`STUDENT`; `AuthResult = { user, expiresAt }`; mã lỗi và `details[].path` theo contract.
+- DTO lớp có `teacherId`, không có `status`; trạng thái lưu trữ dựa vào `archivedAt`. API-08/13 trả 204; API-09 trả `{ joinCode }`; API-10/11 dùng `{ code }` và trả `JoinPreview`/`JoinResult` của contract; roster không trả email.
+- API-04/09/14 lưu `Idempotency-Key` ở bảng `idempotency_keys`; API-09/13 ghi `audit_logs`; mọi API có `Cache-Control: no-store`.
+- Bổ sung contract v1.1.1: `SessionView.className`, API-15 `endsAt > now` có phân trang, API-06 trả `sessions` cho Teacher owner.
+- Frontend bỏ ô tên buổi học và bộ lọc trạng thái lớp (không có trong contract); Student xác nhận tham gia rồi mới nhận thông báo "đã tham gia" từ API-11 (UC-03 luồng 2b).
+- Chưa triển khai: `429 RATE_LIMITED` (chưa có ngưỡng); ports chặn archive/xóa vẫn chờ T-020/T-027.

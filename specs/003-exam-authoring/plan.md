@@ -58,3 +58,12 @@ e2e/tests/
 - `API-21` `PUT /api/v1/exams/{examId}/draft` (T) — lưu toàn bộ cấu trúc nháp, đánh lại số câu `1..N`, chặn `409` nếu đã khóa
 - `API-22` `POST /api/v1/exams/{examId}/publish` (T) — kiểm tra chặt tất cả câu/trường/đáp án; `422` kèm JSON Pointer nếu thiếu; set `status='published'`
 - `API-23` `PATCH /api/v1/exams/{examId}/title` (T) — sửa tiêu đề (dùng được cả khi đề đã khóa)
+
+## Đồng bộ API contract v1.1.1 (01/12/2026)
+
+Nguồn: [03-api-contract-v1.1.md](<../../docs/architecture/Overall Design/API contract/03-api-contract-v1.1.md>) và OpenAPI YAML cùng thư mục.
+
+- Dạng câu trên wire: `MULTIPLE_CHOICE` → `mcq_single`, `TRUE_FALSE_NOT_GIVEN` (biến thể `TFNG`/`YNNG`) → `tfng`, `GAP_FILL` → `gap_fill`, `MATCHING_HEADINGS` → `matching_heading` (SHOULD). Lựa chọn/heading có UUID ổn định lưu cùng nhãn hiển thị (contract §7.1).
+- Field wire camelCase: `minWords` (mặc định 250), `wordLimit`, `acceptedAnswers`, `correctOptionId`, `correctValue`; DTO đề dùng `examId`, `contentLocked`.
+- API-18 bắt buộc `Idempotency-Key`. API-21 thay toàn bộ cây nháp, UUID node mới do client sinh; đề đã giao → `409 EXAM_LOCKED`; nháp sai cấu trúc → `422 INVALID_DRAFT`.
+- API-22 thiếu trường/đáp án → `422 EXAM_INVALID`, `details[].path` trỏ tới câu lỗi. API-23 chỉ sửa tiêu đề, được phép khi đề đã khóa.

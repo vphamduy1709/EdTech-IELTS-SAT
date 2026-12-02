@@ -1,68 +1,63 @@
 import { apiFetch, apiRequest, type Pagination } from "../../lib/api-client.ts";
 
-/** DTO thực tế của T-016 tại 9d5836c; xem docs/architecture/classroom-api-contract.md. */
-export interface Classroom {
+/** DTO theo API contract v1.1.1 §6 (docs/architecture/Overall Design/API contract). */
+export interface StudentClass {
   id: string;
+  teacherId: string;
   name: string;
-  description: string | null;
-  targetBand: number | null;
-  status: "active" | "archived";
+  description: string;
+  targetBand: number;
+  /** null: đang hoạt động; có giá trị: đã lưu trữ (chỉ đọc). */
   archivedAt: string | null;
-  createdAt: string;
-  updatedAt: string;
-  /** Chỉ response Teacher có mã. */
-  joinCode?: string;
 }
 
-export interface CreateClassInput {
+export interface TeacherClass extends StudentClass {
+  joinCode: string;
+}
+
+export interface SessionView {
+  id: string;
+  classId: string;
+  className: string;
+  startsAt: string;
+  endsAt: string;
+  meetingUrl: string;
+}
+
+/** API-06 cho Teacher owner: thêm mọi buổi học của lớp (FR-CLS-05, US-CLS-05 AC1). */
+export interface TeacherClassDetail extends TeacherClass {
+  sessions: SessionView[];
+}
+
+export interface ClassInput {
   name: string;
-  description?: string;
-  targetBand?: number | null;
+  description: string;
+  targetBand: number;
 }
 
-export interface UpdateClassInput {
-  name?: string;
-  description?: string | null;
-  targetBand?: number | null;
-}
+export type ClassPatch = Partial<ClassInput>;
 
 export interface JoinPreview {
-  classId: string;
   className: string;
   teacherName: string;
 }
 
 export interface JoinResult {
-  classId: string;
-  created: boolean;
+  class: StudentClass;
+  enrollmentId: string;
   alreadyJoined: boolean;
 }
 
 export interface StudentRosterItem {
   studentId: string;
   fullName: string;
-  email: string;
   joinedAt: string;
 }
 
-export interface CreateSessionInput {
-  title?: string;
+export interface SessionInput {
   startsAt: string;
   endsAt: string;
   meetingUrl: string;
-}
-
-export interface ClassSession extends Omit<CreateSessionInput, "title"> {
-  id: string;
-  classId: string;
-  title: string | null;
-  createdBy: string;
-  createdAt: string;
-  updatedAt: string;
-}
-
-export interface UpcomingSession extends Omit<ClassSession, "createdBy" | "createdAt" | "updatedAt"> {
-  className: string;
 }
 
 export interface Page<T> {
@@ -70,12 +65,12 @@ export interface Page<T> {
   pagination: Pagination;
 }
 
-interface PageQuery {
+export interface PageQuery {
   page?: number;
   pageSize?: number;
 }
 
-function queryString(query: PageQuery & { status?: Classroom["status"] }) {
+function queryString(query: PageQuery) {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(query)) {
     if (value !== undefined) params.set(key, String(value));
@@ -96,73 +91,77 @@ async function list<T>(path: string): Promise<Page<T>> {
   return { data: response.data, pagination: response.pagination };
 }
 
-// Gửi theo baseline; backend T-016 hiện chưa xử lý key. Không tự động retry mutation.
+/** Header bắt buộc cho API-04/09/14; người gọi giữ nguyên key khi chưa rõ kết quả (contract §2). */
 function idempotencyHeaders(key: string) {
   return { "Idempotency-Key": key };
 }
 
+const classPath = (classId: string) => `/classes/${encodeURIComponent(classId)}`;
+
 /** API-04 */
-export function createClass(input: CreateClassInput, key: string = crypto.randomUUID()) {
-  return required(apiFetch<Classroom>("/classes", {
-    method: "POST", body: input, headers: idempotencyHeaders(key),
-  }));
+export function createClass(input: ClassInput, key: string) {
+  return required(apiFetch<TeacherClass>("/classes", { method: "POST", body: input, headers: idempotencyHeaders(key) }));
 }
 
-/** API-05 */
-export function listClasses(query: PageQuery & { status?: Classroom["status"] } = {}) {
-  return list<Classroom>(`/classes${queryString(query)}`);
+/** API-05: Teacher nhận TeacherClass (cả lớp đã lưu trữ); Student nhận StudentClass. */
+export function listClasses(query: PageQuery = {}) {
+  return list<StudentClass | TeacherClass>(`/classes${queryString(query)}`);
 }
 
 /** API-06 */
 export function getClass(classId: string) {
-  return required(apiFetch<Classroom>(`/classes/${encodeURIComponent(classId)}`));
+  return required(apiFetch<StudentClass | TeacherClassDetail>(classPath(classId)));
 }
 
 /** API-07 */
-export function updateClass(classId: string, input: UpdateClassInput) {
-  return required(apiFetch<Classroom>(`/classes/${encodeURIComponent(classId)}`, { method: "PATCH", body: input }));
+export function updateClass(classId: string, input: ClassPatch) {
+  return required(apiFetch<TeacherClass>(classPath(classId), { method: "PATCH", body: input }));
 }
 
-/** API-08 */
-export function archiveClass(classId: string) {
-  return required(apiFetch<Classroom>(`/classes/${encodeURIComponent(classId)}/archive`, { method: "POST" }));
+/** API-08: 204 không body. */
+export async function archiveClass(classId: string): Promise<void> {
+  await apiFetch<void>(`${classPath(classId)}/archive`, { method: "POST" });
 }
 
 /** API-09 */
-export function regenerateJoinCode(classId: string, key: string = crypto.randomUUID()) {
-  return required(apiFetch<Classroom>(`/classes/${encodeURIComponent(classId)}/join-code`, {
+export function regenerateJoinCode(classId: string, key: string) {
+  return required(apiFetch<{ joinCode: string }>(`${classPath(classId)}/join-code`, {
     method: "POST", headers: idempotencyHeaders(key),
   }));
 }
 
 /** API-10 */
-export function previewJoin(joinCode: string) {
-  return required(apiFetch<JoinPreview>("/classes/join-preview", { method: "POST", body: { joinCode: joinCode.trim().toUpperCase() } }));
+export function previewJoin(code: string) {
+  return required(apiFetch<JoinPreview>("/classes/join-preview", { method: "POST", body: { code: code.trim().toUpperCase() } }));
 }
 
 /** API-11 */
-export function joinClass(joinCode: string) {
-  return required(apiFetch<JoinResult>("/classes/join", { method: "POST", body: { joinCode: joinCode.trim().toUpperCase() } }));
+export function joinClass(code: string) {
+  return required(apiFetch<JoinResult>("/classes/join", { method: "POST", body: { code: code.trim().toUpperCase() } }));
 }
 
 /** API-12 */
 export function listStudents(classId: string, query: PageQuery = {}) {
-  return list<StudentRosterItem>(`/classes/${encodeURIComponent(classId)}/students${queryString(query)}`);
+  return list<StudentRosterItem>(`${classPath(classId)}/students${queryString(query)}`);
 }
 
-/** API-13: 204 không có JSON body. */
+/** API-13: 204 không body. */
 export async function removeStudent(classId: string, studentId: string): Promise<void> {
-  await apiFetch<void>(`/classes/${encodeURIComponent(classId)}/students/${encodeURIComponent(studentId)}`, { method: "DELETE" });
+  await apiFetch<void>(`${classPath(classId)}/students/${encodeURIComponent(studentId)}`, { method: "DELETE" });
 }
 
 /** API-14 */
-export function createSession(classId: string, input: CreateSessionInput, key: string = crypto.randomUUID()) {
-  return required(apiFetch<ClassSession>(`/classes/${encodeURIComponent(classId)}/sessions`, {
+export function createSession(classId: string, input: SessionInput, key: string) {
+  return required(apiFetch<SessionView>(`${classPath(classId)}/sessions`, {
     method: "POST", body: input, headers: idempotencyHeaders(key),
   }));
 }
 
-/** API-15 hiện trả mảng không phân trang; gồm cả buổi đang diễn ra. */
-export function listUpcomingSessions() {
-  return required(apiFetch<UpcomingSession[]>("/class-sessions/upcoming"));
+/** API-15: buổi chưa kết thúc (gồm buổi đang diễn ra), có phân trang. */
+export function listUpcomingSessions(query: PageQuery = {}) {
+  return list<SessionView>(`/class-sessions/upcoming${queryString(query)}`);
+}
+
+export function isTeacherDetail(cls: StudentClass | TeacherClassDetail): cls is TeacherClassDetail {
+  return "sessions" in cls;
 }

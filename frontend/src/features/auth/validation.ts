@@ -5,7 +5,7 @@ export const registerFormSchema = z.object({
   fullName: z.string().trim().min(1, "Vui lòng nhập họ và tên."),
   email: z.string().trim().email("Email không đúng định dạng."),
   password: z.string().min(8, "Mật khẩu phải có ít nhất 8 ký tự."),
-  role: z.enum(["teacher", "student"], { message: "Vui lòng chọn vai trò." }),
+  role: z.enum(["TEACHER", "STUDENT"], { message: "Vui lòng chọn vai trò." }),
 });
 
 export const loginFormSchema = z.object({

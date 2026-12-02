@@ -245,7 +245,8 @@
     {
       "id": "TC-021",
       "requirements": [
-        "FR-TAKE-07"
+        "FR-TAKE-07",
+        "NFR-REL-03"
       ],
       "feature": "F05",
       "testType": "E2E",

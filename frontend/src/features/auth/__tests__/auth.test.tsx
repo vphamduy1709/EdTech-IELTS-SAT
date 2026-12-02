@@ -4,8 +4,9 @@ import App from "../../../App.tsx";
 import { ApiError, apiFetch, setUnauthorizedHandler } from "../../../lib/api-client.ts";
 
 const STORAGE_KEY = "edtech.auth.user";
-const student = { id: "u1", fullName: "Học sinh A", email: "a@demo.com", role: "student" };
-const teacher = { id: "u2", fullName: "Cô Lan", email: "lan@demo.com", role: "teacher" };
+const student = { id: "u1", fullName: "Học sinh A", email: "a@demo.com", role: "STUDENT", organizationId: "org-1", timezone: "Asia/Ho_Chi_Minh" };
+const teacher = { id: "u2", fullName: "Cô Lan", email: "lan@demo.com", role: "TEACHER", organizationId: "org-1", timezone: "Asia/Ho_Chi_Minh" };
+const EXPIRES = "2026-12-02T10:00:00Z";
 
 function json(status: number, body: unknown) {
   return new Response(JSON.stringify(body), {
@@ -67,9 +68,9 @@ describe("[FR-AUTH-01] registration form", () => {
     fetchMock().mockResolvedValueOnce(
       json(409, {
         error: {
-          code: "EMAIL_TAKEN",
+          code: "EMAIL_IN_USE",
           message: "Email này đã được sử dụng.",
-          details: [{ pointer: "/email", message: "Email này đã được sử dụng." }],
+          details: [{ path: "/email", code: "EMAIL_IN_USE", message: "Email này đã được sử dụng." }],
         },
       }),
     );
@@ -91,7 +92,7 @@ describe("[FR-AUTH-01] registration form", () => {
   });
 
   it("creates a student account, stores the session and lands on the student home", async () => {
-    fetchMock().mockResolvedValueOnce(json(201, { data: { user: student, role: "student" } }));
+    fetchMock().mockResolvedValueOnce(json(201, { data: { user: student, expiresAt: EXPIRES } }));
     go("/register");
     render(<App />);
 
@@ -103,8 +104,8 @@ describe("[FR-AUTH-01] registration form", () => {
 
     expect(await screen.findByRole("heading", { name: "Lớp học của tôi" })).toBeInTheDocument();
     expect(window.location.pathname).toBe("/student/classes");
-    expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!)).toMatchObject({ role: "student" });
-    expect(JSON.parse(fetchMock().mock.calls[0][1]!.body as string)).toMatchObject({ role: "student" });
+    expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!)).toMatchObject({ role: "STUDENT" });
+    expect(JSON.parse(fetchMock().mock.calls[0][1]!.body as string)).toMatchObject({ role: "STUDENT" });
   });
 });
 
@@ -127,7 +128,7 @@ describe("[FR-AUTH-02] login and logout", () => {
   });
 
   it("logs in a teacher and routes to the teacher home", async () => {
-    fetchMock().mockResolvedValueOnce(json(200, { data: { user: teacher, role: "teacher" } }));
+    fetchMock().mockResolvedValueOnce(json(200, { data: { user: teacher, expiresAt: EXPIRES } }));
     go("/login");
     render(<App />);
 
@@ -164,6 +165,14 @@ describe("[FR-AUTH-03] client-side route guard (server still enforces)", () => {
     expect(window.location.pathname).toBe("/login");
   });
 
+  it("ignores a stored session from the old lowercase role format", async () => {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ id: "u1", fullName: "A", email: "a@demo.com", role: "student" }));
+    go("/student");
+    render(<App />);
+
+    expect(await screen.findByRole("heading", { name: "Đăng nhập" })).toBeInTheDocument();
+  });
+
   it("sends a student who opens the teacher area back to the student home", async () => {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(student));
     go("/teacher");
@@ -175,15 +184,15 @@ describe("[FR-AUTH-03] client-side route guard (server still enforces)", () => {
 });
 
 describe("api-client", () => {
-  it("maps JSON Pointer details to field names and calls the unauthorized handler on 401", async () => {
+  it("maps JSON Pointer details[].path to field names and calls the unauthorized handler on 401", async () => {
     const handler = vi.fn();
     setUnauthorizedHandler(handler);
     fetchMock().mockResolvedValueOnce(
       json(422, {
         error: {
-          code: "VALIDATION_FAILED",
+          code: "VALIDATION_ERROR",
           message: "Dữ liệu không hợp lệ.",
-          details: [{ pointer: "/password", message: "Mật khẩu quá ngắn." }],
+          details: [{ path: "/password", code: "TOO_SMALL", message: "Mật khẩu quá ngắn." }],
         },
       }),
     );

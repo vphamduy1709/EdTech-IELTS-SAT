@@ -1,5 +1,7 @@
 # Hợp đồng JSON lớp học — T-016 / T-017
 
+> **Đã thay thế (01/12/2026):** code T-016/T-017 đã được sửa theo [API contract v1.1.1](<Overall Design/API contract/03-api-contract-v1.1.md>). Tài liệu và file OpenAPI snapshot dưới đây chỉ ghi lại hành vi code trước ngày đó, không dùng làm hợp đồng.
+
 **Phiên bản 0.2.0 · 30/11/2026 · Backend `9d5836c`, merge main `68716cf`.**
 
 Tài liệu và [OpenAPI 3.1](classroom-api.openapi.json) mô tả backend hiện có để nối T-017. Các đề xuất CLS-C01–CLS-C08 của bản 0.1.0 đã được thay bằng cấu trúc thực tế. Đây là snapshot implementation, không phải phê duyệt thay đổi [quy ước API đã chốt](overall-design.md#31-common-conventions). Khoảng thiếu so với baseline nằm ở cuối tài liệu.

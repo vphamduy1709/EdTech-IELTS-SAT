@@ -21,6 +21,10 @@ Sau khi khởi tạo DB, chạy migration/seed và bật backend theo [README g�
 - Chi tiết lớp: `/teacher/classes/:classId` hoặc `/student/classes/:classId`.
 - Bản preview tại `/previews/classroom.html` chỉ dùng dữ liệu mẫu; hai route lớp học ở trên mới gọi API thật.
 
-Frontend dùng `/api/v1` cùng origin qua proxy Vite, cookie `sid` được gửi bằng `credentials: include`. Backend local cần `CORS_ORIGIN=http://localhost:5173` khớp URL browser. Nếu dùng `127.0.0.1` hoặc port khác, cấu hình Origin backend tương ứng.
+Frontend dùng `/api/v1` cùng origin qua proxy Vite (API contract v1.1 §2), cookie `session` được gửi bằng `credentials: include`. Backend local cần `CORS_ORIGIN=http://localhost:5173` khớp URL browser. Nếu dùng `127.0.0.1` hoặc port khác, cấu hình Origin backend tương ứng.
 
-Xem [hợp đồng JSON](../docs/architecture/classroom-api-contract.md), [nhật ký T-017](../docs/planning/t-017-updates.md), và [cách chạy TC-006/TC-007](../e2e/README.md). Proxy API trên Vercel staging còn cần cấu hình theo URL backend thực tế.
+Xem [API contract v1.1.1](<../docs/architecture/Overall Design/API contract/03-api-contract-v1.1.md>), [nhật ký T-017](../docs/planning/t-017-updates.md), và [cách chạy TC-006/TC-007](../e2e/README.md).
+
+## Triển khai Vercel
+
+`vercel.json` chuyển `/api/*` sang backend Railway để trình duyệt gọi API cùng origin (cookie `SameSite=Lax`, kiểm tra `Origin` chính xác theo API contract v1.1 §2). Trước khi deploy, thay `RAILWAY_BACKEND_URL_PLACEHOLDER.up.railway.app` bằng domain backend thật và đặt `CORS_ORIGIN` của backend bằng domain Vercel.
