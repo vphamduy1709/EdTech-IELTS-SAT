@@ -28,7 +28,8 @@ Triển khai module Soạn đề (`T-018` backend, `T-019` frontend): thêm 6 b�
 backend/
 ├── prisma/
 │   ├── schema.prisma              # Exam, ExamSection, QuestionGroup, Question, QuestionKey, BandScale
-│   └── seed.ts                    # Seed band_scales Academic 40 câu
+│   ├── band-scales.ts             # Dữ liệu band_scales Academic 40 câu
+│   └── seed.ts                    # Seed org mặc định và band_scales
 └── src/modules/exam/
     ├── exam.routes.ts             # API-18..23
     ├── exam.controller.ts
@@ -39,7 +40,9 @@ backend/
     ├── exam.mapper.ts             # Wire DTO <-> JSONB ERD
     ├── exam.policy.ts             # Ownership, khóa dòng exams
     └── __tests__/
-        └── exam.test.ts           # TC-009, TC-010, TC-011
+        ├── exam.test.ts           # API: TC-009, TC-010, TC-011
+        ├── exam.unit.test.ts      # Hàm thuần TC-010, TC-011; bảng band
+        └── exam.db.test.ts        # Chạy song song, ràng buộc DB
 
 frontend/src/features/exam/
 ├── exam.api.ts

@@ -128,7 +128,8 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/exam/__tests__/exam.test.ts"
+        "backend/src/modules/exam/__tests__/exam.test.ts",
+        "backend/src/modules/exam/__tests__/exam.unit.test.ts"
       ]
     },
     {
@@ -141,7 +142,8 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/exam/__tests__/exam.test.ts"
+        "backend/src/modules/exam/__tests__/exam.test.ts",
+        "backend/src/modules/exam/__tests__/exam.unit.test.ts"
       ]
     },
     {
