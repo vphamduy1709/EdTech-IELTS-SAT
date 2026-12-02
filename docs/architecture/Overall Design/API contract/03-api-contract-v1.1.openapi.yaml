@@ -39,7 +39,7 @@ paths:
       x-requirements:
       - FR-AUTH-01
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-01)'
       responses:
         '201':
           description: Success
@@ -270,7 +270,7 @@ paths:
       x-requirements:
       - FR-AUTH-02
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-01; SEQ-20)'
       responses:
         '200':
           description: Success
@@ -499,7 +499,7 @@ paths:
       x-requirements:
       - FR-AUTH-02
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-01)'
       responses:
         '204':
           description: No content
@@ -709,7 +709,7 @@ paths:
       x-requirements:
       - FR-CLS-01
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-02)'
       responses:
         '201':
           description: Success
@@ -728,9 +728,9 @@ paths:
                   id: 10000000-0000-4000-8000-000000000001
                   teacherId: 10000000-0000-4000-8000-000000000001
                   name: IELTS 7.0
-                  description: ''
-                  targetBand: 6.5
-                  archivedAt: '2026-12-08T13:00:00Z'
+                  description: Practice class
+                  targetBand: 7
+                  archivedAt: null
                   joinCode: K7Q2PA
           headers:
             Cache-Control:
@@ -985,7 +985,7 @@ paths:
       - FR-CLS-01
       - FR-CLS-03
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-02; SEQ-09)'
       responses:
         '200':
           description: Success
@@ -1227,7 +1227,7 @@ paths:
       - FR-CLS-03
       - FR-CLS-05
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-02)'
       responses:
         '200':
           description: Success
@@ -1439,7 +1439,7 @@ paths:
       x-requirements:
       - FR-CLS-01
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-02)'
       responses:
         '200':
           description: Success
@@ -1713,7 +1713,7 @@ paths:
       x-requirements:
       - FR-CLS-01
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-03)'
       responses:
         '204':
           description: No content
@@ -1943,7 +1943,7 @@ paths:
       x-requirements:
       - FR-CLS-02
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-03)'
       responses:
         '200':
           description: Success
@@ -2196,7 +2196,7 @@ paths:
       x-requirements:
       - FR-CLS-03
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-04)'
       responses:
         '200':
           description: Success
@@ -2446,7 +2446,7 @@ paths:
       x-requirements:
       - FR-CLS-03
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-04)'
       responses:
         '200':
           description: Success
@@ -2702,7 +2702,7 @@ paths:
       x-requirements:
       - FR-CLS-04
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-03)'
       responses:
         '200':
           description: Success
@@ -2951,7 +2951,7 @@ paths:
       x-requirements:
       - FR-CLS-04
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-03)'
       responses:
         '204':
           description: No content
@@ -3178,8 +3178,8 @@ paths:
         endsAt > startsAt; URL HTTP(S) hợp lệ, link dán tay; không tích hợp Meet/Zoom.
 
 
-        ERD/SA v1.2: Lưu class_sessions.starts_at/ends_at timestamptz; title nội bộ mặc định “Buổi học” nếu ERD
-        yêu cầu, không thêm field bắt buộc vào wire.'
+        ERD/SA v1.2: Lưu class_sessions.starts_at/ends_at timestamptz; buổi học không có title (không có
+        cột trong DB, không có field trên wire).'
       x-endpoint-id: API-14
       x-frontend: '`ClassUI.createSession()`'
       x-controller: '`ClassApi.createSession()`'
@@ -3188,7 +3188,7 @@ paths:
       x-requirements:
       - FR-CLS-05
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-05)'
       responses:
         '201':
           description: Success
@@ -3488,7 +3488,7 @@ paths:
       x-requirements:
       - FR-CLS-06
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-05)'
       responses:
         '200':
           description: Success
@@ -3729,7 +3729,7 @@ paths:
       x-requirements:
       - FR-CLS-07
       x-priority: SHOULD
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-06)'
       responses:
         '200':
           description: Success
@@ -4013,7 +4013,7 @@ paths:
       x-requirements:
       - FR-CLS-07
       x-priority: SHOULD
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-06)'
       responses:
         '200':
           description: Success
@@ -4229,7 +4229,7 @@ paths:
       - FR-EXM-01
       - FR-EXM-03
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-07)'
       responses:
         '201':
           description: Success
@@ -4502,7 +4502,7 @@ paths:
       x-requirements:
       - FR-EXM-04
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-07; SEQ-09)'
       responses:
         '200':
           description: Success
@@ -4754,7 +4754,7 @@ paths:
       - FR-EXM-02
       - FR-EXM-03
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-07)'
       responses:
         '200':
           description: Success
@@ -4995,7 +4995,7 @@ paths:
       - FR-EXM-05
       - FR-EXM-06
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-08)'
       responses:
         '200':
           description: Success
@@ -5315,7 +5315,7 @@ paths:
       - FR-EXM-04
       - FR-EXM-06
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-08)'
       responses:
         '200':
           description: Success
@@ -5570,7 +5570,7 @@ paths:
       x-requirements:
       - FR-EXM-04
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-08)'
       responses:
         '200':
           description: Success
@@ -5845,7 +5845,7 @@ paths:
       x-requirements:
       - FR-ASG-01
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-09)'
       responses:
         '201':
           description: Success
@@ -6154,7 +6154,7 @@ paths:
       - FR-ASG-03
       - FR-ASG-04
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-10)'
       responses:
         '200':
           description: Success
@@ -6411,7 +6411,7 @@ paths:
       - FR-ASG-02
       - FR-ASG-03
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-10)'
       responses:
         '200':
           description: Success
@@ -6636,7 +6636,7 @@ paths:
       x-requirements:
       - FR-ASG-04
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-10)'
       responses:
         '200':
           description: Success
@@ -6886,7 +6886,7 @@ paths:
       - FR-TAKE-07
       - FR-ASG-02
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-11; SEQ-20)'
       responses:
         '200':
           description: Resume existing active Attempt
@@ -7275,7 +7275,7 @@ paths:
       - FR-TAKE-10
       - FR-TAKE-07
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-12; SEQ-20)'
       responses:
         '200':
           description: Success
@@ -7583,7 +7583,7 @@ paths:
       - FR-GRD-01
       - FR-TAKE-07
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-13)'
       responses:
         '200':
           description: Success
@@ -7880,7 +7880,7 @@ paths:
       - FR-TAKE-09
       - FR-TAKE-07
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-12; SEQ-20)'
       responses:
         '200':
           description: Success
@@ -8109,7 +8109,7 @@ paths:
       - FR-GRD-02
       - FR-GRD-03
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-15)'
       responses:
         '200':
           description: Success
@@ -8348,7 +8348,7 @@ paths:
       - FR-GRD-04
       - FR-GRD-05
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-15)'
       responses:
         '200':
           description: Success
@@ -8653,7 +8653,7 @@ paths:
       - FR-GRD-04
       - FR-GRD-05
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-15)'
       responses:
         '200':
           description: Success
@@ -8984,7 +8984,7 @@ paths:
       - FR-GRD-01
       - FR-GRD-05
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-16)'
       responses:
         '200':
           description: Success
@@ -9214,7 +9214,7 @@ paths:
       x-requirements:
       - FR-GRD-06
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-16)'
       responses:
         '200':
           description: Success
@@ -9461,7 +9461,7 @@ paths:
       x-requirements:
       - FR-GRD-07
       x-priority: SHOULD
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-17)'
       responses:
         '202':
           description: Success
@@ -9784,7 +9784,7 @@ paths:
       x-requirements:
       - FR-GRD-07
       x-priority: SHOULD
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-17)'
       responses:
         '200':
           description: Success
@@ -10006,7 +10006,7 @@ paths:
       x-requirements:
       - FR-DSH-01
       x-priority: MUST
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-18)'
       responses:
         '200':
           description: Success
@@ -10220,7 +10220,7 @@ paths:
       x-requirements:
       - FR-DSH-02
       x-priority: SHOULD
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-18)'
       responses:
         '200':
           description: Success
@@ -10445,7 +10445,7 @@ paths:
       x-requirements:
       - FR-DSH-03
       x-priority: SHOULD
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-18)'
       responses:
         '200':
           description: Success
@@ -10670,7 +10670,7 @@ paths:
       x-requirements:
       - FR-DSH-04
       x-priority: SHOULD
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-18)'
       responses:
         '200':
           description: CSV file
@@ -10885,7 +10885,7 @@ paths:
       - FR-NTF-01
       - FR-NTF-02
       x-priority: SHOULD
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-19)'
       responses:
         '200':
           description: Success
@@ -11133,7 +11133,7 @@ paths:
       - FR-NTF-01
       - FR-NTF-02
       x-priority: SHOULD
-      x-sequence-coverage: Pending Sequence Diagram v1.1
+      x-sequence-coverage: 'Covered by Sequence Diagram v1.1 (SEQ-19)'
       responses:
         '204':
           description: No content

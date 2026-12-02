@@ -19,6 +19,7 @@ Giữ 44 API-ID và method/path, 35 MUST + 9 SHOULD, 8 API group, 11 component, 
 3. API-06: Teacher owner nhận thêm `sessions` của lớp (schema `TeacherClassDetail`) để xem lịch buổi học của lớp (FR-CLS-05, US-CLS-05 AC1).
 4. API-36, §7.2, §7.3, T-API-12: đáp án và đúng/sai từng câu chỉ trả sau `deadline + 30s` ân hạn (FR-GRD-06, NFR-SEC-02, BR-GRD-02).
 5. Idempotency: thêm bảng `idempotency_keys` để lưu và replay `Idempotency-Key`/`operationKey` (§2, §7.4, §9).
+6. Đồng bộ 02/12/2026: ví dụ 201 của API-04 khớp request (`archivedAt: null`); buổi học không có title; trạng thái sequence của 44 endpoint trong YAML/registry khớp `04-endpoint-sequence-coverage-v1.1.csv` (đã phủ bởi Sequence Diagram v1.1).
 
 ## 2. Conventions và HTTP security
 - `/api/v1`, same-origin HTTPS, UTF-8 JSON, UUID, camelCase, UPPER_SNAKE_CASE enums; timestamps ISO 8601 UTC, hiển thị theo organizations.timezone. PostgreSQL là nguồn giờ duy nhất. Không tin org/role/user ID từ body. Guest không là DB role; Teacher/Student lấy từ active membership org mặc định. Check org xuyên quan hệ cha, role và ownership trên mọi request; 403 role sai, 404 ngoài scope. Không trả raw DB entity.
@@ -217,9 +218,9 @@ ERD/SA v1.2: Sinh mã 6 ký tự uppercase, loại 0/O/1/I/L, unique; owner_id=p
     "id": "10000000-0000-4000-8000-000000000001",
     "teacherId": "10000000-0000-4000-8000-000000000001",
     "name": "IELTS 7.0",
-    "description": "",
-    "targetBand": 6.5,
-    "archivedAt": "2026-12-08T13:00:00Z",
+    "description": "Practice class",
+    "targetBand": 7,
+    "archivedAt": null,
     "joinCode": "K7Q2PA"
   }
 }
@@ -538,7 +539,7 @@ Teacher owner; active
 
 endsAt > startsAt; URL HTTP(S) hợp lệ, link dán tay; không tích hợp Meet/Zoom.
 
-ERD/SA v1.2: Lưu class_sessions.starts_at/ends_at timestamptz; title nội bộ mặc định “Buổi học” nếu ERD yêu cầu, không thêm field bắt buộc vào wire.
+ERD/SA v1.2: Lưu class_sessions.starts_at/ends_at timestamptz; buổi học không có title (không có cột trong DB, không có field trên wire).
 
 | Parameter | Location | Required | Schema / description |
 |---|---|---|---|
@@ -6228,7 +6229,7 @@ All SA v1.2 ASM-01..26 apply. Do not carry over CD-specific assumptions from old
 | ASM-API-02 | Same-origin cookie/Origin/no additional auth endpoint; role/org from active membership, timezone response. |
 | ASM-API-03 | Pagination, envelopes, limits, validation and error conventions §2. |
 | ASM-API-04 | Scoped idempotency keys stored in `idempotency_keys` (v1.1.1); fresh start/resume snapshot on retry, immutable submit result replay; per-change sequence/receipt journal still not approved. |
-| ASM-API-05 | Stable node/option IDs in JSONB, sharedContent template, stable essayQuestionId; no physical extra table; session title generated default. |
+| ASM-API-05 | Stable node/option IDs in JSONB, sharedContent template, stable essayQuestionId; no physical extra table; class sessions have no title. |
 | ASM-API-06 | Full-row LWW per question, per-client seq not global, equal timestamp retains commit; explicit outcome ACK instead of contiguous prefix. |
 | ASM-API-07 | AI poll every ~2s, reuse succeeded 200/queued 202, failure projected FAILED; feature flags deployment-side. |
 | ASM-API-08 | CSV, notes, dashboard read-time denominator according to SA ASM-14/15. |

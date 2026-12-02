@@ -10,6 +10,7 @@
 | Tài liệu kế tiếp | API Contract → Sequence Diagram (sau khi duyệt từng tài liệu); Class Diagram do thành viên khác phụ trách |
 | Revision 1.1 | Làm rõ diagram tổng: frontend subcomponents, API groups và mapping đến backend; không đổi 11 component chính hoặc quy tắc nghiệp vụ. |
 | Revision 1.2 | Thay đổi theo FR-TAKE-07, NFR-REL-03 và ERD v1; giữ 11 component và tên nhóm giao tiếp. Baseline v1.1 được giữ riêng; chưa sửa API/Sequence/Class Diagram. |
+| Cập nhật 02/12/2026 | Đồng bộ stack và hosting đã chốt (AGENTS.md, constitution): Vite + React + TypeScript trên Vercel; Node.js + Express + TypeScript trên Railway; PostgreSQL qua Supabase (local: Docker Compose) + Prisma. Sửa ADR-02, diagram §4, §9, ASM-19, RSK-03 và review gate; không đổi component, quy tắc nghiệp vụ hay luồng. |
 
 ## 1. Mục đích, phạm vi và căn cứ
 
@@ -52,12 +53,12 @@ Ngoài phạm vi: SAT, Listening, Speaking, Writing Task 1, AI Smart Parser, hig
 
 ## 2. Architecture decisions
 
-Các quyết định sau là đề xuất kỹ thuật, không phải công nghệ được description bắt buộc. Chọn phương án đơn giản, có thể thay đổi qua quy trình duyệt.
+Các quyết định sau là đề xuất kỹ thuật, không phải công nghệ được description bắt buộc. Chọn phương án đơn giản, có thể thay đổi qua quy trình duyệt. Riêng stack (ADR-02) và hosting (§9) đã được nhóm chốt theo AGENTS.md và constitution.
 
 | ID | Quyết định | Lý do / trade-off |
 |---|---|---|
 | ADR-01 | Modular Monolith + Layered Architecture | Một codebase backend, module nghiệp vụ tách rõ, transaction nội bộ; triển khai đơn giản hơn microservices. Đổi lại các module cùng vòng đời phát hành. |
-| ADR-02 | React + TypeScript; Node.js + Express + TypeScript; PostgreSQL + Prisma | Dùng chung ngôn ngữ, DB quan hệ hỗ trợ constraint và transaction. Không yêu cầu ORM theo nguồn; đây là stack đề xuất. |
+| ADR-02 | Vite + React + TypeScript (Vercel); Node.js + Express + TypeScript (Railway); PostgreSQL (Supabase trên cloud, Docker Compose khi chạy local) + Prisma | Dùng chung ngôn ngữ, DB quan hệ hỗ trợ constraint và transaction. Description không yêu cầu ORM; stack và nơi triển khai đã được nhóm chốt (AGENTS.md, constitution). |
 | ADR-03 | HTTPS, REST/JSON, prefix `/api/v1`; OpenAPI 3.1 | Hợp đồng rõ ràng giữa frontend/backend, dễ test. Không yêu cầu WebSocket; polling đủ cho AI và notification. |
 | ADR-04 | Session opaque do server quản lý, cookie HttpOnly, Secure (HTTPS), SameSite=Lax; hash mật khẩu Argon2id có salt | Logout thu hồi được ngay; session tuyệt đối 24 giờ. CSRF protection cho mutation, không lưu token trong localStorage. |
 | ADR-05 | IndexedDB + cache shell/safe exam data, best-effort flush, server-anchored monotonic timer, last-write-wins theo ERD §7 | Khôi phục cùng Attempt và thời gian còn lại; không mất bản local khi reload. Offline cold reload cần cache và không thể xác thực thời gian tuyệt đối khi mất anchor; xem ASM-22. |
@@ -126,7 +127,7 @@ actor Guest
 actor Teacher
 actor Student
 
-package "WebFrontend (CMP-01)\nReact + TypeScript / Browser" as FE {
+package "WebFrontend (CMP-01)\nVite + React + TypeScript / Browser" as FE {
   component "AuthUI\nRegister / login / logout" as F_AUTH
   component "ClassUI\nClasses / enrollment / sessions" as F_CLS
   component "ExamEditorUI\nReading / Writing authoring" as F_EXM
@@ -608,30 +609,30 @@ Security bổ sung là biện pháp thiết kế, không phát sinh tính năng 
 @startuml
 skinparam shadowing false
 node "Desktop browser\nChrome / Edge / Firefox; Safari best effort" {
-  artifact "WebFrontend\nReact build" as FE
+  artifact "WebFrontend\nVite + React build" as FE
   database "BrowserStorage\nIndexedDB" as IDB
   FE --> IDB
 }
-cloud "Public HTTPS URL" as HTTPS
-node "Application host\nfree infrastructure (provider TBD)" {
+cloud "Public HTTPS URL\nVercel (static build + /api rewrite)" as HTTPS
+node "Railway" {
   node "Node.js application runtime" {
     artifact "WebApi + business modules\nExpress / TypeScript" as API
     artifact "BackgroundJobs\nscheduler / executor" as Worker
   }
 }
-database "PostgreSQL\nPersistent DB" as DB
+database "PostgreSQL (Supabase)\nPersistent DB" as DB
 cloud "AIService\n<<SHOULD>>" as AI
 FE --> HTTPS : HTTPS / JSON
-HTTPS --> API : same-origin static + API
+HTTPS --> API : same-origin /api/* rewrite
 API --> DB : Prisma / SQL
 Worker --> DB : due attempts / job state / domain operations
 Worker ..> AI : via GradingManagement / AIProvider
 @enduml
 ```
 
-**Deployment baseline:** frontend static build được phục vụ cùng origin với API để giảm CORS/cookie complexity. Một backend codebase chạy WebApi và BackgroundJobs; worker có thể là executor trong cùng process hoặc process riêng cùng build nếu hosting cho phép, không phải microservice. PostgreSQL có persistent storage, không dùng file tạm làm nguồn dữ liệu. Local development chạy tương đương bằng PostgreSQL local/container và Node process. URL công khai qua HTTPS; AI secret chỉ trong backend.
+**Deployment baseline:** frontend static build triển khai trên Vercel; Vercel rewrite `/api/*` sang backend trên Railway nên trình duyệt chỉ làm việc với một origin, giảm CORS/cookie complexity. Một backend codebase chạy WebApi và BackgroundJobs; worker có thể là executor trong cùng process hoặc process riêng cùng build nếu hosting cho phép, không phải microservice. PostgreSQL trên Supabase có persistent storage (`DATABASE_URL` qua pooler, `DIRECT_URL` cho migration), không dùng file tạm làm nguồn dữ liệu. Local development chạy tương đương bằng PostgreSQL qua Docker Compose và Node process. URL công khai qua HTTPS; AI secret chỉ trong backend.
 
-Không chọn nhà cung cấp cụ thể vì description không quy định và nguồn ngoài bị loại trừ. Điều kiện bắt buộc để chốt hosting là free tier cho phép runtime/worker hoạt động ngay cả khi không có HTTP traffic, DB bền vững, và kiểm chứng được p95/timeout. Nếu nền tảng ngủ hoặc chỉ hỗ trợ cron theo phút, không được coi là đạt NFR-TIME-02. Nếu không tìm được phương án miễn phí phù hợp, đây là blocker triển khai cần nhóm xử lý, không tự đổi NFR.
+Nhà cung cấp đã được nhóm chốt: Vercel (frontend), Railway (backend WebApi + BackgroundJobs), Supabase (PostgreSQL). Điều kiện vẫn phải kiểm chứng trên môi trường này: runtime/worker hoạt động ngay cả khi không có HTTP traffic, DB bền vững, và đo được p95/timeout. Nếu nền tảng ngủ hoặc chỉ hỗ trợ cron theo phút, không được coi là đạt NFR-TIME-02. Nếu không tìm được phương án miễn phí phù hợp, đây là blocker triển khai cần nhóm xử lý, không tự đổi NFR.
 
 ### 9.2. Job scheduling and failure recovery
 
@@ -796,7 +797,7 @@ User delegated handling of missing details provided the design stays close to de
 | ASM-16 | FR-EXM-06 lacks exact Matching Headings format | If enabled, group heading bank and each question selects one heading; validate IDs, grade exact match; leave existing types unchanged. Reuse of heading IDs within a group allowed unless group later specifies otherwise; do not import IELTS rules outside source. |
 | ASM-17 | SRS §2.4 vs BR §10.1/FS §4: 8 vs 5 weeks; PD P2 vs SRS outside scope | Timeline conflict does not alter architecture scope; P2 excluded in MVP. Follow MUST/SHOULD priorities and mark optional NFR testing, no new scheduling commitments. |
 | ASM-18 | NFR-USA-01 mentions question nav; UC-06 trang 51 excludes Writing nav | Question navigation only Reading; Writing has prompt/editor/word counter and top timer/name. NFR-PERF-03 and NFR-USA-02 remain optional with test strategy, not silently dropped. |
-| ASM-19 | SRS §2.1 no stack; WF references external conventions not provided | ADR-01..10 and §10 are proposed defaults. No provider selected, API envelope/route standards are new design conventions rather than claims about existing repo. |
+| ASM-19 | SRS §2.1 no stack; WF references external conventions not provided | Stack and hosting confirmed by the team (AGENTS.md, constitution): Vite + React + TypeScript on Vercel, Node.js + Express + TypeScript on Railway, PostgreSQL on Supabase + Prisma. Other ADRs and §10 remain proposed defaults; API envelope/route standards are design conventions. |
 | ASM-20 | FR-ASG-03/DSH/NTF not fully represented in UC list | Trace ASG-03 to UC-05; UC-09 design-only for DSH; NTF via existing use case extensions + scheduler. Requirement IDs unchanged. |
 | ASM-21 | Description specifies screens/behaviors but no frontend feature or API grouping | §4.0 defines UI/client subcomponents under WebFrontend and logical API groups under WebApi; explicit cross-group calls for assignment selectors; all access and business rules remain server-side. Naming is a design choice, not a new FR or separate deployable service. |
 | ASM-22 | Offline cold reload in PD/SRS demo; browser cannot obtain DB time while disconnected | Service Worker shell + scoped safe snapshot/draft; persist server anchor and last observed remaining time. Use provisional countdown only if elapsed continuity can be established, otherwise preserve answers and lock edits until re-anchor. No time extension; exact ≤2s offline after lost anchor not guaranteed. Spike with real browsers; PO review trade-off. |
@@ -857,7 +858,7 @@ Tests here are planned, not executed. Source example dataset is not a specified 
 |---|---|---|
 | RSK-01 | Multi-device recovery: pending unsynced data only on original device; timestamp ties/clock uncertainty | LWW strict >, canonical ACK, persistent pending and reconnect test; no claim that unsynced data on A can be retrieved on B. |
 | RSK-02 | No absolute proof of offline change time from untrusted browser | DB anchor + monotonic time + clientTs/clientSeq + grace bounds; spike against ordinary wall-clock change and manipulated requests. If stronger guarantee required, escalate requirement trade-off. |
-| RSK-03 | Free hosting may sleep, limit background tasks, or fail p95; auto-finalize timing not guaranteed under outage | Hosting spike mandatory before implementation baseline deployment; persistent job recovery; do not claim requirement met until measured. |
+| RSK-03 | Free tier of Railway/Supabase may sleep, limit background tasks, or fail p95; auto-finalize timing not guaranteed under outage | Hosting spike on Railway/Supabase mandatory before implementation baseline deployment; persistent job recovery; do not claim requirement met until measured. |
 | RSK-04 | Actual Reading Academic conversion table absent | Require group-provided approved config before real scoring; test mapping formula with synthetic fixtures only, not invented official bands. |
 | RSK-05 | Same Exam reused with different assignment deadlines could expose key to other learners after first deadline | Preserve per-assignment rule; operational advice avoid overlapping windows for reused exam. Do not add global gate without approval. |
 | RSK-06 | Optional AI cost/latency/privacy and provider unspecified | Provider adapter, budget cap (<10 USD total), minimum payload, cảnh báo chi phí khi chạm 5 USD (FS §3.1), explicit optional mode, stub for tests/manual fallback; select provider before enabling. |
@@ -872,7 +873,7 @@ Tests here are planned, not executed. Source example dataset is not a specified 
 - [x] 43 FR and 18 NFR enumerated, priority preserved; 8 source UC mapped and missing coverage addressed as design extensions; 24 ERD tables mapped to owners.
 - [x] Actor/component names defined; data ownership, dependency direction, runtime, security and critical flows documented.
 - [x] Frontend subcomponents mapped to API groups and backend owners (§4.0); names and ownership remain consistent with §4.2 and §13.1.
-- [x] Assumptions, trade-offs and source gaps disclosed; no unsupported actual band values, hosting or provider claims.
+- [x] Assumptions, trade-offs and source gaps disclosed; no unsupported actual band values; hosting follows the team decision (Vercel, Railway, Supabase).
 - [ ] User approval of SA-01 (including delegated assumptions and outstanding risks).
 - [ ] Class Diagram external owner: communicate changes; compatibility not verified until new class document is provided.
 - [ ] API Contract: exact endpoint/operationId, service method, auth, validation, schemas, errors, trace IDs aligned with approved design.

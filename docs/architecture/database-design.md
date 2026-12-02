@@ -84,7 +84,7 @@ ERD domain Identity & Tenancy · 4 bảng
 
 org\_members là bảng nối N–N giữa organizations và users, nên cùng một người có thể có vai trò khác nhau ở mỗi trung tâm.
 
-- **Email không phân biệt hoa thường:** unique index trên lower(email) để A@x.com và a@x.com không thành 2 tài khoản.
+- **Email không phân biệt hoa thường:** để A@x.com và a@x.com không thành 2 tài khoản. MVP chuẩn hóa email về chữ thường ở tầng ứng dụng trước khi lưu và tra cứu, kèm UNIQUE(email); unique index trên lower(email) ở DB là không bắt buộc.
 - **Mật khẩu:** chỉ lưu hash bcrypt/argon2 có salt; cấm log request body ở route đăng ký/đăng nhập (BR-AUTH-04).
 - **auth\_sessions** dành cho session cookie lưu server, expires\_at = created\_at + 24h. Đăng xuất set revoked\_at, có hiệu lực ngay (BR-AUTH-05). Chỉ lưu SHA-256 của token. Nếu nhóm chọn JWT thì bỏ bảng này, nhưng đăng xuất tức thời sẽ khó hơn.
 - **Vai trò thuộc org\_members, không thuộc users:** cùng một người có thể là Teacher ở trung tâm A và Student ở nơi khác. Phase 2 thêm parent vào CHECK.
@@ -96,8 +96,8 @@ Lớp, ghi danh, buổi học và nhận xét sau buổi; xóa học sinh và l�
 | Bảng | Cột chính | Ràng buộc & index |
 | --- | --- | --- |
 | classes | id, org\_id, owner\_id, name, description, target\_band, join\_code, status (active / archived), archived\_at, created\_at, updated\_at | UNIQUE(join\_code); index(owner\_id, status) |
-| enrollments | id, class\_id, student\_id, joined\_at, removed\_at, removed\_by | UNIQUE(class\_id, student\_id); index(student\_id) WHERE removed\_at IS NULL |
-| class\_sessions | id, class\_id, title, starts\_at, ends\_at, meeting\_url, created\_by, created\_at, updated\_at | CHECK(ends\_at > starts\_at); index(class\_id, starts\_at) |
+| enrollments | id, class\_id, student\_id, joined\_at, removed\_at, removed\_by | UNIQUE(class\_id, student\_id); index(student\_id) (điều kiện WHERE removed\_at IS NULL là không bắt buộc) |
+| class\_sessions | id, class\_id, starts\_at, ends\_at, meeting\_url, created\_by, created\_at, updated\_at | CHECK(ends\_at > starts\_at); index(class\_id, starts\_at) |
 | session\_notes | id, session\_id, student\_id, author\_id, content, created\_at, updated\_at | UNIQUE(session\_id, student\_id) |
 
 ERD domain Classroom · 4 bảng
@@ -105,9 +105,9 @@ ERD domain Classroom · 4 bảng
 enrollments nối lớp với học sinh, class\_sessions chứa lịch học; nhận xét sau buổi gắn vào từng buổi học chứ không gắn vào lớp.
 
 - **Mã tham gia 6 ký tự:** sinh từ bảng chữ bỏ ký tự dễ nhầm (0/O, 1/I/L), lưu chữ hoa, so khớp không phân biệt hoa thường. Tạo lại mã = ghi đè cột, mã cũ mất hiệu lực ngay (BR-CLS-03). Đụng UNIQUE thì sinh lại.
-- **Xóa học sinh = set removed\_at**, không DELETE: bài làm và điểm cũ còn nguyên cho thống kê của Teacher (đề xuất trả lời câu hỏi mở 10.3 \#2).
+- **Xóa học sinh = set removed\_at**, không DELETE: bài làm và điểm cũ còn nguyên cho thống kê của Teacher; học sinh không còn thấy lớp; không xóa được khi còn Attempt chưa đóng (đã chốt ngày 28/11/2026, FRD §10.2 \#2, BR-CLS-06).
 - **Tham gia lại** sau khi bị xóa: set removed\_at = NULL trên đúng dòng cũ. UNIQUE(class\_id, student\_id) chặn bản ghi ghi danh thứ hai (BR-CLS-05).
-- **Lớp archived:** đề xuất chặn tham gia bằng mã, Student vẫn xem lại bài và điểm cũ ở chế độ chỉ đọc. Cần PO chốt.
+- **Lớp archived:** chặn tham gia bằng mã (mã hết hiệu lực), lớp ẩn khỏi danh sách lớp đang học; Student vẫn xem lại bài và điểm cũ ở chế độ chỉ đọc (đã chốt ngày 28/11/2026, FRD §10.2 \#1, BR-CLS-02).
 - **Buổi học lưu starts\_at / ends\_at kiểu timestamptz** thay vì tách ngày + giờ: tránh lỗi buổi qua nửa đêm và lệch múi giờ.
 - **"Chỉ viết nhận xét sau khi buổi kết thúc"** (BR-CLS-09) kiểm tra ở app bằng now() > ends\_at, không đặt trong DB.
 
@@ -262,7 +262,7 @@ Bốn bảng này không có khóa ngoại với nhau. ai\_jobs và audit\_logs 
 - **tokens\_\*****, cost\_usd** để theo dõi ngân sách AI dưới 10 USD của dự án; Phase 2 dùng để tính quota AI theo gói của từng tenant.
 - **dedupe\_key** ví dụ due24h:<assignment\_id>: job nhắc hạn chạy nhiều lần cũng không gửi trùng (BR-NTF-01).
 - **idempotency\_keys** (bổ sung ngoài 24 bảng v1 theo quyết định nhóm 01/12/2026): ghi trong cùng transaction với mutation; cùng key + cùng payload trả lại response đã lưu, cùng key + khác payload trả 409 IDEMPOTENCY\_CONFLICT (API contract v1.1.1 §2). Chính sách dọn dẹp chưa chốt. Journal sequence/receipt từng change của API-29/30 vẫn chưa có bảng.
-- **audit\_logs** ghi các thao tác nhạy cảm: công bố/sửa điểm, xóa học sinh, đổi deadline, tạo lại mã lớp.
+- **audit\_logs** ghi các thao tác nhạy cảm: công bố điểm, xóa học sinh, tạo lại mã lớp. MVP không gia hạn deadline, không hủy bài đã giao và không sửa điểm Writing sau khi công bố (FRD §10.2 \#3, \#4).
 - **media\_files chỉ lưu metadata;** file nằm trên object storage. Phase 2 dùng cho audio Speaking/Listening, hình biểu đồ Writing Task 1 và file .docx nhập đề.
 
 ## **10. Đường mở rộng Phase 2**

@@ -280,7 +280,7 @@ UC-06 là điểm nhấn kỹ thuật chính: học sinh không mất bài khi m
 | Mục tiêu | Hoàn thành và nộp bài đúng giờ, không mất câu trả lời khi mất mạng |
 | Tiền điều kiện | Student thuộc lớp được giao; thời điểm hiện tại nằm trong khoảng \[mở, deadline\]; chưa có Attempt đã nộp |
 | Hậu điều kiện | Attempt đã đóng với bản trả lời cuối cùng trước thời điểm kết thúc; bài Reading đã có điểm, bài Writing chờ chấm (UC-07) |
-| Yêu cầu | FR-TAKE-01..10; NFR-REL-01..03, NFR-TIME-01..02, NFR-SEC-02, NFR-USA-01 |
+| Yêu cầu | FR-TAKE-01..10; NFR-REL-01..03, NFR-TIME-01..02, NFR-SEC-02, NFR-USA-01; NFR-PERF-03 (SHOULD) |
 
 **Luồng chính**
 
@@ -464,7 +464,7 @@ Scenario: Đáp án chỉ hiện sau deadline
 | UC-03 Tham gia lớp bằng mã | CLS-03, 06 | – | – | – |
 | UC-04 Soạn đề | EXM-01..05 | EXM-06 | – | 1 |
 | UC-05 Giao bài | ASG-01, 02, 04 | – | – | 2, 6 |
-| UC-06 Làm bài thi | TAKE-01..10 | – | REL-01..03, TIME-01..02, SEC-02, USA-01 | 3 |
+| UC-06 Làm bài thi | TAKE-01..10 | – | REL-01..03, TIME-01..02, SEC-02, USA-01, PERF-03 | 3 |
 | UC-07 Chấm Writing | GRD-02..05 | GRD-07 | PERF-02, SEC-04 | 5 |
 | UC-08 Xem kết quả | GRD-01, 06 | – | SEC-02 | 4 |
 

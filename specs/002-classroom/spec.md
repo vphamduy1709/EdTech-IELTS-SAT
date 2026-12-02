@@ -94,7 +94,7 @@ Là một Teacher, tôi muốn tạo lịch buổi học kèm link Google Meet/Z
 
 - **Class (`classes`)**: `id`, `org_id`, `owner_id`, `name`, `description`, `target_band`, `join_code`, `status` (`active` | `archived`), `archived_at`.
 - **Enrollment (`enrollments`)**: `id`, `class_id`, `student_id`, `joined_at`, `removed_at`, `removed_by`.
-- **ClassSession (`class_sessions`)**: `id`, `class_id`, `title`, `starts_at`, `ends_at`, `meeting_url`, `created_by`.
+- **ClassSession (`class_sessions`)**: `id`, `class_id`, `starts_at`, `ends_at`, `meeting_url`, `created_by`.
 
 ## Success Criteria *(mandatory)*
 
