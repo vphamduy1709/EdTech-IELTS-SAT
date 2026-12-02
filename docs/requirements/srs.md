@@ -113,7 +113,7 @@ Hệ thống có 8 module với 43 yêu cầu: 35 MUST và 8 SHOULD. Mỗi yêu 
 | FR-EXM-03 | Teacher tạo đề Writing Task 2 gồm đề bài và số từ tối thiểu (mặc định 250). | MUST |
 | FR-EXM-04 | Đề có 2 trạng thái Nháp / Đã xuất bản; đề được lưu nháp bất kỳ lúc nào. Chỉ xuất bản được khi mọi câu đủ trường bắt buộc và có đáp án; câu nào thiếu được đánh dấu cảnh báo. Đề đã được giao thì bị khóa toàn bộ nội dung ảnh hưởng tới hiển thị và chấm điểm (passage, nhóm câu, câu hỏi, thứ tự câu, đáp án, đề bài và số từ tối thiểu); chỉ tiêu đề còn sửa được. Muốn đổi nội dung thì tạo đề mới. | MUST |
 | FR-EXM-05 | Khi đề chưa được giao, Teacher thêm, xóa, đổi thứ tự câu và nhóm câu; số thứ tự câu tự đánh lại liên tục trong toàn đề. | MUST |
-| FR-EXM-06 | Hỗ trợ thêm dạng Matching Headings. | SHOULD |
+| FR-EXM-06 | Hỗ trợ thêm dạng Matching Headings; thêm dạng mới không làm thay đổi các dạng đã có. | SHOULD |
 
 ### **3.4 Giao bài (ASG)**
 

@@ -77,7 +77,7 @@ Epic CLS thay thế nhóm chat Zalo và lịch gửi tay rời rạc: giáo viê
 
 **Là một Teacher**, tôi muốn tạo lớp học (tên, mô tả, band mục tiêu), chỉnh sửa thông tin và lưu trữ lớp khi kết thúc khóa, để *tổ chức các lớp IELTS gọn gàng mà vẫn bảo toàn dữ liệu bài làm cũ*.
 
-**Ràng buộc & Truy vết:** BR: BR-CLS-01..02 | Câu hỏi mở UC-02: cần chốt việc lớp Archive có còn hiện với Student hay nhận mã tham gia không
+**Ràng buộc & Truy vết:** BR: BR-CLS-01..02 | Đã chốt ngày 28/11/2026 (FRD §10.2 #1): lớp lưu trữ ẩn khỏi danh sách lớp đang học, mã hết hiệu lực; học sinh vẫn xem lại bài và kết quả cũ
 
 - **AC1 (Tạo và sửa lớp): Given** Teacher đã đăng nhập; **When** Teacher tạo lớp "IELTS 7.0 Tối 2-4" với mô tả và band mục tiêu 7.0, sau đó chỉnh sửa mô tả; **Then** lớp được lưu với mã tham gia 6 ký tự duy nhất và cập nhật thông tin mới thành công.
 - **AC2 (Lưu trữ lớp): Given** lớp đã có dữ liệu bài nộp của học sinh; **When** Teacher chọn Lưu trữ (Archive) lớp; **Then** lớp chuyển sang trạng thái lưu trữ thay vì bị xóa cứng và toàn bộ bài làm của học sinh được giữ nguyên.
@@ -103,7 +103,7 @@ Epic CLS thay thế nhóm chat Zalo và lịch gửi tay rời rạc: giáo viê
 
 **Là một Teacher**, tôi muốn xem danh sách học sinh trong lớp và xóa học sinh không còn theo học (có bước xác nhận), để *duy trì sĩ số lớp chính xác và thu hồi quyền truy cập học liệu của học sinh đã nghỉ*.
 
-**Ràng buộc & Truy vết:** BR: BR-CLS-06 | Câu hỏi mở UC-02: cần chốt việc giữ hay ẩn điểm cũ của học sinh đã bị xóa trong danh sách nộp
+**Ràng buộc & Truy vết:** BR: BR-CLS-06 | Đã chốt ngày 28/11/2026 (FRD §10.2 #2): Teacher vẫn giữ điểm cũ, học sinh không còn thấy lớp; không xóa được khi còn Attempt chưa đóng
 
 - **AC1 (Xóa học sinh khỏi lớp): Given** Student B đang thuộc lớp IELTS-7.0; **When** Teacher mở danh sách lớp, chọn xóa Student B và xác nhận; **Then** Student B bị xóa khỏi danh sách lớp và không còn thấy lớp, bài được giao hay lịch buổi học của lớp này.
 

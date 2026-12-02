@@ -45,8 +45,6 @@
 
 ## 3. Detailed sequence diagrams
 
-Mỗi sơ đồ có một file .puml trong ZIP. Render từng file bằng PlantUML/PlantText; chưa xác nhận render nếu không có renderer.
-
 ### SEQ-00 — Shared HTTP pipeline
 
 **Use case:** UC-01..08; UC-09 design extension. **Trace:** FR-AUTH-03; NFR-SEC-01/02/03; NFR-MNT-02.
@@ -577,7 +575,7 @@ ClassUI -> ClassApi: API-14 POST /api/v1/classes/{classId}/sessions\nSessionInpu
 ref over ClassUI, ClassApi: SEQ-00 shared HTTP checks (success path below)
 ClassApi -> ClassService: createSession(validated input, principal)
 alt Teacher owner; active class; end > start; valid meeting URL
-  ClassService -> ClassStore: insert class_sessions; internal default title per AC
+  ClassService -> ClassStore: insert class_sessions (no title)
   ClassStore -> DB: scoped query / transaction
   DB --> ClassStore: result / transaction state
   ClassStore --> ClassService: result
