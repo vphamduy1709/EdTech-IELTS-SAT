@@ -155,8 +155,10 @@
       "feature": "F04",
       "testType": "Integration",
       "plannedSprint": "S1",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/assignment/__tests__/assignment.test.ts"
+      ]
     },
     {
       "id": "TC-013",
@@ -177,8 +179,10 @@
       "feature": "F04",
       "testType": "Integration",
       "plannedSprint": "S1",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/assignment/__tests__/assignment.test.ts"
+      ]
     },
     {
       "id": "TC-015",
