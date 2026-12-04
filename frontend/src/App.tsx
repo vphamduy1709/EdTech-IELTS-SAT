@@ -8,6 +8,8 @@ import { RegisterPage } from "./features/auth/RegisterPage.tsx";
 import { roleHome } from "./features/auth/roleHome.ts";
 import { TeacherClassesPage } from "./features/classroom/TeacherClassesPage.tsx";
 import { StudentClassesPage } from "./features/classroom/StudentClassesPage.tsx";
+import { ExamListPage } from "./features/exam/ExamListPage.tsx";
+import { ExamEditorPage } from "./features/exam/ExamEditorPage.tsx";
 
 function Landing() {
   const { user } = useAuth();
@@ -44,6 +46,8 @@ export function App() {
             <Route index element={<Navigate to="classes" replace />} />
             <Route path="classes" element={<TeacherClassesPage />} />
             <Route path="classes/:classId" element={<TeacherClassesPage />} />
+            <Route path="exams" element={<ExamListPage />} />
+            <Route path="exams/:examId" element={<ExamEditorPage />} />
             <Route path="*" element={<Navigate to="/teacher/classes" replace />} />
           </Route>
           <Route

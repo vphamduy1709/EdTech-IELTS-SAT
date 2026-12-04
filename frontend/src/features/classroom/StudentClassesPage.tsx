@@ -2,9 +2,9 @@ import { useCallback, useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ApiError } from "../../lib/api-client.ts";
-import { PaginationControls } from "./PaginationControls.tsx";
+import { PaginationControls } from "../../components/PaginationControls.tsx";
 import { UpcomingSessionsList } from "./UpcomingSessionsList.tsx";
-import { useResource } from "./useResource.ts";
+import { useResource } from "../../lib/useResource.ts";
 import * as api from "./classroom.api.ts";
 import "./classroom.css";
 

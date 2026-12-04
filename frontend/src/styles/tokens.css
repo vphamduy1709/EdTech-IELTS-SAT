@@ -1,0 +1,41 @@
+/*
+ * Token giao diện đã chốt ở T-013 (docs/design/README.md, design-1/app/wireframe.html):
+ * kiểu Inset, sắc Vivid, màu nhấn Xanh biển. Màn mới dùng các biến này thay vì mã màu rời.
+ */
+:root {
+  --app-font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --primary: #2563eb;
+  --primary-ink: #1d4ed8;
+  --accent-to: #7c3aed;
+  --primary-foreground: #ffffff;
+  --primary-light: color-mix(in srgb, var(--primary) 10%, #ffffff);
+  --background: #f4f4f6;
+  --surface: #ffffff;
+  --surface-hover: #f8f8fa;
+  --foreground: #262524;
+  --muted: #6b6863;
+  --border: #f1f1f3;
+  --border-strong: #e6e6ea;
+  --item-hover: #f4f4f6;
+  --secondary: #e7e8ec;
+  --secondary-hover: #dbdce2;
+  --ring-focus: color-mix(in srgb, var(--primary) 14%, transparent);
+  --elevation-card: 0 1px 2px 0 rgb(28 25 23 / 0.04), 0 4px 14px -4px rgb(28 25 23 / 0.07);
+  --elevation-modal: 0 20px 25px -5px rgb(0 0 0 / 0.12), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --error-text: #e7000b;
+  --error-bg: #fef2f2;
+  --error-border: #ffc9c9;
+  --error-strong: #c10007;
+  --success: #007a55;
+  --success-bg: #ecfdf5;
+  --success-border: #a4f4cf;
+  --warning: #bb4d00;
+  --warning-bg: #fffbeb;
+  --warning-border: #fee685;
+  --skill-reading: #0369a1;
+  --skill-reading-bg: #e0f2fe;
+  --skill-writing: #7c3aed;
+  --skill-writing-bg: #f3e8ff;
+  --radius-card: 1rem;
+  --radius-control: 0.75rem;
+}

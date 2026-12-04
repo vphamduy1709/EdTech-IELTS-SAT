@@ -2,10 +2,10 @@ import { useCallback, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ClassForm, type ClassFormValues } from "./ClassForm.tsx";
 import { SessionForm } from "./SessionForm.tsx";
-import { PaginationControls } from "./PaginationControls.tsx";
+import { PaginationControls } from "../../components/PaginationControls.tsx";
 import { UpcomingSessionsList } from "./UpcomingSessionsList.tsx";
-import { useResource } from "./useResource.ts";
-import { useIdempotencyKey, withKey } from "./useIdempotencyKey.ts";
+import { useResource } from "../../lib/useResource.ts";
+import { useIdempotencyKey, withKey } from "../../lib/useIdempotencyKey.ts";
 import * as api from "./classroom.api.ts";
 import "./classroom.css";
 
