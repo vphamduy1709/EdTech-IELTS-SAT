@@ -1,7 +1,6 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter } from "react-router-dom";
-import { OfflineBanner } from "../OfflineBanner.tsx";
 import { ExamRoomTopBar } from "../ExamRoomTopBar.tsx";
 import { ReadingExamRoom } from "../ReadingExamRoom.tsx";
 import { WritingExamRoom } from "../WritingExamRoom.tsx";
@@ -52,16 +51,20 @@ describe("mock exam room", () => {
     fireEvent.change(screen.getByRole("textbox", { name: /^5 / }), { target: { value: " herbs " } });
     const nav = screen.getByRole("navigation", { name: "Điều hướng câu hỏi" });
     fireEvent.click(screen.getByRole("button", { name: "Đánh dấu xem lại câu 1", exact: true }));
-    expect(within(nav).getByRole("button", { name: "Câu 1, xem lại" })).toBeInTheDocument();
+    expect(within(nav).getByRole("button", { name: "Câu 1, đã trả lời, đánh dấu xem lại" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Bỏ đánh dấu xem lại câu 1", exact: true }));
     expect(within(nav).getByRole("button", { name: "Câu 1, đã trả lời" })).toBeInTheDocument();
-    fireEvent.click(within(nav).getByRole("button", { name: "Câu 7, chưa trả lời" }));
+    const secondPart = screen.getByRole("tab", { name: /Part 2/ });
+    fireEvent.click(secondPart);
+    expect(secondPart).toHaveAttribute("aria-selected", "true");
+    expect(within(nav).getByRole("button", { name: "Câu 7, chưa trả lời" })).toHaveAttribute("aria-current", "true");
     expect(within(screen.getByRole("group", { name: /^7 / })).getByRole("radio", { name: "Yes" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("tab", { name: /Part 1/ }));
     fireEvent.click(within(nav).getByRole("button", { name: "Câu 5, đã trả lời" }));
     expect(screen.getByRole("textbox", { name: /^5 / })).toHaveValue(" herbs ");
     fireEvent.click(screen.getByRole("button", { name: "Nộp bài" }));
     expect(screen.getByRole("dialog")).toHaveTextContent("9 câu chưa trả lời");
-    fireEvent.click(screen.getByRole("button", { name: "Tiếp tục làm bài" }));
+    fireEvent.click(screen.getByRole("button", { name: "Làm tiếp" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
@@ -72,29 +75,31 @@ describe("mock exam room", () => {
     expect(count).toHaveTextContent("0 / 250 từ");
     fireEvent.change(editor, { target: { value: "  one\n two\tthree " } });
     expect(count).toHaveTextContent("3 / 250 từ");
+    expect(count).toHaveTextContent("Còn thiếu 247 từ");
+    expect(screen.getByRole("progressbar")).toHaveAttribute("value", "3");
     fireEvent.click(screen.getByRole("button", { name: "Nộp bài" }));
     expect(screen.getByRole("dialog")).toHaveTextContent("3 / 250 từ");
     expect(screen.getByRole("dialog")).toHaveTextContent("chưa đạt số từ tối thiểu");
-    fireEvent.click(screen.getByRole("button", { name: "Tiếp tục làm bài" }));
+    fireEvent.click(screen.getByRole("button", { name: "Làm tiếp" }));
     expect(editor).toHaveValue("  one\n two\tthree ");
     fireEvent.change(editor, { target: { value: " \n\t " } });
     expect(count).toHaveTextContent("0 / 250 từ");
     fireEvent.click(screen.getByRole("button", { name: "Nộp bài" }));
-    fireEvent.click(screen.getByRole("button", { name: "Xác nhận nộp bài" }));
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Nộp bài" }));
     expect(screen.getByRole("heading", { name: "Đã nộp bài mô phỏng" })).toBeInTheDocument();
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   });
 
   it("shows the offline banner only while the browser reports an offline connection", () => {
     const online = vi.spyOn(window.navigator, "onLine", "get").mockReturnValue(true);
-    render(<OfflineBanner />);
-    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    render(<MemoryRouter><ReadingExamRoom candidateName={candidateName} /></MemoryRouter>);
+    expect(screen.queryByText("Đang offline")).not.toBeInTheDocument();
     online.mockReturnValue(false);
     fireEvent(window, new Event("offline"));
-    expect(screen.getByRole("status")).toHaveTextContent("Bài làm được giữ trong phiên này");
+    expect(screen.getByText("Đang offline").parentElement).toHaveTextContent("Bài làm được giữ trong phiên này");
     online.mockReturnValue(true);
     fireEvent(window, new Event("online"));
-    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(screen.queryByText("Đang offline")).not.toBeInTheDocument();
   });
 
   it("exposes only student-facing question fields in the mock data", () => {

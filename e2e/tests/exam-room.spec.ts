@@ -32,7 +32,7 @@ test("[FR-TAKE-02][FR-TAKE-03][FR-TAKE-10][TC-016] resize, scroll independently 
   expect(wider).toBeGreaterThan(before + 90);
   await divider.press("ArrowLeft");
   expect((await passage.boundingBox())!.width).toBeLessThan(wider);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1280);
+  expect(await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight])).toEqual([1280, 720]);
 
   await passage.evaluate((el) => { el.scrollTop = 180; });
   const passageScroll = await passage.evaluate((el) => el.scrollTop);
@@ -47,13 +47,24 @@ test("[FR-TAKE-02][FR-TAKE-03][FR-TAKE-10][TC-016] resize, scroll independently 
   await page.getByRole("group", { name: /^1 / }).getByRole("radio").first().check();
   await page.getByRole("button", { name: "Đánh dấu xem lại câu 2", exact: true }).click();
   await expect(nav.getByRole("button", { name: "Câu 1, đã trả lời", exact: true })).toBeVisible();
-  await expect(nav.getByRole("button", { name: "Câu 2, xem lại", exact: true })).toBeVisible();
+  await expect(nav.getByRole("button", { name: "Câu 2, chưa trả lời, đánh dấu xem lại", exact: true })).toBeVisible();
   await expect(nav.getByRole("button", { name: "Câu 3, chưa trả lời", exact: true })).toBeVisible();
+  await nav.getByRole("button", { name: "Câu 1, đã trả lời", exact: true }).click();
+  await page.getByRole("button", { name: "Đánh dấu xem lại câu 1", exact: true }).click();
+  await expect(nav.getByRole("button", { name: "Câu 1, đã trả lời, đánh dấu xem lại", exact: true })).toHaveCSS("background-color", "rgb(37, 99, 235)");
 
-  await nav.getByRole("button", { name: "Câu 7, chưa trả lời", exact: true }).click();
+  await nav.getByRole("button", { name: "Câu 6, chưa trả lời", exact: true }).click();
+  await nav.getByRole("button", { name: "Câu sau", exact: true }).click();
+  await expect(page.getByRole("tab", { name: /Part 2/ })).toHaveAttribute("aria-selected", "true");
+  await expect(nav.getByRole("button", { name: "Câu 7, chưa trả lời", exact: true })).toHaveAttribute("aria-current", "true");
   await expect(passage.getByRole("heading", { name: "Bringing rivers back to daylight" })).toBeVisible();
   await expect(questions.getByRole("heading", { name: "Câu 7", exact: true })).toBeFocused();
-  await nav.getByRole("button", { name: "Câu 1, đã trả lời", exact: true }).click();
+  const secondPart = page.getByRole("tab", { name: /Part 2/ });
+  await secondPart.focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(page.getByRole("tab", { name: /Part 1/ })).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tab", { name: /Part 1/ })).toBeFocused();
+  await nav.getByRole("button", { name: "Câu 1, đã trả lời, đánh dấu xem lại", exact: true }).click();
   await expect(questions.getByRole("heading", { name: "Câu 1", exact: true })).toBeFocused();
   await expect(page.getByRole("group", { name: /^1 / }).getByRole("radio").first()).toBeChecked();
 });
@@ -67,9 +78,11 @@ test("[FR-TAKE-05][TC-018] update the Writing word count as the essay changes", 
   await expect(count).toContainText("2 / 250 từ");
   await editor.fill("  Cities  need\npublic transport.  ");
   await expect(count).toContainText("4 / 250 từ");
+  await expect(count).toContainText("Còn thiếu 246 từ");
+  await expect(page.getByRole("progressbar")).toHaveAttribute("value", "4");
   await editor.fill(" \n ");
   await expect(count).toContainText("0 / 250 từ");
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1280);
+  expect(await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight])).toEqual([1280, 720]);
 });
 
 test("confirm or cancel a mock submission through the native dialog", async ({ page, context }) => {
@@ -78,9 +91,9 @@ test("confirm or cancel a mock submission through the native dialog", async ({ p
   await editor.fill("Public transport matters.");
   const submit = page.getByRole("button", { name: "Nộp bài", exact: true });
   await submit.click();
-  const dialog = page.getByRole("dialog", { name: "Xác nhận nộp bài" });
+  const dialog = page.getByRole("dialog", { name: "Nộp bài Writing?" });
   await expect(dialog).toContainText("3 / 250 từ");
-  await expect(dialog.getByRole("button", { name: "Tiếp tục làm bài" })).toBeFocused();
+  await expect(dialog.getByRole("button", { name: "Làm tiếp" })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(editor).toHaveValue("Public transport matters.");
@@ -93,7 +106,7 @@ test("confirm or cancel a mock submission through the native dialog", async ({ p
   await expect(editor).toHaveValue("Public transport matters to everyone.");
 
   await submit.click();
-  await dialog.getByRole("button", { name: "Xác nhận nộp bài" }).click();
+  await dialog.getByRole("button", { name: "Nộp bài", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Đã nộp bài mô phỏng" })).toBeVisible();
   await expect(editor).toHaveCount(0);
 });

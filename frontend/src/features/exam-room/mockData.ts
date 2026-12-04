@@ -102,6 +102,7 @@ export const writingExam = {
   durationSeconds: 40 * 60,
   minWords: 250,
   title: "University courses",
-  prompt: "Some university students want to study subjects outside their main field. Others believe they should spend all their time studying for their qualification. Discuss both views and give your own opinion.",
+  prompt: "Some university students want to study subjects outside their main field. Others believe they should spend all their time studying for their qualification.",
+  task: "Discuss both views and give your own opinion.",
   instructions: "Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
 };

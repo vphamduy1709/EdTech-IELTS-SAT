@@ -1,3 +1,4 @@
+import { AlarmClock, BookOpenCheck, CircleCheck, Clock, CloudOff, Send } from "lucide-react";
 import { useEffect, useState } from "react";
 
 interface ExamRoomTopBarProps {
@@ -5,6 +6,7 @@ interface ExamRoomTopBarProps {
   skill: "Reading" | "Writing";
   durationSeconds: number;
   onSubmit: () => void;
+  offline?: boolean;
 }
 
 function Countdown({ durationSeconds }: { durationSeconds: number }) {
@@ -25,28 +27,38 @@ function Countdown({ durationSeconds }: { durationSeconds: number }) {
   const minutes = String(Math.floor(remaining / 60)).padStart(2, "0");
   const seconds = String(remaining % 60).padStart(2, "0");
 
+  const TimerIcon = warning ? AlarmClock : Clock;
+
   return (
     <div className={`exam-timer${warning ? " exam-timer--warning" : ""}`}>
-      <span role="status">{label}</span>
+      <TimerIcon size={16} aria-hidden="true" />
       <strong role="timer" aria-label="Thời gian còn lại">{minutes}:{seconds}</strong>
+      <span className="exam-timer-caption" aria-hidden="true">{remaining ? "còn lại" : "hết giờ"}</span>
+      <span className="exam-sr-only" role="status">{label}</span>
     </div>
   );
 }
 
-export function ExamRoomTopBar({ candidateName, skill, durationSeconds, onSubmit }: ExamRoomTopBarProps) {
+export function ExamRoomTopBar({ candidateName, skill, durationSeconds, onSubmit, offline = false }: ExamRoomTopBarProps) {
   return (
     <header className="exam-topbar">
       <div className="exam-identity">
-        <span className={`exam-skill exam-skill--${skill.toLowerCase()}`}>{skill}</span>
+        <span className="exam-brand"><span className="exam-brand-icon"><BookOpenCheck size={16} aria-hidden="true" /></span>IELTS Prep</span>
         <div className="exam-candidate">
-          <h1>Phòng thi {skill}</h1>
-          <p>Thí sinh · {candidateName}</p>
+          <h1 className="exam-sr-only">Phòng thi {skill}</h1>
+          <p className="exam-candidate-name" title={candidateName}>{candidateName}</p>
+          <p>Thí sinh</p>
         </div>
       </div>
       <Countdown durationSeconds={durationSeconds} />
       <div className="exam-toolbar">
-        <span className="exam-save">Mô phỏng · Lưu tạm trong phiên</span>
-        <button type="button" className="exam-button exam-button--primary" onClick={onSubmit}>Nộp bài</button>
+        <span className={offline ? "exam-save exam-save--offline" : "exam-save"}>
+          {offline ? <CloudOff size={16} aria-hidden="true" /> : <CircleCheck size={16} aria-hidden="true" />}
+          {offline ? "Lưu tạm trong phiên" : "Mô phỏng · Lưu tạm trong phiên"}
+        </span>
+        <button type="button" className="exam-button exam-button--primary" onClick={onSubmit}>
+          <Send size={16} aria-hidden="true" /> Nộp bài
+        </button>
       </div>
     </header>
   );

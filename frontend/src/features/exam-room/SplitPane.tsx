@@ -1,6 +1,6 @@
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 
-const MIN_SHARE = 32;
+const MIN_SHARE = 25;
 const MAX_SHARE = 100 - MIN_SHARE;
 
 interface SplitPaneProps {
