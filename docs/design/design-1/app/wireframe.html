@@ -1,0 +1,1726 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design 1 (Đã chốt) · IELTS Prep — Phương án B · Inset Vivid · Xanh biển (17 màn)</title>
+    <!-- Tài nguyên cục bộ trong vendor/ để mở được cả khi không có mạng; Google Fonts bổ sung Be Vietnam Pro & IBM Plex Sans khi có mạng. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="vendor/tailwind-browser.js"></script>
+    <script src="vendor/lucide.min.js"></script>
+
+    <style>
+      @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+        src: url("vendor/inter-vietnamese-wght-normal.woff2") format("woff2");
+        unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+        src: url("vendor/inter-latin-ext-wght-normal.woff2") format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+      @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+        src: url("vendor/inter-latin-wght-normal.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    </style>
+
+    <style type="text/tailwindcss">
+      /* ===== TOKEN DESIGN 1 — Bộ mặt: Soft (P13) · Sắc: Vivid (P17) · Nhấn: Cam (#c2410c) ===== */
+      :root,
+      .force-light {
+        color-scheme: light;
+        /* Bộ mặt: Soft (P13) */
+        --app-font: "Be Vietnam Pro", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+        /* ===== MÀU NHẤN (mặc định: Cam ấm kiểu YouPass, đạt 5.18:1 chữ trắng theo P3) ===== */
+        --primary: #c2410c;
+        --primary-hover: color-mix(in oklab, var(--primary) 86%, var(--background));
+        --primary-foreground: #ffffff;
+        --primary-light: color-mix(in srgb, var(--primary) 10%, var(--surface));
+        --primary-ink: #9a3412; /* chữ màu nhấn trên nền nhạt, đạt >6.5:1 (P3) */
+        --accent-to: #9a3412; /* cặp gradient Cam trong brand-tokens.md (7.31:1 chữ trắng) */
+
+        --background: #f7f6f3;
+        --surface: #ffffff;
+        --surface-overlay: #ffffff;
+        --foreground: #262524;
+        --muted: #6b6863;
+        --border: #f0eee9;
+        --border-strong: #e7e5e0;
+        --tab-rail: color-mix(in srgb, var(--foreground) 10%, transparent);
+
+        --elevation-card: 0 1px 2px 0 rgb(28 25 23 / 0.04), 0 4px 14px -4px rgb(28 25 23 / 0.07);
+        --elevation-popover: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        --elevation-modal: 0 20px 25px -5px rgb(0 0 0 / 0.12), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+        --item-hover: #f2f0ec;
+        --secondary: #ebe8e2;
+        --secondary-hover: #dfdbd3;
+        --tab-selected: color-mix(in srgb, var(--foreground) 8%, transparent);
+        --background-hover: #e7e5e0;
+        --surface-hover: #faf9f6;
+        --button-hover-surface: #f1f0ec;
+        --button-hover-page: #e5e3dd;
+        --button-hover: var(--button-hover-page);
+
+        --shadow-segment-track: inset 0 0 0 1px rgb(0 0 0 / 0.05), inset 0 1px 2px rgb(0 0 0 / 0.04);
+        --shadow-segment-thumb: 0 0 0 1px rgb(0 0 0 / 0.04), 0 1px 2px rgb(0 0 0 / 0.06), 0 2px 6px -2px rgb(0 0 0 / 0.08);
+
+        --ring-focus: color-mix(in srgb, var(--primary) 14%, transparent);
+        --border-focus: var(--primary);
+        --chart-fill: var(--primary);
+
+        /* ===== SẮC: Vivid (P17) — phân loại kỹ năng/dữ liệu cố định toàn app =====
+           cat-1 Reading (xanh dương) · cat-2 Lớp/Lịch (ngọc) · cat-3 Writing (tím) · cat-4 Thành tích/Đề (hồng tím) */
+        --cat-1: #2563eb;
+        --cat-2: #0d9488;
+        --cat-3: #7c3aed;
+        --cat-4: #c026d3;
+        --cat-5: #0284c7;
+        --cat-6: #4f46e5;
+
+        /* ===== MÀU MANG NGHĨA (M7, M30, I4) ===== */
+        --danger: #c70036;
+        --danger-bg: rgb(255 32 86 / 0.1);
+        --danger-bg-hover: rgb(255 32 86 / 0.16);
+
+        --error: #fb2c36;
+        --error-ring: rgb(251 44 54 / 0.12);
+        --error-text: #e7000b;
+        --error-bg: #fef2f2;
+        --error-border: #ffc9c9;
+        --error-strong: #c10007;
+
+        --success-bg: #ecfdf5;
+        --success: #007a55;
+        --success-border: #a4f4cf;
+        --warning-bg: #fffbeb;
+        --warning: #bb4d00;
+        --warning-border: #fee685;
+        --neutral-bg: #f4f4f5;
+        --neutral: #52525c;
+        --flag: #e17100;
+        --radius: 0.75rem;
+      }
+
+      /* Nhóm Nhấn (brand-tokens.md): mỗi màu kèm điểm cuối gradient Vivid chuẩn tương phản >= 5:1 */
+      :root:not([data-mau="xam"])[data-nhan="cam"] { --primary: #c2410c; --primary-ink: #9a3412; --accent-to: #9a3412; }
+      :root:not([data-mau="xam"])[data-nhan="xanh-duong"] { --primary: #2563eb; --primary-ink: #1d4ed8; --accent-to: #7c3aed; }
+      :root:not([data-mau="xam"])[data-nhan="tim"] { --primary: #7c3aed; --primary-ink: #6d28d9; --accent-to: #a21caf; }
+      :root:not([data-mau="xam"])[data-nhan="ngoc"] { --primary: #0f766e; --primary-ink: #115e59; --accent-to: #0369a1; }
+
+      /* Nấc Xám: tắt màu nhấn và màu trạng thái để soi thuần bố cục (wireframe.md U3) */
+      :root[data-mau="xam"] {
+        --primary: #2c2c2c;
+        --primary-ink: #2c2c2c;
+        --accent-to: #2c2c2c;
+        --primary-light: #f1f1f3;
+        --warning-bg: #f4f4f5; --warning: #2c2c2c; --warning-border: #d4d4d8;
+        --success-bg: #f4f4f5; --success: #52525c; --success-border: #d4d4d8;
+        --error-bg: #f4f4f5; --error-strong: #2c2c2c; --error-text: #2c2c2c; --error-border: #d4d4d8;
+        --danger: #2c2c2c; --danger-bg: #e4e4e7; --danger-bg-hover: #d4d4d8;
+      }
+
+      /* ===== BỘ MẶT P13 ===== */
+      :root[data-kieu="clean"],
+      :root[data-kieu="dark-sidebar"],
+      :root[data-kieu="inset"],
+      :root[data-kieu="paper"],
+      :root[data-kieu="float"],
+      :root[data-kieu="rail"],
+      :root[data-kieu="topbar"],
+      :root[data-kieu="editorial"] {
+        --app-font: "Inter", ui-sans-serif, system-ui, sans-serif;
+        --background: #f4f4f6;
+        --border: #f1f1f3;
+        --border-strong: #e6e6ea;
+        --item-hover: #f4f4f6;
+        --secondary: #e7e8ec;
+        --secondary-hover: #dbdce2;
+        --surface-hover: #f8f8fa;
+        --button-hover-surface: #f1f1f3;
+        --button-hover-page: #e4e4e7;
+      }
+
+      /* Midnight (nền tối chuẩn tokens.css .dark + IBM Plex Sans) */
+      :root:not([data-mau="xam"])[data-kieu="midnight"],
+      .force-dark {
+        color-scheme: dark;
+        --primary: #fb923c;
+        --primary-ink: #fdba74;
+        --accent-to: #fdba74;
+        --primary-hover: color-mix(in oklab, var(--primary) 86%, #05060f);
+        --primary-foreground: #05060f;
+        --primary-light: color-mix(in srgb, var(--primary) 14%, transparent);
+        --background: #05060f;
+        --surface: #0f111a;
+        --surface-overlay: #171a26;
+        --foreground: #e9edf5;
+        --muted: #949db2;
+        --border: rgba(160, 180, 220, 0.12);
+        --border-strong: rgba(160, 180, 220, 0.18);
+        --item-hover: rgb(255 255 255 / 0.06);
+        --secondary: rgb(255 255 255 / 0.09);
+        --secondary-hover: rgb(255 255 255 / 0.14);
+        --surface-hover: #141722;
+        --background-hover: #171a26;
+        --button-hover-surface: rgb(255 255 255 / 0.08);
+        --button-hover-page: rgb(255 255 255 / 0.08);
+        --button-hover: rgb(255 255 255 / 0.08);
+        --elevation-card: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+        --elevation-popover: 0 10px 15px -3px rgb(0 0 0 / 0.55), 0 4px 6px -4px rgb(0 0 0 / 0.5);
+        --elevation-modal: 0 20px 25px -5px rgb(0 0 0 / 0.65), 0 8px 10px -6px rgb(0 0 0 / 0.6);
+        --ring-focus: color-mix(in srgb, var(--primary) 18%, transparent);
+        --border-focus: color-mix(in srgb, var(--primary) 70%, transparent);
+        --chart-fill: color-mix(in srgb, var(--primary) 75%, transparent);
+        --cat-1: #60a5fa; --cat-2: #2dd4bf; --cat-3: #a78bfa; --cat-4: #e879f9;
+        --danger: #ff637e; --danger-bg: rgb(255 32 86 / 0.14); --danger-bg-hover: rgb(255 32 86 / 0.22);
+        --error-text: #ff6467; --error-strong: #ff6467; --error-bg: rgb(251 44 54 / 0.12); --error-border: rgb(251 44 54 / 0.3);
+        --success-bg: rgb(0 188 125 / 0.15); --success: #00d492; --success-border: rgb(0 188 125 / 0.3);
+        --warning-bg: rgb(254 154 0 / 0.15); --warning: #ff8904; --warning-border: rgb(254 154 0 / 0.3);
+        --neutral-bg: rgb(113 113 123 / 0.18); --neutral: #a1a1aa;
+      }
+      :root:not([data-mau="xam"])[data-kieu="midnight"] { --app-font: "IBM Plex Sans", "Inter", ui-sans-serif, system-ui, sans-serif; }
+      :root:not([data-mau="xam"])[data-kieu="midnight"][data-nhan="xanh-duong"] { --primary: #60a5fa; --primary-ink: #93c5fd; --accent-to: #a78bfa; }
+      :root:not([data-mau="xam"])[data-kieu="midnight"][data-nhan="tim"] { --primary: #a78bfa; --primary-ink: #c4b5fd; --accent-to: #e879f9; }
+      :root:not([data-mau="xam"])[data-kieu="midnight"][data-nhan="ngoc"] { --primary: #2dd4bf; --primary-ink: #5eead4; --accent-to: #38bdf8; }
+
+      /* Dark Sidebar: áp nguyên .force-dark cho thanh điều hướng trái */
+      :root:not([data-mau="xam"])[data-kieu="dark-sidebar"] .wf-sidebar {
+        color-scheme: dark;
+        --surface: #0f111a; --foreground: #e9edf5; --muted: #949db2;
+        --border: rgba(160, 180, 220, 0.12); --border-strong: rgba(160, 180, 220, 0.18);
+        --item-hover: rgb(255 255 255 / 0.06); --secondary: rgb(255 255 255 / 0.1);
+        --primary: #fb923c; --primary-ink: #fdba74; --primary-foreground: #05060f; --primary-light: rgb(251 146 60 / 0.16);
+        background: var(--surface); color: var(--foreground);
+      }
+      :root:not([data-mau="xam"])[data-kieu="dark-sidebar"][data-nhan="xanh-duong"] .wf-sidebar { --primary: #60a5fa; --primary-ink: #93c5fd; --primary-light: rgb(96 165 250 / 0.16); }
+      :root:not([data-mau="xam"])[data-kieu="dark-sidebar"][data-nhan="tim"] .wf-sidebar { --primary: #a78bfa; --primary-ink: #c4b5fd; --primary-light: rgb(167 139 250 / 0.16); }
+      :root:not([data-mau="xam"])[data-kieu="dark-sidebar"][data-nhan="ngoc"] .wf-sidebar { --primary: #2dd4bf; --primary-ink: #5eead4; --primary-light: rgb(45 212 191 / 0.16); }
+
+      @theme inline {
+        --font-sans: var(--app-font);
+        --color-primary: var(--primary);
+        --color-primary-ink: var(--primary-ink);
+        --color-primary-hover: var(--primary-hover);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-primary-light: var(--primary-light);
+        --color-accent-to: var(--accent-to);
+        --color-background: var(--background);
+        --color-background-hover: var(--background-hover);
+        --color-surface: var(--surface);
+        --color-surface-hover: var(--surface-hover);
+        --color-surface-overlay: var(--surface-overlay);
+        --color-item-hover: var(--item-hover);
+        --color-foreground: var(--foreground);
+        --color-muted: var(--muted);
+        --color-border: var(--border);
+        --color-border-strong: var(--border-strong);
+        --color-tab-rail: var(--tab-rail);
+        --color-chart-fill: var(--chart-fill);
+        --color-cat-1: var(--cat-1);
+        --color-cat-2: var(--cat-2);
+        --color-cat-3: var(--cat-3);
+        --color-cat-4: var(--cat-4);
+        --color-secondary: var(--secondary);
+        --color-secondary-hover: var(--secondary-hover);
+        --color-button-hover: var(--button-hover);
+        --color-tab-selected: var(--tab-selected);
+        --color-danger: var(--danger);
+        --color-danger-bg: var(--danger-bg);
+        --color-danger-bg-hover: var(--danger-bg-hover);
+        --color-warning: var(--warning);
+        --color-warning-bg: var(--warning-bg);
+        --color-warning-border: var(--warning-border);
+        --color-success: var(--success);
+        --color-success-bg: var(--success-bg);
+        --color-success-border: var(--success-border);
+        --color-error: var(--error-strong);
+        --color-error-text: var(--error-text);
+        --color-error-bg: var(--error-bg);
+        --color-error-border: var(--error-border);
+        --color-neutral: var(--neutral);
+        --color-neutral-bg: var(--neutral-bg);
+        --border-color-focus: var(--border-focus);
+        --ring-color-focus: var(--ring-focus);
+        --shadow-card: var(--elevation-card);
+        --shadow-popover: var(--elevation-popover);
+        --shadow-modal: var(--elevation-modal);
+      }
+
+      /* Bề mặt Card thay đổi theo Bộ mặt (P13) */
+      .wf-card { border-radius: 1rem; background: var(--surface); border: 1px solid var(--border-strong); }
+      :root:not([data-mau="xam"])[data-kieu="soft"] .wf-card {
+        border-color: transparent;
+        box-shadow: var(--elevation-card), 0 0 0 1px rgb(28 25 23 / 0.04);
+      }
+      :root[data-kieu="paper"] .wf-shell-bg,
+      :root[data-kieu="paper"] .wf-main { background: var(--surface); }
+      :root[data-kieu="paper"] .wf-sidebar { border-right: 1px solid var(--border-strong); }
+      :root[data-kieu="inset"] .wf-sidebar { background: transparent; border-right: 0; }
+      :root[data-kieu="inset"] .wf-sidebar a:hover { background: color-mix(in srgb, var(--foreground) 5%, transparent); }
+      @media (min-width: 1024px) {
+        :root[data-kieu="inset"] .wf-main { margin: 10px 10px 10px 0; border-radius: 16px; background: var(--surface); border: 1px solid var(--border-strong); }
+        :root[data-kieu="float"] .wf-sidebar { margin: 10px 0 10px 10px; border-radius: 16px; box-shadow: var(--elevation-card), 0 0 0 1px rgb(0 0 0 / 0.04); height: calc(100dvh - 120px); }
+        :root[data-kieu="rail"] .wf-sidebar { width: 84px; }
+        :root[data-kieu="rail"] .wf-sidebar .wf-nav-item { flex-direction: column; height: auto; padding: 8px 4px; gap: 4px; font-size: 11px; }
+        :root[data-kieu="rail"] .wf-sidebar .wf-nav-count,
+        :root[data-kieu="rail"] .wf-sidebar .wf-brand-text,
+        :root[data-kieu="rail"] .wf-sidebar .wf-user-meta { display: none; }
+      }
+      :root[data-kieu="editorial"] .wf-card { border-radius: 0; border-left: 0; border-right: 0; border-bottom: 0; border-top: 1px solid var(--foreground); background: transparent; box-shadow: none; }
+      :root[data-kieu="editorial"] .wf-shell-bg { background: var(--surface); }
+
+      /* ===== SẮC P17: hook chung, CSS tô theo nấc ===== */
+      [data-cat] { background: var(--secondary); color: var(--muted); }
+      .wf-dot { display: none; width: 6px; height: 6px; border-radius: 9999px; background: currentColor; flex-shrink: 0; }
+      :root:not([data-mau="xam"]):is([data-sac="tinted"], [data-sac="vivid"]) [data-cat="1"] { background: color-mix(in srgb, var(--cat-1) 12%, var(--surface)); color: var(--cat-1); }
+      :root:not([data-mau="xam"]):is([data-sac="tinted"], [data-sac="vivid"]) [data-cat="2"] { background: color-mix(in srgb, var(--cat-2) 12%, var(--surface)); color: var(--cat-2); }
+      :root:not([data-mau="xam"]):is([data-sac="tinted"], [data-sac="vivid"]) [data-cat="3"] { background: color-mix(in srgb, var(--cat-3) 12%, var(--surface)); color: var(--cat-3); }
+      :root:not([data-mau="xam"]):is([data-sac="tinted"], [data-sac="vivid"]) [data-cat="4"] { background: color-mix(in srgb, var(--cat-4) 12%, var(--surface)); color: var(--cat-4); }
+      :root:not([data-mau="xam"])[data-kieu="midnight"]:is([data-sac="tinted"], [data-sac="vivid"]) [data-cat="1"] { background: color-mix(in srgb, var(--cat-1) 18%, transparent); }
+      :root:not([data-mau="xam"])[data-kieu="midnight"]:is([data-sac="tinted"], [data-sac="vivid"]) [data-cat="2"] { background: color-mix(in srgb, var(--cat-2) 18%, transparent); }
+      :root:not([data-mau="xam"])[data-kieu="midnight"]:is([data-sac="tinted"], [data-sac="vivid"]) [data-cat="3"] { background: color-mix(in srgb, var(--cat-3) 18%, transparent); }
+      :root:not([data-mau="xam"])[data-kieu="midnight"]:is([data-sac="tinted"], [data-sac="vivid"]) [data-cat="4"] { background: color-mix(in srgb, var(--cat-4) 18%, transparent); }
+      :root:not([data-mau="xam"]):is([data-sac="tinted"], [data-sac="vivid"]) .wf-dot { display: inline-block; }
+      :root:not([data-mau="xam"]):is([data-sac="tinted"], [data-sac="vivid"]) [data-now] { box-shadow: inset 3px 0 0 var(--primary); }
+      :root:not([data-mau="xam"]):is([data-sac="tinted"], [data-sac="vivid"]) [data-bar-cat="1"] { background: var(--cat-1); }
+      :root:not([data-mau="xam"]):is([data-sac="tinted"], [data-sac="vivid"]) [data-bar-cat="3"] { background: var(--cat-3); }
+
+      /* Vivid: gradient nút chính, viền hero 1px, pill thành tích, vệt loang nhẹ */
+      :root:not([data-mau="xam"])[data-sac="vivid"] [data-wf-cta] {
+        background-image: linear-gradient(to right, var(--primary), var(--accent-to));
+        transition: filter 150ms ease;
+      }
+      :root:not([data-mau="xam"])[data-sac="vivid"] [data-wf-cta]:hover { filter: brightness(1.09); }
+      :root:not([data-mau="xam"])[data-sac="vivid"] [data-hero] {
+        border: 1px solid transparent;
+        background:
+          linear-gradient(var(--surface), var(--surface)) padding-box,
+          linear-gradient(120deg, var(--primary), var(--accent-to)) border-box;
+      }
+      :root:not([data-mau="xam"])[data-sac="vivid"] [data-wash] {
+        background-image: linear-gradient(to bottom, color-mix(in srgb, var(--primary) 8%, transparent), transparent 110px);
+      }
+      :root:not([data-mau="xam"])[data-kieu="midnight"][data-sac="vivid"] [data-wash] {
+        background-image: linear-gradient(to bottom, color-mix(in srgb, var(--primary) 14%, transparent), transparent 110px);
+      }
+      :root:not([data-mau="xam"])[data-sac="vivid"] [data-vivid-pill] {
+        background-image: linear-gradient(to right, var(--primary), var(--accent-to));
+        color: var(--primary-foreground);
+        box-shadow: none;
+      }
+      :root:not([data-mau="xam"])[data-sac="vivid"] [data-auth-banner] {
+        background-image: linear-gradient(155deg, var(--primary), var(--accent-to));
+      }
+
+      /* Nền rê nút viền theo nền phía sau (tokens.css) */
+      .bg-surface *, .bg-surface-overlay *, .wf-card * { --button-hover: var(--button-hover-surface); }
+      .bg-surface .bg-background *, [class~="hover:bg-item-hover"]:hover * { --button-hover: var(--button-hover-page); }
+
+      /* Thanh cuộn tự ẩn (I18, tokens.css) */
+      * { --scrollbar-thumb: transparent; }
+      *:hover { --scrollbar-thumb: color-mix(in srgb, var(--foreground) 16%, transparent); }
+      ::-webkit-scrollbar { width: 4px; height: 4px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 9999px; }
+      @supports not selector(::-webkit-scrollbar) {
+        * { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+        *:hover { scrollbar-color: color-mix(in srgb, var(--foreground) 18%, transparent) transparent; }
+      }
+      .scrollbar-clean { scrollbar-width: none; }
+      .scrollbar-clean::-webkit-scrollbar { display: none; }
+      body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+      @layer base { [data-wf-block] { position: relative; } }
+    </style>
+
+    <style>
+      /* ===== THANH CÔNG CỤ WIREFRAME (nằm ngoài bản thiết kế, wireframe.md U3) ===== */
+      body { margin: 0; }
+      #wf-design :is(a, button, summary):focus-visible { outline: none; }
+      .wf-bar { position: relative; z-index: 50; display: flex; align-items: center; gap: 10px; height: 56px;
+        padding: 0 12px; overflow-x: auto; white-space: nowrap; background: #fff; border-bottom: 1px solid #e5e5e5;
+        color: #737373; font: 13px/1 system-ui, -apple-system, sans-serif; }
+      @media (max-width: 1279px) { .wf-bar { mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); } }
+      .wf-bar *, .wf-reason * { box-sizing: border-box; }
+      .wf-group { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+      .wf-set { display: flex; align-items: center; gap: 4px; flex-shrink: 0; padding: 3px; border-radius: 10px; background: #f4f4f5; }
+      .wf-set a { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 8px;
+        border-radius: 7px; color: #737373; text-decoration: none; }
+      .wf-set a:hover { color: #171717; }
+      .wf-switch { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; color: #737373; text-decoration: none; }
+      .wf-switch i { position: relative; width: 36px; height: 20px; border-radius: 10px; background: #e4e4e7; transition: background .15s; }
+      .wf-switch i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+        background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .2); transition: translate .15s; }
+      .wf-switch[aria-checked="true"] i { background: #171717; }
+      .wf-switch[aria-checked="true"] i::after { translate: 16px 0; }
+      .wf-set a[aria-current="page"], .wf-flags a[aria-pressed="true"] { background: #fff; color: #171717; font-weight: 500;
+        box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 0 0 1px rgb(0 0 0 / .04); }
+      .wf-bar svg { width: 15px; height: 15px; flex-shrink: 0; }
+      .wf-flags a::before { content: ""; width: 12px; height: 12px; border: 1.5px solid #a3a3a3; border-radius: 3px; }
+      .wf-flags a[aria-pressed="true"]::before { border-color: #171717; background: #171717 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 10px no-repeat; }
+      body[data-gon="1"] [data-wf-gon], body[data-bolap="1"] [data-wf-lap] { display: none !important; }
+      [data-wf-param="v"] a { justify-content: center; min-width: 30px; padding: 0 9px; }
+      [data-wf-param="v"] a[data-recommended]::after { content: ""; position: absolute; top: 4px; right: 4px;
+        width: 5px; height: 5px; border-radius: 50%; background: #2563eb; }
+      [data-wf-param="nhan"] a { padding: 0 7px; }
+      [data-wf-param="nhan"] i { width: 14px; height: 14px; border-radius: 50%; background: currentColor; }
+      [data-wf-param="nhan"] a[data-value="cam"] { color: #c2410c; }
+      [data-wf-param="nhan"] a[data-value="xanh-duong"] { color: #2563eb; }
+      [data-wf-param="nhan"] a[data-value="tim"] { color: #7c3aed; }
+      [data-wf-param="nhan"] a[data-value="ngoc"] { color: #0f766e; }
+      .wf-menu { flex-shrink: 0; }
+      .wf-menu summary { display: flex; align-items: center; gap: 4px; height: 34px; padding: 0 7px; border-radius: 8px;
+        cursor: pointer; list-style: none; }
+      .wf-menu summary::-webkit-details-marker { display: none; }
+      .wf-menu summary:hover, .wf-menu[open] summary { background: #f4f4f5; }
+      .wf-menu b { color: #171717; font-weight: 500; }
+      .wf-popover { position: fixed; z-index: 60; display: grid; gap: 4px; min-width: 184px; padding: 5px; background: #fff;
+        border: 1px solid #e5e5e5; border-radius: 12px; box-shadow: 0 10px 28px rgb(0 0 0 / .1); top: 62px; right: 8px; }
+      .wf-popover-set { display: grid; gap: 4px; }
+      .wf-popover-set + .wf-popover-set { margin-top: 4px; padding-top: 4px; border-top: 1px solid #f0f0f0; }
+      .wf-popover a { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; border-radius: 8px; color: #404040; text-decoration: none; }
+      .wf-popover a:hover, .wf-popover a[aria-current="page"] { background: #f4f4f5; color: #171717; }
+      .wf-popover a[aria-current="page"] { font-weight: 500; }
+      .wf-popover small { margin-left: auto; color: #737373; font-size: 11px; }
+      .wf-popover h4 { margin: 4px 10px 2px; color: #737373; font: 500 11px/1.4 system-ui, -apple-system, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+      [data-wf-current="sac"]::before { content: "· "; }
+      :root[data-sac="neutral"] [data-wf-current="sac"] { display: none; }
+      .wf-popover-screens { min-width: 248px; max-height: calc(100dvh - 80px); overflow-y: auto; }
+      .wf-popover a small.wf-sprint { padding: 1px 6px; border-radius: 6px; background: #f4f4f5; color: #525252; font-size: 11px; }
+      .wf-step { display: inline-flex; align-items: center; gap: 2px; }
+      .wf-step a { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; color: #737373; }
+      .wf-step a:hover { background: #f4f4f5; color: #171717; }
+      .wf-count { color: #737373; font-size: 12px; font-variant-numeric: tabular-nums; padding: 0 2px; }
+
+      .wf-reason { border-bottom: 1px solid #e5e5e5; background: #fafafa; color: #404040; font: 13px/1.5 system-ui, -apple-system, sans-serif; }
+      .wf-reason summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 44px; padding: 8px 16px;
+        cursor: pointer; list-style: none; }
+      .wf-reason summary::-webkit-details-marker { display: none; }
+      .wf-reason-name { min-width: 0; overflow: hidden; color: #171717; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+      .wf-reason-tag { flex-shrink: 0; height: 20px; padding: 0 8px; border-radius: 10px; background: #fff7ed; color: #c2410c;
+        font-size: 12px; font-weight: 500; line-height: 20px; }
+      .wf-reason-why { flex: 1; min-width: 0; overflow: hidden; color: #525252; text-overflow: ellipsis; white-space: nowrap; }
+      .wf-reason[open] .wf-reason-why { white-space: normal; }
+      .wf-reason-toggle { display: inline-flex; flex-shrink: 0; align-items: center; gap: 4px; height: 28px; margin-left: auto;
+        padding: 0 8px; border-radius: 6px; color: #171717; font-weight: 500; }
+      .wf-reason summary:hover .wf-reason-toggle { background: #f0f0f0; }
+      .wf-reason-toggle svg { width: 16px; height: 16px; transition: rotate .15s; }
+      .wf-reason[open] .wf-reason-toggle svg { rotate: 180deg; }
+      .wf-reason-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 4px 16px 16px; }
+      .wf-reason-cols { display: grid; max-width: 1120px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px 32px; }
+      .wf-reason h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; color: #171717; font-size: 12px; font-weight: 600; }
+      .wf-reason h3 i { width: 6px; height: 6px; border-radius: 50%; background: #a3a3a3; }
+      .wf-reason h3 i[data-tone="uu"] { background: #16a34a; }
+      .wf-reason h3 i[data-tone="nhuoc"] { background: #d97706; }
+      .wf-reason ul { display: grid; gap: 2px; margin: 0; padding-left: 16px; }
+      .wf-reason li::marker { color: #a3a3a3; }
+      .wf-reason li, .wf-reason p { text-wrap: pretty; margin: 0; }
+      .wf-reason-tips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid #ebebeb; }
+      .wf-reason-tips h3 { margin: 0 4px 0 0; }
+      .wf-reason-tips button { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid #e5e5e5;
+        border-radius: 8px; background: #fff; color: #262626; font: inherit; white-space: nowrap; cursor: pointer; }
+      .wf-reason-tips button:hover { border-color: #d4d4d4; background: #f5f5f5; }
+      .wf-reason-tips button svg { width: 14px; height: 14px; color: #737373; }
+      .wf-reason-tips button [data-icon="da-chep"], .wf-reason-tips button[data-copied] [data-icon="chep"] { display: none; }
+      .wf-reason-tips button[data-copied] [data-icon="da-chep"] { display: block; color: #16a34a; }
+
+      /* Số khối góp ý (đặt trên mép khối, tránh đè chữ) */
+      [data-wf-block]::before { content: attr(data-wf-block); position: absolute; top: -9px; left: 8px; z-index: 5;
+        display: grid; place-items: center; width: 18px; height: 18px; border-radius: 9px; background: #262524; color: #fff;
+        font: 11px/1 system-ui, sans-serif; pointer-events: none; }
+      :root[data-kieu="midnight"]:not([data-mau="xam"]) [data-wf-block]::before { background: #e9edf5; color: #05060f; }
+      body[data-frame] .wf-bar, body[data-frame] .wf-reason { display: none; }
+      body[data-frame] [data-wf-block]::before { display: none; }
+
+      /* Mobile drawer (panel trượt 500ms vào, 350ms ra theo Luật chốt 12) */
+      .wf-drawer-backdrop { position: fixed; inset: 0; z-index: 70; background: rgb(0 0 0 / 0.35); opacity: 0; pointer-events: none; transition: opacity 250ms ease; }
+      .wf-drawer { position: fixed; inset: 0 auto 0 0; z-index: 75; width: 272px; background: var(--surface); transform: translateX(-100%); transition: transform 350ms cubic-bezier(0.32, 0.72, 0, 1); box-shadow: var(--elevation-modal); }
+      body[data-menu-open] .wf-drawer-backdrop { opacity: 1; pointer-events: auto; }
+      body[data-menu-open] .wf-drawer { transform: translateX(0); transition: transform 500ms cubic-bezier(0.32, 0.72, 0, 1); }
+
+      /* Custom Select popover (bo lồng rounded-2xl + p-1 + rounded-xl theo M19 & overlay.md) */
+      .cs-menu { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 55; display: none; gap: 4px;
+        padding: 4px; border-radius: 16px; border: 1px solid var(--border-strong); background: var(--surface-overlay);
+        box-shadow: var(--elevation-popover); max-height: 224px; overflow-y: auto; }
+      .cs-wrap[data-open="true"] .cs-menu { display: grid; }
+      .cs-wrap[data-open="true"] .cs-trigger { border-color: var(--border-focus); box-shadow: 0 0 0 2px var(--ring-focus); }
+      #wf-design .grid:not([class*="grid-cols-"]) { grid-template-columns: minmax(0, 1fr); }
+      @media (max-width: 767px) {
+        .wf-reason-why { order: 1; flex-basis: 100%; }
+        .wf-reason-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        .wf-reason-tips h3 { flex-basis: 100%; }
+      }
+    </style>
+  </head>
+
+  <body class="bg-background font-sans text-foreground">
+    <nav class="wf-bar" aria-label="Wireframe">
+      <div class="wf-group">
+        <details class="wf-menu">
+          <summary><span>Màn:</span><b data-wf-current="man"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="wf-popover wf-popover-screens" data-wf-screens></div>
+        </details>
+        <span class="wf-step"><a data-wf-step="-1" aria-label="Màn trước" title="Màn trước (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></a><span class="wf-count" data-wf-count></span><a data-wf-step="1" aria-label="Màn sau" title="Màn sau (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a></span>
+      </div>
+      <div class="wf-group">
+        <span class="wf-set" data-wf-param="v"><a data-value="a">A</a><a data-value="b" data-recommended>B</a></span>
+      </div>
+      <span class="wf-set wf-flags"><a data-wf-toggle="gon" data-on="1" data-off="0">Gọn chữ</a><a data-wf-toggle="bolap" data-on="1" data-off="0">Bỏ lặp</a></span>
+      <a class="wf-switch" data-wf-toggle="mau" data-on="mau" data-off="xam" role="switch">Màu <i></i></a>
+      <details class="wf-menu">
+        <summary><span>Kiểu:</span><b data-wf-current="kieu"></b><b data-wf-current="sac"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="wf-popover">
+          <div class="wf-popover-set" data-wf-param="kieu">
+            <a data-value="inset">Inset <small>đã chốt</small></a>
+            <a data-value="soft">Soft</a>
+            <a data-value="clean">Clean</a>
+            <a data-value="dark-sidebar">Dark Sidebar</a>
+            <a data-value="midnight">Midnight</a>
+            <a data-value="paper">Paper</a>
+            <a data-value="float">Float</a>
+            <a data-value="rail">Rail</a>
+            <a data-value="topbar">Topbar</a>
+            <a data-value="editorial">Editorial</a>
+          </div>
+          <div class="wf-popover-set" data-wf-param="sac">
+            <h4>Sắc</h4>
+            <a data-value="vivid">Vivid <small>đã chốt</small></a>
+            <a data-value="tinted">Tinted</a>
+            <a data-value="neutral">Neutral</a>
+          </div>
+        </div>
+      </details>
+      <span class="wf-set" data-wf-param="nhan">
+        <a data-value="xanh-duong" aria-label="Xanh biển" title="Xanh biển (đã chốt)"><i></i></a>
+        <a data-value="cam" aria-label="Cam" title="Cam ấm"><i></i></a>
+        <a data-value="tim" aria-label="Tím" title="Tím"><i></i></a>
+        <a data-value="ngoc" aria-label="Xanh ngọc" title="Xanh ngọc"><i></i></a>
+      </span>
+      <span class="wf-set" data-wf-param="kho">
+        <a data-value="desktop" aria-label="Desktop" title="Desktop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg></a>
+        <a data-value="mobile" aria-label="Mobile 375px" title="Mobile 375px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg></a>
+      </span>
+      <details class="wf-menu">
+        <summary><span>Trạng thái:</span><b data-wf-current="tt"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="wf-popover" data-wf-param="tt"></div>
+      </details>
+    </nav>
+
+    <details class="wf-reason" data-wf-reason>
+      <summary>
+        <span class="wf-reason-name" data-reason="name"></span>
+        <span class="wf-reason-tag" data-reason="tag">Đã chốt</span>
+        <span class="wf-reason-why" data-reason="why"></span>
+        <span class="wf-reason-toggle"><span>Ưu, nhược</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="wf-reason-body">
+        <div class="wf-reason-cols">
+          <section><h3><i data-tone="uu"></i>Ưu</h3><ul data-reason="uu"></ul></section>
+          <section><h3><i data-tone="nhuoc"></i>Nhược</h3><ul data-reason="nhuoc"></ul></section>
+          <section><h3><i></i>Hợp khi</h3><p data-reason="hop"></p></section>
+        </div>
+        <div class="wf-reason-tips" data-reason="tips"></div>
+      </div>
+    </details>
+
+    <main id="wf-design" class="relative"></main>
+
+    <script>
+      new MutationObserver(() => {
+        if (!document.querySelector("i[data-lucide]")) return;
+        lucide.createIcons();
+        for (const missing of document.querySelectorAll("i[data-lucide]")) {
+          console.warn("Thiếu icon", missing.dataset.lucide);
+          missing.removeAttribute("data-lucide");
+        }
+      }).observe(document.body, { childList: true, subtree: true });
+
+      const params = new URLSearchParams(location.hash.length > 1 ? location.hash.slice(1) : location.search);
+      addEventListener("hashchange", () => location.reload());
+      const state = {
+        man: "hs-trang-chu",
+        v: "b",
+        gon: "0",
+        bolap: "0",
+        mau: "mau",
+        kieu: "inset",
+        sac: "vivid",
+        nhan: "xanh-duong",
+        kho: "desktop",
+        tt: "binh-thuong",
+        tab: "hoc-sinh",
+        uu: "0",
+      };
+      for (const key of Object.keys(state)) state[key] = params.get(key) || state[key];
+      const isFrame = params.has("frame");
+      if (isFrame) document.body.dataset.frame = "1";
+      Object.assign(document.body.dataset, state);
+      Object.assign(document.documentElement.dataset, { mau: state.mau, kieu: state.kieu, sac: state.sac, nhan: state.nhan });
+
+      const linkTo = (changes) => `#${new URLSearchParams({ ...state, tt: "binh-thuong", ...changes })}`;
+      const go = (man, extra = {}) => linkTo({ man, ...extra });
+      const EXAM_ROOM = location.pathname.endsWith("/app/wireframe.html") ? "../exam-room/wireframe.html" : "exam-room/wireframe.html";
+      const examRoom = (man = "reading") => `${EXAM_ROOM}#man=${man}&v=b&mau=${state.mau}&kieu=soft&nhan=${state.nhan}`;
+
+      // ===== HÀM DỰNG KHỐI — tuân thủ budgets.md, locked-rules.md, rules-state.md =====
+      const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const icon = (name, cls = "size-4") => `<i data-lucide="${name}" class="${cls} shrink-0"></i>`;
+
+      // Luật chốt 2 (nút nguy hiểm nền rose mờ, không đỏ đặc), Luật chốt 4 (outline mặc định), Luật chốt 16 (không ring focus trên nút)
+      const BTN = {
+        primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
+        outline: "border border-border-strong bg-surface text-foreground hover:bg-button-hover",
+        secondary: "bg-secondary text-foreground hover:bg-secondary-hover",
+        ghost: "text-foreground/75 hover:bg-item-hover hover:text-foreground",
+        danger: "bg-danger-bg text-danger hover:bg-danger-bg-hover",
+        "danger-ghost": "text-foreground/75 hover:bg-danger-bg hover:text-danger",
+      };
+      function btn(label, { kind = "outline", ic, href, size = "md", attrs = "", disabled = false, full = false, iconOnly = false, cta = false } = {}) {
+        // Luật chốt 10: >= 40px thì rounded-xl (12px), < 40px thì rounded-lg (8px)
+        const sizes = {
+          sm: "h-8 px-3 text-sm rounded-lg gap-1.5",
+          md: "h-10 px-4 text-sm rounded-xl gap-2",
+          lg: "h-12 px-5 text-sm rounded-xl gap-2",
+        };
+        const shape = iconOnly ? (size === "sm" ? "size-8 rounded-lg justify-center" : "size-10 rounded-xl justify-center") : sizes[size];
+        const cls = `inline-flex shrink-0 cursor-pointer items-center whitespace-nowrap font-medium outline-hidden transition-colors ${shape} ${BTN[kind]} ${full ? "w-full justify-center" : ""} ${disabled ? "pointer-events-none opacity-45" : ""}`;
+        const inner = `${ic ? icon(ic) : ""}${iconOnly ? `<span class="sr-only">${label}</span>` : label}`;
+        const extra = `${iconOnly ? ` title="${esc(label)}"` : ""}${cta && kind === "primary" ? " data-wf-cta" : ""}`;
+        return href && !disabled
+          ? `<a href="${href}" class="${cls}"${extra} ${attrs}>${inner}</a>`
+          : `<button type="button" class="${cls}"${extra} ${disabled ? 'disabled aria-disabled="true"' : ""} ${attrs}>${inner}</button>`;
+      }
+
+      const TONE = {
+        neutral: "bg-neutral-bg text-neutral",
+        primary: "bg-primary-light text-primary-ink",
+        warning: "bg-warning-bg text-warning",
+        success: "bg-success-bg text-success",
+        error: "bg-error-bg text-error",
+        outline: "bg-surface text-muted ring-1 ring-inset ring-border-strong",
+      };
+      const badge = (text, tone = "neutral", { ic = "", dot = false, vivid = false } = {}) =>
+        `<span class="inline-flex h-6 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-medium ${TONE[tone]}"${vivid ? " data-vivid-pill" : ""}>${dot ? '<i class="wf-dot" aria-hidden="true"></i>' : ""}${ic ? icon(ic, "size-3.5") : ""}${text}</span>`;
+
+      const STATUS = {
+        "Chưa mở": "neutral",
+        "Đang mở": "primary",
+        "Đã nộp": "warning",
+        "Đã chấm": "success",
+        "Quá hạn": "error",
+        "Chờ chấm": "warning",
+        "Đã công bố": "success",
+        "Chưa nộp": "neutral",
+        "Nháp": "neutral",
+        "Đã xuất bản": "success",
+        "Đã đóng": "neutral",
+        "Lưu nháp điểm": "neutral",
+        "Đang làm": "primary",
+        "Sắp tới": "primary",
+        "Đã qua": "neutral",
+      };
+      const status = (text) => badge(text, STATUS[text] || "neutral", { dot: true });
+
+      const SKILL_CAT = { Reading: "1", Writing: "3" };
+      const skillBadge = (type) => {
+        const cat = SKILL_CAT[type] || "1";
+        const ic = type === "Reading" ? "book-open" : "pen-line";
+        return `<span class="inline-flex h-6 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2 text-xs font-medium" data-cat="${cat}">${icon(ic, "size-3.5")}${type}</span>`;
+      };
+
+      const block = (n) => ` data-wf-block="${n}"`;
+      // Không đặt overflow-hidden lên chính thẻ mang data-wf-block để số khối không bị cắt mép trên
+      const card = (inner, cls = "", { n = null, hero = false, wash = false, clip = false } = {}) => {
+        const cleanCls = cls.replace(/\boverflow-hidden\b/g, "").trim();
+        const needsClip = clip || /\boverflow-hidden\b/.test(cls) || wash;
+        const body = needsClip ? `<div class="overflow-hidden rounded-2xl"${wash ? " data-wash" : ""}>${inner}</div>` : inner;
+        return `<section class="wf-card ${cleanCls}"${n ? block(n) : ""}${hero ? " data-hero" : ""}>${body}</section>`;
+      };
+
+      // Focus ring-2 + border-focus CHỈ ở ô nhập / custom select (Luật chốt 9)
+      const inputCls = "h-11 md:h-10 min-w-0 rounded-xl border border-border-strong bg-surface px-3 text-sm text-foreground outline-hidden transition placeholder:text-muted focus:border-focus focus:ring-2 focus:ring-focus disabled:bg-background disabled:text-muted";
+      const input = (value = "", { placeholder = "", type = "text", error = false, disabled = false, attrs = "", cls = "" } = {}) =>
+        `<input type="${type}" value="${esc(value)}" placeholder="${esc(placeholder)}" class="${inputCls} ${/(^|\s)w-/.test(cls) ? "" : "w-full"} ${error ? "border-error-border ring-2 ring-error-bg" : ""} ${cls}" ${disabled ? "disabled" : ""} ${attrs} />`;
+      const textarea = (value = "", { rows = 4, placeholder = "", error = false, disabled = false, cls = "" } = {}) =>
+        `<textarea rows="${rows}" placeholder="${esc(placeholder)}" class="${inputCls} w-full !h-auto resize-y py-2.5 leading-relaxed ${error ? "border-error-border ring-2 ring-error-bg" : ""} ${cls}" ${disabled ? "disabled" : ""}>${esc(value)}</textarea>`;
+
+      // Custom Select thay thế <select> gốc trình duyệt (checklist.md dòng 94)
+      let csCounter = 0;
+      function customSelect(options, selected, { disabled = false, error = false, cls = "", dataAttr = "", leadingIcon = "" } = {}) {
+        const id = `cs-${++csCounter}`;
+        return `<div class="cs-wrap relative ${cls}" data-cs="${id}" ${dataAttr}>
+          <button type="button" ${disabled ? "disabled" : ""} class="cs-trigger flex h-11 md:h-10 w-full cursor-pointer items-center gap-2 rounded-xl border bg-surface px-3 text-left text-sm text-foreground outline-hidden transition ${error ? "border-error-border ring-2 ring-error-bg" : "border-border-strong"} ${disabled ? "cursor-not-allowed bg-background text-muted opacity-70" : ""}">
+            ${leadingIcon ? icon(leadingIcon, "size-4 text-muted") : ""}
+            <span class="min-w-0 flex-1 truncate" data-cs-label>${esc(selected)}</span>
+            ${icon("chevron-down", "size-4 text-muted")}
+          </button>
+          <div class="cs-menu" role="listbox">
+            ${options.map((o) => `<button type="button" role="option" aria-selected="${o === selected}" data-cs-opt="${esc(o)}" class="flex h-9 w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 text-left text-sm transition-colors ${o === selected ? "bg-primary-light font-medium text-primary" : "text-foreground hover:bg-item-hover"}"><span class="truncate">${esc(o)}</span>${o === selected ? icon("check", "size-3.5 text-primary") : ""}</button>`).join("")}
+          </div>
+        </div>`;
+      }
+
+      // Ô chọn ngày / giờ custom (không dùng <input type="date"> gốc trình duyệt)
+      function pickerInput(value, ic, { error = false, cls = "" } = {}) {
+        return `<div class="relative ${cls}"><input type="text" value="${esc(value)}" readonly class="${inputCls} w-full cursor-pointer pr-9 tabular-nums ${error ? "border-error-border ring-2 ring-error-bg" : ""}" />${icon(ic, "pointer-events-none absolute right-3 top-3 md:top-2.5 size-4 text-muted")}</div>`;
+      }
+
+      function field(label, control, { hint, error, required = false, cls = "" } = {}) {
+        const id = `f-${++csCounter}`;
+        return `<div class="grid min-w-0 gap-1.5 ${cls}"><span class="w-fit text-sm font-medium text-foreground">${label}${required ? ' <span class="text-error-text" aria-hidden="true">*</span>' : ""}</span>${control}${error ? `<span class="flex items-center gap-1.5 text-xs text-error-text">${icon("circle-alert", "size-3.5")}${error}</span>` : hint ? `<span class="text-xs text-muted" data-wf-gon>${hint}</span>` : ""}</div>`;
+      }
+
+      const banner = (tone, ic, title, text = "", action = "") =>
+        `<div class="flex flex-wrap items-start gap-3 rounded-xl px-4 py-3 text-sm ${TONE[tone]}" role="${tone === "error" ? "alert" : "status"}">${icon(ic, "mt-0.5 size-4")}<div class="min-w-0 flex-1"><p class="font-medium">${title}</p>${text ? `<p class="mt-0.5 text-pretty text-sm text-foreground/80">${text}</p>` : ""}</div>${action}</div>`;
+
+      // Luật P17: sắc phân loại chỉ dùng cho icon/chấm/biểu đồ, KHÔNG cho chữ nhỏ (tránh trượt 4.5:1)
+      const avatar = (name, size = "size-8") => {
+        const parts = name.trim().split(/\s+/);
+        return `<span class="grid ${size} shrink-0 place-items-center rounded-full bg-secondary text-xs font-semibold text-foreground">${(parts.at(-1)[0] || "").toUpperCase()}</span>`;
+      };
+
+      const segmented = (items, current) =>
+        `<div class="scrollbar-clean inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-xl bg-secondary p-1" style="box-shadow:var(--shadow-segment-track)">${items.map(([value, label, count, href]) => `<a href="${href || "#"}" class="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-sm outline-hidden transition-colors ${value === current ? "bg-surface font-medium text-foreground" : "text-foreground/70 hover:text-foreground"}"${value === current ? ' style="box-shadow:var(--shadow-segment-thumb)"' : ""}>${label}${count != null ? `<span class="text-xs tabular-nums text-foreground/70">${count}</span>` : ""}</a>`).join("")}</div>`;
+
+      const tabs = (items, current) =>
+        `<div class="scrollbar-clean flex gap-6 overflow-x-auto border-b border-tab-rail" role="tablist">${items.map(([value, label, count, href]) => `<a role="tab" href="${href}" aria-selected="${value === current}" class="-mb-px inline-flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 text-sm outline-hidden transition-colors ${value === current ? "border-primary font-medium text-foreground" : "border-transparent text-foreground/70 hover:text-foreground"}">${label}${count != null ? `<span class="text-xs tabular-nums text-muted">${count}</span>` : ""}</a>`).join("")}</div>`;
+
+      function table(headers, rows, { cls = "" } = {}) {
+        return `<div class="overflow-x-auto ${cls}"><table class="w-full text-left text-sm"><thead><tr class="border-b border-border-strong text-xs text-muted">${headers.map((h) => `<th class="h-10 whitespace-nowrap px-4 font-medium ${h.endsWith(" ") ? "text-right" : ""}">${h.trim()}</th>`).join("")}</tr></thead><tbody class="divide-y divide-border">${rows.map((row) => `<tr class="transition-colors hover:bg-surface-hover">${row.map((cell, i) => `<td class="h-14 px-4 py-2.5 align-middle ${headers[i].endsWith(" ") ? "text-right" : ""} ${i === 0 ? "min-w-48 text-pretty" : "whitespace-nowrap"}">${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      }
+
+      const empty = (ic, title, text, action = "") =>
+        `<div class="grid place-items-center gap-3 px-6 py-14 text-center"><span class="grid size-12 place-items-center rounded-2xl" data-cat="1">${icon(ic, "size-5")}</span><div><p class="text-base font-semibold">${title}</p><p class="mx-auto mt-1 max-w-sm text-pretty text-sm text-muted">${text}</p></div>${action}</div>`;
+
+      function modal(title, body, footer, { width = "max-w-md", desc = "" } = {}) {
+        return `<div class="fixed inset-0 z-50 grid place-items-start justify-items-center overflow-y-auto bg-black/35 px-4 py-16 md:pt-24" data-wf-modal>
+          <div role="dialog" aria-modal="true" aria-label="${esc(title)}" class="w-full ${width} rounded-2xl border border-border bg-surface-overlay shadow-modal"${block(99)}>
+            <div class="flex items-start gap-3 px-5 pt-5">
+              <div class="min-w-0 flex-1"><h2 class="text-base font-semibold">${title}</h2>${desc ? `<p class="mt-2 text-pretty text-sm/6 text-muted">${desc}</p>` : ""}</div>
+              ${btn("Đóng", { kind: "ghost", ic: "x", iconOnly: true, size: "sm", href: linkTo({ tab: state.tab }) })}
+            </div>
+            <div class="grid gap-4 px-5 py-4">${body}</div>
+            <div class="flex flex-wrap justify-end gap-2 border-t border-border px-5 py-3.5">${footer}</div>
+          </div>
+        </div>`;
+      }
+
+      // Luật chốt 11: Tên trang luôn text-xl font-semibold; breadcrumb đạt vùng bấm >= 32px
+      const pageHead = (title, { sub = "", actions = "", crumbs = [] } = {}) => `
+        <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+          <div class="min-w-0">
+            ${crumbs.length ? `<nav class="mb-1 flex items-center gap-1 text-xs text-muted" aria-label="Đường dẫn">${crumbs.map(([label, href]) => `<a href="${href}" class="inline-flex h-8 items-center whitespace-nowrap hover:text-foreground">${label}</a>${icon("chevron-right", "size-3.5")}`).join("")}</nav>` : ""}
+            <h1 class="text-xl font-semibold text-balance">${title}</h1>
+            ${sub ? `<p class="mt-1 text-pretty text-sm text-muted">${sub}</p>` : ""}
+          </div>
+          ${actions ? `<div class="flex flex-wrap items-center gap-2">${actions}</div>` : ""}
+        </div>`;
+
+      // Link "Xem tất cả" đúng chuẩn I7 (link chữ h-8 không padding ngang, không icon mũi tên)
+      const viewAllLink = (label, href) => `<a href="${href}" class="inline-flex h-8 items-center text-sm font-medium text-primary hover:underline">${label}</a>`;
+      const copyBtn = btn("Sao chép mã", { kind: "ghost", ic: "copy", iconOnly: true, size: "sm" });
+
+      // ===== DỮ LIỆU GIẢ (Hôm nay Thứ Hai 30/11/2026, 10:24) =====
+      const teacher = { name: "Lê Minh Anh", email: "minhanh@ieltsprep.vn" };
+      const student = { name: "Nguyễn Thị Phương Thảo", short: "Thảo", email: "thao.ntp@gmail.com", target: "6.5", currentBand: "6.5", streak: 5 };
+      const classes = [
+        { id: 1, cat: "1", name: "IELTS 6.5 · Tối 2-4-6", desc: "Luyện đề Reading và Writing Task 2 cho mục tiêu 6.5", band: "6.5", students: 18, code: "K7P2QX", next: "T4 02/12 · 19:00", open: 2 },
+        { id: 2, cat: "2", name: "IELTS Foundation 5.0", desc: "Nền tảng ngữ pháp và kỹ năng đọc hiểu học thuật", band: "5.0", students: 12, code: "M4RT9B", next: "T3 01/12 · 18:00", open: 1 },
+        { id: 3, cat: "3", name: "Writing Intensive 7.0", desc: "Chữa bài Writing Task 2 chuyên sâu theo 4 tiêu chí", band: "7.0", students: 9, code: "Z8WQ3N", next: "T5 03/12 · 20:00", open: 0 },
+      ];
+      const roster = [
+        ["Nguyễn Thị Phương Thảo", "thao.ntp@gmail.com", "12/11/2026", "3/3"],
+        ["Trần Gia Bảo", "giabao.tran@gmail.com", "12/11/2026", "2/3"],
+        ["Phạm Quỳnh Chi", "quynhchi.pham@gmail.com", "13/11/2026", "3/3"],
+        ["Lê Hoàng Đức", "duc.lehoang@gmail.com", "14/11/2026", "1/3"],
+        ["Vũ Ngọc Hân", "ngochan.vu@gmail.com", "14/11/2026", "3/3"],
+        ["Đỗ Minh Khôi", "khoi.dominh@gmail.com", "20/11/2026", "0/3"],
+        ["Bùi Thanh Mai", "mai.buithanh@gmail.com", "25/11/2026", "2/3"],
+      ];
+      const sessions = [
+        ["T4", "02/12", "19:00 – 20:30", "meet.google.com/kvx-pqrs-tuv", "Sắp tới"],
+        ["T6", "04/12", "19:00 – 20:30", "meet.google.com/kvx-pqrs-tuv", "Sắp tới"],
+        ["T2", "07/12", "19:00 – 20:30", "zoom.us/j/84213097711", "Sắp tới"],
+        ["T6", "27/11", "19:00 – 20:30", "meet.google.com/kvx-pqrs-tuv", "Đã qua"],
+        ["T4", "25/11", "19:00 – 20:30", "meet.google.com/kvx-pqrs-tuv", "Đã qua"],
+      ];
+      const exams = [
+        { name: "Reading Mock 01 · Rooftop farming", type: "Reading", size: "2 passage · 26 câu", status: "Đã xuất bản", assigned: "2 lớp", updated: "25/11/2026" },
+        { name: "Reading Mock 02 · Teenage sleep", type: "Reading", size: "1 passage · 13 câu", status: "Nháp", assigned: "", updated: "Hôm nay 10:21", warn: "1 câu thiếu đáp án" },
+        { name: "Writing Task 2 · University courses", type: "Writing", size: "Tối thiểu 250 từ", status: "Đã xuất bản", assigned: "1 lớp", updated: "24/11/2026" },
+        { name: "Writing Task 2 · Remote work", type: "Writing", size: "Tối thiểu 250 từ", status: "Nháp", assigned: "", updated: "28/11/2026" },
+      ];
+      const assignments = [
+        { exam: "Reading Mock 01 · Rooftop farming", type: "Reading", cls: "IELTS 6.5 · Tối 2-4-6", open: "28/11 · 08:00", due: "02/12 · 23:59", dur: 60, state: "Đang mở", done: 12, total: 18, wait: 0 },
+        { exam: "Writing Task 2 · University courses", type: "Writing", cls: "IELTS 6.5 · Tối 2-4-6", open: "27/11 · 08:00", due: "01/12 · 23:59", dur: 40, state: "Đang mở", done: 14, total: 18, wait: 5 },
+        { exam: "Reading Mock 01 · Rooftop farming", type: "Reading", cls: "IELTS Foundation 5.0", open: "03/12 · 08:00", due: "06/12 · 23:59", dur: 60, state: "Chưa mở", done: 0, total: 12, wait: 0 },
+        { exam: "Writing Task 2 · University courses", type: "Writing", cls: "Writing Intensive 7.0", open: "20/11 · 08:00", due: "26/11 · 23:59", dur: 40, state: "Đã đóng", done: 9, total: 9, wait: 0 },
+      ];
+      const myWork = [
+        { exam: "Writing Task 2 · University courses", type: "Writing", cls: "IELTS 6.5 · Tối 2-4-6", open: "27/11 · 08:00", due: "01/12 · 23:59", left: "Còn 1 ngày 13 giờ", dur: "40 phút", state: "Đang mở" },
+        { exam: "Reading Mock 01 · Rooftop farming", type: "Reading", cls: "IELTS 6.5 · Tối 2-4-6", open: "28/11 · 08:00", due: "02/12 · 23:59", left: "Còn 2 ngày 13 giờ", dur: "60 phút", state: "Đang mở" },
+        { exam: "Reading Mock 03 · Ocean plastics", type: "Reading", cls: "IELTS Foundation 5.0", open: "03/12 · 08:00", due: "06/12 · 23:59", left: "Mở sau 2 ngày", dur: "60 phút", state: "Chưa mở" },
+        { exam: "Writing Task 2 · Public transport", type: "Writing", cls: "IELTS Foundation 5.0", open: "23/11 · 08:00", due: "27/11 · 23:59", left: "Nộp 26/11 · 21:14", dur: "40 phút", state: "Đã nộp" },
+        { exam: "Reading Mock 00 · Bees and cities", type: "Reading", cls: "IELTS 6.5 · Tối 2-4-6", open: "18/11 · 08:00", due: "21/11 · 23:59", left: "Band 6.5", dur: "60 phút", state: "Đã chấm" },
+        { exam: "Writing Task 2 · Tourism", type: "Writing", cls: "IELTS 6.5 · Tối 2-4-6", open: "16/11 · 08:00", due: "20/11 · 23:59", left: "Band 6.0", dur: "40 phút", state: "Đã chấm" },
+        { exam: "Reading Mock 00b · Desert cities", type: "Reading", cls: "IELTS Foundation 5.0", open: "16/11 · 08:00", due: "19/11 · 23:59", left: "Không làm bài", dur: "60 phút", state: "Quá hạn" },
+      ];
+
+      // ===== 17 MÀN HÌNH =====
+      const S = {};
+      const screens = [
+        ["Học sinh", "hs-trang-chu", "Trang chủ", { "binh-thuong": "Bình thường", trong: "Chưa vào lớp" }, "DSH-01", "S2"],
+        ["Học sinh", "hs-bai", "Bài được giao", { "binh-thuong": "Bình thường", trong: "Chưa có bài" }, "ASG-03"],
+        ["Học sinh", "hs-lop", "Lớp của tôi", { "binh-thuong": "Bình thường", "nhap-ma": "Nhập mã lớp", "ma-sai": "Mã sai" }, "CLS-03"],
+        ["Học sinh", "hs-lich", "Lịch học", { "binh-thuong": "Bình thường", trong: "Chưa có buổi" }, "CLS-06"],
+        ["Học sinh", "hs-bat-dau", "Trước khi thi", { "binh-thuong": "Bình thường", "gan-deadline": "Sát deadline", "dang-nhap-lai": "Phiên không đủ", "chua-mo": "Chưa mở" }, "TAKE-01, SEC-01"],
+        ["Học sinh", "hs-ket-qua", "Kết quả Reading", { "binh-thuong": "Trước deadline", "sau-deadline": "Sau deadline" }, "GRD-01, 06", "S2"],
+        ["Chung", "dang-nhap", "Đăng nhập", { "binh-thuong": "Bình thường", loi: "Sai mật khẩu", "het-phien": "Phiên hết hạn" }, "AUTH-02"],
+        ["Chung", "dang-ky", "Đăng ký", { "binh-thuong": "Bình thường", loi: "Lỗi tại ô" }, "AUTH-01"],
+        ["Giáo viên", "gv-lop", "Lớp học", { "binh-thuong": "Bình thường", "tao-lop": "Tạo lớp", trong: "Chưa có lớp" }, "CLS-01, 02"],
+        ["Giáo viên", "gv-lop-chi-tiet", "Chi tiết lớp", { "binh-thuong": "Bình thường", "tao-lai-ma": "Tạo lại mã", "xoa-hs": "Xóa học sinh", "tao-buoi": "Thêm buổi học" }, "CLS-02, 04, 05"],
+        ["Giáo viên", "gv-de", "Đề thi", { "binh-thuong": "Bình thường", trong: "Chưa có đề" }, "EXM-04"],
+        ["Giáo viên", "gv-soan-reading", "Soạn đề Reading", { "binh-thuong": "Bình thường", "xuat-ban-loi": "Xuất bản bị chặn", "doi-dang": "Đổi dạng câu", "da-giao": "Đề đã giao (khóa)" }, "EXM-01, 02, 04, 05"],
+        ["Giáo viên", "gv-soan-writing", "Soạn đề Writing", { "binh-thuong": "Bình thường", loi: "Đề bài rỗng" }, "EXM-03, 04"],
+        ["Giáo viên", "gv-giao-bai", "Giao bài", { "binh-thuong": "Bình thường", "de-nhap": "Chọn đề Nháp", "loi-thoi-gian": "Deadline sai" }, "ASG-01, 02"],
+        ["Giáo viên", "gv-bai-giao", "Bài đã giao", { "binh-thuong": "Bình thường", trong: "Chưa giao bài" }, "ASG-04"],
+        ["Giáo viên", "gv-nop-bai", "Danh sách nộp", { "binh-thuong": "Bài Writing", reading: "Bài Reading" }, "ASG-04"],
+        ["Giáo viên", "gv-cham", "Chấm Writing", { "binh-thuong": "Bình thường", "cong-bo": "Xác nhận công bố" }, "GRD-02…05", "S2"],
+      ];
+      const screenIds = screens.map((s) => s[1]);
+      if (!screenIds.includes(state.man)) state.man = "hs-trang-chu";
+      const current = screens.find((s) => s[1] === state.man);
+      if (!current[3][state.tt]) state.tt = "binh-thuong";
+      const role = current[0] === "Học sinh" ? "student" : current[0] === "Giáo viên" ? "teacher" : "auth";
+
+      const NAV = {
+        teacher: [
+          ["gv-lop", "Lớp học", "users", 3, ["gv-lop", "gv-lop-chi-tiet"]],
+          ["gv-de", "Đề thi", "file-text", 4, ["gv-de", "gv-soan-reading", "gv-soan-writing"]],
+          ["gv-bai-giao", "Bài đã giao", "clipboard-list", 5, ["gv-bai-giao", "gv-giao-bai", "gv-nop-bai", "gv-cham"]],
+        ],
+        student: [
+          ["hs-trang-chu", "Trang chủ", "house", null, ["hs-trang-chu"]],
+          ["hs-bai", "Bài được giao", "clipboard-list", 2, ["hs-bai", "hs-bat-dau", "hs-ket-qua"]],
+          ["hs-lop", "Lớp của tôi", "users", 2, ["hs-lop"]],
+          ["hs-lich", "Lịch học", "calendar-days", null, ["hs-lich"]],
+        ],
+      };
+
+      const logo = (cls = "") =>
+        `<a href="${go(role === "student" ? "hs-trang-chu" : "gv-lop")}" class="flex items-center gap-2.5 font-semibold text-foreground ${cls}"><span class="grid size-8 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground" data-wf-cta>${icon("graduation-cap", "size-[18px]")}</span><span class="wf-brand-text whitespace-nowrap">IELTS Prep</span></a>`;
+
+      const person = role === "student" ? student : teacher;
+      const roleLabel = role === "student" ? "Học sinh" : "Giáo viên";
+
+      function navLinks(items, isTop = false) {
+        return items.map(([id, label, ic, count, owns]) => {
+          const active = owns.includes(state.man);
+          if (isTop) {
+            return `<a href="${go(id)}" ${active ? 'aria-current="page"' : ""} class="relative flex h-10 items-center gap-2 whitespace-nowrap rounded-xl px-3.5 text-sm outline-hidden transition-colors ${active ? "bg-primary-light font-medium text-primary-ink" : "text-foreground/70 hover:bg-item-hover hover:text-foreground"}">${icon(ic, "size-4")}<span>${label}</span>${count != null ? `<span class="rounded-full px-1.5 py-0.5 text-xs tabular-nums ${active ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground/70"}">${count}</span>` : ""}</a>`;
+          }
+          return `<a href="${go(id)}" ${active ? 'aria-current="page"' : ""} class="wf-nav-item flex h-10 items-center gap-2.5 rounded-xl px-3 text-sm outline-hidden transition-colors ${active ? "bg-primary-light font-medium text-primary-ink" : "text-foreground/70 hover:bg-item-hover hover:text-foreground"}">${icon(ic, "size-4")}<span class="truncate">${label}</span>${count != null ? `<span class="wf-nav-count ml-auto text-xs tabular-nums ${active ? "text-primary-ink font-semibold" : "text-muted"}">${count}</span>` : ""}</a>`;
+        }).join("");
+      }
+
+      function mobileDrawer(items) {
+        return `
+          <div class="wf-drawer-backdrop" data-wf-menu-close></div>
+          <aside class="wf-drawer flex flex-col" aria-label="Menu di động">
+            <div class="flex h-16 items-center justify-between border-b border-border px-4">${logo()}<button type="button" data-wf-menu-close class="grid size-8 place-items-center rounded-lg text-muted hover:bg-item-hover hover:text-foreground" aria-label="Đóng menu">${icon("x", "size-4")}</button></div>
+            <nav class="flex flex-1 flex-col gap-1 p-3">${navLinks(items, false)}</nav>
+            <div class="border-t border-border p-3">
+              <div class="flex items-center gap-2.5 rounded-xl p-2">${avatar(person.name, "size-9", role === "student" ? "1" : "3")}<div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">${person.name}</p><p class="truncate text-xs text-muted">${roleLabel}</p></div></div>
+            </div>
+          </aside>`;
+      }
+
+      function shellTopbar(content) {
+        const items = NAV[role];
+        return `
+          <div class="wf-shell-bg min-h-[calc(100dvh-100px)]">
+            <header class="sticky top-0 z-30 border-b border-border bg-surface/95 backdrop-blur-xs"${block(1)}>
+              <div class="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
+                <button type="button" data-wf-menu class="grid size-9 place-items-center rounded-lg text-foreground hover:bg-item-hover lg:hidden" aria-label="Mở menu">${icon("menu", "size-5")}</button>
+                ${logo()}
+                <nav class="hidden items-center gap-1 lg:flex" aria-label="Điều hướng chính">${navLinks(items, true)}</nav>
+                <div class="ml-auto flex shrink-0 items-center gap-2">
+                  ${role === "student" ? `<a href="${go("gv-lop")}" class="hidden h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium text-muted hover:bg-item-hover hover:text-foreground xl:inline-flex" title="Chuyển xem giao diện Giáo viên">${icon("repeat", "size-3.5")}Bản GV</a>` : `<a href="${go("hs-trang-chu")}" class="hidden h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium text-muted hover:bg-item-hover hover:text-foreground xl:inline-flex" title="Chuyển xem giao diện Học sinh">${icon("repeat", "size-3.5")}Bản HS</a>`}
+                  <button type="button" class="flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl p-1.5 pr-2.5 hover:bg-item-hover">${avatar(person.name, "size-8")}<span class="hidden max-w-[170px] truncate text-sm font-medium sm:inline">${person.name}</span>${icon("chevron-down", "size-4 text-muted")}</button>
+                </div>
+              </div>
+            </header>
+            <div class="wf-main mx-auto max-w-6xl p-4 sm:p-6">${content}</div>
+          </div>${mobileDrawer(items)}`;
+      }
+
+      function shellSidebar(content) {
+        const items = NAV[role];
+        return `
+          <div class="wf-shell-bg flex min-h-[calc(100dvh-100px)] flex-col lg:flex-row">
+            <header class="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-border bg-surface px-4 lg:hidden">
+              <button type="button" data-wf-menu class="grid size-9 place-items-center rounded-lg text-foreground hover:bg-item-hover" aria-label="Mở menu">${icon("menu", "size-5")}</button>
+              ${logo()}
+            </header>
+            <aside class="wf-sidebar hidden w-60 shrink-0 border-r border-border bg-surface lg:block"${block(1)}>
+              <div class="sticky top-0 flex h-[calc(100dvh-100px)] flex-col">
+                <div class="flex h-16 items-center border-b border-border px-4">${logo()}</div>
+                <nav class="flex flex-1 flex-col gap-1 p-3" aria-label="Điều hướng chính">${navLinks(items, false)}</nav>
+                <div class="p-3" data-wash>
+                  <a href="${go(role === "student" ? "gv-lop" : "hs-trang-chu")}" class="mb-2 flex h-9 items-center gap-2 rounded-xl px-3 text-xs font-medium text-muted hover:bg-item-hover hover:text-foreground">${icon("repeat", "size-3.5")}<span class="wf-brand-text truncate">${role === "student" ? "Chuyển sang bản Giáo viên" : "Chuyển sang bản Học sinh"}</span></a>
+                  <button type="button" class="flex w-full items-center gap-2.5 rounded-xl border border-border-strong bg-surface/60 p-2 text-left hover:bg-item-hover">${avatar(person.name, "size-8", role === "student" ? "1" : "3")}<span class="wf-user-meta min-w-0 flex-1"><span class="block truncate text-sm font-medium">${person.name}</span><span class="block truncate text-xs text-muted">${roleLabel}</span></span>${icon("chevrons-up-down", "wf-user-meta size-4 text-muted")}</button>
+                </div>
+              </div>
+            </aside>
+            <div class="wf-main min-w-0 flex-1 p-4 sm:p-6 lg:px-8 lg:py-7">${content}</div>
+          </div>${mobileDrawer(items)}`;
+      }
+
+      // Phương án A (Khuyên dùng): Học sinh dùng Topbar (giống YouPass), Giáo viên dùng Sidebar (nhiều bảng/soạn đề) — trừ khi người dùng chọn bộ mặt Topbar/Rail/Inset/Float/Dark Sidebar
+      function shell(content) {
+        if (state.kieu === "topbar") return shellTopbar(content);
+        if (["dark-sidebar", "inset", "float", "rail"].includes(state.kieu)) return shellSidebar(content);
+        if (state.v === "a" && role === "student") return shellTopbar(content);
+        return shellSidebar(content);
+      }
+
+      // ===== CHUNG: ĐĂNG NHẬP & ĐĂNG KÝ =====
+      function authFrame(form) {
+        if (state.v === "a") {
+          return `
+            <div class="grid min-h-[calc(100dvh-100px)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+              <aside class="hidden flex-col justify-between bg-primary p-10 text-primary-foreground lg:flex" data-auth-banner${block(1)}>
+                <span class="flex items-center gap-2.5 text-base font-semibold"><span class="grid size-9 place-items-center rounded-xl bg-white/15">${icon("graduation-cap", "size-5")}</span>IELTS Prep</span>
+                <div class="max-w-sm">
+                  <span class="inline-flex h-6 items-center gap-1.5 rounded-full bg-black/20 px-3 text-xs font-medium text-primary-foreground">Luyện thi SAT &amp; IELTS</span>
+                  <p class="mt-4 text-3xl font-semibold leading-tight tracking-tight text-balance">Học chủ động, luyện đề chuẩn phòng thi thật.</p>
+                  <ul class="mt-6 grid gap-3 text-sm" data-wf-gon>
+                    <li class="flex items-center gap-2.5">${icon("check", "size-4")}Phòng thi Reading &amp; Writing giống IELTS on Computer</li>
+                    <li class="flex items-center gap-2.5">${icon("check", "size-4")}Tự lưu mỗi giây, mất mạng vẫn không mất bài</li>
+                    <li class="flex items-center gap-2.5">${icon("check", "size-4")}Chấm Writing chi tiết theo 4 tiêu chí TR, CC, LR, GRA</li>
+                  </ul>
+                </div>
+                <p class="text-xs">© 2026 IELTS Prep</p>
+              </aside>
+              <div class="grid place-items-center bg-surface px-4 py-10 sm:px-8">
+                <div class="w-full max-w-[400px] pt-4"${block(2)}>
+                  <div class="mb-6 flex justify-center lg:hidden">${logo("text-lg")}</div>
+                  ${form}
+                </div>
+              </div>
+            </div>`;
+        }
+        return `<div class="grid min-h-[calc(100dvh-100px)] place-items-center px-4 py-10"><div class="grid w-full max-w-[400px] gap-6"><div class="flex justify-center">${logo("text-lg")}</div><div class="wf-card p-6 sm:p-7" data-hero${block(1)}>${form}</div></div></div>`;
+      }
+
+      S["dang-nhap"] = () => {
+        const isError = state.tt === "loi";
+        return authFrame(`
+          <h1 class="text-xl font-semibold">Đăng nhập</h1>
+          <p class="mt-1 text-sm text-muted">Dùng email bạn đã đăng ký tài khoản.</p>
+          <form class="mt-6 grid gap-4" onsubmit="return false">
+            ${state.tt === "het-phien" ? banner("warning", "clock", "Phiên đăng nhập đã hết hạn", "Đăng nhập lại để tiếp tục. Bài đang làm dở vẫn được lưu trên máy này.") : ""}
+            ${isError ? banner("error", "circle-alert", "Email hoặc mật khẩu không đúng") : ""}
+            ${field("Email", input(isError ? "thao.ntp@gmail.com" : "", { type: "email", placeholder: "ten@email.com", error: isError }))}
+            ${field("Mật khẩu", `<div class="relative">${input(isError ? "abcdefgh" : "", { type: "password", placeholder: "Ít nhất 8 ký tự", error: isError, cls: "pr-10" })}<button type="button" class="absolute right-1.5 top-1.5 md:top-1 grid size-8 place-items-center rounded-lg text-muted hover:bg-item-hover hover:text-foreground" title="Hiện mật khẩu">${icon("eye", "size-4")}<span class="sr-only">Hiện mật khẩu</span></button></div>`)}
+            ${btn("Đăng nhập", { kind: "primary", size: "lg", full: true, cta: true, href: go("hs-trang-chu") })}
+          </form>
+          <p class="mt-5 text-center text-sm text-muted">Chưa có tài khoản? <a href="${go("dang-ky")}" class="font-medium text-primary hover:underline">Đăng ký ngay</a></p>
+          <p class="mt-3 text-center text-xs text-muted" data-wf-gon>Xem nhanh: <a class="font-medium text-foreground hover:underline" href="${go("hs-trang-chu")}">Học sinh</a> · <a class="font-medium text-foreground hover:underline" href="${go("gv-lop")}">Giáo viên</a></p>`);
+      };
+
+      S["dang-ky"] = () => {
+        const isError = state.tt === "loi";
+        const roleOption = (value, label, desc, ic, cat, checked) => `
+          <label class="flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-colors ${checked ? "border-focus bg-primary-light ring-2 ring-focus" : "border-border-strong bg-surface hover:bg-surface-hover"}">
+            <input type="radio" name="role" class="sr-only" ${checked ? "checked" : ""} />
+            <span class="grid size-8 shrink-0 place-items-center rounded-lg" data-cat="${cat}">${icon(ic, "size-4")}</span>
+            <span class="min-w-0 flex-1"><span class="block text-sm font-medium">${label}</span><span class="mt-0.5 block text-xs text-muted" data-wf-gon>${desc}</span></span>
+          </label>`;
+        return authFrame(`
+          <h1 class="text-xl font-semibold">Tạo tài khoản</h1>
+          <p class="mt-1 text-sm text-muted">Bắt đầu học và luyện đề trong chưa đầy một phút.</p>
+          <form class="mt-6 grid gap-4" onsubmit="return false">
+            ${field("Họ và tên", input(isError ? "Nguyễn Thị Phương Thảo" : "", { placeholder: "Nguyễn Văn A" }), { required: true })}
+            ${field("Email", input(isError ? "thao.ntp@gmail.com" : "", { type: "email", placeholder: "ten@email.com", error: isError }), { required: true, error: isError ? "Email này đã có tài khoản. Hãy đăng nhập thay vì đăng ký." : "" })}
+            ${field("Mật khẩu", input(isError ? "abc123" : "", { type: "password", placeholder: "Ít nhất 8 ký tự", error: isError }), { required: true, hint: "Tối thiểu 8 ký tự.", error: isError ? "Mật khẩu cần ít nhất 8 ký tự." : "" })}
+            <fieldset class="grid gap-1.5"><legend class="mb-1.5 text-sm font-medium">Bạn là</legend><div class="grid grid-cols-1 gap-2 sm:grid-cols-2">${roleOption("student", "Học sinh", "Vào lớp, làm bài thi", "book-open", "1", true)}${roleOption("teacher", "Giáo viên", "Soạn đề, chấm bài", "presentation", "3", false)}</div></fieldset>
+            ${btn("Tạo tài khoản", { kind: "primary", size: "lg", full: true, cta: true, href: go("hs-trang-chu") })}
+          </form>
+          <p class="mt-5 text-center text-sm text-muted">Đã có tài khoản? <a href="${go("dang-nhap")}" class="font-medium text-primary hover:underline">Đăng nhập</a></p>`);
+      };
+
+      // ===== HỌC SINH (Màn chủ đạo theo hướng sáng, trẻ trung, sinh động kiểu YouPass) =====
+      const workRow = (w) => {
+        const cat = SKILL_CAT[w.type] || "1";
+        const ic = w.type === "Reading" ? "book-open" : "pen-line";
+        const act = w.state === "Đang mở"
+          ? btn("Làm bài", { kind: "primary", size: "sm", href: go("hs-bat-dau") })
+          : w.state === "Đã chấm"
+            ? btn("Xem kết quả", { size: "sm", href: go("hs-ket-qua", { tt: "sau-deadline" }) })
+            : w.state === "Chưa mở"
+              ? btn("Chi tiết", { kind: "ghost", size: "sm", href: go("hs-bat-dau", { tt: "chua-mo" }) })
+              : "";
+        return `
+          <div class="flex flex-col gap-3 px-4 py-3.5 transition-colors hover:bg-surface-hover sm:flex-row sm:items-center sm:gap-4 sm:px-5">
+            <div class="flex min-w-0 flex-1 items-center gap-3">
+              <span class="grid size-10 shrink-0 place-items-center rounded-xl" data-cat="${cat}">${icon(ic, "size-5")}</span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate text-sm font-medium">${w.exam}</p>
+                <p class="mt-0.5 truncate text-xs text-muted">${w.cls} · ${w.dur}</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-3 pl-[52px] sm:justify-end sm:pl-0">
+              <div class="text-left sm:text-right">
+                <p class="text-sm font-medium tabular-nums ${w.left.includes("1 ngày") ? "text-warning" : ""}">${w.left}</p>
+                <p class="text-xs tabular-nums text-muted">Hạn ${w.due}</p>
+              </div>
+              ${act}
+            </div>
+          </div>`;
+      };
+
+      S["hs-trang-chu"] = () => {
+        if (state.tt === "trong") {
+          return shell(`
+            ${pageHead(`Chào ${student.short}`)}
+            ${card(empty("users", "Bạn chưa tham gia lớp nào", "Nhập mã 6 ký tự giáo viên gửi để vào lớp. Bài luyện đề và lịch học sẽ hiện ngay ở đây.", btn("Nhập mã lớp", { kind: "primary", ic: "key-round", cta: true, href: go("hs-lop", { tt: "nhap-ma" }) })), "mt-5", { n: 2 })}`);
+        }
+        const upcoming = myWork.filter((w) => w.state === "Đang mở" || w.state === "Chưa mở");
+        const kpis = [
+          ["Bài cần làm ngay", "2 bài", "1 Writing · 1 Reading", "clipboard-list", "1"],
+          ["Điểm trung bình", "Band 6.5", "Reading 6.5 · Writing 6.0", "award", "4"],
+          ["Buổi học gần nhất", "Ngày mai", "18:00 · IELTS Foundation", "calendar-days", "2"],
+        ];
+        const content = `
+          ${card(`
+            <div class="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  ${badge(`Mục tiêu Band ${student.target}`, "primary", { ic: "flame", vivid: true })}
+                  <span class="text-xs text-muted">Thứ Hai, 30/11/2026</span>
+                </div>
+                <h1 class="mt-2.5 text-xl font-semibold">Chào ${student.short}, sẵn sàng luyện đề hôm nay?</h1>
+                <p class="mt-1 text-sm text-muted text-pretty" data-wf-gon>Bạn còn <b class="font-medium text-foreground">2 bài đang mở</b>. Bài Writing Task 2 sắp đến hạn sau 1 ngày 13 giờ.</p>
+                <div class="mt-4 grid max-w-md grid-cols-2 gap-3" data-wf-gon>
+                  <div>
+                    <div class="flex justify-between text-xs"><span class="font-medium">Reading</span><span class="tabular-nums text-muted">3 / 4 bài</span></div>
+                    <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-secondary"><div class="h-full rounded-full bg-primary" data-bar-cat="1" style="width:75%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs"><span class="font-medium">Writing</span><span class="tabular-nums text-muted">2 / 3 bài</span></div>
+                    <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-secondary"><div class="h-full rounded-full bg-primary" data-bar-cat="3" style="width:66%"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex shrink-0 flex-wrap items-center gap-2 sm:flex-col sm:items-end">
+                ${btn("Làm bài Writing ngay", { kind: "primary", size: "md", ic: "play", cta: true, href: go("hs-bat-dau") })}
+                ${btn("Nhập mã lớp mới", { kind: "outline", size: "sm", ic: "key-round", href: go("hs-lop", { tt: "nhap-ma" }) })}
+              </div>
+            </div>`, "", { n: 2, hero: true })}
+
+          <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3"${block(3)}>
+            ${kpis.map(([label, val, sub, ic, cat]) => `
+              <div class="wf-card flex items-start justify-between gap-3 p-4 sm:p-5">
+                <div class="min-w-0">
+                  <p class="text-xs font-medium text-muted">${label}</p>
+                  <p class="mt-1.5 text-2xl font-semibold tabular-nums">${val}</p>
+                  <p class="mt-1 truncate text-xs text-muted" data-wf-gon>${sub}</p>
+                </div>
+                <span class="grid size-9 shrink-0 place-items-center rounded-xl" data-cat="${cat}">${icon(ic, "size-4")}</span>
+              </div>`).join("")}
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+            ${card(`
+              <div class="flex items-center justify-between border-b border-border px-4 py-3.5 sm:px-5">
+                <h2 class="text-base font-semibold">Bài sắp đến hạn</h2>
+                ${viewAllLink("Xem tất cả", go("hs-bai"))}
+              </div>
+              <div class="divide-y divide-border">${upcoming.map(workRow).join("")}</div>`, "self-start overflow-hidden", { n: 4 })}
+
+            ${card(`
+              <div class="flex items-center justify-between border-b border-border px-4 py-3.5 sm:px-5">
+                <h2 class="text-base font-semibold">Buổi học sắp tới</h2>
+                ${viewAllLink("Lịch học", go("hs-lich"))}
+              </div>
+              <div class="divide-y divide-border">${[
+                ["T3", "01/12", "18:00 – 19:30", "IELTS Foundation 5.0", "Ngày mai", true],
+                ["T4", "02/12", "19:00 – 20:30", "IELTS 6.5 · Tối 2-4-6", "Còn 2 ngày", false],
+                ["T6", "04/12", "19:00 – 20:30", "IELTS 6.5 · Tối 2-4-6", "Còn 4 ngày", false],
+              ].map(([dow, date, time, cls, when, isNext]) => `
+                <div class="flex items-center gap-3 px-4 py-3.5 sm:px-5"${isNext ? " data-now" : ""}>
+                  <div class="grid w-11 shrink-0 place-items-center rounded-xl py-1.5 ${isNext ? "bg-primary-light text-primary-ink" : "bg-background text-foreground"}">
+                    <span class="text-[11px] font-medium ${isNext ? "text-primary-ink" : "text-muted"}">${dow}</span>
+                    <span class="text-sm font-semibold tabular-nums">${date.slice(0, 2)}</span>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="truncate text-sm font-medium">${cls}</p>
+                    <p class="mt-0.5 text-xs tabular-nums ${isNext ? "font-medium text-primary-ink" : "text-muted"}">${time} · ${when}</p>
+                  </div>
+                  ${isNext ? btn("Vào phòng", { size: "sm", ic: "video" }) : btn("Mở link phòng học", { kind: "ghost", ic: "external-link", iconOnly: true, size: "sm" })}
+                </div>`).join("")}</div>`, "self-start overflow-hidden", { n: 5, wash: true })}
+          </div>`;
+        return shell(content);
+      };
+
+      S["hs-bai"] = () => {
+        if (state.tt === "trong") return shell(`${pageHead("Bài được giao")}${card(empty("clipboard-list", "Chưa có bài nào", "Bài giáo viên giao cho lớp của bạn sẽ hiện ở đây, kèm deadline và trạng thái."), "mt-5", { n: 2 })}`);
+        const count = (st) => myWork.filter((w) => w.state === st).length;
+        const rows = myWork.map((w) => [
+          `<div class="flex items-center gap-3"><span class="grid size-9 shrink-0 place-items-center rounded-xl" data-cat="${SKILL_CAT[w.type]}">${icon(w.type === "Reading" ? "book-open" : "pen-line", "size-4")}</span><div class="min-w-0"><p class="truncate font-medium">${w.exam}</p><p class="mt-0.5 truncate text-xs text-muted">${w.cls}</p></div></div>`,
+          skillBadge(w.type),
+          `<span class="tabular-nums text-muted">${w.due}</span>`,
+          `<span class="tabular-nums text-muted">${w.dur}</span>`,
+          `<span class="grid gap-1">${status(w.state)}<span class="text-xs ${w.state === "Quá hạn" ? "text-error-text" : "text-muted"}" data-wf-lap>${w.left}</span></span>`,
+          w.state === "Đang mở" ? btn("Làm bài", { kind: "primary", size: "sm", cta: true, href: go("hs-bat-dau") }) : w.state === "Đã chấm" ? btn("Xem kết quả", { size: "sm", href: go("hs-ket-qua", { tt: "sau-deadline" }) }) : w.state === "Đã nộp" ? `<span class="text-xs text-muted">Chờ chấm</span>` : "",
+        ]);
+        const content = `
+          ${pageHead("Bài được giao", { sub: `${count("Đang mở")} bài đang mở · ${count("Đã chấm")} bài đã có điểm` })}
+          <div class="mt-5"${block(2)}>${segmented([["tat-ca", "Tất cả", myWork.length], ["dang-mo", "Đang mở", count("Đang mở")], ["chua-mo", "Chưa mở", count("Chưa mở")], ["da-nop", "Đã nộp", count("Đã nộp")], ["da-cham", "Đã chấm", count("Đã chấm")], ["qua-han", "Quá hạn", count("Quá hạn")]], "tat-ca")}</div>
+          ${card(table(["Bài luyện", "Kỹ năng", "Deadline", "Thời lượng", "Trạng thái", " "], rows), "mt-4 overflow-hidden", { n: 3 })}`;
+        return shell(content);
+      };
+
+      S["hs-lop"] = () => {
+        const myClasses = [classes[0], classes[1]];
+        const content = `
+          ${pageHead("Lớp của tôi", { sub: "2 lớp đang theo học", actions: btn("Tham gia lớp", { kind: "primary", ic: "key-round", cta: true, href: linkTo({ tt: "nhap-ma" }) }) })}
+          <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"${block(2)}>${myClasses.map((c) => `
+            <div class="wf-card grid gap-4 p-5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="grid size-10 shrink-0 place-items-center rounded-xl" data-cat="${c.cat}">${icon("graduation-cap", "size-5")}</span>
+                ${badge(`Band ${c.band}`, "primary")}
+              </div>
+              <div class="min-w-0">
+                <h2 class="text-base font-semibold">${c.name}</h2>
+                <p class="mt-1.5 flex items-center gap-1.5 text-xs text-muted">${avatar(teacher.name, "size-5")}${teacher.name}</p>
+              </div>
+              <dl class="grid grid-cols-2 gap-3 rounded-xl bg-background p-3 text-sm">
+                <div><dt class="text-xs text-muted">Buổi tới</dt><dd class="mt-0.5 font-medium">${c.next}</dd></div>
+                <div><dt class="text-xs text-muted">Bài đang mở</dt><dd class="mt-0.5 font-semibold tabular-nums">${c.open} bài</dd></div>
+              </dl>
+              <div class="flex gap-2 border-t border-border pt-3">${btn("Bài được giao", { size: "sm", href: go("hs-bai") })}${btn("Lịch học", { kind: "ghost", size: "sm", href: go("hs-lich") })}</div>
+            </div>`).join("")}</div>`;
+        let overlay = "";
+        if (state.tt === "nhap-ma" || state.tt === "ma-sai") {
+          const wrong = state.tt === "ma-sai";
+          const code = wrong ? "K7P2QZ" : "K7P";
+          overlay = modal("Tham gia lớp", `
+            <div class="grid gap-2"><span class="text-sm font-medium">Mã lớp 6 ký tự</span>
+              <div class="grid grid-cols-6 gap-2" role="group" aria-label="Mã lớp">${Array.from({ length: 6 }, (_, i) => `<input maxlength="1" value="${code[i] || ""}" aria-label="Ký tự ${i + 1}" class="h-12 w-full rounded-xl border bg-surface text-center font-mono text-lg font-semibold uppercase outline-hidden focus:border-focus focus:ring-2 focus:ring-focus ${wrong ? "border-error-border" : i === code.length ? "border-focus ring-2 ring-focus" : "border-border-strong"}" />`).join("")}</div>
+              ${wrong ? `<span class="flex items-center gap-1.5 text-xs text-error-text">${icon("circle-alert", "size-3.5")}Không tìm thấy lớp với mã này. Kiểm tra lại với giáo viên.</span>` : `<span class="text-xs text-muted" data-wf-gon>Không phân biệt chữ hoa, chữ thường. Dán cả mã vào ô đầu được.</span>`}
+            </div>`, `${btn("Hủy", { href: linkTo({}) })}${btn("Vào lớp", { kind: "primary", cta: true, disabled: !wrong && code.length < 6, href: linkTo({}) })}`, { desc: "Giáo viên gửi mã 6 ký tự qua Zalo hoặc trên lớp." });
+        }
+        return shell(content) + overlay;
+      };
+
+      S["hs-lich"] = () => {
+        if (state.tt === "trong") return shell(`${pageHead("Lịch học")}${card(empty("calendar-days", "Chưa có buổi học nào sắp tới", "Khi giáo viên thêm buổi học, ngày giờ và link phòng học sẽ hiện ở đây."), "mt-5", { n: 2 })}`);
+        const days = [
+          ["Ngày mai · Thứ Ba 01/12", [["18:00 – 19:30", "IELTS Foundation 5.0", "meet.google.com/abc-defg-hij", true]]],
+          ["Thứ Tư 02/12", [["19:00 – 20:30", "IELTS 6.5 · Tối 2-4-6", "meet.google.com/kvx-pqrs-tuv", false]]],
+          ["Thứ Năm 03/12", [["18:00 – 19:30", "IELTS Foundation 5.0", "meet.google.com/abc-defg-hij", false]]],
+          ["Thứ Sáu 04/12", [["19:00 – 20:30", "IELTS 6.5 · Tối 2-4-6", "meet.google.com/kvx-pqrs-tuv", false]]],
+          ["Thứ Hai 07/12", [["19:00 – 20:30", "IELTS 6.5 · Tối 2-4-6", "zoom.us/j/84213097711", false]]],
+        ];
+        const content = `
+          ${pageHead("Lịch học", { sub: "Các buổi sắp tới của mọi lớp", actions: segmented([["sap-toi", "Sắp tới"], ["da-qua", "Đã qua"]], "sap-toi") })}
+          ${card(`<div class="divide-y divide-border">${days.map(([day, items]) => `
+            <div class="grid grid-cols-1 gap-3 p-4 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-4 sm:p-5">
+              <p class="text-sm font-medium sm:pt-2.5">${day}</p>
+              <div class="grid gap-2">${items.map(([time, cls, link, isNext]) => `
+                <div class="flex flex-wrap items-center gap-3 rounded-xl bg-background px-4 py-3 sm:flex-nowrap sm:gap-4"${isNext ? " data-now" : ""}>
+                  <span class="w-28 shrink-0 text-sm font-semibold tabular-nums ${isNext ? "text-primary" : ""}">${time}</span>
+                  <div class="min-w-0 flex-1"><p class="truncate text-sm font-medium">${cls}</p><p class="mt-0.5 flex items-center gap-1 truncate text-xs text-muted">${icon(link.includes("zoom") ? "video" : "link", "size-3.5")}${link}</p></div>
+                  ${btn("Vào phòng học", { kind: isNext ? "primary" : "outline", size: "sm", ic: "external-link", cta: isNext })}
+                </div>`).join("")}</div>
+            </div>`).join("")}</div>`, "mt-5 overflow-hidden", { n: 2 })}`;
+        return shell(content);
+      };
+
+      S["hs-bat-dau"] = () => {
+        const t = state.tt;
+        const notOpen = t === "chua-mo";
+        const needLogin = t === "dang-nhap-lai";
+        const nearDue = t === "gan-deadline";
+        const w = notOpen ? myWork[2] : myWork[1];
+        const facts = [["Kỹ năng", w.type, SKILL_CAT[w.type]], ["Số câu", notOpen ? "40 câu" : "26 câu", "2"], ["Thời lượng", nearDue ? "25 phút" : w.dur, "4"], ["Deadline", nearDue ? "Hôm nay · 10:49" : w.due, "1"]];
+        const content = `
+          ${pageHead(w.exam, { crumbs: [["Bài được giao", go("hs-bai")]], sub: w.cls })}
+          <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+            ${card(`<div class="grid gap-5 p-5 sm:p-6">
+              <dl class="grid grid-cols-2 gap-3 sm:grid-cols-4">${facts.map(([k, v, cat]) => `
+                <div class="rounded-xl bg-background p-3">
+                  <dt class="text-xs text-muted">${k}</dt>
+                  <dd class="mt-1 text-base font-semibold tabular-nums ${k === "Thời lượng" && nearDue ? "text-warning" : ""}">${v}</dd>
+                </div>`).join("")}</dl>
+              ${notOpen ? banner("neutral", "lock", "Bài mở lúc 08:00 Thứ Năm 03/12", "Nút Bắt đầu sẽ bật khi tới giờ mở.") : ""}
+              ${needLogin ? banner("warning", "key-round", "Phiên đăng nhập còn 32 phút, không đủ cho bài 60 phút", "Đăng nhập lại trước khi bắt đầu để phiên không hết hạn giữa giờ thi.") : ""}
+              ${nearDue ? banner("warning", "clock", "Deadline còn 25 phút", "Bài đóng lúc 10:49 theo deadline, nên bạn chỉ có 25 phút thay vì 60 phút.") : ""}
+              <div class="grid gap-2.5 text-sm" data-wf-gon>
+                <p class="font-semibold">Lưu ý trước khi vào phòng thi</p>
+                <ul class="grid gap-2 text-foreground/80">
+                  <li class="flex gap-2.5">${icon("timer", "mt-0.5 size-4 text-primary")}Đồng hồ chạy theo giờ máy chủ và không dừng khi bạn rời trang.</li>
+                  <li class="flex gap-2.5">${icon("save", "mt-0.5 size-4 text-primary")}Bài tự lưu trên máy và đồng bộ khi có mạng. Mất mạng vẫn làm tiếp được.</li>
+                  <li class="flex gap-2.5">${icon("send", "mt-0.5 size-4 text-primary")}Hết giờ, bài tự nộp bằng bản lưu cuối cùng.</li>
+                </ul>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 border-t border-border pt-5">
+                ${needLogin ? btn("Đăng nhập lại", { kind: "primary", size: "lg", ic: "log-in", cta: true, href: go("dang-nhap", { tt: "het-phien" }) }) : btn("Bắt đầu làm bài", { kind: "primary", size: "lg", ic: "play", cta: true, disabled: notOpen, href: examRoom(w.type === "Writing" ? "writing" : "reading") })}
+                <p class="text-xs text-muted">${notOpen ? "" : needLogin ? "Bài chưa bắt đầu, đồng hồ chưa chạy." : `Bắt đầu bây giờ thì bài đóng lúc <b class="font-medium text-foreground">${nearDue ? "10:49" : "11:24"}</b>.`}</p>
+              </div>
+            </div>`, "self-start", { n: 2 })}
+            ${card(`<div class="grid gap-3 p-5 text-sm">
+              <span class="grid size-10 place-items-center rounded-xl" data-cat="1">${icon("monitor", "size-5")}</span>
+              <p class="text-base font-semibold">Phòng thi chuẩn IELTS on Computer</p>
+              <p class="text-pretty text-muted">Khi bấm bắt đầu, màn hình sẽ chuyển sang bố cục trung tính chia đôi (bài đọc bên trái, câu hỏi bên phải) để bạn tập trung làm bài giống thi thật.</p>
+              <a href="${examRoom()}" class="inline-flex h-8 items-center gap-1.5 text-sm font-medium text-primary hover:underline">${icon("external-link", "size-4")}Xem wireframe phòng thi</a>
+            </div>`, "self-start", { n: 3, wash: true })}
+          </div>`;
+        return shell(content);
+      };
+
+      S["hs-ket-qua"] = () => {
+        const after = state.tt === "sau-deadline";
+        const rows = [[1, "A", "A"], [2, "B", "B"], [3, "—", "C"], [4, "C", "C"], [5, "TRUE", "TRUE"], [6, "TRUE", "FALSE"], [7, "TRUE", "TRUE"], [8, "NOT GIVEN", "NOT GIVEN"], [9, "FALSE", "FALSE"], [10, "fraction", "fraction"], [11, "vegetable", "vegetables"], [12, "tax reductions", "tax reductions"]];
+        const content = `
+          ${pageHead("Reading Mock 01 · Rooftop farming", { crumbs: [["Bài được giao", go("hs-bai")]], sub: "IELTS 6.5 · Tối 2-4-6 · Nộp 29/11 · 20:41" })}
+          <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[320px_minmax(0,1fr)]">
+            ${card(`<div class="grid gap-5 p-6">
+              <div class="flex items-start justify-between gap-2">
+                <div><p class="text-xs font-medium text-muted">Band Reading</p><p class="mt-1 text-3xl font-bold tabular-nums sm:text-4xl">6.5</p></div>
+                ${badge("Đạt mục tiêu", "success", { ic: "trophy", vivid: true })}
+              </div>
+              <div>
+                <div class="flex justify-between text-xs"><span class="font-medium">Tỉ lệ chính xác</span><span class="font-semibold tabular-nums">73%</span></div>
+                <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-secondary"><div class="h-full rounded-full bg-primary" data-bar-cat="1" style="width:73%"></div></div>
+              </div>
+              <dl class="grid grid-cols-2 gap-3 border-t border-border pt-4 text-sm">
+                <div class="rounded-xl bg-background p-3"><dt class="text-xs text-muted">Câu đúng</dt><dd class="mt-0.5 text-lg font-semibold tabular-nums">19 / 26</dd></div>
+                <div class="rounded-xl bg-background p-3"><dt class="text-xs text-muted">Thời gian</dt><dd class="mt-0.5 text-lg font-semibold tabular-nums">52 phút</dd></div>
+              </dl>
+              ${badge("Đã chấm tự động", "success", { ic: "check" })}
+            </div>`, "self-start", { n: 2, hero: true })}
+            ${after
+              ? card(`<div class="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3.5"><h2 class="text-base font-semibold">Đáp án từng câu</h2>${segmented([["tat-ca", "Tất cả", 26], ["sai", "Sai", 7]], "tat-ca")}</div>` +
+                table(["Câu", "Bạn trả lời", "Đáp án đúng", "Kết quả"], rows.map(([n, mine, right]) => {
+                  const ok = mine.toLowerCase() === right.toLowerCase();
+                  return [`<span class="font-semibold tabular-nums">Câu ${n}</span>`, `<span class="${mine === "—" ? "text-muted" : ""}">${mine === "—" ? "Bỏ trống" : mine}</span>`, `<span class="font-medium">${right}</span>`, ok ? badge("Đúng", "success", { ic: "check" }) : badge("Sai", "error", { ic: "x" })];
+                })), "overflow-hidden", { n: 3 })
+              : card(empty("lock", "Đáp án hiện sau deadline", "Bạn xem được đáp án từng câu từ 00:00 Thứ Năm 03/12, khi deadline 02/12 · 23:59 đã qua. Bây giờ bạn chỉ thấy điểm."), "self-start", { n: 3 })}
+          </div>`;
+        return shell(content);
+      };
+
+      // ===== GIÁO VIÊN (9 màn) =====
+      S["gv-lop"] = () => {
+        const isEmpty = state.tt === "trong";
+        const classCard = (c) => `
+          <a href="${go("gv-lop-chi-tiet")}" class="wf-card group grid gap-4 p-5 outline-hidden transition-colors hover:bg-surface-hover">
+            <div class="flex items-center justify-between gap-2">
+              <span class="grid size-10 shrink-0 place-items-center rounded-xl" data-cat="${c.cat}">${icon("users", "size-5")}</span>
+              ${badge(`Band ${c.band}`, "primary")}
+            </div>
+            <div class="min-w-0">
+              <h2 class="text-base font-semibold group-hover:text-primary">${c.name}</h2>
+              <p class="mt-1 line-clamp-2 text-xs text-pretty text-muted" data-wf-gon>${c.desc}</p>
+            </div>
+            <dl class="grid grid-cols-2 gap-3 rounded-xl bg-background p-3 text-sm">
+              <div><dt class="text-xs text-muted">Học sinh</dt><dd class="mt-0.5 font-semibold tabular-nums">${c.students}</dd></div>
+              <div><dt class="text-xs text-muted">Bài đang mở</dt><dd class="mt-0.5 font-semibold tabular-nums">${c.open}</dd></div>
+            </dl>
+            <div class="flex items-center justify-between gap-2 border-t border-border pt-3 text-xs">
+              <span class="flex items-center gap-1.5 text-muted">${icon("calendar", "size-3.5")}${c.next}</span>
+              <span class="rounded-lg bg-secondary px-2 py-0.5 font-mono font-semibold tracking-widest text-foreground">${c.code}</span>
+            </div>
+          </a>`;
+        const content = `
+          ${pageHead("Lớp học", { sub: isEmpty ? "" : "3 lớp đang dạy · 39 học sinh", actions: btn("Tạo lớp", { kind: "primary", ic: "plus", cta: true, href: linkTo({ tt: "tao-lop" }) }) })}
+          ${isEmpty ? card(empty("users", "Chưa có lớp nào", "Tạo lớp đầu tiên để lấy mã 6 ký tự gửi cho học sinh.", btn("Tạo lớp", { kind: "primary", ic: "plus", cta: true, href: linkTo({ tt: "tao-lop" }) })), "mt-5", { n: 2 }) : `
+          <div class="mt-5"${block(2)}>${segmented([["dang-day", "Đang dạy", 3], ["luu-tru", "Đã lưu trữ", 1]], "dang-day")}</div>
+          <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"${block(3)}>${classes.map(classCard).join("")}</div>`}`;
+        let overlay = "";
+        if (state.tt === "tao-lop") overlay = modal("Tạo lớp mới", `
+          ${field("Tên lớp", input("IELTS 6.5 · Sáng 7-CN", { attrs: "autofocus" }), { required: true })}
+          ${field("Mô tả", textarea("", { rows: 3, placeholder: "Ví dụ: Luyện đề Reading cho mục tiêu 6.5" }))}
+          ${field("Band mục tiêu", customSelect(["4.0", "4.5", "5.0", "5.5", "6.0", "6.5", "7.0", "7.5", "8.0"], "6.5", { cls: "w-36" }))}
+          <p class="flex items-center gap-1.5 text-xs text-muted" data-wf-gon>${icon("info", "size-3.5")}Mã tham gia 6 ký tự được tạo ngay sau khi lưu.</p>`,
+          `${btn("Hủy", { href: linkTo({}) })}${btn("Tạo lớp", { kind: "primary", cta: true, href: go("gv-lop-chi-tiet") })}`);
+        return shell(content) + overlay;
+      };
+
+      S["gv-lop-chi-tiet"] = () => {
+        const c = classes[0];
+        const tab = ["hoc-sinh", "buoi-hoc", "bai-giao"].includes(state.tab) ? state.tab : "hoc-sinh";
+        const tabLink = (t) => linkTo({ tab: t });
+        let body = "";
+        if (tab === "hoc-sinh") {
+          body = table(["Học sinh", "Email", "Vào lớp", "Đã nộp", " "], roster.map(([name, email, joined, done]) => [
+            `<span class="flex items-center gap-2.5">${avatar(name, "size-8", "1")}<span class="font-medium">${name}</span></span>`,
+            `<span class="text-muted">${email}</span>`, `<span class="tabular-nums text-muted">${joined}</span>`, `<span class="font-medium tabular-nums">${done}</span>`,
+            btn(`Xóa ${name} khỏi lớp`, { kind: "danger-ghost", ic: "user-minus", iconOnly: true, size: "sm", href: linkTo({ tt: "xoa-hs", tab }) }),
+          ]));
+        } else if (tab === "buoi-hoc") {
+          body = `<div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3"><p class="text-sm text-muted">3 buổi sắp tới · 2 buổi đã qua</p>${btn("Thêm buổi học", { kind: "primary", ic: "plus", size: "sm", cta: true, href: linkTo({ tt: "tao-buoi", tab }) })}</div>` +
+            table(["Ngày", "Giờ", "Link phòng học", "Trạng thái", " "], sessions.map(([dow, date, time, link, st]) => [
+              `<span class="font-medium">${dow} · ${date}</span>`, `<span class="tabular-nums">${time}</span>`,
+              `<span class="flex items-center gap-1.5 text-muted">${icon(link.includes("zoom") ? "video" : "link", "size-3.5")}<span class="truncate">${link}</span></span>`,
+              status(st),
+              `<span class="inline-flex gap-1">${btn("Sửa buổi học", { kind: "ghost", ic: "pencil", iconOnly: true, size: "sm" })}${btn("Xóa buổi học", { kind: "danger-ghost", ic: "trash-2", iconOnly: true, size: "sm" })}</span>`,
+            ]));
+        } else {
+          body = table(["Đề", "Mở", "Deadline", "Đã nộp", "Trạng thái", " "], assignments.filter((a) => a.cls === c.name).map((a) => [
+            `<span class="flex items-center gap-2">${skillBadge(a.type)}<span class="font-medium">${a.exam}</span></span>`, `<span class="tabular-nums text-muted">${a.open}</span>`, `<span class="tabular-nums">${a.due}</span>`,
+            `<span class="tabular-nums">${a.done}/${a.total}</span>`, status(a.state), btn("Xem bài nộp", { kind: "outline", size: "sm", href: go("gv-nop-bai") }),
+          ]));
+        }
+        const content = `
+          ${pageHead(c.name, { crumbs: [["Lớp học", go("gv-lop")]], sub: `${c.desc} · Band mục tiêu ${c.band}`, actions: `${btn("Giao bài", { kind: "primary", ic: "send", cta: true, href: go("gv-giao-bai") })}${btn("Sửa lớp", { ic: "pencil" })}${btn("Thêm thao tác", { ic: "ellipsis", iconOnly: true })}` })}
+          <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1.3fr)_repeat(2,minmax(0,1fr))]">
+            ${card(`<div class="flex items-center gap-3 p-5"><div class="min-w-0 flex-1"><p class="text-xs font-medium text-muted">Mã tham gia</p><p class="mt-1 font-mono text-2xl font-semibold tracking-[0.28em]">${c.code}</p></div><div class="flex items-center gap-1">${copyBtn}${btn("Tạo lại mã", { ic: "refresh-cw", size: "sm", href: linkTo({ tt: "tao-lai-ma", tab }) })}</div></div>`, "", { n: 2, hero: true })}
+            ${card(`<div class="flex items-start justify-between p-5"><div><p class="text-xs font-medium text-muted">Học sinh</p><p class="mt-1 text-2xl font-semibold tabular-nums">${c.students}</p></div><span class="grid size-9 place-items-center rounded-xl" data-cat="1">${icon("users", "size-4")}</span></div>`, "", { n: 3 })}
+            ${card(`<div class="flex items-start justify-between gap-2 p-5"><div class="min-w-0"><p class="text-xs font-medium text-muted">Buổi tới</p><p class="mt-1 text-base font-semibold">${c.next}</p><a href="#" class="mt-1 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">${icon("link", "size-3.5")}meet.google.com/kvx-pqrs-tuv</a></div><span class="grid size-9 shrink-0 place-items-center rounded-xl" data-cat="2">${icon("video", "size-4")}</span></div>`, "", { n: 4 })}
+          </div>
+          <div class="mt-6"${block(5)}>${tabs([["hoc-sinh", "Học sinh", c.students, tabLink("hoc-sinh")], ["buoi-hoc", "Buổi học", 5, tabLink("buoi-hoc")], ["bai-giao", "Bài đã giao", 2, tabLink("bai-giao")]], tab)}</div>
+          ${card(body, "mt-4 overflow-hidden", { n: 6 })}`;
+        let overlay = "";
+        if (state.tt === "tao-lai-ma") overlay = modal("Tạo lại mã tham gia?", `<p class="text-sm/6 text-pretty text-muted">Mã <b class="font-mono tracking-widest text-foreground">${c.code}</b> sẽ hết hiệu lực ngay. Học sinh đã vào lớp không bị ảnh hưởng, học sinh mới phải dùng mã mới.</p>`, `${btn("Hủy", { href: linkTo({ tab }) })}${btn("Tạo mã mới", { kind: "primary", cta: true, href: linkTo({ tab }) })}`);
+        // Luật chốt 2 & 3: hộp xác nhận xóa dùng nút danger nền rose mờ
+        if (state.tt === "xoa-hs") overlay = modal("Xóa Trần Gia Bảo khỏi lớp?", `<p class="text-sm/6 text-pretty text-muted">Học sinh này sẽ không còn thấy lớp, lịch học và bài được giao của lớp. Muốn vào lại, học sinh phải nhập mã tham gia.</p>`, `${btn("Hủy", { href: linkTo({ tab }) })}${btn("Xóa khỏi lớp", { kind: "danger", href: linkTo({ tab }) })}`);
+        if (state.tt === "tao-buoi") overlay = modal("Thêm buổi học", `
+          ${field("Ngày", pickerInput("09/12/2026", "calendar"), { required: true })}
+          <div class="grid grid-cols-2 gap-3">${field("Bắt đầu", pickerInput("19:00", "clock"), { required: true })}${field("Kết thúc", pickerInput("20:30", "clock"), { required: true })}</div>
+          ${field("Link phòng học", input("", { placeholder: "https://meet.google.com/… hoặc https://zoom.us/j/…" }), { hint: "Dán link Google Meet hoặc Zoom. Học sinh bấm vào từ lịch học." })}`,
+          `${btn("Hủy", { href: linkTo({ tab: "buoi-hoc" }) })}${btn("Thêm buổi học", { kind: "primary", cta: true, href: linkTo({ tab: "buoi-hoc" }) })}`);
+        return shell(content) + overlay;
+      };
+
+      S["gv-de"] = () => {
+        const isEmpty = state.tt === "trong";
+        const rows = exams.map((e) => [
+          `<div><a href="${go(e.type === "Reading" ? "gv-soan-reading" : "gv-soan-writing")}" class="font-medium hover:text-primary hover:underline">${e.name}</a>${e.warn ? `<span class="mt-0.5 flex items-center gap-1 text-xs text-warning">${icon("triangle-alert", "size-3.5")}${e.warn}</span>` : ""}</div>`,
+          skillBadge(e.type), `<span class="text-muted">${e.size}</span>`, status(e.status),
+          `<span class="text-muted">${e.assigned || "—"}</span>`, `<span class="tabular-nums text-muted">${e.updated}</span>`,
+          `<span class="inline-flex gap-1">${btn("Sửa", { kind: "ghost", size: "sm", href: go(e.type === "Reading" ? "gv-soan-reading" : "gv-soan-writing", e.assigned ? { tt: "da-giao" } : {}) })}${e.status === "Nháp" ? `<span title="Xuất bản đề trước khi giao">${btn("Giao bài", { size: "sm", disabled: true })}</span>` : btn("Giao bài", { size: "sm", href: go("gv-giao-bai") })}</span>`,
+        ]);
+        const content = `
+          ${pageHead("Đề thi", { sub: isEmpty ? "" : "4 đề · 2 đã xuất bản", actions: `${btn("Đề Writing", { ic: "plus", href: go("gv-soan-writing") })}${btn("Đề Reading", { kind: "primary", ic: "plus", cta: true, href: go("gv-soan-reading") })}` })}
+          ${isEmpty ? card(empty("file-text", "Chưa có đề nào", "Soạn đề Reading theo 3 dạng câu, hoặc đề Writing Task 2. Đề phải xuất bản mới giao được.", `<div class="flex gap-2">${btn("Đề Writing", { ic: "plus", href: go("gv-soan-writing") })}${btn("Đề Reading", { kind: "primary", ic: "plus", cta: true, href: go("gv-soan-reading") })}</div>`), "mt-5", { n: 2 }) : `
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3"${block(2)}>${segmented([["tat-ca", "Tất cả", 4], ["reading", "Reading", 2], ["writing", "Writing", 2]], "tat-ca")}<div class="relative w-full sm:w-64">${icon("search", "pointer-events-none absolute left-3 top-3 md:top-2.5 size-4 text-muted")}${input("", { placeholder: "Tìm đề thi", cls: "pl-9" })}</div></div>
+          ${card(table(["Tên đề", "Kỹ năng", "Nội dung", "Trạng thái", "Đã giao", "Cập nhật", " "], rows), "mt-4 overflow-hidden", { n: 3 })}`}`;
+        return shell(content);
+      };
+
+      const editorQuestions = [
+        { n: 1, group: 0, type: "Multiple Choice", text: "What does the writer say about early rooftop gardens in paragraph A?", options: ["They were mainly decorative.", "They produced vegetables for hotels.", "They were banned on office buildings.", "They were looked after by repair crews."], answer: 0 },
+        { n: 2, group: 0, type: "Multiple Choice", text: "According to paragraph B, the main obstacle to rooftop farming was", options: ["a shortage of farmers.", "the weight limits of older buildings.", "rising vegetable prices.", "heavy snow."], answer: 1 },
+        { n: 3, group: 0, type: "Multiple Choice", text: "The project in paragraph C succeeded mainly because it", options: ["received a grant.", "grew crops needing little water.", "used a lighter system and had buyers.", "rebuilt the roof."], answer: 2 },
+        { n: 4, group: 0, type: "Multiple Choice", text: "Which benefit is NOT mentioned in paragraph D?", options: ["less flooding", "cooler rooms", "cheaper food", "science lessons"], answer: 2 },
+        { n: 5, group: 1, type: "True/False/Not Given", text: "City planners in the early 2000s were concerned about how far vegetables travelled.", variant: "TFNG", answer: "TRUE" },
+        { n: 6, group: 1, type: "True/False/Not Given", text: "Mineral wool trays are heavier than soil.", variant: "TFNG", answer: "FALSE" },
+        { n: 7, group: 1, type: "True/False/Not Given", text: "The first rooftop farm sold its produce to local restaurants.", variant: "TFNG", answer: "TRUE" },
+        { n: 8, group: 1, type: "True/False/Not Given", text: "Most schools in the city now have a rooftop garden.", variant: "TFNG", answer: "NOT GIVEN" },
+        { n: 9, group: 2, type: "Điền từ", text: "Critics say rooftop farms produce only a small ___ of a city's food.", limit: 2, accepted: [] },
+        { n: 10, group: 2, type: "Điền từ", text: "Using every suitable roof would meet under five per cent of the demand for fresh ___.", limit: 2, accepted: ["vegetables"] },
+        { n: 11, group: 2, type: "Điền từ", text: "Some councils now give ___ to owners who build green roofs.", limit: 2, accepted: ["tax reductions", "tax reduction"] },
+        { n: 12, group: 2, type: "Điền từ", text: "New construction ___ may require roofs that can support planting.", limit: 2, accepted: ["codes"] },
+      ];
+      const editorGroups = [
+        { title: "Câu 1–4", type: "Multiple Choice", hint: "Choose the correct letter, A, B, C or D." },
+        { title: "Câu 5–8", type: "True/False/Not Given", hint: "Do the following statements agree with the information given in the text? Choose TRUE, FALSE or NOT GIVEN." },
+        { title: "Câu 9–12", type: "Điền từ", hint: "Complete the summary. Write NO MORE THAN TWO WORDS from the text for each answer." },
+      ];
+      const typeIcon = { "Multiple Choice": "list", "True/False/Not Given": "circle-help", "Điền từ": "text-cursor-input" };
+      const expanded = new Set(state.tt === "xuat-ban-loi" ? [9] : state.tt === "doi-dang" ? [6] : [1, 5, 9]);
+
+      function questionForm(q, locked) {
+        const missing = state.tt === "xuat-ban-loi" && q.n === 9;
+        if (q.type === "Multiple Choice") {
+          return `${field("Câu hỏi", input(q.text, { disabled: locked }))}
+            <div class="grid gap-2"><span class="text-sm font-medium">Lựa chọn <span class="font-normal text-muted" data-wf-gon>· 2–6 lựa chọn, chọn 1 đáp án đúng</span></span>
+              ${(q.options || ["", "", "", ""]).map((o, i) => `
+                <div class="flex items-center gap-2">
+                  <button type="button" ${locked ? "disabled" : ""} class="grid size-5 shrink-0 place-items-center rounded-full border ${q.answer === i ? "border-primary bg-primary text-primary-foreground" : "border-border-strong bg-surface"}" aria-label="Chọn đáp án ${"ABCDEF"[i]}">${q.answer === i ? '<span class="size-2 rounded-full bg-current"></span>' : ""}</button>
+                  <span class="w-4 text-sm font-semibold">${"ABCDEF"[i]}</span>
+                  ${input(o, { disabled: locked })}
+                  ${locked ? "" : btn("Xóa lựa chọn", { kind: "ghost", ic: "x", iconOnly: true, size: "sm" })}
+                </div>`).join("")}
+              ${locked ? "" : `<div>${btn("Thêm lựa chọn", { kind: "ghost", ic: "plus", size: "sm" })}</div>`}
+            </div>`;
+        }
+        if (q.type === "True/False/Not Given") {
+          const values = q.variant === "YNNG" ? ["YES", "NO", "NOT GIVEN"] : ["TRUE", "FALSE", "NOT GIVEN"];
+          return `${field("Nhận định", textarea(q.text || "", { rows: 2, disabled: locked }))}
+            <div class="flex flex-wrap items-end gap-5">
+              <div class="grid gap-1.5"><span class="text-sm font-medium">Biến thể</span>${segmented([["TFNG", "True / False / NG"], ["YNNG", "Yes / No / NG"]], q.variant || "TFNG")}</div>
+              <div class="grid gap-1.5"><span class="text-sm font-medium">Đáp án</span><div class="flex flex-wrap gap-2">${values.map((v) => `<button type="button" ${locked ? "disabled" : ""} class="h-10 rounded-xl border px-3 text-sm font-medium transition-colors ${q.answer === v ? "border-primary bg-primary-light text-primary" : "border-border-strong bg-surface hover:bg-button-hover"}">${v}</button>`).join("")}</div></div>
+            </div>`;
+        }
+        return `${field("Câu có chỗ trống", input(q.text || "", { disabled: locked }), { hint: "Đánh dấu chỗ trống bằng ___ (ba dấu gạch dưới)." })}
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-[120px_minmax(0,1fr)]">
+            ${field("Tối đa", `<div class="flex items-center gap-2">${input(q.limit || 2, { type: "number", disabled: locked, cls: "w-16" })}<span class="text-sm text-muted">từ</span></div>`)}
+            <div class="grid gap-1.5"><span class="text-sm font-medium">Cách điền được chấp nhận <span class="font-normal text-muted" data-wf-gon>· không phân biệt hoa thường</span></span>
+              <div class="flex min-h-10 flex-wrap items-center gap-1.5 rounded-xl border bg-surface px-2.5 py-1.5 ${missing ? "border-error-border ring-2 ring-error-bg" : "border-border-strong"}">${(q.accepted || []).map((a) => `<span class="inline-flex h-7 items-center gap-1 rounded-lg bg-secondary pl-2.5 pr-1 text-sm">${a}${locked ? "" : `<button type="button" class="grid size-5 place-items-center rounded text-muted hover:text-foreground">${icon("x", "size-3.5")}<span class="sr-only">Xóa</span></button>`}</span>`).join("")}<input class="h-7 min-w-32 flex-1 bg-transparent px-1 text-sm outline-hidden placeholder:text-muted" placeholder="${q.accepted?.length ? "Thêm cách điền khác" : "Gõ đáp án rồi nhấn Enter"}" ${locked ? "disabled" : ""} /></div>
+              ${missing ? `<span class="flex items-center gap-1.5 text-xs text-error-text">${icon("circle-alert", "size-3.5")}Câu 9 chưa có đáp án được chấp nhận.</span>` : ""}
+            </div>
+          </div>`;
+      }
+
+      function questionCard(q, locked) {
+        const isOpen = expanded.has(q.n);
+        const missing = state.tt === "xuat-ban-loi" && q.n === 9;
+        const answerText = q.type === "Multiple Choice" ? (typeof q.answer === "number" ? `Đáp án ${"ABCDEF"[q.answer]}` : "") : q.type === "Điền từ" ? (q.accepted.length ? q.accepted.join(" / ") : "") : q.answer;
+        if (!isOpen) {
+          return `<button type="button" data-q-toggle="${q.n}" class="flex w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-sm transition-colors hover:bg-surface-hover ${missing ? "border-error-border bg-error-bg" : "border-border-strong bg-surface"}">
+            ${locked ? "" : icon("grip-vertical", "size-4 text-muted")}<span class="w-14 shrink-0 whitespace-nowrap font-semibold tabular-nums">Câu ${q.n}</span><span class="min-w-0 flex-1 truncate text-foreground/80">${q.text}</span>
+            ${answerText ? `<span class="flex shrink-0 items-center gap-1 text-xs font-medium text-success">${icon("check", "size-3.5")}${answerText}</span>` : `<span class="flex shrink-0 items-center gap-1 text-xs font-medium text-error-text">${icon("circle-alert", "size-3.5")}Thiếu đáp án</span>`}
+            ${icon("chevron-down", "size-4 text-muted")}</button>`;
+        }
+        return `<div class="rounded-xl border ${missing ? "border-error-border" : "border-primary/40"} bg-surface"${missing ? " data-first-error" : ""}>
+          <div class="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2">
+            ${locked ? "" : icon("grip-vertical", "size-4 text-muted")}<span class="w-14 shrink-0 whitespace-nowrap text-sm font-semibold tabular-nums">Câu ${q.n}</span>
+            ${customSelect(Object.keys(typeIcon), q.type, { disabled: locked, cls: "w-52", dataAttr: `data-q-type="${q.n}"`, leadingIcon: typeIcon[q.type] })}
+            <span class="ml-auto flex items-center gap-1">${locked ? "" : `${btn("Nhân bản câu", { kind: "ghost", ic: "copy", iconOnly: true, size: "sm" })}${btn("Xóa câu", { kind: "danger-ghost", ic: "trash-2", iconOnly: true, size: "sm" })}`}<button type="button" data-q-toggle="${q.n}" class="grid size-8 place-items-center rounded-lg text-muted hover:bg-item-hover hover:text-foreground" title="Thu gọn">${icon("chevron-up", "size-4")}<span class="sr-only">Thu gọn</span></button></span>
+          </div>
+          <div class="grid gap-4 p-4">${questionForm(q, locked)}</div></div>`;
+      }
+
+      function editorHeader(title, type, { saved = "Đã lưu nháp lúc 10:21" } = {}) {
+        const published = state.tt === "da-giao";
+        return `
+          <div class="wf-card sticky top-2 z-20 mb-5 flex flex-wrap items-center gap-3 px-4 py-3"${block(2)}>
+            ${btn("Về danh sách đề", { kind: "ghost", ic: "arrow-left", iconOnly: true, size: "sm", href: go("gv-de") })}
+            <div class="min-w-0 flex-1">
+              <input value="${esc(title)}" class="w-full min-w-0 truncate rounded-lg bg-transparent px-1.5 py-0.5 text-lg font-semibold outline-hidden hover:bg-item-hover focus:border-focus focus:bg-surface focus:ring-2 focus:ring-focus" aria-label="Tiêu đề đề thi" />
+              <div class="mt-0.5 flex flex-wrap items-center gap-2 px-1.5 text-xs text-muted">${skillBadge(type)}${published ? status("Đã xuất bản") : status("Nháp")}<span class="flex items-center gap-1">${icon(published ? "lock" : "circle-check", "size-3.5")}${published ? "Đã giao cho 2 lớp" : saved}</span></div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${published ? btn("Nhân bản thành đề mới", { ic: "copy", size: "sm" }) : `${btn("Xem thử", { ic: "eye", size: "sm" })}${btn("Lưu nháp", { size: "sm" })}${btn("Xuất bản", { kind: "primary", ic: "upload", size: "sm", cta: true, href: linkTo({ tt: type === "Reading" ? "xuat-ban-loi" : "loi" }) })}`}
+            </div>
+          </div>`;
+      }
+
+      S["gv-soan-reading"] = () => {
+        const locked = state.tt === "da-giao";
+        const outline = `
+          <aside class="wf-card sticky top-24 hidden content-start gap-1 self-start p-3 lg:grid"${block(3)}>
+            <p class="px-2 pb-1 text-xs font-medium uppercase tracking-wide text-muted">Cấu trúc đề</p>
+            <a href="#passage-1" class="flex h-9 items-center gap-2 rounded-lg bg-primary-light px-2.5 text-sm font-medium text-primary-ink">${icon("book-open", "size-4")}Passage 1<span class="ml-auto text-xs tabular-nums">12 câu</span></a>
+            ${editorGroups.map((g) => `<a href="#" class="flex h-9 items-center gap-2 rounded-lg pl-7 pr-2.5 text-sm text-foreground/75 hover:bg-item-hover hover:text-foreground">${g.title}<span class="ml-auto truncate text-xs text-muted">${g.type === "True/False/Not Given" ? "TFNG" : g.type === "Multiple Choice" ? "MCQ" : g.type}</span></a>`).join("")}
+            ${state.tt === "xuat-ban-loi" ? `<a href="#" class="flex h-9 items-center gap-2 rounded-lg pl-7 pr-2.5 text-sm font-medium text-error-text hover:bg-error-bg">${icon("circle-alert", "size-3.5")}Câu 9 thiếu đáp án</a>` : ""}
+            ${locked ? "" : `<div class="mt-2 grid gap-1 border-t border-border pt-2">${btn("Thêm passage", { kind: "ghost", ic: "plus", size: "sm" })}<p class="px-2 text-xs text-muted" data-wf-gon>Tối đa 3 passage. Số câu tự đánh lại.</p></div>`}
+          </aside>`;
+        const passage = card(`
+          <div class="flex items-center gap-2 border-b border-border px-5 py-3"><h2 class="text-base font-semibold">Passage 1</h2>${locked ? "" : `<span class="ml-auto flex gap-1">${btn("Xóa passage", { kind: "danger-ghost", ic: "trash-2", iconOnly: true, size: "sm" })}</span>`}</div>
+          <div class="grid gap-4 p-5">
+            ${field("Tiêu đề passage", input("Farming on the Rooftops", { disabled: locked }), { required: true })}
+            ${field("Nội dung", textarea("A  For most of the twentieth century, the flat roofs of city buildings were empty spaces, visited only by repair crews. The few gardens that did appear were small and ornamental…\n\nB  That attitude began to shift in the early 2000s, when food prices rose sharply and city planners started to worry about the long supply chains…", { rows: 6, disabled: locked }), { required: true, hint: "Dán từ Word hay PDF. Xuống dòng và chia đoạn được giữ nguyên." })}
+          </div>`, "", { n: 4 });
+        const groups = editorGroups.map((g, gi) => card(`
+          <div class="flex items-center gap-2 border-b border-border px-5 py-3"><span class="grid size-7 place-items-center rounded-lg" data-cat="1">${icon(typeIcon[g.type], "size-4")}</span><h3 class="text-base font-semibold">Nhóm ${g.title}</h3><span class="text-sm text-muted">· ${g.type}</span>${locked ? "" : `<span class="ml-auto flex gap-1">${btn("Kéo đổi thứ tự nhóm", { kind: "ghost", ic: "grip-vertical", iconOnly: true, size: "sm" })}${btn("Xóa nhóm", { kind: "danger-ghost", ic: "trash-2", iconOnly: true, size: "sm" })}</span>`}</div>
+          <div class="grid gap-3 p-5">
+            ${field("Hướng dẫn của nhóm", textarea(g.hint, { rows: 2, disabled: locked }), { hint: "Học sinh thấy dòng này trên đầu nhóm câu." })}
+            <div class="grid gap-2" data-group-list="${gi}">${editorQuestions.filter((q) => q.group === gi).map((q) => questionCard(q, locked)).join("")}</div>
+            ${locked ? "" : `<div class="flex flex-wrap items-center gap-2">${btn(`Thêm câu · ${g.type}`, { kind: "ghost", ic: "plus", size: "sm" })}<span class="text-xs text-muted" data-wf-gon>Câu mới lấy dạng của câu liền trước.</span></div>`}
+          </div>`, "", { n: gi + 5 })).join("");
+        const content = `
+          ${editorHeader(locked ? "Reading Mock 01 · Rooftop farming" : "Reading Mock 02 · Rooftop farming", "Reading")}
+          ${state.tt === "xuat-ban-loi" ? `<div class="mb-5">${banner("error", "circle-alert", "Chưa xuất bản được: còn 1 câu thiếu đáp án", "Đề vẫn ở trạng thái Nháp. Sửa câu 9 rồi bấm Xuất bản lại.", btn("Tới câu 9", { size: "sm" }))}</div>` : ""}
+          ${locked ? `<div class="mb-5">${banner("warning", "lock", "Đề đã giao cho 2 lớp nên nội dung bị khóa", "Chỉ sửa được tiêu đề để điểm các bài đã nộp không bị lệch. Muốn đổi nội dung, nhân bản thành đề mới.")}</div>` : ""}
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-[216px_minmax(0,1fr)]">${outline}<div class="grid min-w-0 gap-5" id="passage-1">${passage}${groups}${locked ? "" : `<button type="button" class="flex h-12 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-dashed border-border-strong text-sm font-medium text-foreground/70 hover:bg-surface hover:text-foreground">${icon("plus", "size-4")}Thêm nhóm câu</button>`}</div></div>`;
+        const overlay = state.tt === "doi-dang" ? modal("Đổi câu 6 sang Điền từ?", `<p class="text-sm/6 text-pretty text-muted">Nhận định và đáp án FALSE của câu 6 sẽ bị xóa vì dạng Điền từ không dùng các trường này. Không hoàn tác được.</p>`, `${btn("Giữ dạng cũ", { href: linkTo({}) })}${btn("Đổi dạng", { kind: "danger", href: linkTo({}) })}`) : "";
+        return shell(content) + overlay;
+      };
+
+      S["gv-soan-writing"] = () => {
+        const isError = state.tt === "loi";
+        const prompt = isError ? "" : "Some people believe that universities should focus on providing academic skills, while others think they should prepare students for their future careers.\n\nDiscuss both views and give your own opinion.";
+        const content = `
+          ${editorHeader("Writing Task 2 · Remote work", "Writing", { saved: "Đã lưu nháp lúc 28/11 16:40" })}
+          ${isError ? `<div class="mb-5">${banner("error", "circle-alert", "Chưa xuất bản được: đề bài đang trống", "Nhập đề bài rồi bấm Xuất bản lại.")}</div>` : ""}
+          <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            ${card(`<div class="grid gap-4 p-5">
+              ${field("Đề bài", textarea(prompt, { rows: 9, error: isError, placeholder: "Dán đề Writing Task 2" }), { required: true, error: isError ? "Đề bài không được để trống." : "", hint: "Giữ nguyên xuống dòng như khi dán vào." })}
+              ${field("Số từ tối thiểu", `<div class="flex items-center gap-2">${input(250, { type: "number", cls: "w-24" })}<span class="text-sm text-muted">từ</span></div>`, { hint: "Mặc định 250. Bộ đếm từ trong phòng thi so với số này." })}
+            </div>`, "self-start", { n: 3 })}
+            <section class="grid gap-2 self-start"${block(4)}>
+              <p class="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-muted">${icon("eye", "size-3.5")}Học sinh sẽ thấy</p>
+              ${card(`<div class="p-5 text-sm leading-relaxed">
+                <p class="font-semibold">Part 2</p>
+                <p class="mt-1 text-muted">You should spend about 40 minutes on this task. Write at least 250 words.</p>
+                <div class="mt-4 whitespace-pre-line rounded-xl bg-background p-4 ${isError ? "italic text-muted" : ""}">${isError ? "Đề bài sẽ hiện ở đây." : prompt}</div>
+              </div>`, "")}
+            </section>
+          </div>`;
+        return shell(content);
+      };
+
+      S["gv-giao-bai"] = () => {
+        const isDraft = state.tt === "de-nhap";
+        const badTime = state.tt === "loi-thoi-gian";
+        const examName = isDraft ? "Reading Mock 02 · Teenage sleep (Nháp)" : "Reading Mock 01 · Rooftop farming";
+        const content = `
+          ${pageHead("Giao bài", { crumbs: [["Bài đã giao", go("gv-bai-giao")]], sub: "Chọn đề đã xuất bản, lớp và khoảng thời gian làm bài." })}
+          <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
+            ${card(`<form class="grid gap-5 p-5 sm:p-6" onsubmit="return false">
+              ${field("Đề", customSelect(["Reading Mock 01 · Rooftop farming", "Writing Task 2 · University courses", "Reading Mock 02 · Teenage sleep (Nháp)"], examName, { error: isDraft }), { required: true, error: isDraft ? "Đề này đang là Nháp. Xuất bản đề trước khi giao." : "", hint: "Chỉ đề đã xuất bản mới giao được." })}
+              ${isDraft ? `<div class="-mt-2">${btn("Mở đề để xuất bản", { kind: "ghost", ic: "external-link", size: "sm", href: go("gv-soan-reading") })}</div>` : ""}
+              ${field("Lớp", customSelect(["IELTS 6.5 · Tối 2-4-6", "IELTS Foundation 5.0", "Writing Intensive 7.0"], "IELTS 6.5 · Tối 2-4-6"), { required: true })}
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                ${field("Thời điểm mở", `<div class="grid grid-cols-[minmax(0,1fr)_112px] gap-2">${pickerInput("01/12/2026", "calendar")}${pickerInput("08:00", "clock")}</div>`, { required: true })}
+                ${field("Deadline", `<div class="grid grid-cols-[minmax(0,1fr)_112px] gap-2">${pickerInput(badTime ? "30/11/2026" : "04/12/2026", "calendar", { error: badTime })}${pickerInput("23:59", "clock", { error: badTime })}</div>`, { required: true, error: badTime ? "Deadline phải sau thời điểm mở." : "" })}
+              </div>
+              ${field("Thời lượng làm bài", `<div class="flex items-center gap-2">${input(60, { type: "number", cls: "w-24" })}<span class="text-sm text-muted">phút</span></div>`, { required: true, hint: "Tính từ lúc học sinh bấm Bắt đầu. Bài đóng ở mốc sớm hơn giữa hết thời lượng và deadline." })}
+              <div class="flex justify-end gap-2 border-t border-border pt-5">${btn("Hủy", { href: go("gv-bai-giao") })}${btn("Giao bài", { kind: "primary", ic: "send", cta: true, disabled: isDraft || badTime, href: go("gv-bai-giao") })}</div>
+            </form>`, "", { n: 2 })}
+            ${card(`<div class="grid gap-3 p-5 text-sm" data-wf-lap>
+              <p class="text-base font-semibold">Tóm tắt</p>
+              <dl class="grid gap-2.5">
+                <div class="flex justify-between gap-3"><dt class="text-muted">Học sinh nhận bài</dt><dd class="font-semibold tabular-nums">18</dd></div>
+                <div class="flex justify-between gap-3"><dt class="text-muted">Số câu</dt><dd class="font-semibold tabular-nums">${isDraft ? "13" : "26"}</dd></div>
+                <div class="flex justify-between gap-3"><dt class="text-muted">Mở</dt><dd class="font-medium">T3 01/12 · 08:00</dd></div>
+                <div class="flex justify-between gap-3"><dt class="text-muted">Deadline</dt><dd class="font-medium ${badTime ? "text-error-text" : ""}">${badTime ? "T2 30/11 · 23:59" : "T6 04/12 · 23:59"}</dd></div>
+              </dl>
+              <p class="border-t border-border pt-3 text-xs text-pretty text-muted" data-wf-gon>Học sinh vào lớp sau khi giao vẫn thấy bài và làm được nếu còn trong khoảng mở – deadline.</p>
+            </div>`, "self-start", { n: 3, wash: true })}
+          </div>`;
+        return shell(content);
+      };
+
+      S["gv-bai-giao"] = () => {
+        const isEmpty = state.tt === "trong";
+        const rows = assignments.map((a) => [
+          `<div class="flex items-center gap-3"><span class="grid size-9 shrink-0 place-items-center rounded-xl" data-cat="${SKILL_CAT[a.type]}">${icon(a.type === "Reading" ? "book-open" : "pen-line", "size-4")}</span><div class="min-w-0"><a href="${go("gv-nop-bai", a.type === "Reading" ? { tt: "reading" } : {})}" class="block truncate font-medium hover:text-primary hover:underline">${a.exam}</a><span class="mt-0.5 block truncate text-xs text-muted">${a.cls}</span></div></div>`,
+          `<span class="tabular-nums text-muted">${a.open}</span>`,
+          `<span class="tabular-nums">${a.due}</span><span class="block text-xs text-muted">${a.dur} phút</span>`,
+          `<span class="flex items-center gap-2"><span class="h-2 w-16 overflow-hidden rounded-full bg-secondary"><span class="block h-full rounded-full bg-primary" data-bar-cat="${SKILL_CAT[a.type]}" style="width:${Math.round((a.done / a.total) * 100)}%"></span></span><span class="tabular-nums">${a.done}/${a.total}</span></span>`,
+          a.wait ? badge(`${a.wait} chờ chấm`, "warning", { dot: true }) : `<span class="text-muted">—</span>`,
+          status(a.state),
+        ]);
+        const content = `
+          ${pageHead("Bài đã giao", { sub: isEmpty ? "" : "2 đang mở · 1 chưa mở · 5 bài Writing chờ chấm", actions: btn("Giao bài", { kind: "primary", ic: "send", cta: true, href: go("gv-giao-bai") }) })}
+          ${isEmpty ? card(empty("clipboard-list", "Chưa giao bài nào", "Giao một đề đã xuất bản cho lớp, kèm thời điểm mở, deadline và thời lượng.", btn("Giao bài", { kind: "primary", ic: "send", cta: true, href: go("gv-giao-bai") })), "mt-5", { n: 2 }) : `
+          <div class="mt-5 flex flex-wrap items-center gap-3"${block(2)}>${segmented([["tat-ca", "Tất cả", 4], ["dang-mo", "Đang mở", 2], ["chua-mo", "Chưa mở", 1], ["da-dong", "Đã đóng", 1]], "tat-ca")}${customSelect(["Tất cả lớp", ...classes.map((c) => c.name)], "Tất cả lớp", { cls: "w-56" })}</div>
+          ${card(table(["Bài", "Mở", "Deadline", "Đã nộp", "Chấm", "Trạng thái"], rows), "mt-4 overflow-hidden", { n: 3 })}`}`;
+        return shell(content);
+      };
+
+      S["gv-nop-bai"] = () => {
+        const isReading = state.tt === "reading";
+        const a = isReading ? assignments[0] : assignments[1];
+        const rows = isReading ? [
+          ["Nguyễn Thị Phương Thảo", "Đã chấm", "29/11 · 20:41", "19/26 · Band 6.5"],
+          ["Phạm Quỳnh Chi", "Đã chấm", "29/11 · 21:05", "22/26 · Band 7.0"],
+          ["Vũ Ngọc Hân", "Đã chấm", "30/11 · 07:58", "16/26 · Band 6.0"],
+          ["Trần Gia Bảo", "Đang làm", "Bắt đầu 10:02", "—"],
+          ["Lê Hoàng Đức", "Chưa nộp", "—", "—"],
+          ["Đỗ Minh Khôi", "Chưa nộp", "—", "—"],
+        ] : [
+          ["Nguyễn Thị Phương Thảo", "Chờ chấm", "29/11 · 21:30", "—"],
+          ["Phạm Quỳnh Chi", "Đã công bố", "28/11 · 19:12", "Band 6.5"],
+          ["Vũ Ngọc Hân", "Lưu nháp điểm", "28/11 · 22:47", "Band 6.0 (nháp)"],
+          ["Bùi Thanh Mai", "Chờ chấm", "30/11 · 08:15", "—"],
+          ["Lê Hoàng Đức", "Chưa nộp", "—", "—"],
+          ["Đỗ Minh Khôi", "Chưa nộp", "—", "—"],
+        ];
+        const action = (st) => st === "Chờ chấm" ? btn("Chấm bài", { kind: "primary", size: "sm", cta: true, href: go("gv-cham") }) : st === "Lưu nháp điểm" ? btn("Chấm tiếp", { size: "sm", href: go("gv-cham") }) : st === "Đã công bố" || st === "Đã chấm" ? btn("Xem bài", { kind: "ghost", size: "sm" }) : "";
+        const metrics = [
+          ["Đã nộp", `${a.done}/${a.total}`, "check-circle-2", "1"],
+          ["Chưa nộp", String(a.total - a.done), "clock", "2"],
+          isReading ? ["Band trung bình", "6.5", "award", "4"] : ["Chờ chấm", String(a.wait), "pen-line", "3"],
+          ["Deadline còn", isReading ? "2 ngày 13 giờ" : "1 ngày 13 giờ", "calendar-clock", "1"],
+        ];
+        const content = `
+          ${pageHead(a.exam, { crumbs: [["Bài đã giao", go("gv-bai-giao")]], sub: `${a.cls} · Mở ${a.open} · Deadline ${a.due} · ${a.dur} phút`, actions: btn("Sửa thời gian", { ic: "calendar-clock" }) })}
+          <div class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4"${block(2)}>
+            ${metrics.map(([k, v, ic, cat]) => `<div class="wf-card flex items-start justify-between gap-2 p-4"><div class="min-w-0"><p class="text-xs font-medium text-muted">${k}</p><p class="mt-1 truncate text-xl font-semibold tabular-nums">${v}</p></div><span class="grid size-8 shrink-0 place-items-center rounded-lg" data-cat="${cat}">${icon(ic, "size-4")}</span></div>`).join("")}
+          </div>
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-3"${block(3)}>${segmented([["tat-ca", "Tất cả", a.total], ["da-nop", "Đã nộp", a.done], ["chua-nop", "Chưa nộp", a.total - a.done]], "tat-ca")}${btn("Xuất CSV", { kind: "ghost", ic: "download", size: "sm" })}</div>
+          ${card(table(["Học sinh", "Trạng thái", "Nộp lúc", "Điểm", " "], rows.map(([name, st, at, score]) => [
+            `<span class="flex items-center gap-2.5">${avatar(name, "size-8", "1")}<span class="font-medium">${name}</span></span>`, status(st), `<span class="tabular-nums text-muted">${at}</span>`, `<span class="tabular-nums ${score === "—" ? "text-muted" : "font-semibold"}">${score}</span>`, action(st),
+          ])), "mt-4 overflow-hidden", { n: 4 })}`;
+        return shell(content);
+      };
+
+      S["gv-cham"] = () => {
+        const essay = "Universities have long been regarded as places of learning, but in recent years there has been growing debate about whether their main purpose should be academic or vocational. While some argue that higher education should develop theoretical knowledge, others believe it ought to equip students with practical skills for employment. In my view, a balance between the two is essential.\n\nOn the one hand, academic skills such as critical thinking, research and analysis are the foundation of any discipline. Students who learn to question ideas and evaluate evidence are better prepared to adapt to a changing world. For example, a history graduate may not have specific job training, yet the ability to write clearly and argue persuasively is valued by many employers.\n\nOn the other hand, the cost of a degree has risen sharply, and many students expect a direct return on their investment. Courses that include internships or industry projects allow learners to gain experience before they graduate, which can make the transition into work much smoother…";
+        const criteria = [["TR", "Task Response", "6.5", "Trả lời đủ hai quan điểm, ý kiến cá nhân rõ. Ví dụ đoạn 2 còn chung chung."], ["CC", "Coherence & Cohesion", "7.0", ""], ["LR", "Lexical Resource", "6.5", ""], ["GRA", "Grammatical Range & Accuracy", "6.0", "Lỗi mạo từ và thì ở đoạn 3."]];
+        const scores = Array.from({ length: 19 }, (_, i) => (i / 2).toFixed(1));
+        const content = `
+          ${pageHead("Chấm bài Writing", { crumbs: [["Bài đã giao", go("gv-bai-giao")], ["Writing Task 2 · University courses", go("gv-nop-bai")]], sub: "Nguyễn Thị Phương Thảo · Nộp 29/11 · 21:30 · 1 / 5 bài chờ chấm", actions: `${btn("Bài trước", { ic: "chevron-left", iconOnly: true })}${btn("Bài sau", { ic: "chevron-right", iconOnly: true })}` })}
+          <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+            ${card(`<div class="flex items-center gap-2 border-b border-border px-5 py-3.5"><h2 class="text-base font-semibold">Bài làm</h2><span class="ml-auto">${badge("287 từ", "success", { ic: "check" })}</span></div>
+              <details class="border-b border-border px-5 py-3 text-sm"><summary class="cursor-pointer font-medium text-muted hover:text-foreground">Xem đề bài</summary><p class="mt-2 text-pretty text-foreground/85">Some people believe that universities should focus on providing academic skills, while others think they should prepare students for their future careers. Discuss both views and give your own opinion.</p></details>
+              <div class="max-h-[560px] overflow-y-auto whitespace-pre-line px-5 py-4 text-sm leading-7">${essay}</div>`, "self-start overflow-hidden", { n: 2 })}
+            <div class="grid gap-4 self-start">
+              ${card(`<div class="flex items-center gap-2 border-b border-border px-5 py-3.5"><h2 class="text-base font-semibold">Chấm theo 4 tiêu chí</h2><span class="ml-auto">${btn("Gợi ý AI", { ic: "sparkles", size: "sm" })}</span></div>
+                <div class="grid gap-4 p-5">${criteria.map(([k, name, s, note]) => `<div class="grid gap-2"><div class="flex items-center gap-3"><span class="inline-flex h-7 w-11 shrink-0 items-center justify-center rounded-lg text-xs font-semibold" data-cat="3">${k}</span><span class="min-w-0 flex-1 truncate text-sm text-muted">${name}</span>${customSelect(scores, s, { cls: "w-24" })}</div>${textarea(note, { rows: 2, placeholder: `Nhận xét ${k}` })}</div>`).join("")}</div>`, "", { n: 3 })}
+              ${card(`<div class="flex flex-wrap items-center gap-4 p-5"><div class="min-w-0 flex-1"><p class="text-xs font-medium text-muted">Band tổng</p><p class="mt-0.5 text-3xl font-semibold tabular-nums">6.5</p><p class="mt-1 text-xs text-muted" data-wf-gon>Trung bình 6.5 · .25 làm tròn lên .5, .75 lên số nguyên</p></div><div class="flex flex-col gap-2">${btn("Công bố", { kind: "primary", ic: "send", cta: true, href: linkTo({ tt: "cong-bo" }) })}${btn("Lưu nháp")}</div></div>`, "", { n: 4, hero: true })}
+              <p class="px-1 text-xs text-muted" data-wf-gon>Học sinh chỉ thấy điểm và nhận xét sau khi bạn công bố.</p>
+            </div>
+          </div>`;
+        const overlay = state.tt === "cong-bo" ? modal("Công bố kết quả cho Thảo?", `<p class="text-sm/6 text-pretty text-muted">Học sinh sẽ thấy band <b class="text-foreground">6.5</b> và nhận xét của 4 tiêu chí. Bài chuyển sang trạng thái Đã chấm.</p>`, `${btn("Hủy", { href: linkTo({}) })}${btn("Công bố", { kind: "primary", cta: true, href: go("gv-nop-bai") })}`) : "";
+        return shell(content) + overlay;
+      };
+
+      // ===== LÝ DO PHƯƠNG ÁN (Ưu, nhược + Gợi ý góp ý) =====
+      const reasons = {
+        auth: {
+          a: { name: "A · Chia đôi có dải thương hiệu (YouPass)", why: "Bên trái là dải gradient cam ấm truyền cảm hứng học tập, bên phải là form sáng sạch.", uu: ["Tạo thiện cảm trẻ trung ngay từ lần đầu học viên mở web", "Truyền tải rõ 3 lợi ích cốt lõi của nền tảng", "Màn mobile tự ẩn dải trái, tập trung hoàn toàn vào form"], nhuoc: ["Cần giữ nội dung giới thiệu ngắn gọn để không rối"], hop: "Sản phẩm EdTech hướng tới học sinh tự luyện thi và demo trung tâm." },
+          b: { name: "B · Thẻ nổi giữa màn", why: "Form đặt trong một thẻ nổi viền gradient nhẹ ở giữa nền sáng ấm.", uu: ["Tối giản, dựng nhanh, ít chữ cần bảo trì", "Giữ cùng một hình ở mọi khổ màn hình"], nhuoc: ["Ít không gian thể hiện cá tính thương hiệu hơn bản chia đôi"], hop: "Khi học viên đã biết rõ sản phẩm và chủ yếu vào bằng link lớp." },
+        },
+        app: {
+          a: { name: "A · Học sinh Topbar · Giáo viên Sidebar (Soft + Vivid)", why: "Học sinh dùng thanh ngang thoáng như YouPass (ít mục, sáng sủa); Giáo viên dùng sidebar trái cho bảng rộng và soạn đề.", uu: ["Đúng tâm lý từng vai trò: học viên thấy thân thiện, giáo viên làm việc nhanh", "Sắc Vivid + màu phân loại kỹ năng (Reading xanh dương, Writing tím) giúp liếc là phân biệt được bài", "Khối Hero + tiến độ tạo động lực học ngay khi mở Trang chủ"], nhuoc: ["Cần bảo trì 2 khung điều hướng (Topbar và Sidebar)"], hop: "Nền tảng EdTech có cả cổng tự học sinh động lẫn công cụ quản trị cho giáo viên." },
+          b: { name: "B · Đồng nhất Sidebar cho cả hai vai trò", why: "Giáo viên và Học sinh dùng chung một khung sidebar trái, đổi bộ mặt linh hoạt qua menu Kiểu.", uu: ["Một bộ khung layout duy nhất, dễ đồng bộ code frontend", "Thêm tính năng cho Học sinh ở Sprint 2 (Sổ từ vựng, Biểu đồ) không chật menu"], nhuoc: ["Phía Học sinh hiện chỉ có 4 mục nên sidebar hơi thừa chiều cao"], hop: "Ưu tiên tốc độ dựng đồng bộ bằng một layout duy nhất." },
+        },
+      };
+      const tips = ["Đổi sắc từ Vivid sang Tinted cho dịu mắt hơn", "Đổi màu nhấn sang Xanh dương hoặc Tím", "Thử bộ mặt Float hoặc Inset ở menu Kiểu", "Bỏ khối 3 trên Trang chủ Học sinh"];
+
+      function renderReason() {
+        const r = reasons[role === "auth" ? "auth" : "app"][state.v];
+        const el = (key) => document.querySelector(`[data-reason="${key}"]`);
+        el("name").textContent = r.name;
+        el("tag").hidden = state.v !== "b";
+        el("why").textContent = r.why;
+        el("uu").innerHTML = r.uu.map((x) => `<li>${x}</li>`).join("");
+        el("nhuoc").innerHTML = r.nhuoc.map((x) => `<li>${x}</li>`).join("");
+        el("hop").textContent = r.hop;
+        el("tips").innerHTML = `<h3>Gợi ý góp ý</h3>${tips.map((t) => `<button type="button" data-copy="${esc(t)}"><svg data-icon="chep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg data-icon="da-chep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>${t}</button>`).join("")}`;
+        const box = document.querySelector("[data-wf-reason]");
+        box.open = state.uu === "1";
+        box.addEventListener("toggle", () => {
+          state.uu = box.open ? "1" : "0";
+          history.replaceState(null, "", `#${new URLSearchParams(state)}`);
+          renderToolbar();
+        });
+      }
+
+      function renderToolbar() {
+        let html = "";
+        let lastGroup = "";
+        for (const [group, id, label, , , sprint] of screens) {
+          if (group !== lastGroup) { html += `<h4>${group}</h4>`; lastGroup = group; }
+          html += `<a href="${go(id)}" ${id === state.man ? 'aria-current="page"' : ""}>${label}${sprint ? `<small class="wf-sprint" title="Màn Sprint 2">${sprint}</small>` : ""}</a>`;
+        }
+        html += `<h4>Phòng thi (Luyện tập · Ấm)</h4><a href="${examRoom("reading")}">Phòng thi Reading</a><a href="${examRoom("writing")}">Phòng thi Writing</a>`;
+        document.querySelector("[data-wf-screens]").innerHTML = html;
+        document.querySelector('[data-wf-current="man"]').textContent = current[2];
+        const index = screenIds.indexOf(state.man);
+        document.querySelector("[data-wf-count]").textContent = `${index + 1}/${screenIds.length}`;
+        for (const step of document.querySelectorAll("[data-wf-step]")) step.href = go(screenIds[(index + Number(step.dataset.wfStep) + screenIds.length) % screenIds.length]);
+        document.querySelector('[data-wf-param="tt"]').innerHTML = Object.entries(current[3]).map(([value, label]) => `<a data-value="${value}">${label}</a>`).join("");
+        for (const a of document.querySelectorAll('[data-wf-param="v"] a')) a.title = reasons[role === "auth" ? "auth" : "app"][a.dataset.value].name;
+        for (const set of document.querySelectorAll("[data-wf-param]")) {
+          const param = set.dataset.wfParam;
+          for (const link of set.querySelectorAll("a")) {
+            const turnColorOn = (param === "kieu" && !["clean", "inset", "paper", "float", "rail", "topbar", "editorial"].includes(link.dataset.value)) || (param === "sac" && link.dataset.value !== "neutral") || param === "nhan";
+            link.href = `#${new URLSearchParams({ ...state, [param]: link.dataset.value, ...(turnColorOn ? { mau: "mau" } : {}) })}`;
+            if (state[param] === link.dataset.value) {
+              link.setAttribute("aria-current", "page");
+              const label = document.querySelector(`[data-wf-current="${param}"]`);
+              if (label) label.textContent = link.firstChild.textContent.trim();
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          }
+        }
+        for (const toggle of document.querySelectorAll("[data-wf-toggle]")) {
+          const param = toggle.dataset.wfToggle;
+          const isOn = state[param] === toggle.dataset.on;
+          toggle.setAttribute(toggle.getAttribute("role") === "switch" ? "aria-checked" : "aria-pressed", String(isOn));
+          toggle.href = `#${new URLSearchParams({ ...state, [param]: isOn ? toggle.dataset.off : toggle.dataset.on })}`;
+        }
+      }
+
+      for (const menu of document.querySelectorAll(".wf-menu")) {
+        menu.addEventListener("toggle", () => {
+          if (!menu.open) return;
+          for (const other of document.querySelectorAll(".wf-menu")) if (other !== menu) other.open = false;
+          const rect = menu.querySelector("summary").getBoundingClientRect();
+          const pop = menu.querySelector(".wf-popover");
+          pop.style.right = "auto";
+          pop.style.left = `${Math.max(8, Math.min(rect.left, innerWidth - pop.offsetWidth - 8))}px`;
+          pop.style.top = `${rect.bottom + 6}px`;
+        });
+      }
+
+      document.addEventListener("click", (event) => {
+        for (const menu of document.querySelectorAll(".wf-menu[open]")) if (!menu.contains(event.target)) menu.open = false;
+        const copy = event.target.closest("[data-copy]");
+        if (copy) { navigator.clipboard?.writeText(copy.dataset.copy).catch(() => {}); copy.dataset.copied = ""; setTimeout(() => delete copy.dataset.copied, 1500); }
+        if (event.target.closest("[data-wf-menu]")) document.body.toggleAttribute("data-menu-open");
+        if (event.target.closest("[data-wf-menu-close]")) document.body.removeAttribute("data-menu-open");
+
+        // Custom Select tương tác thật
+        const csTrigger = event.target.closest(".cs-trigger");
+        if (csTrigger) {
+          const wrap = csTrigger.closest(".cs-wrap");
+          const wasOpen = wrap.dataset.open === "true";
+          for (const w of document.querySelectorAll(".cs-wrap[data-open='true']")) delete w.dataset.open;
+          if (!wasOpen && !csTrigger.disabled) wrap.dataset.open = "true";
+          return;
+        }
+        const csOpt = event.target.closest("[data-cs-opt]");
+        if (csOpt) {
+          const wrap = csOpt.closest(".cs-wrap");
+          const val = csOpt.dataset.csOpt;
+          wrap.querySelector("[data-cs-label]").textContent = val;
+          delete wrap.dataset.open;
+          if (wrap.dataset.qType) {
+            const q = editorQuestions.find((item) => item.n === Number(wrap.dataset.qType));
+            q.type = val;
+            if (q.type === "Multiple Choice") Object.assign(q, { options: q.options || ["", "", "", ""], answer: typeof q.answer === "number" ? q.answer : 0 });
+            if (q.type === "True/False/Not Given") Object.assign(q, { variant: q.variant || "TFNG", answer: q.answer || "TRUE" });
+            if (q.type === "Điền từ") Object.assign(q, { accepted: q.accepted || [], limit: q.limit || 2 });
+            const scroll = scrollY;
+            render();
+            scrollTo(0, scroll);
+          }
+          return;
+        }
+        for (const w of document.querySelectorAll(".cs-wrap[data-open='true']")) delete w.dataset.open;
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          document.body.removeAttribute("data-menu-open");
+          for (const menu of document.querySelectorAll(".wf-menu[open]")) menu.open = false;
+          for (const w of document.querySelectorAll(".cs-wrap[data-open='true']")) delete w.dataset.open;
+          if (document.querySelector("[data-wf-modal]")) { location.hash = linkTo({ tab: state.tab }).slice(1); }
+          return;
+        }
+        if (event.target.closest("input, textarea, select, [contenteditable]")) return;
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") document.querySelector(`[data-wf-step="${event.key === "ArrowRight" ? 1 : -1}"]`).click();
+      });
+
+      const design = document.getElementById("wf-design");
+      function render() {
+        if (state.kho === "mobile" && !isFrame) {
+          const src = `${location.pathname}#${new URLSearchParams({ ...state, kho: "desktop", frame: "1" })}`;
+          design.innerHTML = `<div class="grid place-items-center p-6"><iframe src="${src}" title="Khổ Mobile 375px" class="h-[812px] w-[375px] max-w-full rounded-3xl border border-border-strong bg-background shadow-modal"></iframe></div>`;
+          return;
+        }
+        design.innerHTML = S[state.man]();
+        let n = 0;
+        for (const el of design.querySelectorAll("[data-wf-block]")) el.dataset.wfBlock = String(++n);
+        const err = design.querySelector("[data-first-error]");
+        if (err && state.tt === "xuat-ban-loi" && !render.didScroll) { render.didScroll = true; setTimeout(() => err.scrollIntoView({ block: "center" }), 350); }
+      }
+
+      design.addEventListener("click", (event) => {
+        const toggle = event.target.closest("[data-q-toggle]");
+        if (!toggle) return;
+        const n = Number(toggle.dataset.qToggle);
+        expanded.has(n) ? expanded.delete(n) : expanded.add(n);
+        const scroll = scrollY;
+        render();
+        scrollTo(0, scroll);
+      });
+
+      renderToolbar();
+      renderReason();
+      render();
+    </script>
+  </body>
+</html>

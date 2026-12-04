@@ -1,0 +1,400 @@
+{
+  "widths": [
+    {
+      "width": 375,
+      "isDynamic": false,
+      "stressedCount": 0,
+      "screenshotPath": "docs/design/design-1/app/screenshots/probe-home/375.png",
+      "consoleErrors": [],
+      "orphanWords": [],
+      "splitAmounts": [],
+      "loosenedUnits": [],
+      "invisibleFrames": [],
+      "faintLines": [],
+      "faintSelectedTabs": [],
+      "stuckRows": [],
+      "mismatchedRadii": [],
+      "browserDefaultControls": [],
+      "brokenRules": [],
+      "mismatchedRuleColors": [],
+      "unevenHeaderActions": [],
+      "squeezedBlocks": [],
+      "styledNativeSelects": [],
+      "stickyScrollColumns": [],
+      "mouseUnreachableScrollers": [],
+      "unfadedScrollers": [],
+      "squeezedHeadings": [],
+      "misalignedSnapRows": [],
+      "liftingHovers": [],
+      "nestedFadeDialogs": [],
+      "untransitionedMotion": [],
+      "heavySeparators": [],
+      "clippedBars": [],
+      "denseItems": [
+        "3 mục, nhiều nhất 5 dòng chữ: div.flex.flex-col.gap-3.px-4.py-3.5.transition-colors \"Writing Task 2 · University courses IELT\"",
+        "3 mục, nhiều nhất 6 dòng chữ: div.flex.items-center.gap-3.px-4.py-3.5.sm:px-5 \"T3 01 IELTS Foundation 5.0 18:00 – 19:30\""
+      ],
+      "repeatedCardIssues": [],
+      "misalignedControlRows": [],
+      "missingWireframeParts": [
+        "thanh phương án (?v=)",
+        "công tắc Màu (mau=)",
+        "nút Khổ desktop / mobile (kho=), app điện thoại thì nút Máy (may=)",
+        "nút Trạng thái (tt=)"
+      ],
+      "wireframeChromeProblems": [],
+      "coveredNowLines": [],
+      "overlongPlaceholders": [],
+      "fakeFieldWraps": [],
+      "textOnlyPagers": [],
+      "transparentHeaders": [],
+      "swallowedNumbers": [],
+      "floatingContent": [],
+      "tinyTexts": [],
+      "tinyTextCount": 0,
+      "autoScrolledAreas": [],
+      "clippedBlocks": [],
+      "wrappedControls": [],
+      "wrappedRows": [],
+      "lowContrastTexts": [],
+      "lowContrastCount": 0,
+      "gradientContrastChecks": [
+        {
+          "gradientId": "1",
+          "line": "1.07:1, cần 4.5:1, chữ #6b6863 trên nền #c2410c \"Thứ Hai, 30/11/2026\": span.text-xs.text-muted \"Thứ Hai, 30/11/2026\"",
+          "requiredRatio": 4.5,
+          "textColor": {
+            "red": 107,
+            "green": 104,
+            "blue": 99,
+            "alpha": 1
+          }
+        },
+        {
+          "gradientId": "3",
+          "line": "1.07:1, cần 4.5:1, chữ #6b6863 trên nền #c2410c \"Bạn còn . Bài Writing Ta\": p.mt-1.text-sm.text-muted.text-pretty \"Bạn còn 2 bài đang mở. Bài Writing Task \"",
+          "requiredRatio": 4.5,
+          "textColor": {
+            "red": 107,
+            "green": 104,
+            "blue": 99,
+            "alpha": 1
+          }
+        },
+        {
+          "gradientId": "6",
+          "line": "1.07:1, cần 4.5:1, chữ #6b6863 trên nền #c2410c \"3 / 4 bài\": span.tabular-nums.text-muted \"3 / 4 bài\"",
+          "requiredRatio": 4.5,
+          "textColor": {
+            "red": 107,
+            "green": 104,
+            "blue": 99,
+            "alpha": 1
+          }
+        },
+        {
+          "gradientId": "0",
+          "line": "1.16:1, cần 4.5:1, chữ #ffffff trên nền #f9ece7 \"Mục tiêu Band 6.5\": span.inline-flex.h-6.shrink-0.items-center.gap-1.5.whitespace-nowrap \"Mục tiêu Band 6.5\"",
+          "requiredRatio": 4.5,
+          "textColor": {
+            "red": 255,
+            "green": 255,
+            "blue": 255,
+            "alpha": 1
+          }
+        },
+        {
+          "gradientId": "2",
+          "line": "2.09:1, cần 4.5:1, chữ #262524 trên nền #9a3412 \"Chào Thảo, sẵn sàng luyệ\": h1.mt-2.5.text-xl.font-semibold \"Chào Thảo, sẵn sàng luyện đề hôm nay?\"",
+          "requiredRatio": 4.5,
+          "textColor": {
+            "red": 38,
+            "green": 37,
+            "blue": 36,
+            "alpha": 1
+          }
+        },
+        {
+          "gradientId": "4",
+          "line": "2.09:1, cần 4.5:1, chữ #262524 trên nền #9a3412 \"2 bài đang mở\": b.font-medium.text-foreground \"2 bài đang mở\"",
+          "requiredRatio": 4.5,
+          "textColor": {
+            "red": 38,
+            "green": 37,
+            "blue": 36,
+            "alpha": 1
+          }
+        },
+        {
+          "gradientId": "5",
+          "line": "2.09:1, cần 4.5:1, chữ #262524 trên nền #9a3412 \"Reading\": span.font-medium \"Reading\"",
+          "requiredRatio": 4.5,
+          "textColor": {
+            "red": 38,
+            "green": 37,
+            "blue": 36,
+            "alpha": 1
+          }
+        }
+      ],
+      "unmeasuredContrastCount": 0,
+      "viewportWidth": 375,
+      "pageScrollWidth": 375,
+      "unpinnedScrollTables": [],
+      "squeezedTableColumns": [],
+      "crampedDescriptionLists": [],
+      "unevenStatRows": [],
+      "brokenMoney": [],
+      "gridChoiceGroups": [],
+      "hasHorizontalScroll": false,
+      "overflowingElements": [],
+      "truncatedCount": 1,
+      "tooShortTexts": [],
+      "tooShortCount": 0,
+      "unevenSiblingGroups": [],
+      "misalignedColumns": [],
+      "smallTapTargets": [],
+      "smallTapCount": 0,
+      "orphanPunctuation": [],
+      "misalignedFields": [],
+      "unevenSeparatorRows": [],
+      "overlappedChartLabels": [],
+      "iconCoveringBadges": [],
+      "outsideChartLabels": [],
+      "expandedCount": 0,
+      "drawnFocusRings": [],
+      "unmarkedFocusStops": [],
+      "hollowLayers": [],
+      "crampedOptions": [],
+      "openerLayerProblems": [],
+      "flatOpenedLayers": [],
+      "openedLayerShots": [],
+      "layoutShifts": [],
+      "vanishedChildren": [],
+      "weakHovers": [],
+      "blendedHovers": [],
+      "borderHovers": [],
+      "overflowingLayers": [],
+      "shapeMismatches": [],
+      "hoverLikeSelected": [],
+      "checkedHoverChanges": [],
+      "heavyLayerLines": [],
+      "motionlessLayers": [],
+      "popupNativeChoices": [],
+      "scrollyLayers": [],
+      "lostTriggerIcons": [],
+      "heavyDecorativeBorders": [],
+      "heavyCardDividers": [
+        "rgb(240, 238, 233) (~1.16:1 trên trắng), 2 vạch: div.divide-y.divide-border \"Writing Task 2 · University co\"",
+        "rgb(240, 238, 233) (~1.16:1 trên trắng), 2 vạch: aside.wf-drawer.flex.flex-col \"IELTS Prep Trang chủBài được g\""
+      ],
+      "scrollbarStyles": [],
+      "heavyNavLinks": [],
+      "staticHoverBlocks": [],
+      "brokenImages": [],
+      "misformattedNumbers": [],
+      "darkModeProblems": [],
+      "stuckStates": [],
+      "stateGroupCount": 0
+    },
+    {
+      "width": 1280,
+      "isDynamic": false,
+      "stressedCount": 0,
+      "screenshotPath": "docs/design/design-1/app/screenshots/probe-home/1280.png",
+      "consoleErrors": [],
+      "orphanWords": [],
+      "splitAmounts": [],
+      "loosenedUnits": [],
+      "invisibleFrames": [],
+      "faintLines": [],
+      "faintSelectedTabs": [],
+      "stuckRows": [],
+      "mismatchedRadii": [],
+      "browserDefaultControls": [],
+      "brokenRules": [],
+      "mismatchedRuleColors": [],
+      "unevenHeaderActions": [],
+      "squeezedBlocks": [],
+      "styledNativeSelects": [],
+      "stickyScrollColumns": [],
+      "mouseUnreachableScrollers": [],
+      "unfadedScrollers": [],
+      "squeezedHeadings": [],
+      "misalignedSnapRows": [],
+      "liftingHovers": [],
+      "nestedFadeDialogs": [],
+      "untransitionedMotion": [],
+      "heavySeparators": [],
+      "clippedBars": [],
+      "denseItems": [],
+      "repeatedCardIssues": [],
+      "misalignedControlRows": [],
+      "missingWireframeParts": [
+        "thanh phương án (?v=)",
+        "công tắc Màu (mau=)",
+        "nút Khổ desktop / mobile (kho=), app điện thoại thì nút Máy (may=)",
+        "nút Trạng thái (tt=)"
+      ],
+      "wireframeChromeProblems": [],
+      "coveredNowLines": [],
+      "overlongPlaceholders": [],
+      "fakeFieldWraps": [],
+      "textOnlyPagers": [],
+      "transparentHeaders": [],
+      "swallowedNumbers": [],
+      "floatingContent": [],
+      "tinyTexts": [],
+      "tinyTextCount": 0,
+      "autoScrolledAreas": [],
+      "clippedBlocks": [],
+      "wrappedControls": [],
+      "wrappedRows": [],
+      "lowContrastTexts": [],
+      "lowContrastCount": 0,
+      "gradientContrastChecks": [
+        {
+          "gradientId": "1",
+          "line": "1.07:1, cần 4.5:1, chữ #6b6863 trên nền #c2410c \"Thứ Hai, 30/11/2026\": span.text-xs.text-muted \"Thứ Hai, 30/11/2026\"",
+          "requiredRatio": 4.5,
+          "textColor": {
+            "red": 107,
+            "green": 104,
+            "blue": 99,
+            "alpha": 1
+          }
+        },
+        {
+          "gradientId": "3",
+          "line": "1.07:1, cần 4.5:1, chữ #6b6863 trên nền #c2410c \"Bạn còn . Bài Writing Ta\": p.mt-1.text-sm.text-muted.text-pretty \"Bạn còn 2 bài đang mở. Bài Writing Task \"",
+          "requiredRatio": 4.5,
+          "textColor": {
+            "red": 107,
+            "green": 104,
+            "blue": 99,
+            "alpha": 1
+          }
+        },
+        {
+          "gradientId": "6",
+          "line": "1.07:1, cần 4.5:1, chữ #6b6863 trên nền #c2410c \"3 / 4 bài\": span.tabular-nums.text-muted \"3 / 4 bài\"",
+          "requiredRatio": 4.5,
+          "textColor": {
+            "red": 107,
+            "green": 104,
+            "blue": 99,
+            "alpha": 1
+          }
+        },
+        {
+          "gradientId": "0",
+          "line": "1.16:1, cần 4.5:1, chữ #ffffff trên nền #f9ece7 \"Mục tiêu Band 6.5\": span.inline-flex.h-6.shrink-0.items-center.gap-1.5.whitespace-nowrap \"Mục tiêu Band 6.5\"",
+          "requiredRatio": 4.5,
+          "textColor": {
+            "red": 255,
+            "green": 255,
+            "blue": 255,
+            "alpha": 1
+          }
+        },
+        {
+          "gradientId": "2",
+          "line": "2.09:1, cần 4.5:1, chữ #262524 trên nền #9a3412 \"Chào Thảo, sẵn sàng luyệ\": h1.mt-2.5.text-xl.font-semibold \"Chào Thảo, sẵn sàng luyện đề hôm nay?\"",
+          "requiredRatio": 4.5,
+          "textColor": {
+            "red": 38,
+            "green": 37,
+            "blue": 36,
+            "alpha": 1
+          }
+        },
+        {
+          "gradientId": "4",
+          "line": "2.09:1, cần 4.5:1, chữ #262524 trên nền #9a3412 \"2 bài đang mở\": b.font-medium.text-foreground \"2 bài đang mở\"",
+          "requiredRatio": 4.5,
+          "textColor": {
+            "red": 38,
+            "green": 37,
+            "blue": 36,
+            "alpha": 1
+          }
+        },
+        {
+          "gradientId": "5",
+          "line": "2.09:1, cần 4.5:1, chữ #262524 trên nền #9a3412 \"Reading\": span.font-medium \"Reading\"",
+          "requiredRatio": 4.5,
+          "textColor": {
+            "red": 38,
+            "green": 37,
+            "blue": 36,
+            "alpha": 1
+          }
+        }
+      ],
+      "unmeasuredContrastCount": 0,
+      "viewportWidth": 1280,
+      "pageScrollWidth": 1280,
+      "unpinnedScrollTables": [],
+      "squeezedTableColumns": [],
+      "crampedDescriptionLists": [],
+      "unevenStatRows": [],
+      "brokenMoney": [],
+      "gridChoiceGroups": [],
+      "hasHorizontalScroll": false,
+      "overflowingElements": [],
+      "truncatedCount": 0,
+      "tooShortTexts": [],
+      "tooShortCount": 0,
+      "unevenSiblingGroups": [],
+      "misalignedColumns": [],
+      "smallTapTargets": [],
+      "smallTapCount": 0,
+      "orphanPunctuation": [],
+      "misalignedFields": [],
+      "unevenSeparatorRows": [],
+      "overlappedChartLabels": [],
+      "iconCoveringBadges": [],
+      "outsideChartLabels": [],
+      "expandedCount": 0,
+      "drawnFocusRings": [],
+      "unmarkedFocusStops": [],
+      "hollowLayers": [],
+      "crampedOptions": [],
+      "openerLayerProblems": [],
+      "flatOpenedLayers": [],
+      "openedLayerShots": [],
+      "layoutShifts": [],
+      "vanishedChildren": [],
+      "weakHovers": [],
+      "blendedHovers": [],
+      "borderHovers": [],
+      "overflowingLayers": [],
+      "shapeMismatches": [],
+      "hoverLikeSelected": [],
+      "checkedHoverChanges": [],
+      "heavyLayerLines": [],
+      "motionlessLayers": [],
+      "popupNativeChoices": [],
+      "scrollyLayers": [],
+      "lostTriggerIcons": [],
+      "heavyDecorativeBorders": [],
+      "heavyCardDividers": [
+        "rgb(240, 238, 233) (~1.16:1 trên trắng), 2 vạch: div.divide-y.divide-border \"Writing Task 2 · University co\"",
+        "rgb(240, 238, 233) (~1.16:1 trên trắng), 2 vạch: aside.wf-drawer.flex.flex-col \"IELTS Prep Trang chủBài được g\""
+      ],
+      "scrollbarStyles": [],
+      "heavyNavLinks": [],
+      "staticHoverBlocks": [
+        "div.hover:bg-surface-hover \"Reading Mock 03 · Ocean plasti\" (cùng kiểu: 3)"
+      ],
+      "brokenImages": [],
+      "misformattedNumbers": [],
+      "darkModeProblems": [],
+      "stuckStates": [],
+      "stateGroupCount": 0
+    }
+  ],
+  "sweep": [],
+  "wireframe": [],
+  "mobile": []
+}
