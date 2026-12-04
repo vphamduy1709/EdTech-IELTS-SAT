@@ -20,6 +20,7 @@ model Organization {
   status    String      @default("active")
   createdAt DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
   members   OrgMember[]
+  assignments Assignment[]
 
   @@map("organizations")
 }
@@ -37,6 +38,7 @@ model User {
   ownedClasses Class[]       @relation("ClassOwner")
   enrollments  Enrollment[]  @relation("EnrollmentStudent")
   ownedExams   Exam[]        @relation("ExamOwner")
+  assignedWork Assignment[]
 
   @@map("users")
 }
@@ -86,6 +88,7 @@ model Class {
   owner       User           @relation("ClassOwner", fields: [ownerId], references: [id])
   enrollments Enrollment[]
   sessions    ClassSession[]
+  assignments Assignment[]
 
   @@index([ownerId, status])
   @@map("classes")
@@ -141,6 +144,7 @@ model Exam {
   bandScale   BandScale?    @relation(fields: [bandScaleId], references: [id], onDelete: Restrict)
   sections    ExamSection[]
   questions   Question[]
+  assignments Assignment[]
 
   @@index([ownerId, status])
   @@map("exams")
@@ -206,6 +210,28 @@ model QuestionKey {
 }
 
 // Thuộc sở hữu GradingManagement (API contract v1.1 §7.4); module exam không đọc bảng này.
+model Assignment {
+  id              String       @id @default(uuid()) @db.Uuid
+  orgId           String       @map("org_id") @db.Uuid
+  classId         String       @map("class_id") @db.Uuid
+  examId          String       @map("exam_id") @db.Uuid
+  assignedBy      String       @map("assigned_by") @db.Uuid
+  opensAt         DateTime     @map("opens_at") @db.Timestamptz(6)
+  dueAt           DateTime     @map("due_at") @db.Timestamptz(6)
+  durationMinutes Int          @map("duration_minutes")
+  status          String       @default("active")
+  createdAt       DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+  org             Organization @relation(fields: [orgId], references: [id], onDelete: Restrict)
+  class           Class        @relation(fields: [classId], references: [id], onDelete: Restrict)
+  exam            Exam         @relation(fields: [examId], references: [id], onDelete: Restrict)
+  assigner        User         @relation(fields: [assignedBy], references: [id], onDelete: Restrict)
+
+  @@index([classId, dueAt])
+  @@index([examId])
+  @@map("assignments")
+}
+
 model BandScale {
   id             String  @id @default(uuid()) @db.Uuid
   orgId          String? @map("org_id") @db.Uuid // NULL = mặc định hệ thống

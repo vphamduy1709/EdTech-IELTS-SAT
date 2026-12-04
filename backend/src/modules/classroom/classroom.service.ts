@@ -5,7 +5,7 @@ import { prisma } from "../../shared/db/prisma.js";
 import { writeAudit } from "../../shared/audit.js";
 import { AppError, errors } from "../../shared/http/errors.js";
 import { generateJoinCode, normalizeJoinCode } from "./joinCode.js";
-import { loadOwnedClass, loadViewableClass } from "./classroom.policy.js";
+import { loadOwnedClass, loadViewableClass, lockOwnedClass } from "./classroom.policy.js";
 import { type ClassroomPorts, defaultClassroomPorts } from "./ports.js";
 import type { CreateClassInput, CreateSessionInput, UpdateClassInput } from "./classroom.schema.js";
 
@@ -123,10 +123,12 @@ export async function updateClass(user: AuthUser, classId: string, input: Update
 
 /** API-08: 204; archive lặp lại vẫn 204; còn bài chưa qua deadline/Attempt chưa đóng → 409 CLASS_BUSY. */
 export async function archiveClass(user: AuthUser, classId: string, ports: ClassroomPorts = defaultClassroomPorts) {
-  const cls = await loadOwnedClass(user, classId);
-  if (cls.status === "archived") return;
-  if (await ports.hasOpenWork(classId)) throw errors.classBusy();
-  await prisma.class.update({ where: { id: classId }, data: { status: "archived", archivedAt: new Date() } });
+  await prisma.$transaction(async (tx) => {
+    const { cls, now } = await lockOwnedClass(user, classId, tx);
+    if (cls.status === "archived") return;
+    if (await ports.hasOpenWork(classId, tx)) throw errors.classBusy();
+    await tx.class.update({ where: { id: classId }, data: { status: "archived", archivedAt: now } });
+  });
 }
 
 /** API-09: mã mới, mã cũ hết hiệu lực, enrollment giữ nguyên; audit trong cùng transaction (BR-CLS-03). */
