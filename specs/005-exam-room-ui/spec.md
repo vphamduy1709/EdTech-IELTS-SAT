@@ -20,7 +20,15 @@ Là đội ngũ phát triển (`Vũ`, `Quân`, `Khánh`, `Quang`), chúng tôi c
 
 **Acceptance Scenarios**:
 
-1. **Given** bộ mockup phòng thi Reading & Writing Task 2 trên Figma/ảnh thiết kế, **When** đối chiếu với `NFR-USA-01`, **Then** màn hình thiết kế cho desktop `>= 1280×720`, dùng font không chân, thể hiện rõ 4 trạng thái (bình thường, cảnh báo ≤ 5 phút, banner offline, modal xác nhận nộp bài).
+1. **Given** bộ mockup phòng thi Reading & Writing Task 2 đã chốt tại [`docs/design/design-1/exam-room/wireframe.html`](../../docs/design/design-1/exam-room/wireframe.html), **When** đối chiếu với `NFR-USA-01`, **Then** màn hình thiết kế cho desktop `>= 1280×720`, dùng font không chân, thể hiện rõ 4 trạng thái (bình thường, cảnh báo ≤ 5 phút, banner offline, modal xác nhận nộp bài).
+
+---
+
+**Thiết kế đã chốt (PR #19, 04/12/2026)** — chi tiết tại [`docs/design/README.md`](../../docs/design/README.md):
+
+- **Ứng dụng (17 màn, `design-1/app/`)**: Phương án B, sidebar trái thống nhất cho Teacher và Student; kiểu `Inset` (khung nội dung bo góc trên nền `#f4f4f6`, font `Inter`); sắc `Vivid` (CTA gradient, màu phân loại kỹ năng cố định); màu nhấn Xanh biển `--primary: #2563eb`, `--primary-ink: #1d4ed8`, `--accent-to: #7c3aed`; select/picker tự dựng; hỗ trợ desktop và mobile `375px`.
+- **Phòng thi (`design-1/exam-room/`)**: Phương án B, trạng thái nổi rõ (đồng hồ giữa thanh trên, cờ Xem lại cạnh từng câu, tab chọn Part); kiểu `Luyện tập (Ấm)` (nền `#f7f6f3`, viền `#e7e5e0`, font `Be Vietnam Pro`); màu nhấn `#2563eb`; desktop-only `>= 1280×720`, thanh chia kéo được.
+- Các màn Teacher soạn đề (`gv-de`, `gv-soan-reading`, `gv-soan-writing`) có vài chỗ được điều chỉnh để khớp API contract, xem mục "Điều chỉnh để khớp API contract" trong `docs/design/README.md`.
 
 ---
 

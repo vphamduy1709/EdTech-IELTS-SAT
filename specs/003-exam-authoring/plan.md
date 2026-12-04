@@ -83,3 +83,14 @@ Nguồn: [03-api-contract-v1.1.md](<../../docs/architecture/Overall Design/API c
 - **Câu Điền từ khi xuất bản:** đúng một chỗ trống, là `___` trong `content` hoặc `{{q:<questionId>}}` trong `sharedContent` cùng nhóm; mỗi đáp án không rỗng và không vượt `wordLimit`.
 - **Nháp trắc nghiệm:** `options` là `null` hoặc 2–6 phần tử (contract `MultipleChoiceDraft`); T-019 khởi tạo 2 ô trống, text được rỗng.
 - **Khóa đề:** module exam chặn sửa khi `locked_at` có giá trị; T-020 set `locked_at` và cần khóa dòng `exams` (`FOR UPDATE`) trong cùng transaction.
+
+## Quyết định khi triển khai T-019 (04/12/2026)
+
+- **Giao diện:** theo wireframe đã chốt `docs/design/design-1/app/wireframe.html` (màn `gv-de`, `gv-soan-reading`, `gv-soan-writing`), dùng token màu trong `frontend/src/styles/tokens.css`. Các chỗ wireframe cần dữ liệu ngoài contract được điều chỉnh theo `docs/design/README.md` mục "Điều chỉnh để khớp API contract" (CR-09).
+- **Xuất bản:** API-22 kiểm tra bản đã lưu trên server, nên nút Xuất bản lưu nháp (API-21) trước nếu còn thay đổi chưa lưu. Lỗi `422 EXAM_INVALID` được đổi `details[].path` thành câu lỗi: tô đỏ, hiện banner và cuộn tới câu lỗi đầu tiên.
+- **Lưu đề đã xuất bản chưa giao:** hỏi xác nhận trước vì server đưa đề về `DRAFT`.
+- **Đổi biến thể TFNG ↔ YNNG:** tự đổi đáp án tương ứng (`TRUE`↔`YES`, `FALSE`↔`NO`, giữ `NOT_GIVEN`) để không bị `INVALID_DRAFT`; không hỏi xác nhận. Đổi *dạng câu* đã có dữ liệu thì hỏi xác nhận (BR-EXM-03).
+- **Chỗ trống Điền từ:** giao diện soạn bằng `___` trong câu; `sharedContent` có sẵn trong đề được giữ nguyên khi lưu.
+- **Đề đã giao (`contentLocked`):** mọi ô nội dung chỉ đọc, chỉ sửa tiêu đề (API-23). Trạng thái này được kiểm chứng bằng component test; E2E chờ T-020 tạo Assignment.
+- **Hook dùng chung:** `useIdempotencyKey` và `useResource` chuyển từ `features/classroom/` sang `frontend/src/lib/` (constitution mục II).
+

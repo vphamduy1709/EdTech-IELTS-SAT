@@ -12,6 +12,19 @@ Thư mục giao diện người dùng (deploy trên **Vercel**), tổ chức the
 - `src/features/grading/`: Giao diện chấm Writing 4 tiêu chí và xem kết quả/đáp án.
 - `src/features/dashboard/`: Trang chủ học sinh (deadline & buổi học sắp tới) và tổng quan giáo viên.
 
+## Thiết kế giao diện (T-013, đã chốt)
+
+Nguồn chuẩn là [`docs/design/README.md`](../docs/design/README.md):
+
+- **Ứng dụng** ([`design-1/app/wireframe.html`](../docs/design/design-1/app/wireframe.html)): Phương án B (sidebar trái cho cả Teacher và Student), kiểu `Inset` trên nền `#f4f4f6`, font `Inter`, sắc `Vivid`, màu nhấn `#2563eb` / `#1d4ed8`, gradient tới `#7c3aed`, select tự dựng.
+- **Phòng thi** ([`design-1/exam-room/wireframe.html`](../docs/design/design-1/exam-room/wireframe.html)): Phương án B, kiểu `Luyện tập (Ấm)` (nền `#f7f6f3`, font `Be Vietnam Pro`), desktop-only `>= 1280×720`.
+- Token màu dùng chung nằm ở `src/styles/tokens.css` (CSS variables). Màn soạn đề (`src/features/exam/`, T-019) đã dùng token này. Khung ứng dụng (`AppLayout`, hiện là thanh trên) và các màn lớp học chưa chuyển sang sidebar và token mới; việc đó thuộc một task giao diện riêng.
+
+## Soạn đề T-019
+
+- Teacher → `/teacher/exams`: danh sách đề, lọc Nháp / Đã xuất bản và theo kỹ năng, tạo đề Reading hoặc Writing.
+- `/teacher/exams/:examId`: soạn đề Reading (1–3 passage, nhóm câu, 3 dạng câu, đổi thứ tự bằng nút lên/xuống) hoặc Writing Task 2; Lưu nháp, Xuất bản, sửa tiêu đề. Đề đã giao (`contentLocked`) chỉ sửa được tiêu đề.
+
 ## Lớp học T-017
 
 Sau khi khởi tạo DB, chạy migration/seed và bật backend theo [README gốc](../README.md), chạy `npm run dev` trong `frontend/`, rồi mở `http://localhost:5173`.

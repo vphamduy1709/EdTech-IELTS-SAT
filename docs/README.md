@@ -36,6 +36,7 @@ Thư mục `docs/` là **Single Source of Truth** cho toàn bộ nền tảng lu
 | [overall-design.md](architecture/overall-design.md) | Kiến trúc tổng thể, component responsibilities, cơ chế recovery và Sequence Diagrams |
 | [API contract v1.1](<architecture/Overall Design/API contract/03-api-contract-v1.1.md>) | Hợp đồng thiết kế chính thức (v1.1.1, 44 endpoint), kèm [OpenAPI YAML](<architecture/Overall Design/API contract/03-api-contract-v1.1.openapi.yaml>) |
 | [database-design.md](architecture/database-design.md) | Thiết kế CSDL PostgreSQL (ERD v1: 24 bảng, 6 domain, multi-tenant & quyền sở hữu; bổ sung bảng `idempotency_keys` ngày 01/12/2026) |
+| [design/README.md](design/README.md) | Thiết kế giao diện đã chốt (T-013): wireframe 17 màn ứng dụng (Phương án B · Inset · Vivid · Xanh biển) và phòng thi Reading/Writing (Phương án B · Luyện tập (Ấm)) |
 | [class-diagram.md](architecture/class-diagram.md) | Sơ đồ lớp (Class Diagram) cho các module nghiệp vụ |
 
 ## 4. Planning, Traceability & QA (`docs/planning/`)

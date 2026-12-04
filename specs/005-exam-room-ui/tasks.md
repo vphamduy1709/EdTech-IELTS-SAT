@@ -9,8 +9,8 @@ description: "Task list for F05 Exam Room UI (Mock Data) & Autosave Spike (Sprin
 
 ## Phase 1: Wireframe & Mockup Approval (`T-013` — Khánh, Quân)
 
-- [ ] T001 [US1] Hoàn thiện wireframe màn hình Teacher/Student (`AUTH`, `CLS`, `EXM`, `ASG`) và lưu link/ảnh tham chiếu vào `docs/design/` (hoặc đính kèm PR)
-- [ ] T002 [US1] Hoàn thiện mockup high-fidelity phòng thi Reading & Writing Task 2 theo bố cục IELTS on Computer (`>= 1280×720`, font không chân, trạng thái ≤ 5 phút, banner offline, modal nộp bài) và chốt duyệt nhóm (`TC-024`)
+- [x] T001 [US1] Hoàn thiện wireframe màn hình Teacher/Student (`AUTH`, `CLS`, `EXM`, `ASG`) và lưu link/ảnh tham chiếu vào `docs/design/` (hoặc đính kèm PR)
+- [x] T002 [US1] Hoàn thiện mockup high-fidelity phòng thi Reading & Writing Task 2 theo bố cục IELTS on Computer (`>= 1280×720`, font không chân, trạng thái ≤ 5 phút, banner offline, modal nộp bài) và chốt duyệt nhóm (`TC-024`)
 
 ## Phase 2: Spike — Local Auto-Save & Background Sync (`T-023` — Vũ)
 
