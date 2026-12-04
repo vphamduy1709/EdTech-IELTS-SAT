@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design 1 (Đã chốt) · Phòng thi IELTS — Phương án B · Luyện tập (Ấm) · Xanh biển</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Tài nguyên để sẵn trong vendor/: mở được cả khi không có mạng (máy CI, phòng thi). -->
+    <script src="vendor/tailwind-browser.js"></script>
+    <script src="vendor/lucide.min.js"></script>
+
+    <style>
+      @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+        src: url("vendor/inter-vietnamese-wght-normal.woff2") format("woff2");
+        unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+      @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+        src: url("vendor/inter-latin-ext-wght-normal.woff2") format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+      @font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+        src: url("vendor/inter-latin-wght-normal.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    </style>
+
+    <style type="text/tailwindcss">
+      /* ===== TOKEN, chép từ references/tokens.css của skill ui-ux (dự án chưa có token).
+         U4 chép nguyên khối này vào frontend/src/index.css. Ngoài khối này không có mã màu nào. ===== */
+      :root {
+        color-scheme: light;
+        /* Font không chân theo NFR-USA-01. Một font cho cả app, phân vai bằng weight. */
+        --app-font: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+        /* ===== MÀU NHẤN: nhóm Nhấn của wireframe đổi dòng này (Xanh dương mặc định, ngành giáo dục) ===== */
+        --primary: #2563eb;
+        --primary-hover: color-mix(in oklab, var(--primary) 85%, var(--background));
+        --primary-foreground: #ffffff;
+        --primary-light: color-mix(in srgb, var(--primary) 5%, transparent);
+
+        --background: #f4f4f6;
+        --surface: #ffffff;
+        --foreground: #2c2c2c;
+        --muted: #707070;
+        --border: #f7f7f8;
+        --border-strong: #eaeaea;
+        --tab-rail: color-mix(in srgb, var(--foreground) 10%, transparent);
+        --surface-overlay: #ffffff;
+        --elevation-popover: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        --elevation-modal: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        --item-hover: #f4f4f6;
+        --secondary: #e7e8ec;
+        --secondary-hover: #dbdce2;
+        --surface-hover: #f8f8fa;
+        --button-hover: #e4e4e7;
+        --ring-focus: color-mix(in srgb, var(--primary) 10%, transparent);
+        --border-focus: var(--primary);
+
+        --warning-bg: #fffbeb;
+        --warning: #bb4d00;
+        --warning-border: #fee685;
+        --success: #007a55;
+        --error-strong: #c10007;
+        /* Chấm "Xem lại" trên thanh câu: hổ phách (M4: cần quay lại, chưa phải lỗi). */
+        --flag: #e17100;
+        --radius: 0.75rem;
+      }
+
+      /* Nấc Xám: tắt màu nhấn và màu trạng thái, giữ nguyên nền, viền, chữ (wireframe.md U3). */
+      :root[data-mau="xam"] {
+        --primary: #2c2c2c;
+        --warning-bg: #f4f4f5; --warning: #2c2c2c; --warning-border: #d4d4d8;
+        --success: #52525c; --flag: #2c2c2c;
+      }
+      :root:not([data-mau="xam"])[data-nhan="tim"] { --primary: #7c3aed; }
+      :root:not([data-mau="xam"])[data-nhan="cam"] { --primary: #c2410c; }
+      :root:not([data-mau="xam"])[data-nhan="ngoc"] { --primary: #0f766e; }
+      /* Chế độ luyện tập ấm áp (YouPass Practice mode) bên cạnh chế độ Chuẩn thi thật (Flat) */
+      :root:not([data-mau="xam"])[data-kieu="soft"] {
+        --app-font: "Be Vietnam Pro", "Inter", ui-sans-serif, system-ui, sans-serif;
+        --background: #f7f6f3;
+        --border: #f0eee9;
+        --border-strong: #e7e5e0;
+        --item-hover: #f2f0ec;
+        --secondary: #ebe8e2;
+      }
+
+      /* Kiểu Tối: khối .dark của tokens.css. Bài thi thật cũng cho đổi màu nền và chữ. */
+      :root:not([data-mau="xam"])[data-kieu="toi"] {
+        color-scheme: dark;
+        --primary-foreground: #05060f;
+        --background: #05060f; --surface: #0f111a; --surface-overlay: #171a26;
+        --foreground: #e9edf5; --muted: #8b93a7;
+        --border: rgba(160, 180, 220, 0.12); --border-strong: rgba(160, 180, 220, 0.16);
+        --item-hover: rgb(255 255 255 / 0.05); --secondary: rgb(255 255 255 / 0.08); --secondary-hover: rgb(255 255 255 / 0.13);
+        --surface-hover: #141722; --button-hover: rgb(255 255 255 / 0.08);
+        --elevation-popover: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5);
+        --elevation-modal: 0 20px 25px -5px rgb(0 0 0 / 0.6), 0 8px 10px -6px rgb(0 0 0 / 0.6);
+        --ring-focus: color-mix(in srgb, var(--primary) 18%, transparent);
+        --border-focus: color-mix(in srgb, var(--primary) 70%, transparent);
+        --warning-bg: rgb(254 154 0 / 0.15); --warning: #ff8904; --warning-border: rgb(254 154 0 / 0.3);
+        --success: #00d492; --flag: #ff8904;
+        --primary: #60a5fa;
+      }
+      :root:not([data-mau="xam"])[data-kieu="toi"][data-nhan="tim"] { --primary: #a78bfa; }
+      :root:not([data-mau="xam"])[data-kieu="toi"][data-nhan="cam"] { --primary: #fb923c; }
+      :root:not([data-mau="xam"])[data-kieu="toi"][data-nhan="ngoc"] { --primary: #2dd4bf; }
+
+      @theme inline {
+        --font-sans: var(--app-font);
+        --color-primary: var(--primary);
+        --color-primary-hover: var(--primary-hover);
+        --color-primary-foreground: var(--primary-foreground);
+        --color-primary-light: var(--primary-light);
+        --color-background: var(--background);
+        --color-surface: var(--surface);
+        --color-surface-hover: var(--surface-hover);
+        --color-surface-overlay: var(--surface-overlay);
+        --color-item-hover: var(--item-hover);
+        --color-foreground: var(--foreground);
+        --color-muted: var(--muted);
+        --color-border: var(--border);
+        --color-border-strong: var(--border-strong);
+        --color-tab-rail: var(--tab-rail);
+        --color-secondary: var(--secondary);
+        --color-secondary-hover: var(--secondary-hover);
+        --color-button-hover: var(--button-hover);
+        --color-warning: var(--warning);
+        --color-warning-bg: var(--warning-bg);
+        --color-warning-border: var(--warning-border);
+        --color-success: var(--success);
+        --color-flag: var(--flag);
+        --border-color-focus: var(--border-focus);
+        --ring-color-focus: var(--ring-focus);
+        --shadow-popover: var(--elevation-popover);
+        --shadow-modal: var(--elevation-modal);
+      }
+
+      /* Thanh cuộn tự ẩn (I18), chép từ tokens.css. */
+      * { --scrollbar-thumb: transparent; }
+      *:hover { --scrollbar-thumb: color-mix(in srgb, var(--foreground) 16%, transparent); }
+      ::-webkit-scrollbar { width: 4px; height: 4px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 9999px; }
+      @supports not selector(::-webkit-scrollbar) {
+        * { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+        *:hover { scrollbar-color: color-mix(in srgb, var(--foreground) 18%, transparent) transparent; }
+      }
+      /* Nền rê của nút viền theo nền phía sau (tokens.css): trên khối trắng dùng bản nhạt hơn. */
+      .bg-surface *, .bg-surface-overlay * { --button-hover: #f1f1f3; }
+      :root[data-kieu="toi"]:not([data-mau="xam"]) .bg-surface * { --button-hover: rgb(255 255 255 / 0.08); }
+      body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+      @layer base { [data-wf-block] { position: relative; } }
+    </style>
+
+    <style>
+      /* ===== THANH CÔNG CỤ WIREFRAME (nằm ngoài bản thiết kế, wireframe.md U3) ===== */
+      body { margin: 0; }
+      .wf-bar { position: relative; z-index: 50; display: flex; align-items: center; gap: 12px; height: 56px;
+        padding: 0 12px; overflow-x: auto; white-space: nowrap; background: #fff; border-bottom: 1px solid #e5e5e5;
+        color: #737373; font: 13px/1 system-ui, -apple-system, sans-serif; }
+      @media (max-width: 1279px) { .wf-bar { mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); } }
+      .wf-bar *, .wf-reason * { box-sizing: border-box; }
+      .wf-group { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+      .wf-set { display: flex; align-items: center; gap: 4px; flex-shrink: 0; padding: 3px; border-radius: 10px; background: #f4f4f5; }
+      .wf-set a { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px;
+        border-radius: 7px; color: #737373; text-decoration: none; }
+      .wf-set a:hover { color: #171717; }
+      .wf-switch { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; color: #737373; text-decoration: none; }
+      .wf-switch i { position: relative; width: 36px; height: 20px; border-radius: 10px; background: #e4e4e7; transition: background .15s; }
+      .wf-switch i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+        background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .2); transition: translate .15s; }
+      .wf-switch[aria-checked="true"] i { background: #171717; }
+      .wf-switch[aria-checked="true"] i::after { translate: 16px 0; }
+      .wf-set a[aria-current="page"], .wf-flags a[aria-pressed="true"] { background: #fff; color: #171717; font-weight: 500;
+        box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 0 0 1px rgb(0 0 0 / .04); }
+      .wf-bar svg { width: 16px; height: 16px; flex-shrink: 0; }
+      .wf-flags a::before { content: ""; width: 12px; height: 12px; border: 1.5px solid #a3a3a3; border-radius: 3px; }
+      .wf-flags a[aria-pressed="true"]::before { border-color: #171717; background: #171717 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 10px no-repeat; }
+      body[data-gon="1"] [data-wf-gon], body[data-bolap="1"] [data-wf-lap] { display: none !important; }
+      [data-wf-param="v"] a { justify-content: center; min-width: 32px; padding: 0 10px; }
+      [data-wf-param="v"] a[data-recommended]::after { content: ""; position: absolute; top: 5px; right: 5px;
+        width: 5px; height: 5px; border-radius: 50%; background: #2563eb; }
+      [data-wf-param="nhan"] a { padding: 0 8px; }
+      [data-wf-param="nhan"] i { width: 14px; height: 14px; border-radius: 50%; background: currentColor; }
+      [data-wf-param="nhan"] a[data-value="xanh-duong"] { color: #2563eb; }
+      [data-wf-param="nhan"] a[data-value="tim"] { color: #7c3aed; }
+      [data-wf-param="nhan"] a[data-value="cam"] { color: #c2410c; }
+      [data-wf-param="nhan"] a[data-value="ngoc"] { color: #0f766e; }
+      .wf-menu { flex-shrink: 0; }
+      .wf-menu summary { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px; border-radius: 8px;
+        cursor: pointer; list-style: none; }
+      .wf-menu summary::-webkit-details-marker { display: none; }
+      .wf-menu summary:hover, .wf-menu[open] summary { background: #f4f4f5; }
+      .wf-menu b { color: #171717; font-weight: 500; }
+      .wf-popover { position: fixed; z-index: 60; display: grid; gap: 4px; min-width: 168px; padding: 4px; background: #fff;
+        border: 1px solid #e5e5e5; border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / .08); }
+      /* Trước khi script đặt chỗ (sự kiện toggle chạy sau), menu neo mép phải để không lòi khỏi màn. */
+      .wf-popover { top: 62px; right: 8px; }
+      .wf-popover a { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; border-radius: 6px; color: #404040; text-decoration: none; }
+      .wf-popover a:hover, .wf-popover a[aria-current="page"] { background: #f4f4f5; color: #171717; }
+      .wf-popover a[aria-current="page"] { font-weight: 500; }
+      .wf-popover small { color: #737373; font-size: 12px; }
+      .wf-reason { border-bottom: 1px solid #e5e5e5; background: #fafafa; color: #404040; font: 13px/1.5 system-ui, -apple-system, sans-serif; }
+      .wf-reason summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 44px; padding: 8px 16px;
+        cursor: pointer; list-style: none; }
+      .wf-reason summary::-webkit-details-marker { display: none; }
+      .wf-reason-name { min-width: 0; overflow: hidden; color: #171717; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+      .wf-reason-tag { flex-shrink: 0; height: 20px; padding: 0 8px; border-radius: 10px; background: #eff6ff; color: #1d4ed8;
+        font-size: 12px; font-weight: 500; line-height: 20px; }
+      .wf-reason-why { flex: 1; min-width: 0; overflow: hidden; color: #525252; text-overflow: ellipsis; white-space: nowrap; }
+      .wf-reason[open] .wf-reason-why { white-space: normal; }
+      .wf-reason-toggle { display: inline-flex; flex-shrink: 0; align-items: center; gap: 4px; height: 28px; margin-left: auto;
+        padding: 0 8px; border-radius: 6px; color: #171717; font-weight: 500; }
+      .wf-reason summary:hover .wf-reason-toggle { background: #f0f0f0; }
+      .wf-reason-toggle svg { width: 16px; height: 16px; transition: rotate .15s; }
+      .wf-reason[open] .wf-reason-toggle svg { rotate: 180deg; }
+      .wf-reason-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 4px 16px 16px; }
+      .wf-reason-cols { display: grid; max-width: 1120px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px 32px; }
+      .wf-reason h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; color: #171717; font-size: 12px; font-weight: 600; }
+      .wf-reason h3 i { width: 6px; height: 6px; border-radius: 50%; background: #a3a3a3; }
+      .wf-reason h3 i[data-tone="uu"] { background: #16a34a; }
+      .wf-reason h3 i[data-tone="nhuoc"] { background: #d97706; }
+      .wf-reason ul { display: grid; gap: 2px; margin: 0; padding-left: 16px; }
+      .wf-reason li::marker { color: #a3a3a3; }
+      .wf-reason li, .wf-reason p { text-wrap: pretty; }
+      .wf-reason p { margin: 0; }
+      .wf-reason-tips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid #ebebeb; }
+      .wf-reason-tips h3 { margin: 0 4px 0 0; }
+      .wf-reason-tips button { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid #e5e5e5;
+        border-radius: 8px; background: #fff; color: #262626; font: inherit; white-space: nowrap; cursor: pointer; }
+      .wf-reason-tips button:hover { border-color: #d4d4d4; background: #f5f5f5; }
+      .wf-reason-tips button svg { width: 14px; height: 14px; color: #737373; }
+      .wf-reason-tips button [data-icon="da-chep"], .wf-reason-tips button[data-copied] [data-icon="chep"] { display: none; }
+      .wf-reason-tips button[data-copied] [data-icon="da-chep"] { display: block; color: #16a34a; }
+      .wf-reason :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+      @media (max-width: 767px) {
+        .wf-reason-why { order: 1; flex-basis: 100%; }
+        .wf-reason-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        .wf-reason-tips h3 { flex-basis: 100%; }
+      }
+      /* Số khối để góp ý ("bỏ khối 3"). */
+      [data-wf-block]::before { content: attr(data-wf-block); position: absolute; top: 4px; left: 4px; z-index: 5;
+        display: grid; place-items: center; width: 18px; height: 18px; border-radius: 9px; background: #1f1f1f; color: #fff;
+        font: 11px/1 system-ui, sans-serif; pointer-events: none; }
+      [data-wf-block][data-wf-block-out]::before { top: auto; bottom: calc(100% - 9px); }
+      /* Thanh chia hẹp 12px: số đặt giữa chiều cao để không đè số của khung câu hỏi. */
+      /* Ô soạn bài chiếm sát mép trên: số lên hẳn trên mép, vào khoảng trống bên phải thanh Part. */
+      [data-wf-block="5"][data-wf-block-out]::before { bottom: calc(100% + 2px); }
+      [data-wf-block="4"]::before { top: calc(50% - 40px) !important; bottom: auto !important; left: -3px; }
+      :root[data-kieu="toi"]:not([data-mau="xam"]) [data-wf-block]::before { background: #f4f4f5; color: #111; }
+      body[data-frame] .wf-bar, body[data-frame] .wf-reason { display: none; }
+    </style>
+  </head>
+
+  <body class="bg-background font-sans text-foreground">
+    <nav class="wf-bar" aria-label="Wireframe">
+      <div class="wf-group">
+        <a href="../app/wireframe.html" style="display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 10px;border-radius:8px;background:#f4f4f5;color:#171717;font-weight:500;text-decoration:none" title="Quay về 17 màn App Design 1">← Về App</a>
+        <span class="wf-set" data-wf-param="man"><a data-value="reading">Reading</a><a data-value="writing">Writing</a></span>
+      </div>
+      <div class="wf-group">
+        <span class="wf-label">Phương án</span>
+        <span class="wf-set" data-wf-param="v">
+          <a data-value="a" title="A · Sát bài thi thật">A</a><a data-value="b" title="B · Trạng thái nổi rõ (đã chốt)" data-recommended>B</a><a data-value="c" title="C · Từng nhóm câu">C</a>
+        </span>
+      </div>
+      <span class="wf-set wf-flags"><a data-wf-toggle="gon" data-on="1" data-off="0">Gọn chữ</a><a data-wf-toggle="bolap" data-on="1" data-off="0">Bỏ lặp</a></span>
+      <a class="wf-switch" data-wf-toggle="mau" data-on="mau" data-off="xam" role="switch">Màu <i></i></a>
+      <details class="wf-menu">
+        <summary><span>Kiểu:</span><b data-wf-current="kieu"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="wf-popover"><div data-wf-param="kieu"><a data-value="soft">Luyện tập (Ấm) <small>đã chốt</small></a><a data-value="flat">Thi thật</a><a data-value="toi">Tối</a></div></div>
+      </details>
+      <span class="wf-set" data-wf-param="nhan"><a data-value="xanh-duong" aria-label="Xanh biển" title="Xanh biển (đã chốt)"><i></i></a><a data-value="cam" aria-label="Cam" title="Cam ấm"><i></i></a><a data-value="tim" aria-label="Tím" title="Tím"><i></i></a><a data-value="ngoc" aria-label="Xanh ngọc" title="Xanh ngọc"><i></i></a></span>
+      <details class="wf-menu">
+        <summary><span>Trạng thái:</span><b data-wf-current="tt"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="wf-popover" data-wf-param="tt"><a data-value="binh-thuong">Bình thường</a><a data-value="canh-bao">Còn ≤ 5 phút</a><a data-value="offline">Mất mạng</a><a data-value="nop-bai">Xác nhận nộp</a><a data-value="man-nho">Màn dưới 1024px</a></div>
+      </details>
+    </nav>
+
+    <details class="wf-reason" data-wf-reason>
+      <summary>
+        <span class="wf-reason-name" data-reason="name"></span>
+        <span class="wf-reason-tag" data-reason="tag">Đã chốt</span>
+        <span class="wf-reason-why" data-reason="why"></span>
+        <span class="wf-reason-toggle"><span>Ưu, nhược</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+      </summary>
+      <div class="wf-reason-body">
+        <div class="wf-reason-cols">
+          <section><h3><i data-tone="uu"></i>Ưu</h3><ul data-reason="uu"></ul></section>
+          <section><h3><i data-tone="nhuoc"></i>Nhược</h3><ul data-reason="nhuoc"></ul></section>
+          <section><h3><i></i>Hợp khi</h3><p data-reason="hop"></p></section>
+        </div>
+        <div class="wf-reason-tips" data-reason="tips"></div>
+      </div>
+    </details>
+
+    <main id="wf-design"></main>
+
+    <script>
+      // ===== Vẽ lại icon mỗi khi có <i data-lucide> mới (wireframe.md: điều kiện bắt buộc, không thì treo trang). =====
+      new MutationObserver(() => {
+        if (!document.querySelector("i[data-lucide]")) return;
+        lucide.createIcons();
+        // Tên icon sai thì thẻ <i> còn nguyên: gỡ thuộc tính để observer không chạy lặp mãi.
+        for (const missing of document.querySelectorAll("i[data-lucide]")) { console.warn("Thiếu icon", missing.dataset.lucide); missing.removeAttribute("data-lucide"); }
+      })
+        .observe(document.body, { childList: true, subtree: true });
+
+      // ===== Tham số: mọi lựa chọn nằm trên URL để chép link gửi đi là mở đúng cái đang xem. =====
+      // Đọc lựa chọn từ #… (trang đăng trên claude.ai chỉ giữ phần sau dấu #), hoặc từ ?… khi mở file trực tiếp.
+      const params = new URLSearchParams(location.hash.length > 1 ? location.hash.slice(1) : location.search);
+      addEventListener("hashchange", () => location.reload());
+      const state = { man: "reading", v: "b", gon: "0", bolap: "0", mau: "mau", kieu: "soft", nhan: "xanh-duong", tt: "binh-thuong", uu: "0" };
+      for (const key of Object.keys(state)) state[key] = params.get(key) || state[key];
+      Object.assign(document.body.dataset, state);
+      Object.assign(document.documentElement.dataset, { mau: state.mau, kieu: state.kieu, nhan: state.nhan });
+      const isFrame = params.has("frame");
+      if (isFrame) document.body.dataset.frame = "1";
+      const linkTo = (changes) => `#${new URLSearchParams({ ...state, ...changes })}`;
+
+      function updateLinks() {
+        for (const set of document.querySelectorAll("[data-wf-param]")) {
+          for (const link of set.querySelectorAll("a")) {
+            const isStyleLink = set.dataset.wfParam === "kieu" && link.dataset.value !== "flat";
+            link.href = linkTo({ [set.dataset.wfParam]: link.dataset.value, ...(isStyleLink && { mau: "mau" }) });
+            if (state[set.dataset.wfParam] !== link.dataset.value) continue;
+            link.setAttribute("aria-current", "page");
+            const currentLabel = document.querySelector(`[data-wf-current="${set.dataset.wfParam}"]`);
+            if (currentLabel) currentLabel.textContent = link.firstChild.textContent.trim();
+          }
+        }
+        for (const toggle of document.querySelectorAll("[data-wf-toggle]")) {
+          const param = toggle.dataset.wfToggle;
+          const isOn = state[param] === toggle.dataset.on;
+          toggle.setAttribute(toggle.getAttribute("role") === "switch" ? "aria-checked" : "aria-pressed", String(isOn));
+          toggle.href = linkTo({ [param]: isOn ? toggle.dataset.off : toggle.dataset.on });
+        }
+      }
+      updateLinks();
+
+      // ===== DỮ LIỆU GIẢ (bản thiết kế không chứa đáp án, như NFR-SEC-02). Bài đọc và câu hỏi viết riêng cho bản mẫu. =====
+      const candidate = { name: "Nguyễn Thị Phương Thảo", id: "004821" };
+      const parts = [
+        {
+          id: 1,
+          instruction: "Read the text and answer questions 1–13.",
+          passageTitle: "Farming on the Rooftops",
+          paragraphs: [
+            ["A", "For most of the twentieth century, the flat roofs of city buildings were empty spaces, visited only by repair crews. The few gardens that did appear were small and ornamental: a row of potted shrubs outside a hotel bar, or a lawn above a corporate headquarters. Few people imagined that a roof could feed anyone."],
+            ["B", "That attitude began to shift in the early 2000s, when food prices rose sharply and city planners started to worry about the long supply chains that brought vegetables from distant regions. Yet enthusiasm quickly met a practical limit. Many older buildings had been designed to carry the weight of snow, not tonnes of wet soil, and engineers warned that converting them would require costly structural reinforcement."],
+            ["C", "The first project to overcome this obstacle did so with a lighter growing system. Instead of soil, its founders used shallow trays of mineral wool fed with a nutrient solution, cutting the load on the roof by almost two thirds. The project also signed long-term contracts with nearby restaurants before planting a single seed, so that every harvest already had a buyer."],
+            ["D", "Supporters argue that rooftop farms deliver benefits beyond food. Plants absorb rainwater that would otherwise overwhelm drains during storms, and a planted roof can keep the floors below several degrees cooler in summer. Some schools now use rooftop plots to teach biology, giving children who have never seen a vegetable field a chance to grow their own lettuce."],
+            ["E", "Critics, however, point out that the quantities involved remain modest. Even the largest rooftop farm produces only a tiny fraction of what a city consumes, and the produce tends to be expensive. A study of one northern city estimated that covering every suitable roof would supply less than five per cent of its demand for fresh vegetables."],
+            ["F", "For now, the future of the movement may depend less on yields than on policy. Several city councils have begun to offer tax reductions to building owners who install green roofs, and new construction codes increasingly require roofs strong enough to carry them. If those measures spread, the empty roofs of the last century may finally become productive land."],
+          ],
+          groups: [
+            {
+              type: "mcq", range: [1, 4], title: "Questions 1–4", hint: "Choose the correct letter, A, B, C or D.",
+              items: [
+                { n: 1, q: "What does the writer say about early rooftop gardens in paragraph A?", options: ["They were mainly decorative.", "They produced vegetables for hotels.", "They were banned on office buildings.", "They were looked after by repair crews."] },
+                { n: 2, q: "According to paragraph B, the main obstacle to rooftop farming was", options: ["a shortage of interested farmers.", "the weight limits of older buildings.", "the rising cost of vegetables.", "heavy snow in the winter months."] },
+                { n: 3, q: "The project in paragraph C succeeded mainly because it", options: ["received a grant from the city.", "grew crops that needed little water.", "used a lighter system and had buyers in advance.", "employed engineers to rebuild the roof."] },
+                { n: 4, q: "Which benefit of rooftop farms is NOT mentioned in paragraph D?", options: ["reducing flooding after storms", "cooling the rooms below", "lowering the price of food", "supporting science lessons"] },
+              ],
+            },
+            {
+              type: "tfng", range: [5, 9], title: "Questions 5–9", hint: "Do the following statements agree with the information given in the text? Choose TRUE, FALSE or NOT GIVEN.",
+              items: [
+                { n: 5, q: "City planners in the early 2000s were concerned about how far vegetables travelled." },
+                { n: 6, q: "Mineral wool trays are heavier than soil." },
+                { n: 7, q: "The first rooftop farm sold its produce to local restaurants." },
+                { n: 8, q: "Most schools in the city now have a rooftop garden." },
+                { n: 9, q: "Rooftop vegetables are usually cheaper than those sold in supermarkets." },
+              ],
+            },
+            {
+              type: "gap", range: [10, 13], title: "Questions 10–13", hint: "Complete the summary. Write NO MORE THAN TWO WORDS from the text for each answer.",
+              items: [
+                { n: 10, before: "Critics say rooftop farms produce only a small", after: "of a city's food." },
+                { n: 11, before: "One study found that using every suitable roof would meet under five per cent of the demand for fresh", after: "." },
+                { n: 12, before: "Some councils now give", after: "to owners who build green roofs." },
+                { n: 13, before: "New construction", after: "may require roofs that can support planting." },
+              ],
+            },
+          ],
+        },
+        {
+          id: 2,
+          instruction: "Read the text and answer questions 14–26.",
+          passageTitle: "Why Teenagers Sleep Late",
+          paragraphs: [
+            ["A", "Parents have long complained that teenagers stay up too late and cannot get out of bed in the morning. For decades this was blamed on screens, social lives or simple laziness. Research over the past thirty years suggests a different explanation: the body clock itself moves later during adolescence."],
+            ["B", "The change is driven by melatonin, the hormone that signals the body to prepare for sleep. In younger children it is released early in the evening. During the teenage years its release can shift by as much as two hours, so a sixteen-year-old may simply not feel tired until close to midnight."],
+            ["C", "Because school timetables rarely take this shift into account, many students arrive at their first lesson having slept far less than the eight to ten hours that doctors recommend. Teachers report that early classes are often the hardest to teach, with pupils struggling to concentrate."],
+            ["D", "A number of districts have experimented with later start times. In one widely reported trial, moving the first bell from 7:30 to 8:30 led to fewer late arrivals and a small but measurable rise in test scores. Not every school can adopt the change, however, since it affects bus routes, sports practice and the working hours of parents."],
+          ],
+          groups: [
+            {
+              type: "tfng", range: [14, 19], title: "Questions 14–19", hint: "Do the following statements agree with the information given in the text? Choose TRUE, FALSE or NOT GIVEN.",
+              items: [
+                { n: 14, q: "Teenagers' late sleep was once blamed mainly on their behaviour." },
+                { n: 15, q: "Melatonin prepares the body for waking up." },
+                { n: 16, q: "Melatonin release in teenagers can move by up to two hours." },
+                { n: 17, q: "Boys are more affected by the change than girls." },
+                { n: 18, q: "Doctors recommend at least eleven hours of sleep for teenagers." },
+                { n: 19, q: "Teachers find early-morning lessons easier to manage." },
+              ],
+            },
+            {
+              type: "mcq", range: [20, 22], title: "Questions 20–22", hint: "Choose the correct letter, A, B, C or D.",
+              items: [
+                { n: 20, q: "In the trial described in paragraph D, the school day started", options: ["half an hour later.", "one hour later.", "one hour earlier.", "at different times each day."] },
+                { n: 21, q: "One result of the trial was", options: ["a sharp rise in test scores.", "longer sports practice.", "fewer students arriving late.", "shorter bus routes."] },
+                { n: 22, q: "Why can some schools not change their start time?", options: ["Teachers oppose the idea.", "It affects transport and families.", "There is no evidence that it works.", "Students prefer early lessons."] },
+              ],
+            },
+            {
+              type: "gap", range: [23, 26], title: "Questions 23–26", hint: "Complete the sentences. Write NO MORE THAN TWO WORDS from the text for each answer.",
+              items: [
+                { n: 23, before: "Research suggests that the", after: "moves later in adolescence." },
+                { n: 24, before: "Melatonin is released early in the", after: "in younger children." },
+                { n: 25, before: "Most school", after: "ignore the change in sleep patterns." },
+                { n: 26, before: "Later start times affect bus routes and", after: "practice." },
+              ],
+            },
+          ],
+        },
+      ];
+      const allQuestions = parts.flatMap((part) => part.groups.flatMap((group) => group.items.map((item) => ({ ...item, part: part.id, group, type: group.type }))));
+      const totalQuestions = allQuestions.length;
+
+      // Câu trả lời giả: có đủ đã trả lời, xem lại (cả có và chưa trả lời), bỏ trống.
+      const answers = { 1: "A", 2: "B", 4: "C", 5: "TRUE", 7: "TRUE", 8: "NOT GIVEN", 10: "fraction", 12: "tax reductions", 14: "TRUE", 16: "TRUE" };
+      const flagged = new Set([2, 6, 11]);
+      let currentQuestion = 3;
+      let currentPart = 1;
+      let currentGroupIndex = 0; // chỉ phương án C
+
+      const writing = {
+        prompt: "Some people believe that university students should be required to take courses outside their main subject, while others think they should focus only on their chosen field.",
+        task: "Discuss both views and give your own opinion.",
+        note: "Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
+        minWords: 250,
+        draft: "These days, many universities ask students to take a number of courses that have little connection to their major. Some people support this policy, while others believe it wastes valuable time. In my opinion, a limited number of general courses is beneficial, as long as they do not replace the core of a degree.\n\nOn the one hand, studying only one field allows students to become experts more quickly. A future engineer who spends every semester on mathematics and design will graduate with deeper technical knowledge, and in a competitive job market this depth can be a real advantage. In addition, general courses increase tuition costs for families who are already under financial pressure.\n\nOn the other hand, courses outside the main subject help students develop skills that employers value, such as writing clearly and understanding people from different backgrounds. For example, a programmer who has studied psychology may design software that",
+      };
+      const countWords = (text) => (text.trim() ? text.trim().split(/\s+/).length : 0);
+
+      const timer = state.tt === "canh-bao" ? { minutes: 4, label: "4:51", warn: true } : { minutes: 38, label: "38:12", warn: false };
+      const isOffline = state.tt === "offline";
+      let isSubmitOpen = state.tt === "nop-bai";
+
+      // ===== KHỐI DÙNG CHUNG (cùng công thức ở cả ba phương án; phương án chỉ khác cách xếp) =====
+      const btn = {
+        primary: "inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground outline-hidden transition-colors hover:bg-primary-hover",
+        outline: "inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-border-strong bg-surface px-4 py-2 text-sm font-medium text-foreground outline-hidden transition-colors hover:bg-button-hover disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-surface",
+        secondary: "inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl bg-secondary px-4 py-2 text-sm font-medium text-foreground outline-hidden transition-colors hover:bg-secondary-hover",
+        icon: "inline-flex size-10 cursor-pointer items-center justify-center rounded-xl border border-border-strong bg-surface text-foreground outline-hidden transition-colors hover:bg-button-hover disabled:cursor-not-allowed disabled:opacity-40",
+      };
+      const radioClass = "mt-0.5 size-5 shrink-0 cursor-pointer appearance-none rounded-full border-[1.5px] border-border-strong bg-surface outline-hidden transition-[border-color,border-width] not-checked:hover:border-foreground checked:border-[6px] checked:border-primary";
+      const checkboxClass = "peer size-5 cursor-pointer appearance-none rounded-md border-[1.5px] border-border-strong bg-surface outline-hidden transition-colors not-checked:hover:border-foreground checked:border-primary checked:bg-primary";
+      const inputClass = "h-9 rounded-lg border border-border-strong bg-surface px-3 text-sm outline-hidden focus:border-focus focus:ring-2 focus:ring-focus";
+
+      function brand() {
+        return `<span class="flex shrink-0 items-center gap-2 text-sm font-semibold"><span class="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground"><i data-lucide="book-open-check" class="size-4"></i></span>IELTS Prep</span>`;
+      }
+      function candidateBlock() {
+        return `<div class="flex min-w-0 items-center gap-3">
+          <span class="h-6 w-px shrink-0 bg-border-strong"></span>
+          <div class="min-w-0 leading-tight">
+            <p class="truncate text-sm font-medium" title="${candidate.name}">${candidate.name}</p>
+            <p class="text-xs text-muted" data-wf-gon>SBD ${candidate.id}</p>
+          </div>
+        </div>`;
+      }
+      function saveStatus(withTime) {
+        if (isOffline) {
+          return `<span class="inline-flex shrink-0 items-center gap-1.5 text-sm text-warning"><i data-lucide="cloud-off" class="size-4"></i>Lưu trên máy</span>`;
+        }
+        return `<span class="inline-flex shrink-0 items-center gap-1.5 text-sm text-muted"><i data-lucide="circle-check" class="size-4"></i>Đã lưu${withTime ? `<span data-wf-gon> lúc 10:42</span>` : ""}</span>`;
+      }
+      // Đồng hồ dạng chữ (A, C) như bài thi thật: "Còn 38 phút".
+      function timerText() {
+        const tone = timer.warn ? "bg-warning-bg text-warning" : "text-foreground";
+        const text = timer.warn ? `Còn <span class="tabular-nums">${timer.label}</span>` : `Còn ${timer.minutes} phút`;
+        return `<span role="timer" aria-live="off" class="inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-3 text-sm font-semibold ${tone}"><i data-lucide="${timer.warn ? "alarm-clock" : "clock"}" class="size-4"></i>${text}</span>`;
+      }
+      // Đồng hồ dạng ô (B): số phút giây to, luôn thấy khi liếc.
+      function timerPill() {
+        const tone = timer.warn ? "bg-warning-bg text-warning ring-1 ring-warning-border" : "bg-secondary text-foreground";
+        return `<span role="timer" aria-live="off" class="inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 ${tone}"><i data-lucide="${timer.warn ? "alarm-clock" : "clock"}" class="size-4"></i><span class="text-lg font-semibold tabular-nums">${timer.label}</span><span class="text-xs font-medium">còn lại</span></span>`;
+      }
+      function submitButton(kind) {
+        return `<button type="button" class="${btn[kind]}" data-action="submit"><i data-lucide="send" class="size-4"></i>Nộp bài</button>`;
+      }
+      function offlineBanner() {
+        if (!isOffline) return "";
+        return `<div data-wf-block="7" role="status" class="flex shrink-0 items-center gap-3 border-b border-warning-border bg-warning-bg px-4 py-2.5">
+          <i data-lucide="wifi-off" class="size-5 shrink-0 text-warning"></i>
+          <p class="text-sm font-medium text-warning">Đang offline – bài vẫn được lưu trên máy</p>
+          <p class="text-sm text-foreground/80" data-wf-gon>Có mạng lại thì bài tự đồng bộ, không cần làm gì.</p>
+        </div>`;
+      }
+      const answeredCount = () => allQuestions.filter((item) => answers[item.n]).length;
+
+      // Thanh câu: ba trạng thái. Chưa trả lời = ô viền; đã trả lời = ô đặc; xem lại = chấm hổ phách góc trên.
+      function navButton(n, size = "size-8") {
+        const isAnswered = Boolean(answers[n]);
+        const isFlagged = flagged.has(n);
+        const isCurrent = n === currentQuestion;
+        const look = isAnswered ? "bg-primary text-primary-foreground hover:bg-primary-hover" : "border border-border-strong bg-surface text-foreground hover:bg-button-hover";
+        const current = isCurrent ? "ring-2 ring-foreground ring-offset-2 ring-offset-surface" : "";
+        const status = `${isAnswered ? "đã trả lời" : "chưa trả lời"}${isFlagged ? ", đánh dấu xem lại" : ""}`;
+        return `<button type="button" data-go="${n}" aria-label="Câu ${n}, ${status}" ${isCurrent ? 'aria-current="true"' : ""} class="relative inline-flex ${size} shrink-0 cursor-pointer items-center justify-center rounded-lg text-sm font-medium tabular-nums outline-hidden transition-colors ${look} ${current}">${n}${isFlagged ? `<span class="absolute -top-1 -right-1 size-2.5 rounded-full bg-flag ring-2 ring-surface"></span>` : ""}</button>`;
+      }
+      function legend() {
+        return `<div class="flex shrink-0 items-center gap-4 text-xs text-muted">
+          <span class="inline-flex items-center gap-1.5"><span class="size-3 rounded-[4px] bg-primary"></span>Đã trả lời</span>
+          <span class="inline-flex items-center gap-1.5"><span class="size-3 rounded-[4px] border-[1.5px] border-foreground/30 bg-surface"></span>Chưa trả lời</span>
+          <span class="inline-flex items-center gap-1.5"><span class="size-2.5 rounded-full bg-flag"></span>Xem lại</span>
+        </div>`;
+      }
+      function prevNext() {
+        const index = allQuestions.findIndex((item) => item.n === currentQuestion);
+        return `<div class="flex shrink-0 items-center gap-2">
+          <button type="button" class="${btn.icon}" data-step="-1" aria-label="Câu trước" ${index <= 0 ? "disabled" : ""}><i data-lucide="arrow-left" class="size-4"></i></button>
+          <button type="button" class="${btn.icon}" data-step="1" aria-label="Câu sau" ${index >= totalQuestions - 1 ? "disabled" : ""}><i data-lucide="arrow-right" class="size-4"></i></button>
+        </div>`;
+      }
+      function flagCheckbox(n, label) {
+        return `<label class="inline-flex w-fit shrink-0 cursor-pointer items-center gap-2 text-sm">
+          <span class="relative inline-flex shrink-0">
+            <input type="checkbox" data-flag="${n}" ${flagged.has(n) ? "checked" : ""} class="${checkboxClass}" />
+            <i data-lucide="check" class="pointer-events-none absolute inset-0 m-auto size-3.5 stroke-[3] text-primary-foreground opacity-0 peer-checked:opacity-100"></i>
+          </span>${label}</label>`;
+      }
+      // B: nút cờ cạnh số câu, bấm là bật tắt.
+      function flagToggle(n) {
+        const isOn = flagged.has(n);
+        return `<button type="button" data-flag-toggle="${n}" aria-pressed="${isOn}" class="inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-2 text-xs font-medium outline-hidden transition-colors ${isOn ? "bg-warning-bg text-warning" : "text-muted hover:bg-item-hover hover:text-foreground"}"><i data-lucide="flag" class="size-3.5"></i>${isOn ? "Đã đánh dấu" : "Xem lại"}</button>`;
+      }
+
+      // ===== CÂU HỎI =====
+      function questionNumber(n) {
+        return `<span class="inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-md border border-border-strong px-1.5 text-sm font-semibold tabular-nums">${n}</span>`;
+      }
+      // Dấu câu ngay sau ô điền dính vào ô, không rơi xuống đầu dòng.
+      function gapInput(n, before, after) {
+        const [, punctuation, rest] = after.match(/^([.,;:!?]*)\s*(.*)$/);
+        // Từ cuối trước ô cũng dính vào ô: ô không đứng trơ trọi đầu dòng.
+        const [, head, lastWord] = before.match(/^(.*?)(\S+)$/);
+        const input = `<input type="text" aria-label="Câu ${n}" data-answer="${n}" value="${answers[n] || ""}" autocomplete="off" spellcheck="false" class="${inputClass} mx-1 w-40 align-middle" />`;
+        return `${head}<span class="whitespace-nowrap">${lastWord} ${input}${punctuation}</span> ${rest}`;
+      }
+      function renderItem(item, type) {
+        const n = item.n;
+        const flagSlot = state.v === "b" ? flagToggle(n) : state.v === "c" ? flagCheckbox(n, "Xem lại") : "";
+        const currentMark = n === currentQuestion ? "bg-primary-light" : "";
+        if (type === "mcq") {
+          const options = item.options.map((text, index) => {
+            const letter = "ABCD"[index];
+            return `<label class="flex cursor-pointer items-start gap-3 rounded-lg px-2 py-1.5 text-[15px] leading-6 hover:bg-item-hover">
+              <input type="radio" name="q${n}" value="${letter}" data-answer="${n}" ${answers[n] === letter ? "checked" : ""} class="${radioClass}" />
+              <span><b class="mr-2 font-semibold">${letter}</b>${text}</span></label>`;
+          }).join("");
+          return `<fieldset id="q-${n}" data-question="${n}" aria-labelledby="qt-${n}" class="scroll-mt-4 rounded-xl p-3 ${currentMark}">
+            <div class="flex items-start gap-3">${questionNumber(n)}<p id="qt-${n}" class="min-w-0 flex-1 pt-0.5 text-[15px] leading-6 font-medium text-pretty">${item.q}</p>${flagSlot}</div>
+            <div class="mt-2 grid gap-0.5 pl-8">${options}</div></fieldset>`;
+        }
+        if (type === "tfng") {
+          const options = ["TRUE", "FALSE", "NOT GIVEN"].map((value) => `<label class="inline-flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1 text-sm font-medium hover:bg-item-hover">
+              <input type="radio" name="q${n}" value="${value}" data-answer="${n}" ${answers[n] === value ? "checked" : ""} class="${radioClass} mt-0" />${value}</label>`).join("");
+          return `<fieldset id="q-${n}" data-question="${n}" aria-labelledby="qt-${n}" class="scroll-mt-4 rounded-xl p-3 ${currentMark}">
+            <div class="flex items-start gap-3">${questionNumber(n)}<p id="qt-${n}" class="min-w-0 flex-1 pt-0.5 text-[15px] leading-6 text-pretty">${item.q}</p>${flagSlot}</div>
+            <div class="mt-2 flex flex-wrap gap-1 pl-8">${options}</div></fieldset>`;
+        }
+        return `<div id="q-${n}" data-question="${n}" class="scroll-mt-4 rounded-xl p-3 ${currentMark}">
+          <div class="flex items-start gap-3">${questionNumber(n)}
+            <p class="min-w-0 flex-1 text-[15px] leading-9 text-pretty">${gapInput(n, item.before, item.after)}</p>${flagSlot}</div></div>`;
+      }
+      function renderGroup(group) {
+        return `<section class="grid gap-1">
+          <header class="px-3 pb-1">
+            <h3 class="text-base font-semibold">${group.title}</h3>
+            <p class="mt-1 text-sm text-pretty text-muted">${group.hint}</p>
+          </header>
+          ${group.items.map((item) => renderItem(item, group.type)).join("")}
+        </section>`;
+      }
+      function renderPassage(part) {
+        return `<article class="mx-auto max-w-[68ch] px-6 py-6">
+          <h2 class="text-xl font-semibold">${part.passageTitle}</h2>
+          <div class="mt-4 grid gap-4">${part.paragraphs.map(([letter, text]) => `<p class="text-[15px] leading-7"><b class="mr-2 font-semibold">${letter}</b>${text}</p>`).join("")}</div>
+        </article>`;
+      }
+
+      // ===== KHUNG CHIA ĐÔI, KÉO ĐƯỢC (FR-TAKE-02) =====
+      let splitPercent = 50;
+      function splitView(left, right, labels) {
+        return `<div class="grid min-h-0 flex-1" data-split style="grid-template-columns: minmax(0, ${splitPercent}fr) 12px minmax(0, ${100 - splitPercent}fr)">
+          <div data-wf-block="3" class="min-h-0"><div data-pane="left" class="h-full overflow-y-auto bg-surface outline-hidden" aria-label="${labels[0]}">${left}</div></div>
+          <div data-wf-block="4" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Kéo để đổi độ rộng" aria-valuemin="25" aria-valuemax="75" aria-valuenow="${splitPercent}" data-divider
+            class="group flex cursor-col-resize items-center justify-center border-x border-border-strong bg-background outline-hidden">
+            <span class="flex h-12 w-1.5 items-center justify-center rounded-full bg-border-strong transition-colors group-hover:bg-muted group-focus-visible:bg-foreground"></span>
+          </div>
+          <div data-wf-block="5" class="min-h-0"><div data-pane="right" class="h-full overflow-y-auto bg-surface outline-hidden" aria-label="${labels[1]}">${right}</div></div>
+        </div>`;
+      }
+
+      // ===== THANH TRÊN CÙNG (khối 1), thanh Part (khối 2), thanh câu (khối 6) theo phương án =====
+      function topBar() {
+        if (state.v === "b") {
+          return `<header data-wf-block="1" class="relative grid h-16 shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-4 border-b border-border-strong bg-surface px-4">
+            <div class="flex min-w-0 items-center gap-3">${brand()}${candidateBlock()}</div>
+            ${timerPill()}
+            <div class="flex items-center justify-end gap-4">${saveStatus(true)}${submitButton("primary")}</div>
+          </header>`;
+        }
+        if (state.v === "c") {
+          const isWriting = state.man === "writing";
+          const done = isWriting ? countWords(writing.draft) : answeredCount();
+          const total = isWriting ? writing.minWords : totalQuestions;
+          const percent = Math.min(100, Math.round((done / total) * 100));
+          const label = isWriting ? `<span data-word-count>${done}</span> / ${total} từ` : `${done} / ${total} câu`;
+          return `<header data-wf-block="1" class="flex h-16 shrink-0 items-center gap-4 border-b border-border-strong bg-surface px-4">
+            ${brand()}${candidateBlock()}
+            <div class="ml-auto flex items-center gap-3" ${isWriting ? "" : "data-wf-lap"}>
+              <div class="h-1.5 w-40 overflow-hidden rounded-full bg-secondary"><div data-progress class="h-full rounded-full bg-primary" style="width:${percent}%"></div></div>
+              <span class="w-24 text-sm font-medium tabular-nums">${label}</span>
+            </div>
+            ${timerText()}${saveStatus(false)}${submitButton("outline")}
+          </header>`;
+        }
+        return `<header data-wf-block="1" class="flex h-14 shrink-0 items-center gap-4 border-b border-border-strong bg-surface px-4">
+          ${brand()}${candidateBlock()}
+          <div class="ml-auto flex items-center gap-4">${timerText()}${saveStatus(false)}${submitButton("outline")}</div>
+        </header>`;
+      }
+      function partBar(title, instruction) {
+        const partTabs = state.v === "b" && state.man === "reading"
+          ? `<div class="ml-auto flex shrink-0 items-center gap-1 rounded-xl bg-secondary p-1" role="tablist" aria-label="Chọn Part">${parts.map((part) => {
+              const done = allQuestions.filter((item) => item.part === part.id && answers[item.n]).length;
+              const count = allQuestions.filter((item) => item.part === part.id).length;
+              const isActive = part.id === currentPart;
+              return `<button type="button" role="tab" aria-selected="${isActive}" data-part="${part.id}" class="inline-flex h-8 cursor-pointer items-center gap-2 rounded-lg px-3 text-sm font-medium outline-hidden ${isActive ? "bg-surface text-foreground shadow-[0_1px_2px_rgb(0_0_0/.08)]" : "text-foreground/75 hover:text-foreground"}">Part ${part.id}<span class="text-xs font-normal tabular-nums ${isActive ? "text-muted" : "text-foreground/75"}">${done}/${count}</span></button>`;
+            }).join("")}</div>`
+          : "";
+        return `<div data-wf-block="2" class="flex min-h-14 shrink-0 items-center gap-4 border-b border-tab-rail bg-background px-4 py-2">
+          <div class="min-w-0"><p class="text-sm font-semibold">${title}</p><p class="text-sm text-muted">${instruction}</p></div>
+          ${partTabs}
+        </div>`;
+      }
+      function readingFooter() {
+        if (state.v === "b") {
+          const partItems = allQuestions.filter((item) => item.part === currentPart);
+          const flaggedCount = allQuestions.filter((item) => flagged.has(item.n)).length;
+          return `<footer data-wf-block="6" class="flex h-16 shrink-0 items-center gap-6 border-t border-border-strong bg-surface px-4">
+            <div class="flex items-center gap-1">${partItems.map((item) => navButton(item.n)).join("")}</div>
+            ${legend()}
+            <p class="ml-auto shrink-0 text-sm text-muted" data-wf-lap><b class="font-semibold text-foreground tabular-nums">${answeredCount()}</b>/${totalQuestions} câu · <b class="font-semibold text-foreground tabular-nums">${flaggedCount}</b> xem lại</p>
+            ${prevNext()}
+          </footer>`;
+        }
+        const partSummary = (part) => {
+          const items = allQuestions.filter((item) => item.part === part.id);
+          const done = items.filter((item) => answers[item.n]).length;
+          if (part.id !== currentPart) {
+            return `<button type="button" data-part="${part.id}" class="inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3 text-sm font-semibold outline-hidden hover:bg-item-hover">Part ${part.id}<span class="font-normal tabular-nums text-muted">${done} / ${items.length}</span></button>`;
+          }
+          // C: số câu chia cụm theo nhóm câu hỏi, cách nhau 12px.
+          const buttons = state.v === "c"
+            ? part.groups.map((group) => `<div class="flex items-center gap-1">${group.items.map((item) => navButton(item.n)).join("")}</div>`).join(`<span class="mx-1.5 h-5 w-px bg-border-strong"></span>`)
+            : items.map((item) => navButton(item.n)).join("");
+          return `<div class="flex shrink-0 items-center gap-3"><span class="text-sm font-semibold">Part ${part.id}</span><div class="flex items-center gap-1">${buttons}</div></div>`;
+        };
+        const flagSlot = state.v === "a" ? flagCheckbox(currentQuestion, `Xem lại câu <span class="tabular-nums">${currentQuestion}</span>`) : legend();
+        return `<footer data-wf-block="6" class="flex h-16 shrink-0 items-center gap-4 border-t border-border-strong bg-surface px-4">
+          <div class="flex min-w-0 items-center gap-2">${parts.map(partSummary).join("")}</div>
+          <div class="ml-auto flex shrink-0 items-center gap-4">${flagSlot}${prevNext()}</div>
+        </footer>`;
+      }
+
+      // ===== MÀN READING =====
+      function readingQuestions(part) {
+        if (state.v === "c") {
+          const group = part.groups[currentGroupIndex] || part.groups[0];
+          const index = part.groups.indexOf(group);
+          return `<div class="flex min-h-full flex-col">
+            <div class="flex-1 px-3 py-4">${renderGroup(group)}</div>
+            <div class="sticky bottom-0 flex items-center justify-between gap-3 border-t border-border-strong bg-surface px-4 py-3">
+              <button type="button" class="${btn.outline}" data-group-step="-1" ${index === 0 ? "disabled" : ""}><i data-lucide="chevron-left" class="size-4"></i>Nhóm trước</button>
+              <span class="text-sm text-muted">Nhóm <b class="font-semibold text-foreground tabular-nums">${index + 1}</b> / ${part.groups.length} của Part ${part.id}</span>
+              <button type="button" class="${btn.outline}" data-group-step="1" ${index === part.groups.length - 1 ? "disabled" : ""}>Nhóm sau<i data-lucide="chevron-right" class="size-4"></i></button>
+            </div>
+          </div>`;
+        }
+        return `<div class="grid gap-6 px-3 py-4">${part.groups.map(renderGroup).join("")}</div>`;
+      }
+      function readingScreen() {
+        const part = parts.find((item) => item.id === currentPart);
+        return `${topBar()}${offlineBanner()}${partBar(`Part ${part.id}`, part.instruction)}
+          ${splitView(renderPassage(part), readingQuestions(part), ["Bài đọc", "Câu hỏi"])}
+          ${readingFooter()}`;
+      }
+
+      // ===== MÀN WRITING TASK 2 (FR-TAKE-05) =====
+      function wordCounter() {
+        const words = countWords(writing.draft);
+        if (state.v === "b") {
+          const percent = Math.min(100, Math.round((words / writing.minWords) * 100));
+          const isEnough = words >= writing.minWords;
+          return `<div class="flex items-center gap-3 border-t border-border-strong px-5 py-3">
+            <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-secondary"><div data-progress class="h-full rounded-full ${isEnough ? "bg-success" : "bg-primary"}" style="width:${percent}%"></div></div>
+            <span class="shrink-0 text-sm"><b class="font-semibold tabular-nums" data-word-count>${words}</b> / ${writing.minWords} từ tối thiểu</span>
+            <span class="shrink-0 text-sm text-muted" data-wf-gon data-word-left>${isEnough ? "Đã đủ số từ" : `Còn thiếu ${writing.minWords - words} từ`}</span>
+          </div>`;
+        }
+        if (state.v === "c") return "";
+        return `<div class="flex items-center justify-end border-t border-border-strong px-5 py-3 text-sm text-muted">Số từ:&nbsp;<b class="font-semibold text-foreground tabular-nums" data-word-count>${words}</b></div>`;
+      }
+      function writingScreen() {
+        const prompt = `<div class="mx-auto max-w-[68ch] px-6 py-6">
+          <p class="text-sm font-semibold text-muted">Writing Task 2</p>
+          <div class="mt-3 rounded-xl border border-border-strong p-5">
+            <p class="text-[15px] leading-7">${writing.prompt}</p>
+            <p class="mt-3 text-[15px] leading-7 font-semibold">${writing.task}</p>
+            <p class="mt-3 text-[15px] leading-7 text-muted" data-wf-gon>${writing.note}</p>
+          </div>
+          <p class="mt-4 text-sm text-muted">Viết ít nhất <b class="font-semibold text-foreground">${writing.minWords} từ</b>.</p>
+        </div>`;
+        const editor = `<div class="flex h-full flex-col">
+          <label for="essay" class="sr-only">Bài viết của bạn</label>
+          <textarea id="essay" spellcheck="false" class="min-h-0 w-full flex-1 resize-none bg-surface px-6 py-6 text-[15px] leading-7 outline-hidden placeholder:text-muted" placeholder="Bắt đầu viết bài ở đây">${writing.draft}</textarea>
+          ${wordCounter()}
+        </div>`;
+        const footer = `<footer data-wf-block="6" class="flex h-16 shrink-0 items-center gap-4 border-t border-border-strong bg-surface px-4">
+          <div class="flex items-center gap-3"><span class="text-sm font-semibold">Part 2</span><span class="inline-flex h-8 items-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground">Task 2</span></div>
+          ${state.v === "c" ? "" : `<p class="text-sm text-muted" data-wf-lap>Bài viết tự lưu sau mỗi lần gõ.</p>`}
+        </footer>`;
+        return `${topBar()}${offlineBanner()}${partBar("Part 2", "You should spend about 40 minutes on this task. Write at least 250 words.")}
+          ${splitView(prompt, editor, ["Đề bài", "Ô soạn bài"])}
+          ${footer}`;
+      }
+
+      // ===== HỘP XÁC NHẬN NỘP BÀI (FR-TAKE-08, BR-TAKE-05), khối 8 =====
+      function submitModal() {
+        if (!isSubmitOpen) return "";
+        let body;
+        if (state.man === "writing") {
+          const words = countWords(writing.draft);
+          const isShort = words < writing.minWords;
+          body = `Bài viết có <span class="font-medium text-foreground tabular-nums">${words} / ${writing.minWords} từ</span> tối thiểu.${isShort ? " Bài dưới 250 từ thường bị trừ điểm tiêu chí Task Response." : ""} Sau khi nộp bạn không sửa được bài.`;
+        } else {
+          const left = totalQuestions - answeredCount();
+          const flaggedCount = allQuestions.filter((item) => flagged.has(item.n)).length;
+          body = `Còn <span class="font-medium text-foreground tabular-nums">${left} câu chưa trả lời</span> và <span class="font-medium text-foreground tabular-nums">${flaggedCount} câu đánh dấu xem lại</span>. Sau khi nộp bạn không sửa được bài.`;
+        }
+        return `<div class="fixed inset-0 z-40 flex items-center justify-center bg-black/30 p-4" data-modal-backdrop>
+          <div data-wf-block="8" role="alertdialog" aria-modal="true" aria-labelledby="submit-title" aria-describedby="submit-desc" class="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-modal">
+            <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4">
+              <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-warning-bg"><i data-lucide="send" class="size-5 text-warning"></i></div>
+              <h2 id="submit-title" class="text-lg font-semibold">Nộp bài ${state.man === "writing" ? "Writing" : "Reading"}?</h2>
+              <div class="col-span-2 mt-2 min-w-0 sm:col-span-1 sm:col-start-2 sm:mt-0.5">
+                <p id="submit-desc" class="text-sm/6 text-muted">${body}</p>
+              </div>
+            </div>
+            <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+              <button type="button" class="${btn.secondary}" data-action="close-submit" autofocus>Làm tiếp</button>
+              <!-- Nối Attempt API ở T-027: handler rỗng trong bản mẫu. -->
+              <button type="button" class="${btn.primary}" data-action="confirm-submit">Nộp bài</button>
+            </div>
+          </div>
+        </div>`;
+      }
+
+      // ===== MÀN NHỎ HƠN 1024PX: khuyên dùng máy tính (edge case của spec, NFR-USA-01) =====
+      function smallScreenNotice() {
+        return `<div class="flex min-h-[100dvh] items-center justify-center bg-background p-6">
+          <div class="w-full max-w-sm text-center">
+            <div class="mx-auto flex size-12 items-center justify-center rounded-full bg-secondary"><i data-lucide="monitor" class="size-6"></i></div>
+            <h1 class="mt-4 text-lg font-semibold">Phòng thi cần màn hình máy tính</h1>
+            <p class="mt-2 text-sm/6 text-pretty text-muted">Bài thi mô phỏng IELTS on Computer, nên cần màn hình từ 1280 × 720. Hãy mở link này trên máy tính hoặc laptop.</p>
+            <p class="mt-4 text-sm text-pretty text-muted">Nếu bạn đang làm dở, bài đã được lưu trên máy này.</p>
+          </div>
+        </div>`;
+      }
+
+      // ===== KHUNG LÝ DO =====
+      const reasons = {
+        a: {
+          name: "A · Sát bài thi thật",
+          why: "Học sinh vào phòng thi để quen giao diện thi máy, nên mọi thứ đặt đúng chỗ bài thi thật đặt: đồng hồ trên, câu theo Part ở chân trang, nút trước / sau góc phải.",
+          uu: ["Khớp NFR-USA-01 và ảnh tham chiếu (TC-024) nhiều nhất: học sinh làm xong là quen bài thật.", "Thanh trên gọn: tên, đồng hồ, trạng thái lưu, Nộp bài. Mắt không bị kéo khỏi bài đọc.", "Part khác gập thành một nút có số câu đã làm, thanh câu không chật khi đề có 40 câu."],
+          nhuoc: ["Không có chú giải màu như bài thi thật: lần đầu học sinh phải tự hiểu ô đặc là đã trả lời.", "Đánh dấu xem lại chỉ cho câu đang chọn (ô dưới chân trang), phải bấm vào câu trước rồi mới đánh dấu."],
+          hop: "Mục tiêu là luyện cho quen bài thi thật, giáo viên muốn học sinh không bỡ ngỡ ngày thi.",
+          tips: ["Thêm chú giải ở chân trang", "Đồng hồ to hơn", "Cờ xem lại cạnh từng câu", "Tiêu đề đậm hơn"],
+          gon: "A đã gọn sẵn: Gọn chữ chỉ ẩn SBD.",
+        },
+        b: {
+          name: "B · Trạng thái nổi rõ",
+          why: "Đặt thứ học sinh hay lo lên chỗ dễ thấy nhất: đồng hồ dạng ô giữa thanh trên, giờ lưu gần nhất, chú giải và số câu đã làm ở chân trang.",
+          uu: ["Liếc là biết còn mấy phút, đã lưu chưa, còn mấy câu: hợp học sinh hay hồi hộp.", "Cờ Xem lại nằm cạnh từng câu, bấm thẳng không cần chọn câu trước.", "Đổi Part bằng tab ở thanh Part, chân trang chỉ còn câu của Part đang làm."],
+          nhuoc: ["Khác bài thi thật ở đồng hồ và tab Part: học sinh quen B có thể bỡ ngỡ khi thi máy thật.", "Thanh trên nặng hơn A; đồng hồ to làm một số học sinh căng thẳng hơn."],
+          hop: "Trung tâm dùng nhiều cho bài tập về nhà và thi thử ngắn, ưu tiên rõ ràng hơn giống hệt bài thật.",
+          tips: ["Đồng hồ nhỏ như A", "Bỏ giờ lưu", "Đưa Part về chân trang", "Thoáng hơn giữa các câu"],
+          gon: "Gọn chữ ẩn SBD, giờ lưu, dòng còn thiếu bao nhiêu từ. Bỏ lặp ẩn câu đếm ở chân trang (thanh câu đã có màu).",
+        },
+        c: {
+          name: "C · Từng nhóm câu",
+          why: "Khung câu hỏi chỉ hiện một nhóm (vd. câu 1–4) với nút Nhóm trước / sau, thanh trên có thanh tiến độ: học sinh làm từng phần nhỏ, ít cuộn.",
+          uu: ["Ít cuộn ở khung câu hỏi, mỗi lần chỉ một dạng câu và một câu hướng dẫn.", "Thanh tiến độ trên cùng cho cảm giác đã làm được bao nhiêu.", "Thanh câu chia cụm theo nhóm, thấy ngay nhóm nào còn trống."],
+          nhuoc: ["Xa bài thi thật nhất: bài thật cho cuộn hết câu của Part, không chia trang theo nhóm.", "Muốn so hai nhóm câu cùng lúc (vd. câu 3 và câu 11 cùng đoạn C) phải bấm qua lại."],
+          hop: "Học sinh mới làm quen IELTS, giáo viên giao từng dạng câu một cho bài tập ngắn.",
+          tips: ["Hiện hết câu như A", "Bỏ thanh tiến độ", "Nút Nhóm sau nổi hơn", "Cờ xem lại ở chân trang"],
+          gon: "Gọn chữ ẩn SBD. Bỏ lặp ẩn thanh tiến độ của Reading (thanh câu đã cho thấy cùng thông tin).",
+        },
+      };
+      function renderReason() {
+        const reason = reasons[state.v];
+        const box = document.querySelector("[data-wf-reason]");
+        box.querySelector('[data-reason="name"]').textContent = reason.name;
+        box.querySelector('[data-reason="tag"]').hidden = state.v !== "b";
+        box.querySelector('[data-reason="why"]').textContent = reason.why;
+        box.querySelector('[data-reason="uu"]').innerHTML = reason.uu.map((line) => `<li>${line}</li>`).join("");
+        box.querySelector('[data-reason="nhuoc"]').innerHTML = reason.nhuoc.map((line) => `<li>${line}</li>`).join("");
+        box.querySelector('[data-reason="hop"]').innerHTML = `${reason.hop}<br><span style="color:#737373">${reason.gon} Màu: xanh dương là màu số đông của ngành giáo dục; tím và cam là hai hướng khác. Tối: bài thi thật cũng cho đổi nền tối để đỡ chói.</span>`;
+        const copyIcon = `<svg data-icon="chep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg data-icon="da-chep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
+        box.querySelector('[data-reason="tips"]').innerHTML = `<h3>Gợi ý góp ý</h3>${reason.tips.map((tip) => `<button type="button" data-copy="${tip}">${tip}${copyIcon}</button>`).join("")}`;
+        box.open = state.uu === "1";
+      }
+
+      // ===== VẼ =====
+      const design = document.getElementById("wf-design");
+      function render() {
+        // Phòng thi chỉ chạy trên máy tính (NFR-USA-01), nên không có khổ Mobile: màn hẹp là trạng thái "Màn dưới 1024px".
+        if (state.tt === "man-nho" && !isFrame) {
+          const frameSource = `${location.pathname}#${new URLSearchParams({ ...state, frame: "1" })}`;
+          design.innerHTML = `<div style="display:grid;place-items:center;padding:24px"><iframe src="${frameSource}" title="Màn hẹp" style="width:375px;max-width:100%;height:700px;border:1px solid #ddd;border-radius:24px;background:#fff"></iframe></div>`;
+          return;
+        }
+        if (innerWidth < 1024) {
+          design.innerHTML = smallScreenNotice();
+          return;
+        }
+        const scroll = [...design.querySelectorAll("[data-pane]")].map((node) => node.scrollTop);
+        design.innerHTML = `<div class="flex flex-col overflow-hidden bg-surface" data-exam-root style="height: var(--wf-exam-h, 720px)">
+          ${state.man === "writing" ? writingScreen() : readingScreen()}
+        </div>${submitModal()}`;
+        const panes = design.querySelectorAll("[data-pane]");
+        panes.forEach((node, index) => { if (scroll[index]) node.scrollTop = scroll[index]; });
+        fitHeight();
+        requestAnimationFrame(() => requestAnimationFrame(placeBlockNumbers));
+      }
+      // Phòng thi lấp đầy màn dưới thanh công cụ, không thấp hơn 640px.
+      function fitHeight() {
+        const top = isFrame ? 0 : design.getBoundingClientRect().top + scrollY;
+        document.documentElement.style.setProperty("--wf-exam-h", `${Math.max(640, innerHeight - top)}px`);
+      }
+      function renderFooterOnly() {
+        const footer = design.querySelector("footer[data-wf-block='6']");
+        if (footer && state.man === "reading") footer.outerHTML = readingFooter();
+        const header = design.querySelector("header[data-wf-block='1']");
+        if (header && state.v === "c") header.outerHTML = topBar();
+        const tabs = design.querySelector("[data-wf-block='2']");
+        if (tabs && state.v === "b" && state.man === "reading") {
+          const part = parts.find((item) => item.id === currentPart);
+          tabs.outerHTML = partBar(`Part ${part.id}`, part.instruction);
+        }
+        requestAnimationFrame(placeBlockNumbers);
+      }
+      function goTo(n) {
+        const item = allQuestions.find((question) => question.n === n);
+        if (!item) return;
+        const partChanged = item.part !== currentPart;
+        currentQuestion = n;
+        currentPart = item.part;
+        const part = parts.find((entry) => entry.id === currentPart);
+        const groupIndex = part.groups.indexOf(part.groups.find((group) => group.items.some((entry) => entry.n === n)));
+        const groupChanged = state.v === "c" && groupIndex !== currentGroupIndex;
+        currentGroupIndex = groupIndex;
+        render();
+        if (partChanged) design.querySelector('[data-pane="left"]').scrollTop = 0;
+        const target = design.querySelector(`#q-${n}`);
+        if (target) {
+          target.scrollIntoView({ block: groupChanged || partChanged ? "start" : "nearest" });
+          target.querySelector("input")?.focus({ preventScroll: true });
+        }
+      }
+
+      design.addEventListener("click", (event) => {
+        const go = event.target.closest("[data-go]");
+        if (go) return goTo(Number(go.dataset.go));
+        const step = event.target.closest("[data-step]");
+        if (step) {
+          const index = allQuestions.findIndex((item) => item.n === currentQuestion) + Number(step.dataset.step);
+          if (allQuestions[index]) goTo(allQuestions[index].n);
+          return;
+        }
+        const partButton = event.target.closest("[data-part]");
+        if (partButton) {
+          const first = allQuestions.find((item) => item.part === Number(partButton.dataset.part));
+          return goTo(first.n);
+        }
+        const groupStep = event.target.closest("[data-group-step]");
+        if (groupStep) {
+          const part = parts.find((entry) => entry.id === currentPart);
+          const next = part.groups[currentGroupIndex + Number(groupStep.dataset.groupStep)];
+          if (next) goTo(next.items[0].n);
+          return;
+        }
+        const flagButton = event.target.closest("[data-flag-toggle]");
+        if (flagButton) {
+          const n = Number(flagButton.dataset.flagToggle);
+          flagged.has(n) ? flagged.delete(n) : flagged.add(n);
+          flagButton.outerHTML = flagToggle(n);
+          return renderFooterOnly();
+        }
+        const action = event.target.closest("[data-action]")?.dataset.action;
+        if (action === "submit") { isSubmitOpen = true; render(); design.querySelector("[data-action='close-submit']")?.focus(); }
+        if (action === "close-submit" || action === "confirm-submit" || event.target.matches("[data-modal-backdrop]")) { isSubmitOpen = false; render(); }
+      });
+      design.addEventListener("change", (event) => {
+        const flag = event.target.closest("[data-flag]");
+        if (flag) {
+          const n = Number(flag.dataset.flag);
+          flag.checked ? flagged.add(n) : flagged.delete(n);
+          return renderFooterOnly();
+        }
+        if (event.target.matches("input[type=radio][data-answer]")) {
+          answers[event.target.dataset.answer] = event.target.value;
+          currentQuestion = Number(event.target.dataset.answer);
+          renderFooterOnly();
+        }
+      });
+      design.addEventListener("input", (event) => {
+        if (event.target.matches("input[type=text][data-answer]")) {
+          const n = event.target.dataset.answer;
+          if (event.target.value.trim()) answers[n] = event.target.value.trim(); else delete answers[n];
+          currentQuestion = Number(n);
+          renderFooterOnly();
+          design.querySelector(`input[data-answer="${n}"]`)?.focus();
+        }
+        if (event.target.id === "essay") {
+          writing.draft = event.target.value;
+          const words = countWords(writing.draft);
+          design.querySelectorAll("[data-word-count]").forEach((node) => { node.textContent = words; });
+          const progress = design.querySelector("[data-progress]");
+          if (progress) progress.style.width = `${Math.min(100, Math.round((words / writing.minWords) * 100))}%`;
+          const left = design.querySelector("[data-word-left]");
+          if (left) left.textContent = words >= writing.minWords ? "Đã đủ số từ" : `Còn thiếu ${writing.minWords - words} từ`;
+        }
+      });
+      design.addEventListener("focusin", (event) => {
+        const question = event.target.closest("[data-question]");
+        if (question && Number(question.dataset.question) !== currentQuestion) {
+          currentQuestion = Number(question.dataset.question);
+          design.querySelectorAll("[data-question]").forEach((node) => node.classList.toggle("bg-primary-light", Number(node.dataset.question) === currentQuestion));
+          renderFooterOnly();
+        }
+      });
+
+      // Kéo thanh chia: chuột, chạm, và phím mũi tên (25–75%).
+      design.addEventListener("pointerdown", (event) => {
+        const divider = event.target.closest("[data-divider]");
+        if (!divider) return;
+        event.preventDefault();
+        const split = divider.parentElement;
+        const move = (moveEvent) => {
+          const rect = split.getBoundingClientRect();
+          splitPercent = Math.min(75, Math.max(25, ((moveEvent.clientX - rect.left) / rect.width) * 100));
+          split.style.gridTemplateColumns = `minmax(0, ${splitPercent}fr) 12px minmax(0, ${100 - splitPercent}fr)`;
+          divider.setAttribute("aria-valuenow", Math.round(splitPercent));
+        };
+        const stop = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", stop); document.body.style.cursor = ""; };
+        document.body.style.cursor = "col-resize";
+        addEventListener("pointermove", move);
+        addEventListener("pointerup", stop);
+      });
+      design.addEventListener("keydown", (event) => {
+        const divider = event.target.closest("[data-divider]");
+        if (!divider || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        event.preventDefault();
+        splitPercent = Math.min(75, Math.max(25, splitPercent + (event.key === "ArrowLeft" ? -5 : 5)));
+        divider.parentElement.style.gridTemplateColumns = `minmax(0, ${splitPercent}fr) 12px minmax(0, ${100 - splitPercent}fr)`;
+        divider.setAttribute("aria-valuenow", Math.round(splitPercent));
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        for (const barMenu of document.querySelectorAll(".wf-menu")) barMenu.open = false;
+        if (isSubmitOpen) { isSubmitOpen = false; render(); }
+      });
+
+      // ===== Thanh công cụ: menu, khung lý do, nút chép =====
+      const barMenus = [...document.querySelectorAll(".wf-menu")];
+      for (const barMenu of barMenus) {
+        barMenu.addEventListener("toggle", () => {
+          const summaryRect = barMenu.querySelector("summary").getBoundingClientRect();
+          const popover = barMenu.querySelector(".wf-popover");
+          // Thanh cuộn ngang ở màn hẹp: menu cuối thanh không được lòi khỏi mép phải.
+          const left = Math.max(8, Math.min(summaryRect.left, innerWidth - popover.offsetWidth - 8));
+          Object.assign(popover.style, { top: `${summaryRect.bottom + 6}px`, left: `${left}px`, right: "auto" });
+        });
+      }
+      document.addEventListener("click", (event) => {
+        for (const barMenu of barMenus) if (!barMenu.contains(event.target)) barMenu.open = false;
+      });
+      renderReason();
+      const reasonBox = document.querySelector("[data-wf-reason]");
+      reasonBox.addEventListener("toggle", () => {
+        state.uu = reasonBox.open ? "1" : "0";
+        history.replaceState(null, "", linkTo({}));
+        updateLinks();
+        fitHeight();
+      });
+      reasonBox.addEventListener("click", async (event) => {
+        const button = event.target.closest("[data-copy]");
+        if (!button) return;
+        try { await navigator.clipboard.writeText(button.dataset.copy); } catch {}
+        button.setAttribute("data-copied", "");
+        setTimeout(() => button.removeAttribute("data-copied"), 1500);
+      });
+
+      function placeBlockNumbers() {
+        const isOverlap = (first, second) => first.left < second.right && first.right > second.left && first.top < second.bottom && first.bottom > second.top;
+        for (const block of document.querySelectorAll("[data-wf-block]")) {
+          const blockRect = block.getBoundingClientRect();
+          if (!blockRect.width) continue;
+          const numberRect = { left: blockRect.left + 4, top: blockRect.top + 4, right: blockRect.left + 22, bottom: blockRect.top + 22 };
+          const contentRects = [...block.querySelectorAll("svg, img, input:not([type=checkbox]):not([type=radio]), textarea, button")].map((node) => node.getBoundingClientRect());
+          const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            if (!node.textContent.trim() || node.parentElement.closest(".sr-only")) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            contentRects.push(...range.getClientRects());
+          }
+          block.toggleAttribute("data-wf-block-out", contentRects.some((rect) => rect.width > 0 && isOverlap(rect, numberRect)));
+        }
+      }
+      let lastWidth = innerWidth;
+      addEventListener("resize", () => {
+        const crossed = (lastWidth < 1024) !== (innerWidth < 1024);
+        lastWidth = innerWidth;
+        if (crossed) render(); else { fitHeight(); placeBlockNumbers(); }
+      });
+      render();
+    </script>
+  </body>
+</html>
