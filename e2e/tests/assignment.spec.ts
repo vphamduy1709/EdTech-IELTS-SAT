@@ -63,7 +63,11 @@ test("[FR-ASG-01][FR-ASG-04] giáo viên giao đề đã xuất bản và xem h�
     await exam(teacher.context, origin, "Writing Task 2 đã xuất bản");
     await exam(teacher.context, origin, "Writing Task 2 bản nháp", false);
     await teacher.page.goto(`/teacher/classes/${cls.id}`);
-    await teacher.page.getByRole("main").getByRole("link", { name: "Bài được giao" }).click();
+    // Nhãn phía Giáo viên theo wireframe T-013 là "Bài đã giao"; Học sinh vẫn là "Bài được giao".
+    await expect(teacher.page.getByRole("navigation", { name: "Điều hướng chính" })
+      .getByRole("link", { name: "Bài đã giao" })).toBeVisible();
+    await teacher.page.getByRole("main").getByRole("link", { name: "Bài đã giao" }).click();
+    await expect(teacher.page.getByRole("heading", { level: 1, name: "Bài đã giao" })).toBeVisible();
     await teacher.page.getByRole("button", { name: "Giao bài", exact: true }).click();
     const form = teacher.page.getByRole("dialog");
     await expect(form.getByLabel("Lớp học")).toHaveValue(cls.id);
