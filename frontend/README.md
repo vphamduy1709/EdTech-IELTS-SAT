@@ -32,6 +32,7 @@ Nguồn chuẩn là [`docs/design/README.md`](../docs/design/README.md):
 
 - Teacher → `/teacher/assignments` (lọc theo lớp bằng `?classId=`): giao đề đã xuất bản cho lớp với giờ mở, deadline và thời lượng; xem bài đã giao. `/teacher/assignments/:assignmentId/submissions`: ai đã nộp, thời điểm nộp, điểm và ai chưa nộp.
 - Student → `/student/assignments`: bài được giao kèm 5 trạng thái Chưa mở / Đang mở / Đã nộp / Đã chấm / Quá hạn; `/student/assignments/:assignmentId`: chi tiết và cổng bắt đầu theo phản hồi server. Phòng thi thật nối ở Sprint 2 (T-027).
+- Nhãn theo wireframe T-013: phía Giáo viên là "Bài đã giao" (menu, tiêu đề trang, link quay lại, nút trong chi tiết lớp); phía Học sinh là "Bài được giao".
 
 ## Lớp học T-017
 

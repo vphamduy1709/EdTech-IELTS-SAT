@@ -88,6 +88,10 @@ describe("[FR-ASG-01] giao bài từ ngân hàng đề", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
     open("TEACHER", `/teacher/assignments?classId=${activeClass.id}`);
+    // Nhãn theo wireframe T-013: Giáo viên thấy "Bài đã giao".
+    expect(screen.getByRole("heading", { level: 1, name: "Bài đã giao" })).toBeVisible();
+    expect(screen.getByRole("navigation", { name: "Điều hướng chính" })).toHaveTextContent("Bài đã giao");
+    expect(screen.queryByRole("link", { name: "Bài được giao" })).not.toBeInTheDocument();
     const openForm = screen.getByRole("button", { name: "Giao bài" });
     await screen.findByRole("option", { name: "Lớp A" });
     fireEvent.click(openForm);
@@ -118,6 +122,8 @@ describe("[FR-ASG-02][FR-ASG-03] cổng vào bài dựa vào API chi tiết", ()
       return json({ data: { ...openRow, status: "OVERDUE", canStartOrResume: false, serverNow: "2026-12-04T11:00:01Z" } });
     }));
     open("STUDENT", "/student/assignments");
+    // Học sinh vẫn thấy "Bài được giao" (wireframe T-013).
+    expect(within(screen.getByRole("navigation", { name: "Điều hướng chính" })).getByRole("link", { name: "Bài được giao" })).toBeVisible();
     const card = within(await screen.findByRole("article", { name: assignment.title }));
     const start = card.getByRole("button", { name: "Bắt đầu" });
     expect(start).toBeEnabled();
@@ -140,6 +146,7 @@ describe("[FR-ASG-04] danh sách nộp", () => {
       return pageResponse([row], page, 20, 21);
     }));
     open("TEACHER", `/teacher/assignments/${assignment.id}/submissions`);
+    expect(await screen.findByRole("link", { name: "← Bài đã giao" })).toBeVisible();
     const firstRow = (await screen.findByRole("rowheader", { name: "An" })).closest("tr")!;
     expect(within(firstRow).getByText("Chưa nộp")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Trang sau" }));

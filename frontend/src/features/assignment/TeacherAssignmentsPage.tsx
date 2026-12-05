@@ -25,7 +25,7 @@ export function TeacherAssignmentsPage() {
       <div className="assignment-heading">
         <div>
           {selectedClass && <Link to={`/teacher/classes/${selectedClass.id}`}>← {selectedClass.name}</Link>}
-          <h1>Bài được giao</h1>
+          <h1>Bài đã giao</h1>
         </div>
         <button className="assignment-primary" type="button" disabled={!activeClasses && !modal}
           onClick={() => {

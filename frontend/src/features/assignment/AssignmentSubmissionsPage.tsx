@@ -23,7 +23,7 @@ function Submissions({ assignmentId }: { assignmentId: string }) {
 
   return (
     <div className="assignment-page">
-      <Link to={detail.data ? `/teacher/assignments?classId=${detail.data.classId}` : "/teacher/assignments"}>← Bài được giao</Link>
+      <Link to={detail.data ? `/teacher/assignments?classId=${detail.data.classId}` : "/teacher/assignments"}>← Bài đã giao</Link>
       <h1>Danh sách nộp bài</h1>
       {detail.data && <section className="assignment-panel">
         <p className="assignment-meta">{skillLabels[detail.data.skill]}</p>
