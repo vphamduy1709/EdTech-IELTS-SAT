@@ -38,6 +38,21 @@ Frontend dùng `/api/v1` cùng origin qua proxy Vite (API contract v1.1 §2), co
 
 Xem [API contract v1.1.1](<../docs/architecture/Overall Design/API contract/03-api-contract-v1.1.md>) và [cách chạy TC-006/TC-007](../e2e/README.md).
 
+## Phòng thi mô phỏng T-022
+
+Khởi động backend và frontend theo hướng dẫn ở trên, đăng nhập bằng tài khoản Student rồi mở một trong hai đường dẫn:
+
+- Reading — `/student/exam-room/reading` · hai bài đọc, 12 câu, đồng hồ 60 phút.
+- Writing — `/student/exam-room/writing` · Task 2, tối thiểu 250 từ, đồng hồ 40 phút.
+
+Phòng thi dùng [Design 1 của T-013](../docs/design/design-1/exam-room/wireframe.html), Phương án B · Luyện tập (Ấm) · Xanh biển, với font Be Vietnam Pro được đóng gói cùng ứng dụng. Giao diện có đồng hồ giữa thanh đầu trang, khung chia đôi sát mép, tab Part và thanh điều hướng Reading của Part hiện tại. Ô câu đã trả lời có nền xanh, dấu chấm hổ phách đánh dấu xem lại và có thể xuất hiện trên cả câu đã trả lời. Writing hiển thị tiến độ so với số từ tối thiểu.
+
+Bố cục được kiểm tra từ 1280 × 720. Kéo thanh chia hoặc dùng phím mũi tên khi thanh chia có focus. Tab Part hỗ trợ phím mũi tên, Home và End. Khi chiều rộng dưới 1024 px, phòng thi hiển thị hướng dẫn dùng máy tính và giữ bản làm bài trong phiên đang mở.
+
+Đồng hồ, lưu tạm và nộp bài dùng trạng thái trong phiên trình duyệt. Có thể thao tác offline khi trang đang mở. Tải lại hoặc rời phòng sẽ mất bài làm. Đồng hồ dừng ở 00:00 và bản demo vẫn cho phép nộp thủ công. Writing đếm các cụm ký tự phân tách bằng khoảng trắng và cho phép nộp dưới 250 từ sau khi cảnh báo.
+
+Sprint 2 sẽ dùng API-28 để khôi phục Attempt và lấy mốc giờ server, API-29 để đồng bộ bản nháp, API-30 để nộp và API-31 để xác nhận trạng thái. IndexedDB, khóa nhập liệu khi hết giờ, ân hạn và yêu cầu đăng nhập lại theo thời lượng phiên thuộc tích hợp Sprint 2.
+
 ## Triển khai Vercel
 
 `vercel.json` chuyển `/api/*` sang backend Railway để trình duyệt gọi API cùng origin (cookie `SameSite=Lax`, kiểm tra `Origin` chính xác theo API contract v1.1 §2). Trước khi deploy, thay `RAILWAY_BACKEND_URL_PLACEHOLDER.up.railway.app` bằng domain backend thật và đặt `CORS_ORIGIN` của backend bằng domain Vercel.

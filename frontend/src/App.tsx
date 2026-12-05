@@ -13,6 +13,7 @@ import { ExamEditorPage } from "./features/exam/ExamEditorPage.tsx";
 import { TeacherAssignmentsPage } from "./features/assignment/TeacherAssignmentsPage.tsx";
 import { AssignmentSubmissionsPage } from "./features/assignment/AssignmentSubmissionsPage.tsx";
 import { StudentAssignmentDetailPage, StudentAssignmentsPage } from "./features/assignment/StudentAssignmentsPage.tsx";
+import { MockExamRoomPage } from "./features/exam-room/MockExamRoomPage.tsx";
 
 function Landing() {
   const { user } = useAuth();
@@ -71,6 +72,16 @@ export function App() {
             <Route path="assignments" element={<StudentAssignmentsPage />} />
             <Route path="assignments/:assignmentId" element={<StudentAssignmentDetailPage />} />
             <Route path="*" element={<Navigate to="/student/classes" replace />} />
+          </Route>
+          <Route
+            element={
+              <ProtectedRoute roles={["STUDENT"]}>
+                <Outlet />
+              </ProtectedRoute>
+            }
+          >
+            <Route path="/student/exam-room/reading" element={<MockExamRoomPage skill="reading" />} />
+            <Route path="/student/exam-room/writing" element={<MockExamRoomPage skill="writing" />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

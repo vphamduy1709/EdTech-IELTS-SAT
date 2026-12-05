@@ -6,6 +6,8 @@
 
 > Ghi nhận T-018 ngày 02/12/2026 (PR #16): TC-009, TC-010, TC-011 có test tự động tại `backend/src/modules/exam/__tests__/` và CI xanh. TC-010 mới đạt phần server; đánh dấu câu thiếu trên giao diện và TC-008 chờ T-019. Trạng thái trên Google Sheet cập nhật sau khi PR được merge; nghiệm thu vẫn Pending.
 
+> Ghi nhận local T-022 ngày 04/12/2026. Sau khi áp dụng [Design 1 của T-013](../design/design-1/exam-room/wireframe.html), TC-016 (FR-TAKE-02/03/10) và TC-018 (FR-TAKE-05) đã qua Playwright tại 1280 × 720 trên Chromium, Firefox và Microsoft Edge với đăng nhập thật. Đã đối chiếu Reading và Writing với wireframe tại 1280 × 720 và 1600 × 900. Vitest kiểm tra đồng hồ, trạng thái offline và xác nhận nộp mô phỏng. TC-017, TC-022 và TC-024 tiếp tục theo kế hoạch Sprint 2. Các cột bên dưới phản ánh snapshot Google Sheet.
+
 | Requirement ID | Type | Module | Requirement | Priority | Related Use Case | Feature ID | Owner | Acceptance Criteria | Acceptance Status | Notes | Linked Task IDs | Task Count | Linked SP | Linked Test Case IDs | Implementation Status | Testing Status | Coverage Flag | Latest Planned End | Delivery Forecast |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | FR-AUTH-01 | FR | AUTH | Người dùng đăng ký bằng họ tên, email, mật khẩu (tối thiểu 8 ký tự) và chọn vai trò Teacher hoặc Student. Email là duy nhất. | MUST | UC-01 | F01 | Khánh | Đạt mô tả yêu cầu và kịch bản nghiệm thu của use case liên quan | Pending |  | T-014, T-015 | 2 | 5 | TC-001 | Done | Pass | OK | 2026-12-02 | On plan |
