@@ -15,6 +15,7 @@ Thư mục mã nguồn phía server (deploy trên **Railway**, kết nối **Sup
 
 ## Trạng thái so với API contract v1.1.1 (01/12/2026)
 
-- Đã có: AUTH API-01..03, CLS API-04..15 và EXM API-18..23 theo [API contract](<../docs/architecture/Overall Design/API contract/03-api-contract-v1.1.md>); `Idempotency-Key` cho API-04/09/14/18 lưu ở bảng `idempotency_keys`; `audit_logs` cho API-09/13; `Cache-Control: no-store` cho mọi API.
+- Đã có AUTH API-01..03, CLS API-04..15, EXM API-18..23 và ASG API-24..27 theo [API contract](<../docs/architecture/Overall Design/API contract/03-api-contract-v1.1.md>). API-04/09/14/18/24 lưu `Idempotency-Key` trong bảng `idempotency_keys`. API-09/13 ghi `audit_logs`. API dùng `Cache-Control: no-store`.
 - `band_scales`: đã seed bảng Academic Reading 40 câu; đề có số câu khác cần bảng riêng do nhóm xác nhận. Dockerfile không chạy seed, phải seed riêng lên Supabase.
-- Chưa triển khai: `429 RATE_LIMITED` (nhóm chưa chốt ngưỡng). Ports chặn archive/xóa học sinh (`classroom/ports.ts`) vẫn trả `false` cho tới khi có T-020/T-027.
+- ASG dùng giờ PostgreSQL cho danh sách và cổng thời gian. Lưu trữ lớp bị chặn khi còn bài giao chưa hết hạn. Dữ liệu lượt làm và kiểm tra Attempt đang mở sẽ được nối qua `AssignmentAttemptPort` ở T-027. Xem [plan F04](../specs/004-assignment/plan.md).
+- `429 RATE_LIMITED` chờ nhóm chốt ngưỡng.

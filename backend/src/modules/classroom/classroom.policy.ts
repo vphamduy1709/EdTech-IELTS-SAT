@@ -19,6 +19,52 @@ export async function loadOwnedClass(user: AuthUser, classId: string, db: Db = p
   return cls;
 }
 
+/** Giao bài và lưu trữ dùng cùng khóa để hai thao tác không thể vượt qua nhau. */
+export async function lockOwnedClass(user: AuthUser, classId: string, tx: Prisma.TransactionClient) {
+  const rows = await tx.$queryRaw<Array<{ id: string; now: Date }>>`
+    SELECT id, now() AS now FROM classes
+    WHERE id = ${classId}::uuid AND org_id = ${user.orgId}::uuid AND owner_id = ${user.id}::uuid
+    FOR UPDATE`;
+  if (rows.length === 0) throw errors.notFound();
+  return { cls: await loadOwnedClass(user, classId, tx), now: rows[0].now };
+}
+
+/** Scope cho AssignmentManagement, gồm lớp archived để đọc lịch sử khi còn ghi danh. */
+export function listAssignmentClassScope(user: AuthUser, db: Prisma.TransactionClient, classId?: string) {
+  return db.class.findMany({
+    where: {
+      id: classId,
+      orgId: user.orgId,
+      ...(user.role === "teacher"
+        ? { ownerId: user.id }
+        : { enrollments: { some: { studentId: user.id, removedAt: null } } }),
+    },
+    select: { id: true, status: true },
+  });
+}
+
+export async function listAssignmentRoster(
+  user: AuthUser,
+  classId: string,
+  submittedStudentIds: string[],
+  page: { page: number; pageSize: number },
+  db: Prisma.TransactionClient,
+) {
+  await loadOwnedClass(user, classId, db);
+  const where = {
+    classId,
+    OR: [{ removedAt: null }, { studentId: { in: submittedStudentIds } }],
+  } satisfies Prisma.EnrollmentWhereInput;
+  const items = await db.enrollment.findMany({
+    where,
+    select: { student: { select: { id: true, fullName: true } } },
+    orderBy: [{ student: { fullName: "asc" } }, { studentId: "asc" }],
+    skip: (page.page - 1) * page.pageSize,
+    take: page.pageSize,
+  });
+  return { items: items.map(({ student }) => student), total: await db.enrollment.count({ where }) };
+}
+
 /** Người xem lớp: owner, hoặc student đang ghi danh (removed_at IS NULL); lớp archived vẫn đọc được. */
 export async function loadViewableClass(user: AuthUser, classId: string): Promise<Class> {
   const cls = await prisma.class.findFirst({

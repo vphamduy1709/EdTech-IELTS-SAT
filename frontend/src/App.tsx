@@ -8,6 +8,9 @@ import { RegisterPage } from "./features/auth/RegisterPage.tsx";
 import { roleHome } from "./features/auth/roleHome.ts";
 import { TeacherClassesPage } from "./features/classroom/TeacherClassesPage.tsx";
 import { StudentClassesPage } from "./features/classroom/StudentClassesPage.tsx";
+import { TeacherAssignmentsPage } from "./features/assignment/TeacherAssignmentsPage.tsx";
+import { AssignmentSubmissionsPage } from "./features/assignment/AssignmentSubmissionsPage.tsx";
+import { StudentAssignmentDetailPage, StudentAssignmentsPage } from "./features/assignment/StudentAssignmentsPage.tsx";
 import { MockExamRoomPage } from "./features/exam-room/MockExamRoomPage.tsx";
 
 function Landing() {
@@ -45,6 +48,8 @@ export function App() {
             <Route index element={<Navigate to="classes" replace />} />
             <Route path="classes" element={<TeacherClassesPage />} />
             <Route path="classes/:classId" element={<TeacherClassesPage />} />
+            <Route path="assignments" element={<TeacherAssignmentsPage />} />
+            <Route path="assignments/:assignmentId/submissions" element={<AssignmentSubmissionsPage />} />
             <Route path="*" element={<Navigate to="/teacher/classes" replace />} />
           </Route>
           <Route
@@ -60,6 +65,8 @@ export function App() {
             <Route index element={<Navigate to="classes" replace />} />
             <Route path="classes" element={<StudentClassesPage />} />
             <Route path="classes/:classId" element={<StudentClassesPage />} />
+            <Route path="assignments" element={<StudentAssignmentsPage />} />
+            <Route path="assignments/:assignmentId" element={<StudentAssignmentDetailPage />} />
             <Route path="*" element={<Navigate to="/student/classes" replace />} />
           </Route>
           <Route
