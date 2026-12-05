@@ -4,10 +4,13 @@ Thư mục giao diện người dùng (deploy trên **Vercel**), tổ chức the
 
 ## Cấu trúc dự kiến
 
-- `src/components/`: UI primitives dùng chung (button, modal, banner, layout).
+- `src/components/`: UI primitives dùng chung (layout, form field, phân trang, route bảo vệ).
+- `src/lib/`: API client và hook dùng chung (`useResource`, `useIdempotencyKey`).
+- `src/styles/tokens.css`: token giao diện T-013 (CSS variables).
 - `src/features/auth/`: Trang đăng ký, đăng nhập, bảo vệ route và điều hướng theo vai trò (`Teacher` / `Student`).
 - `src/features/classroom/`: Quản lý lớp học, tham gia lớp bằng mã 6 ký tự, lịch buổi học.
 - `src/features/exam/`: Trình soạn đề Reading và Writing Task 2 cho giáo viên.
+- `src/features/assignment/`: Giao bài cho lớp, danh sách bài được giao của học sinh (5 trạng thái) và danh sách nộp của giáo viên.
 - `src/features/exam-room/`: Phòng thi IELTS on Computer (`>= 1280x720`), split-screen, đếm ngược, lưu cục bộ & đồng bộ nền.
 - `src/features/grading/`: Giao diện chấm Writing 4 tiêu chí và xem kết quả/đáp án.
 - `src/features/dashboard/`: Trang chủ học sinh (deadline & buổi học sắp tới) và tổng quan giáo viên.
@@ -24,6 +27,11 @@ Nguồn chuẩn là [`docs/design/README.md`](../docs/design/README.md):
 
 - Teacher → `/teacher/exams`: danh sách đề, lọc Nháp / Đã xuất bản và theo kỹ năng, tạo đề Reading hoặc Writing.
 - `/teacher/exams/:examId`: soạn đề Reading (1–3 passage, nhóm câu, 3 dạng câu, đổi thứ tự bằng nút lên/xuống) hoặc Writing Task 2; Lưu nháp, Xuất bản, sửa tiêu đề. Đề đã giao (`contentLocked`) chỉ sửa được tiêu đề.
+
+## Giao bài T-021
+
+- Teacher → `/teacher/assignments` (lọc theo lớp bằng `?classId=`): giao đề đã xuất bản cho lớp với giờ mở, deadline và thời lượng; xem bài đã giao. `/teacher/assignments/:assignmentId/submissions`: ai đã nộp, thời điểm nộp, điểm và ai chưa nộp.
+- Student → `/student/assignments`: bài được giao kèm 5 trạng thái Chưa mở / Đang mở / Đã nộp / Đã chấm / Quá hạn; `/student/assignments/:assignmentId`: chi tiết và cổng bắt đầu theo phản hồi server. Phòng thi thật nối ở Sprint 2 (T-027).
 
 ## Lớp học T-017
 
