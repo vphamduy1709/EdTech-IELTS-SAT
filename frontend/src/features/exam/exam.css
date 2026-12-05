@@ -95,7 +95,7 @@
 .exam-segmented button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); font-weight: 600; }
 .exam-segmented button:disabled { cursor: not-allowed; opacity: 0.6; }
 
-.exam-choice {
+.exam-author-choice {
   height: 2.5rem;
   padding: 0 0.875rem;
   border: 1px solid var(--border-strong);
@@ -106,8 +106,8 @@
   font-weight: 500;
   cursor: pointer;
 }
-.exam-choice[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-light); color: var(--primary-ink); }
-.exam-choice:disabled { cursor: not-allowed; }
+.exam-author-choice[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-light); color: var(--primary-ink); }
+.exam-author-choice:disabled { cursor: not-allowed; }
 
 .exam-badge { display: inline-flex; align-items: center; height: 1.375rem; padding: 0 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
 .exam-badge-reading { background: var(--skill-reading-bg); color: var(--skill-reading); }
@@ -116,11 +116,11 @@
 .exam-badge-published { background: var(--success-bg); color: var(--success); }
 .exam-badge-locked { background: var(--warning-bg); color: var(--warning); }
 
-.exam-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: 0.875rem 1rem; border: 1px solid; border-radius: var(--radius-control); }
-.exam-banner strong { display: block; }
-.exam-banner-error { border-color: var(--error-border); background: var(--error-bg); color: var(--error-strong); }
-.exam-banner-warning { border-color: var(--warning-border); background: var(--warning-bg); color: var(--warning); }
-.exam-banner-success { border-color: var(--success-border); background: var(--success-bg); color: var(--success); }
+.exam-author-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: 0.875rem 1rem; border: 1px solid; border-radius: var(--radius-control); }
+.exam-author-banner strong { display: block; }
+.exam-author-banner-error { border-color: var(--error-border); background: var(--error-bg); color: var(--error-strong); }
+.exam-author-banner-warning { border-color: var(--warning-border); background: var(--warning-bg); color: var(--warning); }
+.exam-author-banner-success { border-color: var(--success-border); background: var(--success-bg); color: var(--success); }
 
 .exam-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 .exam-table th { padding: 0.75rem 1rem; text-align: left; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--border-strong); }
@@ -139,11 +139,11 @@
 .exam-outline a:hover { background: var(--item-hover); }
 .exam-outline .exam-outline-group { padding-left: 1.5rem; color: var(--muted); }
 .exam-outline .exam-outline-error { color: var(--error-text); font-weight: 500; }
-.exam-question { border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--surface); }
-.exam-question.has-issue { border-color: var(--error-border); box-shadow: 0 0 0 3px var(--error-bg); }
-.exam-question-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); }
-.exam-question-number { min-width: 3.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.exam-question-body { display: grid; gap: 1rem; padding: 1rem; }
+.exam-author-question { border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--surface); }
+.exam-author-question.has-issue { border-color: var(--error-border); box-shadow: 0 0 0 3px var(--error-bg); }
+.exam-author-question-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); }
+.exam-author-question-number { min-width: 3.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.exam-author-question-body { display: grid; gap: 1rem; padding: 1rem; }
 .exam-option { display: flex; align-items: center; gap: 0.5rem; }
 .exam-option-letter { width: 1rem; font-weight: 600; }
 .exam-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; min-height: 2.5rem; padding: 0.375rem 0.625rem; border: 1px solid var(--border-strong); border-radius: var(--radius-control); background: var(--surface); }

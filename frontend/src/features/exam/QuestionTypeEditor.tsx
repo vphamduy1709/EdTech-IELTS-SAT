@@ -99,7 +99,7 @@ function TruthForm({ question, locked, invalid, onChange }: Props & { question: 
           <span className="exam-label" id={`${question.id}-answer`}>Đáp án</span>
           <div className="exam-row" role="group" aria-labelledby={`${question.id}-answer`}>
             {TRUTH_VALUES[variant].map((value) => (
-              <button key={value} type="button" className="exam-choice" aria-pressed={question.correctValue === value} disabled={locked}
+              <button key={value} type="button" className="exam-author-choice" aria-pressed={question.correctValue === value} disabled={locked}
                 onClick={() => onChange({ ...question, variant, correctValue: value })}>
                 {TRUTH_LABELS[value]}
               </button>

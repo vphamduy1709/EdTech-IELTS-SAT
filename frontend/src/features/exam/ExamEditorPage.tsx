@@ -78,7 +78,7 @@ function ExamEditor({ examId }: { examId: string }) {
   if (loadError) {
     return (
       <div className="exam-page">
-        <p role="alert" className="exam-banner exam-banner-error">{loadError}</p>
+        <p role="alert" className="exam-author-banner exam-author-banner-error">{loadError}</p>
         <Link to="/teacher/exams">Về danh sách đề</Link>
       </div>
     );
@@ -233,7 +233,7 @@ function ExamEditor({ examId }: { examId: string }) {
       </header>
 
       {locked && (
-        <div className="exam-banner exam-banner-warning" role="status">
+        <div className="exam-author-banner exam-author-banner-warning" role="status">
           <div>
             <strong>Đề đã được giao nên nội dung bị khóa</strong>
             <span>Chỉ sửa được tiêu đề để điểm các bài đã nộp không bị lệch.</span>
@@ -241,7 +241,7 @@ function ExamEditor({ examId }: { examId: string }) {
         </div>
       )}
       {banner && (
-        <div className={`exam-banner exam-banner-${banner.kind}`} role={banner.kind === "error" ? "alert" : "status"}>
+        <div className={`exam-author-banner exam-author-banner-${banner.kind}`} role={banner.kind === "error" ? "alert" : "status"}>
           <div style={{ flex: 1 }}>
             <strong>{banner.title}</strong>
             {banner.text && <span>{banner.text}</span>}

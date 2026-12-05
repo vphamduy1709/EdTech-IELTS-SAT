@@ -160,9 +160,9 @@ export function ReadingExamEditor({ passages, locked, issues, onChange }: Props)
                       const questionIssues = issues[question.id];
                       return (
                         <article key={question.id} id={questionAnchor(question.id)} tabIndex={-1} aria-label={`Câu ${number}`}
-                          className={`exam-question${questionIssues ? " has-issue" : ""}`}>
-                          <div className="exam-question-head">
-                            <span className="exam-question-number">Câu {number}</span>
+                          className={`exam-author-question${questionIssues ? " has-issue" : ""}`}>
+                          <div className="exam-author-question-head">
+                            <span className="exam-author-question-number">Câu {number}</span>
                             <select className="exam-select" style={{ width: "13rem" }} value={question.type} disabled={locked}
                               aria-label={`Dạng câu ${number}`}
                               onChange={(e) => requestType(question, e.target.value as QuestionType)}>
@@ -183,7 +183,7 @@ export function ReadingExamEditor({ passages, locked, issues, onChange }: Props)
                               </span>
                             )}
                           </div>
-                          <div className="exam-question-body">
+                          <div className="exam-author-question-body">
                             <QuestionTypeEditor question={question} number={number} locked={locked} invalid={questionIssues !== undefined}
                               onChange={replaceQuestion} />
                             <IssueList messages={questionIssues} />
