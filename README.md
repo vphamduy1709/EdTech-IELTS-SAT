@@ -117,6 +117,7 @@ This repository follows **Spec-Driven Development (SDD)** organized by domain/mo
   - [`docs/product/`](docs/product/product-description.md) — Product description, stakeholder analysis, feasibility report
   - [`docs/requirements/`](docs/requirements/srs.md) — SRS, Functional & Non-Functional Requirements, Business Rules, Use Cases, User Stories
   - [`docs/architecture/`](docs/architecture/overall-design.md) — System architecture, sequence diagrams, ERD & database design, class diagrams
+  - [`docs/design/`](docs/design/README.md) — Locked UI design (T-013): app and exam-room wireframes with design tokens
   - [`docs/planning/`](docs/planning/sprint-plan.md) — Sprint plan, traceability matrix, QA test plan, change log, dev process
 - [`backend/`](backend/README.md) — Node.js + Express + TypeScript + Prisma API organized by module (`auth`, `classroom`, `exam`, `assignment`, `attempt`, `grading`, `dashboard`)
 - [`frontend/`](frontend/README.md) — Vite + React + TypeScript SPA organized by feature (`auth`, `classroom`, `exam`, `exam-room`, `grading`, `dashboard`)

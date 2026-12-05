@@ -11,6 +11,10 @@ Các test chạy frontend build, Express và PostgreSQL ở viewport desktop 128
 - `tests/assignment.spec.ts`:
   - Teacher giao một đề đã xuất bản, báo lỗi sai hạn nộp, thử lại bằng cùng `Idempotency-Key` khi rớt phản hồi và xem danh sách nộp.
   - **TC-013, FR-ASG-03**: Student ghi danh muộn và kiểm tra đủ năm trạng thái. Giờ mở, quá hạn và bài đang mở dùng API thật. Test bổ sung các trường về lượt làm cho hai trạng thái Đã nộp và Đã chấm vào phản hồi API thật, vì T-027 chưa lưu Attempt. Bảng nộp của Teacher cũng áp dụng cách này để kiểm tra cách hiển thị điểm nháp.
+- `tests/exam-authoring.spec.ts` (T-019):
+  - **TC-008, FR-EXM-01/02**: Teacher tạo đề Reading, thêm passage giữ xuống dòng, form đổi theo dạng câu (TFNG có ô nhận định, biến thể và 3 nút đáp án, không còn lựa chọn A–D), câu mới lấy dạng câu liền trước, hỏi xác nhận khi đổi dạng câu đã có dữ liệu, đổi thứ tự thì số câu đánh lại, lưu nháp, reload và xuất bản.
+  - **TC-010, FR-EXM-04** (phần giao diện): đề 13 câu seed qua API-18/21, câu 9 Điền từ chưa có đáp án → Xuất bản bị chặn, câu 9 được đánh dấu và cuộn tới, đề vẫn Nháp; bổ sung đáp án thì xuất bản được.
+  - **TC-009, FR-EXM-03**: đề Writing mặc định 250 từ, chặn xuất bản khi đề bài rỗng, rồi xuất bản.
 - Mỗi test tạo tài khoản/email riêng và đóng browser context sau khi chạy; không TRUNCATE, không dựa vào tài khoản có sẵn.
 - TC-007 lưu ảnh `teacher-class.png`, `student-classes.png` trong `test-results/` để kiểm tra layout. Đây là output bị gitignore, không phải wireframe đã được nhóm duyệt.
 

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { PaginationControls } from "../classroom/PaginationControls.tsx";
-import { useResource } from "../classroom/useResource.ts";
+import { PaginationControls } from "../../components/PaginationControls.tsx";
+import { useResource } from "../../lib/useResource.ts";
 import { AssignmentTiming } from "./AssignmentTiming.tsx";
 import { skillLabels, statusLabels } from "./assignment.labels.ts";
 import { getAssignment, listAssignments, listStudentClasses, type StudentAssignment } from "./assignment.api.ts";

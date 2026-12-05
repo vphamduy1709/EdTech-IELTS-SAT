@@ -32,6 +32,7 @@ export function AppLayout({ title, children }: AppLayoutProps) {
         <strong>{title}</strong>
         <nav aria-label="Điều hướng chính" style={{ display: "flex", gap: 20 }}>
           <Link to={user ? `${roleHome(user.role)}/classes` : "/"}>Lớp học</Link>
+          {user?.role === "TEACHER" && <Link to="/teacher/exams">Đề thi</Link>}
           {user && <Link to={`${roleHome(user.role)}/assignments`}>Bài được giao</Link>}
         </nav>
         <span>

@@ -14,7 +14,7 @@ Sprint 1 triển khai 3 mảnh ghép cho phòng thi: (1) chốt wireframe & mock
 - **Primary Dependencies**: React, `idb` (wrapper nhẹ cho IndexedDB) hoặc IndexedDB native wrapper, Vitest + Testing Library, Playwright
 - **Storage**: Browser IndexedDB (tách theo `orgId/userId/attemptId`) cho draft cục bộ trong Spike
 - **Testing**: Vitest (word counter, split-pane state, IndexedDB queue), Playwright (`TC-016`, `TC-018` trên `1280×720`)
-- **Constraints**: Desktop `>= 1280×720`; lưu cục bộ `<= 1s`; chu kỳ flush sync nền `<= 10s`; font không chân.
+- **Constraints**: Desktop `>= 1280×720`; lưu cục bộ `<= 1s`; chu kỳ flush sync nền `<= 10s`; font không chân (`Be Vietnam Pro` theo thiết kế phòng thi đã chốt tại `docs/design/design-1/exam-room/`).
 
 ## Constitution Check
 

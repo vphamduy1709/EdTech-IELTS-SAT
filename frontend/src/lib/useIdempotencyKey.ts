@@ -1,5 +1,5 @@
 import { useCallback, useRef } from "react";
-import { ApiError } from "../../lib/api-client.ts";
+import { ApiError } from "./api-client.ts";
 
 /**
  * Giữ một Idempotency-Key cho mỗi thao tác cho tới khi biết chắc kết quả (API contract v1.1 §2:

@@ -23,6 +23,7 @@ This file is the entry point for AI coding agents working on this repository. Re
 | Non-functional requirements (`NFR-*`) | [`docs/requirements/non-functional-requirements.md`](docs/requirements/non-functional-requirements.md) |
 | Business rules (`BR-*`) | [`docs/requirements/business-rules.md`](docs/requirements/business-rules.md) |
 | Use cases (`UC-01`..`UC-08`; UC-09 mới là đề xuất) | [`docs/requirements/use-case-specification.md`](docs/requirements/use-case-specification.md) |
+| UI design (T-013 locked wireframes, design tokens) | [`docs/design/README.md`](docs/design/README.md) (`design-1/app/wireframe.html`, `design-1/exam-room/wireframe.html`) |
 | Overall architecture & sequences | [`docs/architecture/overall-design.md`](docs/architecture/overall-design.md) |
 | API contract (v1.1.1, 44 endpoints, OpenAPI) | [`03-api-contract-v1.1.md`](<docs/architecture/Overall Design/API contract/03-api-contract-v1.1.md>), [`03-api-contract-v1.1.openapi.yaml`](<docs/architecture/Overall Design/API contract/03-api-contract-v1.1.openapi.yaml>) |
 | Database design (ERD v1: 24 tables + `idempotency_keys` added 2026-12-01) | [`docs/architecture/database-design.md`](docs/architecture/database-design.md) |

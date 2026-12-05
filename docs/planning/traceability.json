@@ -102,8 +102,10 @@
       "feature": "F03",
       "testType": "E2E",
       "plannedSprint": "S1",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/exam-authoring.spec.ts"
+      ]
     },
     {
       "id": "TC-009",
@@ -115,7 +117,8 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/exam/__tests__/exam.test.ts"
+        "backend/src/modules/exam/__tests__/exam.test.ts",
+        "e2e/tests/exam-authoring.spec.ts"
       ]
     },
     {
@@ -129,7 +132,10 @@
       "status": "implemented",
       "tests": [
         "backend/src/modules/exam/__tests__/exam.test.ts",
-        "backend/src/modules/exam/__tests__/exam.unit.test.ts"
+        "backend/src/modules/exam/__tests__/exam.unit.test.ts",
+        "frontend/src/features/exam/__tests__/examDraft.test.ts",
+        "frontend/src/features/exam/__tests__/exam.test.tsx",
+        "e2e/tests/exam-authoring.spec.ts"
       ]
     },
     {

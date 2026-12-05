@@ -22,7 +22,7 @@ description: "Task list for F03 Exam Authoring"
 
 ## Phase 3: Frontend Exam Authoring UI (`T-019` — Quân)
 
-- [ ] T008 Tạo `frontend/src/features/exam/exam.api.ts` và `ExamListPage.tsx`
-- [ ] T009 [US1] Xây dựng `ReadingExamEditor.tsx` & `QuestionTypeEditor.tsx`: hỗ trợ 1–3 passages giữ nguyên xuống dòng, nhóm câu hướng dẫn, kế thừa dạng câu liền trước, hộp thoại xác nhận khi đổi dạng câu đã có dữ liệu, thêm/xóa/đổi thứ tự
-- [ ] T010 [US2][US3] Xây dựng `WritingExamEditor.tsx`, nút Lưu Nháp / Xuất bản, đánh dấu cảnh báo các câu thiếu đáp án và tự động cuộn tới câu lỗi đầu tiên
-- [ ] T011 [P] Viết Playwright E2E test cho `TC-008` và 2 kịch bản nghiệm thu `UC-04` trong `e2e/tests/exam-authoring.spec.ts`
+- [x] T008 Tạo `frontend/src/features/exam/exam.api.ts` và `ExamListPage.tsx`
+- [x] T009 [US1] Xây dựng `ReadingExamEditor.tsx` & `QuestionTypeEditor.tsx`: hỗ trợ 1–3 passages giữ nguyên xuống dòng, nhóm câu hướng dẫn, kế thừa dạng câu liền trước, hộp thoại xác nhận khi đổi dạng câu đã có dữ liệu, thêm/xóa/đổi thứ tự
+- [x] T010 [US2][US3] Xây dựng `WritingExamEditor.tsx`, nút Lưu Nháp / Xuất bản, đánh dấu cảnh báo các câu thiếu đáp án và tự động cuộn tới câu lỗi đầu tiên
+- [x] T011 [P] Viết Playwright E2E test cho `TC-008` và 2 kịch bản nghiệm thu `UC-04` trong `e2e/tests/exam-authoring.spec.ts`
