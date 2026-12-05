@@ -161,8 +161,10 @@
       "feature": "F04",
       "testType": "Integration",
       "plannedSprint": "S1",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/assignment/__tests__/assignment.test.ts"
+      ]
     },
     {
       "id": "TC-013",
@@ -172,8 +174,10 @@
       "feature": "F04",
       "testType": "E2E",
       "plannedSprint": "S1",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/assignment.spec.ts"
+      ]
     },
     {
       "id": "TC-014",
@@ -183,8 +187,10 @@
       "feature": "F04",
       "testType": "Integration",
       "plannedSprint": "S1",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/assignment/__tests__/assignment.test.ts"
+      ]
     },
     {
       "id": "TC-015",

@@ -94,6 +94,7 @@ function TeacherClassDetail({ classId }: { classId: string }) {
         <p>{isArchived(cls) ? "Đã lưu trữ" : "Đang hoạt động"} · Band mục tiêu: {cls.targetBand}</p>
         <p>Mã tham gia: <strong data-testid="join-code">{cls.joinCode}</strong></p>
         <div className="classroom-toolbar">
+          <Link to={`/teacher/assignments?classId=${cls.id}`}>Bài được giao</Link>
           <button type="button" disabled={busy} onClick={async () => {
             try {
               await navigator.clipboard.writeText(cls.joinCode);

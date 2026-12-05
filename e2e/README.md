@@ -1,6 +1,6 @@
 # End-to-End Tests — Playwright
 
-Các test chạy frontend build + Express thật + PostgreSQL thật. Không mock API ứng dụng. Viewport desktop 1280×720.
+Các test chạy frontend build, Express và PostgreSQL ở viewport desktop 1280×720. Kịch bản giao bài dùng dữ liệu kiểm thử cho các thông tin lượt làm và điểm còn phụ thuộc Sprint 2.
 
 ## Kịch bản
 
@@ -8,6 +8,9 @@ Các test chạy frontend build + Express thật + PostgreSQL thật. Không moc
 - `tests/classroom.spec.ts`:
   - **TC-006, FR-CLS-02/03**: đăng nhập Teacher/Student, tạo lớp, xem trước tên lớp/giáo viên, chỉ join sau xác nhận, tạo lại mã, mã cũ hết hiệu lực, enrollment cũ vẫn giữ, tham gia lớp thứ hai và reload.
   - **TC-007, FR-CLS-05/06**: Teacher tạo lịch cho hai lớp, chặn giờ kết thúc không hợp lệ, Student thấy lịch của cả hai lớp theo thứ tự và mở được link. Chỉ website Meet bên ngoài được thay bằng HTML tĩnh để tránh truy cập dịch vụ thật.
+- `tests/assignment.spec.ts`:
+  - Teacher giao một đề đã xuất bản, báo lỗi sai hạn nộp, thử lại bằng cùng `Idempotency-Key` khi rớt phản hồi và xem danh sách nộp.
+  - **TC-013, FR-ASG-03**: Student ghi danh muộn và kiểm tra đủ năm trạng thái. Giờ mở, quá hạn và bài đang mở dùng API thật. Test bổ sung các trường về lượt làm cho hai trạng thái Đã nộp và Đã chấm vào phản hồi API thật, vì T-027 chưa lưu Attempt. Bảng nộp của Teacher cũng áp dụng cách này để kiểm tra cách hiển thị điểm nháp.
 - `tests/exam-authoring.spec.ts` (T-019):
   - **TC-008, FR-EXM-01/02**: Teacher tạo đề Reading, thêm passage giữ xuống dòng, form đổi theo dạng câu (TFNG có ô nhận định, biến thể và 3 nút đáp án, không còn lựa chọn A–D), câu mới lấy dạng câu liền trước, hỏi xác nhận khi đổi dạng câu đã có dữ liệu, đổi thứ tự thì số câu đánh lại, lưu nháp, reload và xuất bản.
   - **TC-010, FR-EXM-04** (phần giao diện): đề 13 câu seed qua API-18/21, câu 9 Điền từ chưa có đáp án → Xuất bản bị chặn, câu 9 được đánh dấu và cuộn tới, đề vẫn Nháp; bổ sung đáp án thì xuất bản được.
@@ -69,4 +72,4 @@ npm --prefix e2e run report
 
 Job E2E có PostgreSQL16 riêng, cài backend/frontend/e2e, generate Prisma, migrate, seed org mặc định, build hai ứng dụng rồi chạy Chromium + Firefox. Edge được kiểm tra local qua channel msedge, không tự cài Edge lên máy người dùng.
 
-Test có tag [FR-*][TC-xxx], TC-006/TC-007 được đăng ký trong [traceability.json](../docs/planning/traceability.json). `implemented` nghĩa là đã có test tự động; nghiệm thu Accepted/CI xanh/staging cần được xác nhận riêng theo [development-process](../docs/planning/development-process.md).
+Test có tag [FR-*][TC-xxx]. TC-006, TC-007 và TC-013 được đăng ký trong [traceability.json](../docs/planning/traceability.json). Quy trình nghiệm thu nằm ở [development-process](../docs/planning/development-process.md).

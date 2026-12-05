@@ -12,7 +12,7 @@ Triển khai module Giao bài (`T-020` backend, `T-021` frontend): thêm model `
 
 - **Language/Version**: TypeScript 5.8+, Node.js 22, React 19 + Vite 6
 - **Primary Dependencies**: Express 4, Prisma 6, `zod` (Backend); React, React Hook Form + Zod (Frontend)
-- **Storage**: PostgreSQL via Prisma (`assignments`, cùng schema tối thiểu cho `attempts`)
+- **Storage**: PostgreSQL via Prisma (`assignments`); đọc trạng thái lượt làm qua port của AttemptManagement
 - **Testing**: Vitest (`TC-012`, `TC-014`), Playwright (`TC-013`)
 - **Constraints**: Tính 5 trạng thái Student từ `now()`, `opens_at`, `due_at` và `attempts` (không lưu cứng vào DB); khóa `exams.locked_at` trong cùng transaction khi tạo `assignments`.
 
@@ -26,7 +26,7 @@ Triển khai module Giao bài (`T-020` backend, `T-021` frontend): thêm model `
 
 ```text
 backend/
-├── prisma/schema.prisma                 # Thêm Assignment (và Attempt stub cho truy vấn trạng thái)
+├── prisma/schema.prisma                 # Thêm Assignment
 └── src/modules/assignment/
     ├── assignment.routes.ts             # API-24..27
     ├── assignment.controller.ts
@@ -35,13 +35,15 @@ backend/
     └── __tests__/
         └── assignment.test.ts           # TC-012, TC-014 + phân quyền
 
-frontend/src/features/classroom/         # Hoặc frontend/src/features/assignment/
+frontend/src/features/assignment/
 ├── assignment.api.ts
 ├── AssignExamModal.tsx                  # Form giao đề đã publish cho lớp (opens_at, due_at, duration)
+├── TeacherAssignmentsPage.tsx            # Lọc theo lớp và mở danh sách nộp
 ├── AssignmentSubmissionsPage.tsx        # Bảng ai đã nộp / chưa nộp / thời điểm / điểm
 ├── StudentAssignmentsPage.tsx           # Danh sách bài với 5 badge trạng thái
 └── __tests__/
-    └── assignment.test.tsx
+    ├── assignment.test.ts
+    └── assignment-pages.test.tsx
 
 e2e/tests/
 └── assignment.spec.ts                   # TC-013
@@ -63,3 +65,17 @@ Nguồn: [03-api-contract-v1.1.md](<../../docs/architecture/Overall Design/API c
 - `StudentAssignment.status`: `NOT_OPEN` (Chưa mở), `OPEN` (Đang mở, gồm cả lúc đang trong 30 giây ân hạn), `SUBMITTED` (Đã nộp), `GRADED` (Đã chấm), `OVERDUE` (Quá hạn); kèm `attemptId`, `canStartOrResume`, `serverNow`.
 - `SubmissionRow = { studentId, fullName, attemptId, status: NOT_SUBMITTED | SUBMITTED, submittedAt, band, gradeStatus }`; danh sách gồm học sinh đang ghi danh và học sinh đã nộp rồi bị xóa khỏi lớp.
 - Không có API gia hạn/hủy bài đã giao (đã chốt theo contract).
+
+## Tích hợp backend T-020
+
+- API-24 kiểm tra quyền sở hữu lớp và đề cả khi replay `Idempotency-Key`. Trong cùng transaction, khóa lớp và đề, kiểm tra trạng thái, chọn bảng band Reading đúng số câu qua GradingManagement, khóa nội dung đề và lưu bài giao. Điểm nối lưu trữ lớp dùng cùng khóa lớp và từ chối khi còn bài giao chưa hết hạn.
+- API-25/26 tính trạng thái và `canStartOrResume` từ đồng hồ PostgreSQL. `isAssignmentStartOpen` kiểm tra hai biên giờ mở và hạn nộp, dùng lại được khi T-027 triển khai API-28. Lớp lưu trữ chỉ hiện lịch sử đã nộp cho học sinh còn ghi danh.
+- API-27 lấy roster qua ClassManagement, gồm học sinh đang ghi danh và học sinh đã nộp rồi bị xóa khỏi lớp. Dữ liệu Attempts/điểm đến từ `AssignmentAttemptPort`; adapter rỗng dùng trong Sprint 1 cho tới khi T-027 và phần chấm điểm có dữ liệu thật.
+- Test TC-012 kiểm tra giao bài, khóa đề và cổng thời gian qua API-26. Test TC-014 kiểm tra API-27 với dữ liệu lượt làm và điểm qua port giả. T-027 thực hiện tạo/resume Attempt qua API-28, và T-021 kiểm thử giao diện TC-013.
+
+## Tích hợp frontend T-021
+
+- Giáo viên mở `/teacher/assignments` từ thanh điều hướng hoặc một lớp cụ thể. Form lấy các lớp đang hoạt động từ API-05 và đề đã xuất bản từ API-19, gửi API-24. Khi mất phản hồi, form giữ dữ liệu và `Idempotency-Key` để gửi lại cùng yêu cầu.
+- Trang danh sách gọi API-25. Teacher mở `/teacher/assignments/:assignmentId/submissions` để tải chi tiết và bảng nộp bằng API-26/27. Student mở `/student/assignments` để xem năm trạng thái và tải lại ở mốc đổi trạng thái dựa vào giờ server.
+- Nút Bắt đầu và Tiếp tục phụ thuộc `canStartOrResume`. Mở chi tiết Student gọi lại API-26 để đọc trạng thái hiện tại. T-027 và tích hợp phòng thi cung cấp luồng tạo hoặc tiếp tục Attempt thực sự.
+- Giao diện dùng bố cục T-017. Đối chiếu wireframe T-013 khi có bản ASG được nhóm duyệt.

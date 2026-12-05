@@ -8,10 +8,13 @@ import {
   createClassSessionRouter,
 } from "./modules/classroom/classroom.routes.js";
 import { createExamRouter } from "./modules/exam/exam.routes.js";
+import { createAssignmentRouter } from "./modules/assignment/assignment.routes.js";
+import { hasOpenAssignment } from "./modules/assignment/assignment.service.js";
+import { emptyAttemptPort, type AssignmentAttemptPort } from "./modules/assignment/ports.js";
 import { originCheck } from "./middleware/originCheck.js";
 import { errorHandler } from "./shared/http/error-handler.js";
 
-export function createApp() {
+export function createApp(attemptPort: AssignmentAttemptPort = emptyAttemptPort) {
   const app = express();
   const corsOrigin = process.env.CORS_ORIGIN ?? "http://localhost:5173";
 
@@ -40,8 +43,12 @@ export function createApp() {
 
   app.use("/api/v1/auth", createAuthRouter());
   app.use("/api/v1/class-sessions", createClassSessionRouter());
-  app.use("/api/v1/classes", createClassroomRouter());
+  app.use("/api/v1/classes", createClassroomRouter({
+    hasOpenWork: async (classId, db) => await hasOpenAssignment(classId, db) || await attemptPort.hasOpenAttempt(classId, undefined, db),
+    hasOpenAttempt: (classId, studentId) => attemptPort.hasOpenAttempt(classId, studentId),
+  }));
   app.use("/api/v1/exams", createExamRouter());
+  app.use("/api/v1/assignments", createAssignmentRouter(attemptPort));
 
   app.use(errorHandler);
 
