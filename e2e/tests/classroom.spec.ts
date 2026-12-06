@@ -25,9 +25,10 @@ async function actor(browser: Browser, baseURL: string, role: "TEACHER" | "STUDE
 
 async function createClass(page: Page, name: string) {
   await page.goto("/teacher/classes");
+  await page.getByRole("button", { name: "Tạo lớp", exact: true }).click();
   await page.getByLabel("Tên lớp", { exact: true }).fill(name);
   await page.getByLabel("Band mục tiêu").fill("6.5"); // ClassInput yêu cầu band mục tiêu
-  await page.getByRole("button", { name: "Lưu lớp", exact: true }).click();
+  await page.getByRole("dialog", { name: "Tạo lớp mới" }).getByRole("button", { name: "Tạo lớp", exact: true }).click();
   await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
   const code = page.getByTestId("join-code");
   await expect(code).toHaveText(/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/);
@@ -35,13 +36,14 @@ async function createClass(page: Page, name: string) {
 }
 
 async function join(page: Page, code: string, name: string) {
+  await page.getByRole("button", { name: "Tham gia lớp", exact: true }).click();
   await page.getByLabel("Mã lớp 6 ký tự").fill(code.toLowerCase());
   await page.getByRole("button", { name: "Xem trước lớp" }).click();
   const confirmation = page.getByRole("region", { name: "Xác nhận tham gia lớp" });
   await expect(confirmation).toContainText(name);
   await expect(confirmation).toContainText("Cô Lan E2E");
   // Chưa xác nhận thì lớp chưa xuất hiện trong danh sách đã tham gia.
-  await expect(page.getByRole("region", { name: "Danh sách lớp" }).getByRole("link", { name, exact: true })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Danh sách lớp", includeHidden: true }).getByRole("link", { name, exact: true, includeHidden: true })).toHaveCount(0);
   await page.getByRole("button", { name: "Xác nhận tham gia" }).click();
   await expect(page.getByRole("region", { name: "Chi tiết lớp" }).getByRole("heading", { name, exact: true })).toBeVisible();
   await expect(page.getByRole("region", { name: "Danh sách lớp" }).getByRole("link", { name, exact: true })).toBeVisible();
@@ -62,10 +64,12 @@ test("[FR-CLS-02][FR-CLS-03][TC-006] preview, confirm, regenerate code, join sev
     const newCode = (await teacher.page.getByTestId("join-code").innerText()).trim();
     expect(newCode).toMatch(/^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/);
 
+    await student.page.getByRole("button", { name: "Tham gia lớp", exact: true }).click();
     await student.page.getByLabel("Mã lớp 6 ký tự").fill(oldCode);
     await student.page.getByRole("button", { name: "Xem trước lớp" }).click();
     await expect(student.page.getByRole("alert")).toContainText("Mã lớp không hợp lệ");
-    await expect(student.page.getByRole("region", { name: "Danh sách lớp" }).getByRole("link", { name: nameA, exact: true })).toBeVisible();
+    await expect(student.page.getByRole("region", { name: "Danh sách lớp", includeHidden: true })
+      .getByRole("link", { name: nameA, exact: true, includeHidden: true })).toHaveCount(1);
 
     // UC-03 luồng 2b: mã mới của lớp đã tham gia → báo đã tham gia, không tạo ghi danh thứ hai.
     await student.page.getByLabel("Mã lớp 6 ký tự").fill(newCode);
@@ -99,6 +103,8 @@ test("[FR-CLS-05][FR-CLS-06][TC-007] validate session, show schedule of all enro
     ]) {
       const code = await createClass(teacher.page, name);
       await join(student.page, code, name);
+      await teacher.page.getByRole("button", { name: "Buổi học", exact: true }).click();
+      await teacher.page.getByRole("button", { name: "Thêm buổi học", exact: true }).click();
       await teacher.page.getByLabel("Bắt đầu", { exact: true }).fill(`${day}T${start}`);
       await teacher.page.getByLabel("Kết thúc", { exact: true }).fill(`${day}T${start}`);
       await teacher.page.getByLabel("Link phòng học", { exact: true }).fill(url);
@@ -110,7 +116,7 @@ test("[FR-CLS-05][FR-CLS-06][TC-007] validate session, show schedule of all enro
       // US-CLS-05 AC1: buổi học hiện trong lịch của lớp (API-06).
       await expect(teacher.page.getByRole("region", { name: "Lịch buổi học của lớp" }).getByRole("link", { name: new RegExp(`^Vào phòng học ${name} lúc `) })).toHaveAttribute("href", url);
     }
-    await student.page.getByRole("button", { name: "Tải lại lớp và lịch" }).click();
+    await student.page.getByRole("navigation", { name: "Điều hướng chính" }).getByRole("link", { name: "Lịch học", exact: true }).click();
     const schedule = student.page.getByRole("region", { name: "Buổi học sắp tới" });
     const reading = schedule.getByRole("link", { name: new RegExp(`^Vào phòng học ${nameA} lúc `) });
     const writing = schedule.getByRole("link", { name: new RegExp(`^Vào phòng học ${nameB} lúc `) });

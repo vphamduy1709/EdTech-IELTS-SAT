@@ -52,6 +52,10 @@ e2e/tests/
 
 Request/response theo API contract v1.1.1 (xem mục "Đồng bộ API contract v1.1.1" bên dưới); code T-016/T-017 đã sửa theo contract ngày 01/12/2026. Frontend dùng API client chung của AUTH, giữ pagination cho API-05/12 và ghép route `/teacher/classes`, `/student/classes` cùng trang chi tiết `/:classId`. Playwright TC-006/TC-007 dùng backend và PostgreSQL thật; xem [hướng dẫn E2E](../../e2e/README.md).
 
+**Đối chiếu T-013 (06/12/2026).** `gv-lop` và `hs-lop` dùng lưới thẻ lớp, với hộp thoại tạo lớp và nhập mã. `gv-lop-chi-tiet` có tóm tắt mã, học sinh và buổi tới, cùng ba mục Học sinh, Buổi học, Bài đã giao. Từ lớp đang hoạt động, Giao bài mở form F04 với lớp được chọn sẵn. `hs-lich` dùng `/student/schedule`, nhóm các buổi từ API-15 theo ngày.
+
+Hộp thoại tham gia dùng một ô nhập hỗ trợ dán mã và giữ bước xác nhận tên lớp/giáo viên. API-05 và API-12 chưa có các số liệu tổng hợp trên thẻ lớp, email và số lượt nộp trong danh sách học sinh. Lịch học dùng dữ liệu sắp tới từ API-15; hợp đồng F02 chưa có lịch đã qua cho Student hoặc thao tác sửa/xóa buổi học.
+
 - `API-04` `POST /api/v1/classes` (T) — tạo lớp + `join_code`
 - `API-05` `GET /api/v1/classes` (T/S) — Teacher xem lớp mình sở hữu; Student xem lớp đang `enrolled` (`removed_at IS NULL`)
 - `API-06` `GET /api/v1/classes/{classId}` (T/S) — chi tiết lớp (kiểm tra ownership hoặc enrollment)

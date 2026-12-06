@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import App from "../../../App.tsx";
 import type { TeacherClass } from "../../classroom/classroom.api.ts";
 import type { StudentAssignment, TeacherAssignment } from "../assignment.api.ts";
@@ -44,27 +44,10 @@ function open(role: "TEACHER" | "STUDENT", path: string) {
   render(<App />);
 }
 
-const dialogDescriptors = {
-  showModal: Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, "showModal"),
-  close: Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, "close"),
-};
-
-beforeEach(() => {
-  // jsdom không chạy cơ chế top layer của dialog. Playwright kiểm tra trên browser thật.
-  Object.defineProperties(HTMLDialogElement.prototype, {
-    showModal: { configurable: true, value(this: HTMLDialogElement) { this.setAttribute("open", ""); } },
-    close: { configurable: true, value(this: HTMLDialogElement) { this.removeAttribute("open"); } },
-  });
-});
-
 afterEach(() => {
   cleanup();
   window.localStorage.clear();
   vi.unstubAllGlobals();
-  for (const [name, descriptor] of Object.entries(dialogDescriptors)) {
-    if (descriptor) Object.defineProperty(HTMLDialogElement.prototype, name, descriptor);
-    else Reflect.deleteProperty(HTMLDialogElement.prototype, name);
-  }
 });
 
 describe("[FR-ASG-01] giao bài từ ngân hàng đề", () => {
@@ -95,19 +78,21 @@ describe("[FR-ASG-01] giao bài từ ngân hàng đề", () => {
     const openForm = screen.getByRole("button", { name: "Giao bài" });
     await screen.findByRole("option", { name: "Lớp A" });
     fireEvent.click(openForm);
-    const dialog = within(await screen.findByRole("dialog"));
-    expect(dialog.getByLabelText("Lớp học")).toHaveValue(activeClass.id);
-    expect(dialog.queryByRole("option", { name: "Lớp lưu trữ" })).not.toBeInTheDocument();
-    await dialog.findByRole("option", { name: "Writing Task 2 · Writing" });
-    expect(dialog.queryByRole("option", { name: "Bản nháp" })).not.toBeInTheDocument();
-    fireEvent.change(dialog.getByLabelText("Đề đã xuất bản"), { target: { value: assignment.examId } });
-    fireEvent.change(dialog.getByLabelText("Thời điểm mở"), { target: { value: "2026-12-04T17:00" } });
-    fireEvent.change(dialog.getByLabelText("Hạn nộp"), { target: { value: "2026-12-04T18:00" } });
-    fireEvent.change(dialog.getByLabelText("Thời lượng (phút)"), { target: { value: "45" } });
-    fireEvent.click(dialog.getByRole("button", { name: "Giao bài" }));
-    expect(await dialog.findByText("Hãy kiểm tra lại hạn nộp.")).toBeVisible();
-    expect(dialog.getByLabelText("Hạn nộp")).toHaveAttribute("aria-invalid", "true");
-    expect(dialog.getByLabelText("Thời lượng (phút)")).toHaveValue(45);
+    const form = within(await screen.findByRole("form", { name: "Thông tin giao bài" }));
+    expect(form.getByLabelText("Lớp học")).toHaveValue(activeClass.id);
+    expect(form.queryByRole("option", { name: "Lớp lưu trữ" })).not.toBeInTheDocument();
+    await form.findByRole("option", { name: "Writing Task 2 · Writing" });
+    expect(form.queryByRole("option", { name: "Bản nháp" })).not.toBeInTheDocument();
+    fireEvent.change(form.getByLabelText("Đề đã xuất bản"), { target: { value: assignment.examId } });
+    fireEvent.change(form.getByLabelText("Ngày mở"), { target: { value: "2026-12-04" } });
+    fireEvent.change(form.getByLabelText("Giờ mở"), { target: { value: "17:00" } });
+    fireEvent.change(form.getByLabelText("Ngày hết hạn"), { target: { value: "2026-12-04" } });
+    fireEvent.change(form.getByLabelText("Giờ hết hạn"), { target: { value: "18:00" } });
+    fireEvent.change(form.getByLabelText("Thời lượng (phút)"), { target: { value: "45" } });
+    fireEvent.click(form.getByRole("button", { name: "Giao bài" }));
+    expect(await form.findByText("Hãy kiểm tra lại hạn nộp.")).toBeVisible();
+    expect(form.getByLabelText("Ngày hết hạn")).toHaveAttribute("aria-invalid", "true");
+    expect(form.getByLabelText("Thời lượng (phút)")).toHaveValue(45);
   });
 });
 
@@ -124,8 +109,8 @@ describe("[FR-ASG-02][FR-ASG-03] cổng vào bài dựa vào API chi tiết", ()
     open("STUDENT", "/student/assignments");
     // Học sinh vẫn thấy "Bài được giao" (wireframe T-013).
     expect(within(screen.getByRole("navigation", { name: "Điều hướng chính" })).getByRole("link", { name: "Bài được giao" })).toBeVisible();
-    const card = within(await screen.findByRole("article", { name: assignment.title }));
-    const start = card.getByRole("button", { name: "Bắt đầu" });
+    const row = within(await screen.findByRole("row", { name: assignment.title }));
+    const start = row.getByRole("button", { name: "Bắt đầu" });
     expect(start).toBeEnabled();
     fireEvent.click(start);
     expect(await screen.findByRole("heading", { name: assignment.title })).toBeVisible();
@@ -138,6 +123,7 @@ describe("[FR-ASG-04] danh sách nộp", () => {
   it("phân trang danh sách và giữ band 0 khi đã chấm", async () => {
     vi.stubGlobal("fetch", vi.fn(async (input: string) => {
       const url = new URL(input, "http://localhost");
+      if (url.pathname === "/api/v1/classes") return pageResponse([activeClass]);
       if (!url.pathname.endsWith("/submissions")) return json({ data: assignment });
       const page = Number(url.searchParams.get("page"));
       const row = page === 1
@@ -153,5 +139,9 @@ describe("[FR-ASG-04] danh sách nộp", () => {
     const secondRow = (await screen.findByRole("rowheader", { name: "Bình" })).closest("tr")!;
     expect(within(secondRow).getByText("Đã nộp", { exact: true })).toBeVisible();
     expect(within(secondRow).getByRole("cell", { name: "0" })).toBeVisible();
+    const filters = within(screen.getByRole("group", { name: "Lọc danh sách nộp trên trang này" }));
+    fireEvent.click(filters.getByRole("button", { name: "Chưa nộp", exact: true }));
+    expect(screen.queryByRole("rowheader", { name: "Bình" })).not.toBeInTheDocument();
+    expect(screen.getByText("Không có học sinh phù hợp trên trang này.")).toBeVisible();
   });
 });

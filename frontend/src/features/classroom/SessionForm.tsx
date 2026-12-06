@@ -24,9 +24,10 @@ export type SessionFormValues = z.infer<typeof sessionSchema>;
 
 interface SessionFormProps {
   onSave: (values: SessionFormValues) => Promise<void>;
+  onCancel?: () => void;
 }
 
-export function SessionForm({ onSave }: SessionFormProps) {
+export function SessionForm({ onSave, onCancel }: SessionFormProps) {
   const id = useId();
   const [saveError, setSaveError] = useState("");
   const { register, reset, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm<SessionFormValues>({
@@ -50,9 +51,9 @@ export function SessionForm({ onSave }: SessionFormProps) {
   });
 
   return (
-    <form className="classroom-form" onSubmit={save} noValidate aria-label="Tạo buổi học">
+    <form className="classroom-form" onSubmit={save} noValidate aria-label="Tạo buổi học" aria-busy={isSubmitting}>
       <fieldset disabled={isSubmitting}>
-        <legend>Tạo buổi học</legend>
+        {!onCancel && <legend>Tạo buổi học</legend>}
         <p className="classroom-hint">Chọn giờ theo múi giờ trên thiết bị của bạn.</p>
         <label htmlFor={`${id}-start`}>Bắt đầu</label>
         <input id={`${id}-start`} type="datetime-local" {...register("startsAt")} aria-invalid={!!errors.startsAt} aria-describedby={errors.startsAt ? `${id}-start-error` : undefined} required />
@@ -67,7 +68,10 @@ export function SessionForm({ onSave }: SessionFormProps) {
         {errors.meetingUrl && <p className="classroom-error" id={`${id}-url-error`}>{errors.meetingUrl.message}</p>}
 
         {saveError && <p className="classroom-error" role="alert">{saveError}</p>}
-        <button type="submit">{isSubmitting ? "Đang tạo…" : "Tạo buổi học"}</button>
+        <div className="classroom-form-actions">
+          {onCancel && <button type="button" onClick={onCancel}>Hủy</button>}
+          <button className="classroom-primary" type="submit">{isSubmitting ? "Đang tạo…" : "Tạo buổi học"}</button>
+        </div>
       </fieldset>
     </form>
   );

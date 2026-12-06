@@ -21,6 +21,8 @@ function open(role: "TEACHER" | "STUDENT", path = `/${role.toLowerCase()}/classe
   return render(<App />);
 }
 beforeEach(() => {
+  HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+  HTMLDialogElement.prototype.close = function () { this.open = false; };
   vi.mocked(api.listClasses).mockResolvedValue({ data: [cls], pagination });
   vi.mocked(api.getClass).mockImplementation((id) => id === cls.id ? Promise.resolve(cls) : Promise.reject(new ApiError(404, "NOT_FOUND", "Không tìm thấy lớp.", {})));
   vi.mocked(api.listStudents).mockResolvedValue({ data: [roster], pagination });
@@ -29,13 +31,18 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); localStorage.clear(); vi.resetAllMocks(); vi.restoreAllMocks(); });
 
+function clickButton(name: string) {
+  fireEvent.click(screen.getByRole("button", { name, exact: true }));
+}
+
 describe("[FR-CLS-01][FR-CLS-02][FR-CLS-04][FR-CLS-05] Teacher page integration", () => {
   it("creates a class with ClassInput and an Idempotency-Key, then opens its detail", async () => {
     vi.mocked(api.createClass).mockResolvedValue(cls);
     open("TEACHER");
+    clickButton("Tạo lớp");
     fireEvent.change(screen.getByLabelText("Tên lớp"), { target: { value: "IELTS A" } });
     fireEvent.change(screen.getByLabelText("Band mục tiêu"), { target: { value: "6.5" } });
-    fireEvent.click(screen.getByRole("button", { name: "Lưu lớp" }));
+    fireEvent.click(within(screen.getByRole("dialog", { name: "Tạo lớp mới" })).getByRole("button", { name: "Tạo lớp" }));
     await waitFor(() => expect(api.createClass).toHaveBeenCalledWith({ name: "IELTS A", description: "", targetBand: 6.5 }, expect.any(String)));
     expect(await screen.findByTestId("join-code")).toHaveTextContent("AB2CD3");
     expect(window.location.pathname).toBe("/teacher/classes/class-a");
@@ -44,11 +51,13 @@ describe("[FR-CLS-01][FR-CLS-02][FR-CLS-04][FR-CLS-05] Teacher page integration"
   it("reuses the same Idempotency-Key when the network fails before an answer", async () => {
     vi.mocked(api.createClass).mockRejectedValueOnce(new TypeError("Failed to fetch")).mockResolvedValueOnce(cls);
     open("TEACHER");
+    clickButton("Tạo lớp");
     fireEvent.change(screen.getByLabelText("Tên lớp"), { target: { value: "IELTS A" } });
     fireEvent.change(screen.getByLabelText("Band mục tiêu"), { target: { value: "6.5" } });
-    fireEvent.click(screen.getByRole("button", { name: "Lưu lớp" }));
+    const dialog = within(screen.getByRole("dialog", { name: "Tạo lớp mới" }));
+    fireEvent.click(dialog.getByRole("button", { name: "Tạo lớp" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Failed to fetch");
-    fireEvent.click(screen.getByRole("button", { name: "Lưu lớp" }));
+    fireEvent.click(dialog.getByRole("button", { name: "Tạo lớp" }));
     await screen.findByTestId("join-code");
     const [first, second] = vi.mocked(api.createClass).mock.calls;
     expect(second[1]).toBe(first[1]);
@@ -59,12 +68,15 @@ describe("[FR-CLS-01][FR-CLS-02][FR-CLS-04][FR-CLS-05] Teacher page integration"
     vi.mocked(api.createSession).mockResolvedValue(session);
     open("TEACHER", "/teacher/classes/class-a");
     await screen.findByTestId("join-code");
+    clickButton("Buổi học");
     const schedule = screen.getByRole("region", { name: "Lịch buổi học của lớp" });
     expect(within(schedule).getByRole("link")).toHaveAttribute("href", session.meetingUrl);
+    clickButton("Sửa lớp");
     fireEvent.change(screen.getByLabelText("Tên lớp"), { target: { value: "IELTS sửa" } });
     fireEvent.click(screen.getByRole("button", { name: "Lưu lớp" }));
     await waitFor(() => expect(api.updateClass).toHaveBeenCalledWith("class-a", { name: "IELTS sửa", description: "Reading", targetBand: 6.5 }));
     await screen.findByTestId("join-code");
+    clickButton("Thêm buổi học");
     fireEvent.change(screen.getByLabelText("Bắt đầu"), { target: { value: "2026-12-01T18:00" } });
     fireEvent.change(screen.getByLabelText("Kết thúc"), { target: { value: "2026-12-01T19:00" } });
     fireEvent.change(screen.getByLabelText("Link phòng học"), { target: { value: "https://zoom.us/j/123" } });
@@ -100,7 +112,8 @@ describe("[FR-CLS-01][FR-CLS-02][FR-CLS-04][FR-CLS-05] Teacher page integration"
     await waitFor(() => expect(screen.getByTestId("join-code")).toHaveTextContent("K7Q2PA"));
     expect(api.regenerateJoinCode).toHaveBeenCalledWith("class-a", expect.any(String));
     vi.mocked(api.getClass).mockResolvedValue({ ...cls, joinCode: "K7Q2PA", archivedAt: "2026-12-01T00:00:00Z" });
-    fireEvent.click(screen.getByRole("button", { name: "Lưu trữ lớp" }));
+    fireEvent.click(screen.getByText("Thêm thao tác"));
+    clickButton("Lưu trữ lớp");
     expect(await screen.findByText("Lớp đã lưu trữ: chỉ xem lại, không sửa thông tin hay tạo buổi học mới.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Tạo lại mã" })).toBeDisabled();
     expect(screen.queryByRole("button", { name: "Tạo buổi học" })).not.toBeInTheDocument();
@@ -122,6 +135,7 @@ describe("[FR-CLS-03][FR-CLS-06] Student page integration", () => {
       return { class: { ...studentCls, id: "class-b", name: "IELTS B" }, enrollmentId: "e1", alreadyJoined: false };
     });
     open("STUDENT");
+    clickButton("Tham gia lớp");
     fireEvent.click(screen.getByRole("button", { name: "Xem trước lớp" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Nhập mã lớp gồm 6 ký tự.");
     expect(api.previewJoin).not.toHaveBeenCalled();
@@ -140,6 +154,7 @@ describe("[FR-CLS-03][FR-CLS-06] Student page integration", () => {
     vi.mocked(api.previewJoin).mockResolvedValue({ className: cls.name, teacherName: "Cô Lan" });
     vi.mocked(api.joinClass).mockResolvedValue({ class: studentCls, enrollmentId: "e1", alreadyJoined: true });
     open("STUDENT");
+    clickButton("Tham gia lớp");
     fireEvent.change(screen.getByLabelText("Mã lớp 6 ký tự"), { target: { value: "AB2CD3" } });
     fireEvent.click(screen.getByRole("button", { name: "Xem trước lớp" }));
     fireEvent.click(await screen.findByRole("button", { name: "Xác nhận tham gia" }));
@@ -150,6 +165,7 @@ describe("[FR-CLS-03][FR-CLS-06] Student page integration", () => {
   it("invalidates confirmation if a code changes and shows a 404 from the join race", async () => {
     vi.mocked(api.joinClass).mockRejectedValue(new ApiError(404, "INVALID_JOIN_CODE", "Mã lớp không hợp lệ.", {}));
     open("STUDENT");
+    clickButton("Tham gia lớp");
     fireEvent.change(screen.getByLabelText("Mã lớp 6 ký tự"), { target: { value: "AB2CD3" } });
     fireEvent.click(screen.getByRole("button", { name: "Xem trước lớp" }));
     await screen.findByText("Giáo viên: Cô Lan");
@@ -164,7 +180,7 @@ describe("[FR-CLS-03][FR-CLS-06] Student page integration", () => {
 
   it("shows paginated upcoming sessions with the class name", async () => {
     vi.mocked(api.listUpcomingSessions).mockResolvedValue({ data: [session], pagination: { page: 1, pageSize: 10, total: 11 } });
-    open("STUDENT");
+    open("STUDENT", "/student/schedule");
     const schedule = await screen.findByRole("region", { name: "Buổi học sắp tới" });
     expect(within(schedule).getByRole("heading", { name: "IELTS A" })).toBeInTheDocument();
     fireEvent.click(within(screen.getByRole("navigation", { name: "Phân trang lịch học" })).getByRole("button", { name: "Trang sau" }));
@@ -175,9 +191,10 @@ describe("[FR-CLS-03][FR-CLS-06] Student page integration", () => {
     vi.mocked(api.listClasses).mockResolvedValue({ data: [], pagination: { ...pagination, total: 0 } });
     vi.mocked(api.listUpcomingSessions).mockRejectedValueOnce(new Error("Mất kết nối lịch học."));
     open("STUDENT");
-    expect(await screen.findByText("Bạn chưa tham gia lớp nào trên trang này.")).toBeInTheDocument();
+    expect(await screen.findByText(/Bạn chưa tham gia lớp nào/)).toBeInTheDocument();
+    fireEvent.click(within(screen.getByRole("navigation", { name: "Điều hướng chính" })).getByRole("link", { name: "Lịch học" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Mất kết nối lịch học.");
-    fireEvent.click(screen.getByRole("button", { name: "Tải lại lớp và lịch" }));
+    clickButton("Tải lại lịch học");
     expect(await screen.findByText("Chưa có buổi học sắp tới.")).toBeInTheDocument();
   });
 

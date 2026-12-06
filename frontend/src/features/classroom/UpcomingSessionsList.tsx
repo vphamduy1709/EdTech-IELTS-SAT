@@ -21,31 +21,42 @@ interface Props {
 export function UpcomingSessionsList({ sessions, heading = "Buổi học sắp tới", emptyText = "Chưa có buổi học sắp tới." }: Props) {
   const id = useId();
   const sorted = [...sessions].sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
-  const timeFormat = new Intl.DateTimeFormat("vi-VN", { dateStyle: "medium", timeStyle: "short" });
+  const dayFormat = new Intl.DateTimeFormat("vi-VN", { dateStyle: "full" });
+  const dateTimeFormat = new Intl.DateTimeFormat("vi-VN", { dateStyle: "medium", timeStyle: "short" });
+  const timeFormat = new Intl.DateTimeFormat("vi-VN", { timeStyle: "short" });
+  const days = new Map<string, SessionView[]>();
+  for (const session of sorted) {
+    const day = dayFormat.format(new Date(session.startsAt));
+    const entries = days.get(day);
+    if (entries) entries.push(session);
+    else days.set(day, [session]);
+  }
 
   return (
     <section className="classroom-schedule" aria-labelledby={id}>
       <h2 id={id}>{heading}</h2>
-      {sorted.length === 0 ? <p>{emptyText}</p> : (
+      {sorted.length === 0 ? <p>{emptyText}</p> : Array.from(days, ([day, entries]) => <div key={day}>
+        <p className="classroom-session-date">{day}</p>
         <ul>
-          {sorted.map((session) => {
-            const start = timeFormat.format(new Date(session.startsAt));
+          {entries.map((session) => {
+            const start = new Date(session.startsAt);
+            const end = new Date(session.endsAt);
             return (
               <li key={session.id}>
-                <h3>{session.className}</h3>
-                <p>
-                  <time dateTime={session.startsAt}>{start}</time>
+                <div><h3>{session.className}</h3>
+                <p className="classroom-hint">
+                  <time dateTime={session.startsAt}>{timeFormat.format(start)}</time>
                   {" – "}
-                  <time dateTime={session.endsAt}>{timeFormat.format(new Date(session.endsAt))}</time>
-                </p>
+                  <time dateTime={session.endsAt}>{dayFormat.format(end) === day ? timeFormat.format(end) : dateTimeFormat.format(end)}</time>
+                </p></div>
                 {isMeetingUrl(session.meetingUrl) ? (
-                  <a href={session.meetingUrl} target="_blank" rel="noopener noreferrer" aria-label={`Vào phòng học ${session.className} lúc ${start}`}>Vào phòng học</a>
+                  <a className="classroom-button" href={session.meetingUrl} target="_blank" rel="noopener noreferrer" aria-label={`Vào phòng học ${session.className} lúc ${dateTimeFormat.format(start)}`}>Vào phòng học</a>
                 ) : <p className="classroom-error">Link phòng học không hợp lệ.</p>}
               </li>
             );
           })}
         </ul>
-      )}
+      </div>)}
     </section>
   );
 }
