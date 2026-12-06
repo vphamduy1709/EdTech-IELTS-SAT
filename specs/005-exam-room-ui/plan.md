@@ -40,11 +40,20 @@ frontend/src/features/exam-room/
 ├── QuestionNavigatorFooter.tsx      # 3 trạng thái: đã trả lời / chưa trả lời / xem lại + click nhảy câu
 ├── WritingExamRoom.tsx              # Đề bài trái + editor phải + word counter realtime
 ├── SubmitConfirmModal.tsx           # Hiện số câu chưa làm (Reading) hoặc số từ / tối thiểu (Writing)
-├── storage/
-│   └── localDraftStore.ts           # Spike T-023: IndexedDB store + debounce <= 1s + sync queue <= 10s
+├── AutosaveDebugPanel.tsx           # Spike T-023: bảng đo, chỉ hiện với ?debug=autosave
+├── storage/                         # Spike T-023 (chi tiết: spike-autosave-adr.md)
+│   ├── syncTypes.ts                 # Kiểu wire API-29 (ReadingChange, WritingChange, SyncAck, ChangeOutcome)
+│   ├── elapsedClock.ts              # anchorToken + performance.now() monotonic
+│   ├── localDraftStore.ts           # IndexedDB store (ghi <= 1s), fallback bộ nhớ
+│   ├── syncTransport.ts             # Interface SyncTransport + phân loại lỗi (Sprint 2 cài bản HTTP)
+│   ├── mockSyncTransport.ts         # Server giả theo giao thức API-29 / §7.2
+│   ├── syncQueue.ts                 # Hàng đợi đồng bộ nền <= 10s, retry, online/offline, pagehide keepalive
+│   └── useAutosave.ts               # Hook nối vào ReadingExamRoom / WritingExamRoom
 └── __tests__/
     ├── examRoom.test.tsx
-    └── localDraftStore.test.ts
+    ├── examRoomAutosave.test.tsx
+    ├── localDraftStore.test.ts
+    └── syncQueue.test.ts
 
 e2e/tests/
 └── exam-room.spec.ts                # Playwright E2E cho TC-016, TC-018

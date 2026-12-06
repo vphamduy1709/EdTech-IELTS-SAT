@@ -14,9 +14,9 @@ description: "Task list for F05 Exam Room UI (Mock Data) & Autosave Spike (Sprin
 
 ## Phase 2: Spike — Local Auto-Save & Background Sync (`T-023` — Vũ)
 
-- [ ] T003 [US3] Tạo `frontend/src/features/exam-room/storage/localDraftStore.ts`: ghi IndexedDB theo key cô lập `orgId:userId:attemptId:questionId` trong `<= 1s` với monotonic `elapsedMs` (`performance.now()`)
-- [ ] T004 [US3] Thêm hàng đợi đồng bộ nền (`<= 10s` flush, lắng nghe sự kiện `online`/`offline` và `beforeunload`/`pagehide` best-effort flush) gọi mock/stub sync endpoint
-- [ ] T005 [US3] Viết tài liệu quyết định kỹ thuật tại `specs/005-exam-room-ui/spike-autosave-adr.md` (so sánh IndexedDB vs localStorage, xử lý offline reload, idempotency key) và unit test trong `localDraftStore.test.ts`
+- [x] T003 [US3] Tạo `frontend/src/features/exam-room/storage/localDraftStore.ts`: ghi IndexedDB theo key cô lập `orgId:userId:attemptId:questionId` trong `<= 1s` với monotonic `elapsedMs` (`performance.now()`)
+- [x] T004 [US3] Thêm hàng đợi đồng bộ nền (`<= 10s` flush, lắng nghe sự kiện `online`/`offline` và `beforeunload`/`pagehide` best-effort flush) gọi mock/stub sync endpoint
+- [x] T005 [US3] Viết tài liệu quyết định kỹ thuật tại `specs/005-exam-room-ui/spike-autosave-adr.md` (so sánh IndexedDB vs localStorage, xử lý offline reload, idempotency key) và unit test trong `localDraftStore.test.ts`
 
 ## Phase 3: Exam Room UI with Mock Data (`T-022` — Quân)
 

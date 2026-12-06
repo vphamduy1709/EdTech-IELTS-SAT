@@ -87,7 +87,7 @@ Là một Technical Lead (`Vũ`), tôi cần một bản thử nghiệm (spike) 
 ### Key Entities (Client-Side State & Spike Storage)
 
 - **MockExamSession**: Cấu trúc đề Reading (passages, question groups, 3 loại câu hỏi) và Writing Task 2 (`prompt`, `minWords`) không chứa đáp án.
-- **LocalDraftRecord (IndexedDB)**: `{ key: "${orgId}:${userId}:${attemptId}:${questionId}", clientId, clientSeq, anchorToken, elapsedMs, value | essay, markedForReview, syncStatus: "pending" | "synced" }`. `clientId` là UUID của trình duyệt, `clientSeq` tăng dần theo `clientId`, `anchorToken` do server ký và giữ nguyên cho change đang chờ; client không gửi giờ máy (API contract v1.1 §7.2, ReadingChange/WritingChange).
+- **LocalDraftRecord (IndexedDB)**: `{ key: "${orgId}:${userId}:${attemptId}:${questionId}", clientId, clientSeq, anchorToken, elapsedMs, value | essay, markedForReview, syncStatus: "pending" | "synced" | "rejected", rejectCode }`. `rejected` dùng cho change server trả `REJECTED` (không gửi lại, UI báo cho học sinh) — bổ sung khi làm Spike `T-023`, xem [`spike-autosave-adr.md`](spike-autosave-adr.md). `clientId` là UUID của trình duyệt, `clientSeq` tăng dần theo `clientId`, `anchorToken` do server ký và giữ nguyên cho change đang chờ; client không gửi giờ máy (API contract v1.1 §7.2, ReadingChange/WritingChange).
 
 ## Success Criteria *(mandatory)*
 

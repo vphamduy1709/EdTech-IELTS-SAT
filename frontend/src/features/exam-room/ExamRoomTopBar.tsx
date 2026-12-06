@@ -7,6 +7,8 @@ interface ExamRoomTopBarProps {
   durationSeconds: number;
   onSubmit: () => void;
   offline?: boolean;
+  /** Trạng thái lưu thật (T-023). Không truyền thì giữ chữ mô phỏng của T-022. */
+  saveIndicator?: { label: string; tone: "ok" | "warning" };
 }
 
 function Countdown({ durationSeconds }: { durationSeconds: number }) {
@@ -39,7 +41,9 @@ function Countdown({ durationSeconds }: { durationSeconds: number }) {
   );
 }
 
-export function ExamRoomTopBar({ candidateName, skill, durationSeconds, onSubmit, offline = false }: ExamRoomTopBarProps) {
+export function ExamRoomTopBar({ candidateName, skill, durationSeconds, onSubmit, offline = false, saveIndicator }: ExamRoomTopBarProps) {
+  const warning = saveIndicator ? saveIndicator.tone === "warning" : offline;
+  const label = saveIndicator?.label ?? (offline ? "Lưu tạm trong phiên" : "Mô phỏng · Lưu tạm trong phiên");
   return (
     <header className="exam-topbar">
       <div className="exam-identity">
@@ -52,9 +56,9 @@ export function ExamRoomTopBar({ candidateName, skill, durationSeconds, onSubmit
       </div>
       <Countdown durationSeconds={durationSeconds} />
       <div className="exam-toolbar">
-        <span className={offline ? "exam-save exam-save--offline" : "exam-save"}>
-          {offline ? <CloudOff size={16} aria-hidden="true" /> : <CircleCheck size={16} aria-hidden="true" />}
-          {offline ? "Lưu tạm trong phiên" : "Mô phỏng · Lưu tạm trong phiên"}
+        <span className={warning ? "exam-save exam-save--offline" : "exam-save"}>
+          {warning ? <CloudOff size={16} aria-hidden="true" /> : <CircleCheck size={16} aria-hidden="true" />}
+          {label}
         </span>
         <button type="button" className="exam-button exam-button--primary" onClick={onSubmit}>
           <Send size={16} aria-hidden="true" /> Nộp bài
