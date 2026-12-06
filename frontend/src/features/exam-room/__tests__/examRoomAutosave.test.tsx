@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { IDBFactory } from "fake-indexeddb";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 import { AuthContext } from "../../auth/auth-context.ts";
 import { MockExamRoomPage } from "../MockExamRoomPage.tsx";
@@ -141,6 +141,35 @@ describe("exam room with local autosave (T-023 spike)", { timeout: 15_000 }, () 
     fireEvent.click(screen.getByRole("button", { name: "Nộp bài" }));
     fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: /Nộp bài/ }));
     await waitFor(async () => expect(await pendingRows()).toEqual([]));
+  });
+
+  it("cancels a pending throttled Writing save when the student submits immediately", async () => {
+    const transport = new MockSyncTransport();
+    renderRoom("writing", transport);
+    const editor = await screen.findByRole("textbox", { name: "Bài luận của bạn" });
+    await waitFor(() => expect(editor).not.toHaveAttribute("readonly"));
+
+    fireEvent.change(editor, { target: { value: "Last second edit" } });
+    fireEvent.click(screen.getByRole("button", { name: "Nộp bài" }));
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: /Nộp bài/ }));
+
+    await new Promise((resolve) => setTimeout(resolve, 120));
+    expect(await pendingRows()).toEqual([]);
+  });
+
+  it("warns in the top bar when writing to IndexedDB fails and recovers on the next save", async () => {
+    const transport = new MockSyncTransport();
+    renderRoom("reading", transport);
+    await waitUntilEditable();
+
+    const saveSpy = vi.spyOn(IndexedDbDraftStore.prototype, "saveChange")
+      .mockRejectedValueOnce(new DOMException("Quota exceeded", "QuotaExceededError"));
+    fireEvent.click(within(screen.getByRole("group", { name: /^1 / })).getAllByRole("radio")[0]);
+    expect(await screen.findByText("Chưa lưu được trên máy")).toBeInTheDocument();
+
+    saveSpy.mockRestore();
+    fireEvent.click(within(screen.getByRole("group", { name: /^1 / })).getAllByRole("radio")[1]);
+    await waitFor(() => expect(screen.getByText("Đã lưu")).toBeInTheDocument(), { timeout: 3000 });
   });
 
   it("shows the spike measurement panel on the mock exam room page with ?debug=autosave", async () => {

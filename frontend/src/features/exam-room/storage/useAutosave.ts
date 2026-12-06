@@ -19,6 +19,8 @@ export interface AutosaveController {
   storageMode: DraftStore["mode"] | null;
   /** Thời gian ghi xuống máy của lần lưu gần nhất (ms), để kiểm chứng NFR-REL-01. */
   lastWriteMs: number | null;
+  /** Lần ghi gần nhất xuống thiết bị bị lỗi (ví dụ hết dung lượng). */
+  localWriteError: boolean;
   /** Số change bị server từ chối (cần báo cho học sinh). */
   rejected: number;
   save(questionId: string, answer: DraftAnswer): void;
@@ -56,6 +58,7 @@ export function useAutosave({ scope, transport, writingSaveIntervalMs = 400, onR
   const [browserOffline, setBrowserOffline] = useState(() => typeof navigator !== "undefined" && navigator.onLine === false);
   const [storageMode, setStorageMode] = useState<DraftStore["mode"] | null>(null);
   const [lastWriteMs, setLastWriteMs] = useState<number | null>(null);
+  const [localWriteError, setLocalWriteError] = useState(false);
   const [rejected, setRejected] = useState(0);
   const runtime = useRef<Runtime | null>(null);
   const scheduledWrites = useRef(new Map<string, { timer: number; answer: DraftAnswer }>());
@@ -138,6 +141,7 @@ export function useAutosave({ scope, transport, writingSaveIntervalMs = 400, onR
       if (runtime.current === current) runtime.current = null;
       setStatus("loading");
       setLocked(true);
+      setLocalWriteError(false);
     };
     // scopeKey đại diện cho scope; transport là đối tượng ổn định của trang.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -150,9 +154,11 @@ export function useAutosave({ scope, transport, writingSaveIntervalMs = 400, onR
     const started = performance.now();
     current.store.saveChange(current.scope, questionId, answer, stamp).then((record) => {
       setLastWriteMs(Math.round(performance.now() - started));
+      setLocalWriteError(false);
       current.queue.notifyChange(record);
     }).catch(() => {
       // Ghi thất bại (ví dụ hết dung lượng): báo trạng thái để UI hiện cảnh báo.
+      setLocalWriteError(true);
       setSync((state) => ({ ...state, lastError: "Không lưu được trên máy" }));
     });
   }, []);
@@ -196,6 +202,8 @@ export function useAutosave({ scope, transport, writingSaveIntervalMs = 400, onR
   }, [write]);
 
   const clear = useCallback(async () => {
+    for (const { timer } of scheduledWrites.current.values()) window.clearTimeout(timer);
+    scheduledWrites.current.clear();
     const current = runtime.current;
     if (!current) return;
     current.queue.dispose();
@@ -210,16 +218,18 @@ export function useAutosave({ scope, transport, writingSaveIntervalMs = 400, onR
     sync,
     storageMode,
     lastWriteMs,
+    localWriteError,
     rejected,
     save,
     clear,
-  }), [status, restored, locked, browserOffline, sync, storageMode, lastWriteMs, rejected, save, clear]);
+  }), [status, restored, locked, browserOffline, sync, storageMode, lastWriteMs, localWriteError, rejected, save, clear]);
 }
 
 export type SaveIndicator = { label: string; tone: "ok" | "warning" };
 
 /** Chữ trạng thái lưu trên thanh trên cùng, theo thiết kế phòng thi đã chốt (T-013). */
 export function saveIndicatorOf(autosave: AutosaveController): SaveIndicator {
+  if (autosave.localWriteError) return { label: "Chưa lưu được trên máy", tone: "warning" };
   if (autosave.storageMode === "memory") return { label: "Lưu tạm trong phiên", tone: "warning" };
   if (autosave.offline) return { label: "Lưu trên máy", tone: "warning" };
   if (autosave.sync.phase === "stopped" || autosave.rejected > 0) return { label: "Chưa đồng bộ được", tone: "warning" };

@@ -189,9 +189,17 @@ export class IndexedDbDraftStore implements DraftStore {
 
     const tx = db.transaction(META, "readwrite");
     const meta = tx.objectStore(META);
-    const existing = await requestToPromise(meta.get("clientId") as IDBRequest<MetaRow | undefined>);
-    const clientId = typeof existing?.value === "string" ? existing.value : crypto.randomUUID();
-    if (!existing) meta.put({ name: "clientId", value: clientId } satisfies MetaRow);
+    let clientId!: string;
+    const getRequest = meta.get("clientId") as IDBRequest<MetaRow | undefined>;
+    getRequest.onsuccess = () => {
+      const existing = getRequest.result;
+      if (typeof existing?.value === "string") {
+        clientId = existing.value;
+        return;
+      }
+      clientId = crypto.randomUUID();
+      meta.put({ name: "clientId", value: clientId } satisfies MetaRow);
+    };
     await transactionDone(tx);
     return new IndexedDbDraftStore(db, clientId);
   }
@@ -246,8 +254,10 @@ export class IndexedDbDraftStore implements DraftStore {
   async clearAttempt(scope: DraftScope): Promise<void> {
     const tx = this.db.transaction(DRAFTS, "readwrite");
     const store = tx.objectStore(DRAFTS);
-    const keys = await requestToPromise(store.index("byAttempt").getAllKeys(attemptKeyOf(scope)));
-    for (const key of keys) store.delete(key);
+    const keysRequest = store.index("byAttempt").getAllKeys(attemptKeyOf(scope));
+    keysRequest.onsuccess = () => {
+      for (const key of keysRequest.result) store.delete(key);
+    };
     await transactionDone(tx);
   }
 
