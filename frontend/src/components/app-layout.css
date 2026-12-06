@@ -1,0 +1,66 @@
+@import "@fontsource-variable/inter/wght.css";
+@import "../styles/tokens.css";
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  min-height: 100vh;
+  font-family: var(--app-font);
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.app-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.25rem 0.75rem;
+}
+
+.app-brand { display: flex; align-items: center; gap: 0.75rem; padding: 0 0.5rem; }
+.app-brand > svg { box-sizing: content-box; width: 1.25rem; height: 1.25rem; padding: 0.625rem; border-radius: var(--radius-control); background: linear-gradient(135deg, var(--primary), var(--accent-to)); color: var(--primary-foreground); }
+.app-brand small { display: block; margin-top: 0.125rem; color: var(--muted); }
+.app-sidebar nav, .app-account { display: grid; gap: 0.375rem; }
+.app-sidebar nav a, .app-account button {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.app-sidebar nav a:hover, .app-account button:hover { background: var(--secondary); }
+.app-sidebar nav a[aria-current="page"] { background: var(--primary-light); color: var(--primary-ink); font-weight: 600; }
+.app-sidebar nav svg, .app-account svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+.app-account { margin-top: auto; border-top: 1px solid var(--border-strong); padding-top: 0.75rem; }
+.app-account span { padding: 0 0.75rem; color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+.app-content {
+  min-width: 0;
+  margin: 0.625rem 0.625rem 0.625rem 0;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.app-mobile-bar, .app-drawer-backdrop { display: none; }
+
+@media (max-width: 767px) {
+  .app-layout { display: block; }
+  .app-content { min-height: calc(100dvh - 4.75rem); margin: 0.5rem; }
+  .app-mobile-bar { position: relative; z-index: 22; display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 1rem; background: var(--background); }
+  .app-mobile-bar button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; background: var(--surface); color: inherit; border: 1px solid var(--border-strong); border-radius: var(--radius-control); }
+  .app-sidebar { display: none; position: fixed; z-index: 21; top: 3.5rem; left: 0; width: min(17rem, 85vw); height: calc(100dvh - 3.5rem); background: var(--background); }
+  .app-layout[data-menu-open="true"] .app-sidebar { display: flex; }
+  .app-drawer-backdrop { display: block; position: fixed; inset: 3.5rem 0 0; z-index: 20; background: rgb(0 0 0 / 35%); }
+}

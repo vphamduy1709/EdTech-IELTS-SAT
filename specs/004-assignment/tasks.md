@@ -25,11 +25,11 @@ Kiểm tra local ngày 04/12/2026: migration trên DB riêng, lint và build đ�
 
 ## Phase 3: Frontend Assignment UI (`T-021` — Quân)
 
-- [x] T007 Tạo `assignment.api.ts` và `AssignExamModal.tsx` (chỉ liệt kê đề đã xuất bản, validate ngày mở/deadline/thời lượng)
+- [x] T007 Tạo `assignment.api.ts` và `AssignExamForm.tsx` (chỉ liệt kê đề đã xuất bản, validate ngày mở/deadline/thời lượng)
 - [x] T008 [US2] Xây dựng `StudentAssignmentsPage.tsx` hiển thị 5 badge trạng thái và khóa nút Bắt đầu khi ngoài `[opens_at, due_at]`
 - [x] T009 [US3] Xây dựng `AssignmentSubmissionsPage.tsx` cho Teacher xem ai đã nộp/chưa nộp
 - [x] T010 [P] Viết Playwright E2E test cho `TC-013` (5 trạng thái hiển thị) trong `e2e/tests/assignment.spec.ts`
 
 Kiểm tra local ngày 04/12/2026: frontend lint/build đạt, Vitest qua 64/64 test và coverage dòng module `assignment` đạt 92,2%. Playwright qua 15 lượt trên Chromium, Firefox và Edge ở 1280×720. Hai kịch bản giao bài chạy lại sau khi bổ sung tự làm mới trạng thái, đạt 6/6 lượt. TC-013 đã đăng ký truy vết.
 
-Luồng giao bài và cổng thời gian dùng API/PostgreSQL thật. TC-013 bổ sung dữ liệu Đã nộp/Đã chấm từ phía kiểm thử cho tới khi có T-027 và module chấm điểm. Bản giao diện dùng bố cục T-017, còn chờ đối chiếu wireframe ASG của T-013.
+Luồng giao bài và cổng thời gian dùng API/PostgreSQL thật. TC-013 bổ sung dữ liệu Đã nộp/Đã chấm từ phía kiểm thử cho tới khi có T-027 và module chấm điểm. Chi tiết đối chiếu wireframe T-013 nằm trong [plan.md](plan.md#tích-hợp-frontend-t-021).

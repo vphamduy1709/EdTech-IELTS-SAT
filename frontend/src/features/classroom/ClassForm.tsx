@@ -18,9 +18,11 @@ export type ClassFormValues = z.infer<typeof classSchema>;
 interface ClassFormProps {
   initialValues?: ClassFormValues;
   onSave: (values: ClassFormValues) => Promise<void>;
+  onCancel?: () => void;
+  submitLabel?: string;
 }
 
-export function ClassForm({ initialValues, onSave }: ClassFormProps) {
+export function ClassForm({ initialValues, onSave, onCancel, submitLabel = "Lưu lớp" }: ClassFormProps) {
   const id = useId();
   const [saveError, setSaveError] = useState("");
   const { register, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm<ClassFormValues>({
@@ -44,9 +46,9 @@ export function ClassForm({ initialValues, onSave }: ClassFormProps) {
   });
 
   return (
-    <form className="classroom-form" onSubmit={save} noValidate aria-label="Thông tin lớp học">
+    <form className="classroom-form" onSubmit={save} noValidate aria-label="Thông tin lớp học" aria-busy={isSubmitting}>
       <fieldset disabled={isSubmitting}>
-        <legend>Thông tin lớp học</legend>
+        {!onCancel && <legend>Thông tin lớp học</legend>}
         <label htmlFor={`${id}-name`}>Tên lớp</label>
         <input id={`${id}-name`} {...register("name")} maxLength={255} aria-invalid={!!errors.name} aria-describedby={errors.name ? `${id}-name-error` : undefined} required />
         {errors.name && <p className="classroom-error" id={`${id}-name-error`}>{errors.name.message}</p>}
@@ -60,7 +62,10 @@ export function ClassForm({ initialValues, onSave }: ClassFormProps) {
         {errors.targetBand && <p className="classroom-error" id={`${id}-band-error`}>{errors.targetBand.message}</p>}
 
         {saveError && <p className="classroom-error" role="alert">{saveError}</p>}
-        <button type="submit">{isSubmitting ? "Đang lưu…" : "Lưu lớp"}</button>
+        <div className="classroom-form-actions">
+          {onCancel && <button type="button" onClick={onCancel}>Hủy</button>}
+          <button className="classroom-primary" type="submit">{isSubmitting ? "Đang lưu…" : submitLabel}</button>
+        </div>
       </fieldset>
     </form>
   );

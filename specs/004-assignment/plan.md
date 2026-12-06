@@ -37,7 +37,7 @@ backend/
 
 frontend/src/features/assignment/
 ├── assignment.api.ts
-├── AssignExamModal.tsx                  # Form giao đề đã publish cho lớp (opens_at, due_at, duration)
+├── AssignExamForm.tsx                   # Trang giao đề đã xuất bản cho lớp, có tóm tắt
 ├── TeacherAssignmentsPage.tsx            # Lọc theo lớp và mở danh sách nộp
 ├── AssignmentSubmissionsPage.tsx        # Bảng ai đã nộp / chưa nộp / thời điểm / điểm
 ├── StudentAssignmentsPage.tsx           # Danh sách bài với 5 badge trạng thái
@@ -78,4 +78,4 @@ Nguồn: [03-api-contract-v1.1.md](<../../docs/architecture/Overall Design/API c
 - Giáo viên mở `/teacher/assignments` từ thanh điều hướng hoặc một lớp cụ thể. Form lấy các lớp đang hoạt động từ API-05 và đề đã xuất bản từ API-19, gửi API-24. Khi mất phản hồi, form giữ dữ liệu và `Idempotency-Key` để gửi lại cùng yêu cầu.
 - Trang danh sách gọi API-25. Teacher mở `/teacher/assignments/:assignmentId/submissions` để tải chi tiết và bảng nộp bằng API-26/27. Student mở `/student/assignments` để xem năm trạng thái và tải lại ở mốc đổi trạng thái dựa vào giờ server.
 - Nút Bắt đầu và Tiếp tục phụ thuộc `canStartOrResume`. Mở chi tiết Student gọi lại API-26 để đọc trạng thái hiện tại. T-027 và tích hợp phòng thi cung cấp luồng tạo hoặc tiếp tục Attempt thực sự.
-- Giao diện dùng bố cục T-017. Đối chiếu wireframe T-013 khi có bản ASG được nhóm duyệt.
+- **Đối chiếu T-013 (06/12/2026):** Màn `gv-giao-bai` là trang riêng trong khung Inset với form và cột Tóm tắt. Nút Giao bài trong chi tiết lớp chọn sẵn lớp. Tóm tắt lấy số học sinh từ API-12, số câu từ API-20 và mốc giờ từ form. Ngày và giờ dùng hai ô gốc của trình duyệt cho từng mốc. `gv-bai-giao`, `gv-nop-bai` và `hs-bai` dùng bảng. Bộ lọc và số liệu đã nộp/chưa nộp áp dụng trên trang dữ liệu đang xem. Số lượt nộp/chờ chấm trên bảng tổng hợp bài đã giao và thao tác sửa thời gian chưa nằm trong hợp đồng F04.
