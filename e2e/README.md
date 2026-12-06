@@ -5,6 +5,9 @@ Các test chạy frontend build, Express và PostgreSQL ở viewport desktop 128
 ## Kịch bản
 
 - `tests/smoke.spec.ts`: trang chủ.
+- `tests/auth.spec.ts` (T-024):
+  - **FR-AUTH-01**: đăng ký Teacher/Student, kiểm tra validation giữ lại giá trị đã nhập khi sai mật khẩu hoặc trùng email (không phân biệt hoa/thường), điều hướng đúng vai trò và chặn truy cập chéo route.
+  - **TC-002, FR-AUTH-02**: báo lỗi chung khi sai mật khẩu, đăng nhập giữ phiên sau reload, đăng xuất gọi `POST /api/v1/auth/logout` (`204`) xóa cookie và thu hồi phiên phía server (gửi lại cookie cũ nhận `401`), truy cập lại trang bảo vệ bị chuyển về `/login`.
 - `tests/classroom.spec.ts`:
   - **TC-006, FR-CLS-02/03**: đăng nhập Teacher/Student, tạo lớp, xem trước tên lớp/giáo viên, chỉ join sau xác nhận, tạo lại mã, mã cũ hết hiệu lực, enrollment cũ vẫn giữ, tham gia lớp thứ hai và reload.
   - **TC-007, FR-CLS-05/06**: Teacher tạo lịch cho hai lớp, chặn giờ kết thúc không hợp lệ, Student thấy lịch của cả hai lớp theo thứ tự và mở được link. Chỉ website Meet bên ngoài được thay bằng HTML tĩnh để tránh truy cập dịch vụ thật.

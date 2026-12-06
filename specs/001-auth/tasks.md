@@ -33,5 +33,5 @@ description: "Task list for F01 Authentication, Session & Server-Side RBAC"
 
 ## Phase 4: E2E & Verification (`T-024`)
 
-- [ ] T016 Viết Playwright E2E test cho đăng ký, đăng nhập theo role, đăng xuất và chặn truy cập sau logout (`TC-002`) trong `e2e/tests/auth.spec.ts`
-- [ ] T017 Chạy toàn bộ `lint`, `build`, `test:coverage` (`>= 60%`) và `e2e` trước khi mở PR
+- [x] T016 Viết Playwright E2E test cho đăng ký, đăng nhập theo role, đăng xuất và chặn truy cập sau logout (`TC-002`) trong `e2e/tests/auth.spec.ts`
+- [x] T017 Chạy toàn bộ `lint`, `build`, `test:coverage` (`>= 60%`) và `e2e` trước khi mở PR
