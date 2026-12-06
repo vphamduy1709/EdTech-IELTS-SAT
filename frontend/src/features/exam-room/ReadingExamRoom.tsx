@@ -1,7 +1,8 @@
 import { Flag } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { ExamRoom } from "./ExamRoom.tsx";
-import { readingExam, type ReadingQuestion } from "./mockData.ts";
+import { saveIndicatorOf, type AutosaveController } from "./storage/useAutosave.ts";
+import { readingExam, readingQuestionId, type ReadingQuestion } from "./mockData.ts";
 import { QuestionNavigatorFooter } from "./QuestionNavigatorFooter.tsx";
 import { SplitPane } from "./SplitPane.tsx";
 
@@ -9,6 +10,18 @@ const questionNumbers = readingExam.passages.map((passage) =>
   passage.groups.flatMap((group) => group.questions.map(({ number }) => number)),
 );
 const allQuestions = questionNumbers.flat();
+
+function restoredState(autosave?: AutosaveController) {
+  const answers: Record<number, string> = {};
+  const flags = new Set<number>();
+  for (const number of allQuestions) {
+    const draft = autosave?.restored.get(readingQuestionId(number));
+    if (draft?.kind !== "reading") continue;
+    if (draft.value !== null) answers[number] = draft.value;
+    if (draft.markedForReview) flags.add(number);
+  }
+  return { answers, flags };
+}
 
 function QuestionInput({ question, value, onChange }: {
   question: ReadingQuestion;
@@ -49,12 +62,12 @@ function QuestionInput({ question, value, onChange }: {
   );
 }
 
-export function ReadingExamRoom({ candidateName }: { candidateName: string }) {
-  const [answers, setAnswers] = useState<Record<number, string>>({});
-  const [flags, setFlags] = useState<ReadonlySet<number>>(() => new Set());
+export function ReadingExamRoom({ candidateName, autosave }: { candidateName: string; autosave?: AutosaveController }) {
+  const [answers, setAnswers] = useState<Record<number, string>>(() => restoredState(autosave).answers);
+  const [flags, setFlags] = useState<ReadonlySet<number>>(() => restoredState(autosave).flags);
   const [selection, setSelection] = useState({ passageIndex: 0, number: questionNumbers[0][0] });
   const passageContent = useRef<HTMLElement>(null);
-  const questionContent = useRef<HTMLDivElement>(null);
+  const questionContent = useRef<HTMLFieldSetElement>(null);
   const questionHeadings = useRef(new Map<number, HTMLHeadingElement>());
   const navigateAfterRender = useRef(false);
 
@@ -88,13 +101,24 @@ export function ReadingExamRoom({ candidateName }: { candidateName: string }) {
     if (index !== passageIndex) setSelection({ passageIndex: index, number: questionNumbers[index][0] });
   }
 
+  function persist(number: number, value: string | undefined, flagged: boolean) {
+    autosave?.save(readingQuestionId(number), { kind: "reading", value: value ? value : null, markedForReview: flagged });
+  }
+
+  function answer(number: number, value: string) {
+    setAnswers((previous) => ({ ...previous, [number]: value }));
+    persist(number, value, flags.has(number));
+  }
+
   function toggleFlag(number: number) {
+    const flagged = !flags.has(number);
     setFlags((previous) => {
       const next = new Set(previous);
-      if (next.has(number)) next.delete(number);
-      else next.add(number);
+      if (flagged) next.add(number);
+      else next.delete(number);
       return next;
     });
+    persist(number, answers[number], flagged);
   }
 
   return (
@@ -102,6 +126,12 @@ export function ReadingExamRoom({ candidateName }: { candidateName: string }) {
       candidateName={candidateName}
       durationSeconds={readingExam.durationSeconds}
       details={{ skill: "Reading", unanswered: allQuestions.length - answeredQuestions.size, flagged: flags.size }}
+      persistence={autosave && {
+        offline: autosave.offline,
+        locked: autosave.locked,
+        saveIndicator: saveIndicatorOf(autosave),
+        onSubmitted: () => void autosave.clear(),
+      }}
       part={{
         title: `Part ${passageIndex + 1}`,
         instruction: `Read the text and answer questions ${currentNumbers[0]}–${currentNumbers[currentNumbers.length - 1]}.`,
@@ -160,7 +190,7 @@ export function ReadingExamRoom({ candidateName }: { candidateName: string }) {
             </article>
           }
           right={
-            <div className="exam-question-content" ref={questionContent}>
+            <fieldset className="exam-question-content" ref={questionContent} disabled={Boolean(autosave?.locked)}>
               {passage.groups.map(({ instruction, questions }) => (
                 <section className="exam-question-group" key={questions[0].number}>
                   <header>
@@ -187,7 +217,7 @@ export function ReadingExamRoom({ candidateName }: { candidateName: string }) {
                           <span className="exam-sr-only">Câu </span>{number}
                         </h3>
                         <div className="exam-question-body" lang="en">
-                          <QuestionInput question={question} value={answers[number] ?? ""} onChange={(value) => setAnswers((previous) => ({ ...previous, [number]: value }))} />
+                          <QuestionInput question={question} value={answers[number] ?? ""} onChange={(value) => answer(number, value)} />
                         </div>
                         <button
                           type="button"
@@ -203,7 +233,7 @@ export function ReadingExamRoom({ candidateName }: { candidateName: string }) {
                   })}
                 </section>
               ))}
-            </div>
+            </fieldset>
           }
         />
       </div>

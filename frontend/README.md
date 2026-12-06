@@ -58,9 +58,13 @@ Phòng thi dùng [Design 1 của T-013](../docs/design/design-1/exam-room/wirefr
 
 Bố cục được kiểm tra từ 1280 × 720. Kéo thanh chia hoặc dùng phím mũi tên khi thanh chia có focus. Tab Part hỗ trợ phím mũi tên, Home và End. Khi chiều rộng dưới 1024 px, phòng thi hiển thị hướng dẫn dùng máy tính và giữ bản làm bài trong phiên đang mở.
 
-Đồng hồ, lưu tạm và nộp bài dùng trạng thái trong phiên trình duyệt. Có thể thao tác offline khi trang đang mở. Tải lại hoặc rời phòng sẽ mất bài làm. Đồng hồ dừng ở 00:00 và bản demo vẫn cho phép nộp thủ công. Writing đếm các cụm ký tự phân tách bằng khoảng trắng và cho phép nộp dưới 250 từ sau khi cảnh báo.
+Đồng hồ và nộp bài dùng trạng thái trong phiên trình duyệt. Đồng hồ dừng ở 00:00 và bản demo vẫn cho phép nộp thủ công. Writing đếm các cụm ký tự phân tách bằng khoảng trắng và cho phép nộp dưới 250 từ sau khi cảnh báo.
 
-Sprint 2 sẽ dùng API-28 để khôi phục Attempt và lấy mốc giờ server, API-29 để đồng bộ bản nháp, API-30 để nộp và API-31 để xác nhận trạng thái. IndexedDB, khóa nhập liệu khi hết giờ, ân hạn và yêu cầu đăng nhập lại theo thời lượng phiên thuộc tích hợp Sprint 2.
+### Tự lưu trên máy (Spike T-023)
+
+Mỗi thay đổi được ghi vào IndexedDB (key tách theo org/user/attempt/câu) và đồng bộ nền tới một server giả theo giao thức API-29 (`storage/mockSyncTransport.ts`). Tải lại trang thì bài làm và cờ "Xem lại" được khôi phục. Mất mạng vẫn làm bài được, thanh trên hiện "Lưu trên máy" kèm banner offline, có mạng lại thì tự đồng bộ. Thêm `?debug=autosave` vào đường dẫn để mở bảng đo (thời gian ghi, số change chờ gửi, nút giả lập mất mạng). Quyết định kỹ thuật và kết quả đo: [`spike-autosave-adr.md`](../specs/005-exam-room-ui/spike-autosave-adr.md).
+
+Sprint 2 sẽ thay server giả bằng API-28 (khôi phục Attempt, mốc giờ server), API-29 (đồng bộ), API-30 (nộp) và API-31 (trạng thái); đồng hồ theo giờ server, khóa nhập liệu khi hết giờ, ân hạn, Service Worker và yêu cầu đăng nhập lại theo thời lượng phiên thuộc tích hợp Sprint 2.
 
 ## Triển khai Vercel
 

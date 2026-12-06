@@ -1,10 +1,14 @@
 import { useState } from "react";
 import { ExamRoom } from "./ExamRoom.tsx";
 import { SplitPane } from "./SplitPane.tsx";
-import { writingExam } from "./mockData.ts";
+import { WRITING_QUESTION_ID, writingExam } from "./mockData.ts";
+import { saveIndicatorOf, type AutosaveController } from "./storage/useAutosave.ts";
 
-export function WritingExamRoom({ candidateName }: { candidateName: string }) {
-  const [essay, setEssay] = useState("");
+export function WritingExamRoom({ candidateName, autosave }: { candidateName: string; autosave?: AutosaveController }) {
+  const [essay, setEssay] = useState(() => {
+    const draft = autosave?.restored.get(WRITING_QUESTION_ID);
+    return draft?.kind === "writing" ? draft.essay : "";
+  });
   const words = essay.match(/\S+/gu)?.length ?? 0;
   const { durationSeconds, minWords, prompt, task, instructions } = writingExam;
   const wordsRemaining = Math.max(0, minWords - words);
@@ -14,6 +18,12 @@ export function WritingExamRoom({ candidateName }: { candidateName: string }) {
       candidateName={candidateName}
       durationSeconds={durationSeconds}
       details={{ skill: "Writing", words, minWords }}
+      persistence={autosave && {
+        offline: autosave.offline,
+        locked: autosave.locked,
+        saveIndicator: saveIndicatorOf(autosave),
+        onSubmitted: () => void autosave.clear(),
+      }}
       part={{ title: "Part 2", instruction: `You should spend about ${durationSeconds / 60} minutes on this task. Write at least ${minWords} words.` }}
       footer={<footer className="exam-footer exam-footer--writing"><strong>Part 2</strong><span className="exam-task-badge">Task 2</span></footer>}
     >
@@ -39,7 +49,11 @@ export function WritingExamRoom({ candidateName }: { candidateName: string }) {
               lang="en"
               value={essay}
               spellCheck={false}
-              onChange={(event) => setEssay(event.target.value)}
+              readOnly={Boolean(autosave?.locked)}
+              onChange={(event) => {
+                setEssay(event.target.value);
+                autosave?.save(WRITING_QUESTION_ID, { kind: "writing", essay: event.target.value });
+              }}
               aria-describedby="exam-word-count"
               placeholder="Bắt đầu viết bài ở đây"
             />

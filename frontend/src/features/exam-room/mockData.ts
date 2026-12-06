@@ -106,3 +106,7 @@ export const writingExam = {
   task: "Discuss both views and give your own opinion.",
   instructions: "Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
 };
+
+// Mock data chưa có UUID câu hỏi; tự lưu (T-023) cần questionId ổn định. Sprint 2 dùng id thật từ SafeExamDto.
+export const readingQuestionId = (number: number) => `reading-q${number}`;
+export const WRITING_QUESTION_ID = "writing-task2-essay";

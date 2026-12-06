@@ -458,3 +458,31 @@
   .exam-small-screen strong { display: block; color: var(--exam-text); font-size: 18px; }
   .exam-small-screen a { display: inline-flex; }
 }
+
+/* T-023: khóa sửa bài khi chưa có mốc giờ từ server (fieldset disabled). */
+fieldset.exam-question-content { min-width: 0; margin: 0; border: 0; }
+fieldset.exam-question-content:disabled { opacity: 0.6; }
+.exam-editor textarea:read-only { opacity: 0.6; }
+
+/* T-023: bảng đo spike, chỉ hiện với ?debug=autosave. */
+.exam-debug {
+  position: fixed;
+  left: 16px;
+  bottom: 72px;
+  z-index: 20;
+  display: grid;
+  gap: 8px;
+  width: 260px;
+  padding: 12px;
+  border: 1px solid #e7e5e0;
+  border-radius: 12px;
+  background: #fff;
+  color: #2c2c2c;
+  font-family: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  font-size: 12px;
+}
+.exam-debug dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; margin: 0; }
+.exam-debug dt { color: #707070; }
+.exam-debug dd { margin: 0; font-variant-numeric: tabular-nums; }
+.exam-debug button { height: 32px; border: 1px solid #e7e5e0; border-radius: 8px; background: #f7f6f3; font: inherit; cursor: pointer; }
