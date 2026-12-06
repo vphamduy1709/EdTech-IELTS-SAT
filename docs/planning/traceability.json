@@ -23,8 +23,10 @@
       "feature": "F01",
       "testType": "E2E",
       "plannedSprint": "S1",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/auth.spec.ts"
+      ]
     },
     {
       "id": "TC-003",
