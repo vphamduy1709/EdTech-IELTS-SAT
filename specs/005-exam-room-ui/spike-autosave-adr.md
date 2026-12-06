@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Task** | `T-023` (Sprint 1, F05) — người phụ trách: Vũ |
-| **Trạng thái** | Proposed — chờ PO duyệt |
+| **Trạng thái** | Approved (PO duyệt ngày 2026-12-06) |
 | **Ngày** | 2026-12-06 |
 | **Yêu cầu** | `FR-TAKE-06`, `NFR-REL-01`, `NFR-REL-02`, `NFR-REL-03` (một phần), API contract v1.1.1 API-29 & §7.2 |
 | **Dùng cho** | `T-027` (Attempt API), `T-028` (tự lưu phía giao diện), `T-029` (đồng hồ server, ân hạn), `T-036`, `T-047` |
@@ -33,7 +33,7 @@ Phạm vi: client + server giả (`MockSyncTransport`) cài đặt đúng giao t
 | Gõ Writing, ngừng 1 s rồi tải lại | Giữ đủ bài | — |
 | Tải lại khi đang offline | Trình duyệt **không mở được ứng dụng** (chưa có Service Worker) | Sprint 2, xem §5 |
 
-**Tự động** (Vitest, chạy trong CI): 34 test trong `frontend/src/features/exam-room/__tests__/` (`localDraftStore.test.ts`, `syncQueue.test.ts`, `examRoomAutosave.test.tsx`, cộng 5 test T-022 cũ vẫn xanh). Đồng hồ ảo kiểm chứng mốc 1 s / 10 s; `fake-indexeddb` thay IndexedDB trong jsdom. Coverage thư mục `storage/` ≈ 98 % dòng.
+**Tự động** (Vitest, chạy trong CI): 36 test trong `frontend/src/features/exam-room/__tests__/` (`localDraftStore.test.ts`, `syncQueue.test.ts`, `examRoomAutosave.test.tsx`, cộng 5 test T-022 cũ vẫn xanh). Đồng hồ ảo kiểm chứng mốc 1 s / 10 s; `fake-indexeddb` thay IndexedDB trong jsdom. Coverage thư mục `storage/` ≈ 98 % dòng.
 
 ## 3. Quyết định
 
@@ -136,7 +136,7 @@ frontend/src/features/exam-room/storage/
 ## 6. Cách tự kiểm chứng
 
 ```bash
-npm --prefix frontend test -- src/features/exam-room   # 34 test
+npm --prefix frontend test -- src/features/exam-room   # 36 test
 npm --prefix frontend run dev
 # Đăng nhập học sinh → /student/exam-room/reading?debug=autosave
 # 1. Trả lời 5 câu → bảng đo: "Ghi xuống máy" vài chục ms, "Server đã nhận" tăng sau ~1 s
