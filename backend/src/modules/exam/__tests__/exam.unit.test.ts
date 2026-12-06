@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { ACADEMIC_READING_40 } from "../../../../prisma/band-scales.js";
+import { ACADEMIC_READING_13, ACADEMIC_READING_40, DEFAULT_BAND_SCALES } from "../../../../prisma/band-scales.js";
 import { buildReadingRows, findTreeErrors } from "../exam.draft.js";
 import type { TeacherExam } from "../exam.mapper.js";
 import { findPublishErrors } from "../exam.publish.js";
@@ -82,18 +82,25 @@ describe("[FR-EXM-05][TC-011] buildReadingRows", () => {
 });
 
 describe("[FR-GRD-01] Academic Reading band scale seed", () => {
-  const { mapping, totalQuestions } = ACADEMIC_READING_40;
+  it.each(DEFAULT_BAND_SCALES)(
+    "$code maps every raw score 0..$totalQuestions to exactly one valid band that never decreases",
+    ({ mapping, totalQuestions }) => {
+      const bands = Array.from({ length: totalQuestions + 1 }, (_, raw) => {
+        const rows = mapping.filter((m) => m.min <= raw && raw <= m.max);
+        expect(rows, `raw score ${raw}`).toHaveLength(1);
+        return rows[0].band;
+      });
+      expect(bands).toHaveLength(totalQuestions + 1);
+      expect(mapping.every((m) => m.min >= 0 && m.max <= totalQuestions)).toBe(true);
+      expect(bands.every((b) => b >= 0 && b <= 9 && Number.isInteger(b * 2))).toBe(true);
+      expect(bands).toEqual([...bands].sort((a, b) => a - b));
+    },
+  );
 
-  it("maps every raw score 0..40 to exactly one valid band that never decreases", () => {
-    const bands = Array.from({ length: totalQuestions + 1 }, (_, raw) => {
-      const rows = mapping.filter((m) => m.min <= raw && raw <= m.max);
-      expect(rows, `raw score ${raw}`).toHaveLength(1);
-      return rows[0].band;
-    });
-    expect(bands).toHaveLength(41);
-    expect(mapping.every((m) => m.min >= 0 && m.max <= totalQuestions)).toBe(true);
-    expect(bands.every((b) => b >= 0 && b <= 9 && Number.isInteger(b * 2))).toBe(true);
-    expect(bands).toEqual([...bands].sort((a, b) => a - b));
+  it("uses unique ids, codes, and totalQuestions across default scales", () => {
+    expect(new Set(DEFAULT_BAND_SCALES.map((s) => s.id)).size).toBe(DEFAULT_BAND_SCALES.length);
+    expect(new Set(DEFAULT_BAND_SCALES.map((s) => s.code)).size).toBe(DEFAULT_BAND_SCALES.length);
+    expect(new Set(DEFAULT_BAND_SCALES.map((s) => s.totalQuestions)).size).toBe(DEFAULT_BAND_SCALES.length);
   });
 
   it.each([
@@ -109,7 +116,21 @@ describe("[FR-GRD-01] Academic Reading band scale seed", () => {
     [30, 7],
     [38, 8.5],
     [39, 9],
-  ])("converts %d correct answers to band %d", (raw, band) => {
-    expect(mapping.find((m) => m.min <= raw && raw <= m.max)?.band).toBe(band);
+  ])("40-question scale converts %d correct answers to band %d", (raw, band) => {
+    expect(ACADEMIC_READING_40.mapping.find((m) => m.min <= raw && raw <= m.max)?.band).toBe(band);
+  });
+
+  it.each([
+    [0, 0],
+    [1, 2],
+    [4, 4],
+    [5, 5],
+    [6, 5],
+    [8, 6],
+    [10, 7],
+    [12, 8.5],
+    [13, 9],
+  ])("13-question scale converts %d correct answers to band %d", (raw, band) => {
+    expect(ACADEMIC_READING_13.mapping.find((m) => m.min <= raw && raw <= m.max)?.band).toBe(band);
   });
 });
