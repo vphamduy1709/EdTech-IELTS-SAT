@@ -110,7 +110,7 @@ Là một Teacher, tôi muốn bấm "Gợi ý AI" cho bài Writing đã nộp v
 - **Học sinh bị xóa khỏi lớp / lớp lưu trữ** khi đang thi: `API-28` từ chối tạo mới (`403`/`409 CLASS_ARCHIVED`); Attempt đang mở vẫn được job đóng.
 - **Học sinh khác / Teacher** gọi `API-28..31` cho Attempt không phải của mình: `404 NOT_FOUND` (không lộ sự tồn tại), sai vai trò `403`.
 - **Header `Origin`** thiếu/sai trên `API-28/29/30/37` → `403 CSRF_REJECTED`.
-- **Batch tái dùng `(clientId, clientSeq)`** với payload khác trong cùng request → `REJECTED SEQUENCE_CONFLICT`. Phát hiện xuyên request cần bảng journal chưa có trong ERD v1 (contract §9 blocker 1, ASM-24) — xem Open Questions.
+- **Batch tái dùng `(clientId, clientSeq)`** với payload khác trong cùng request → `REJECTED SEQUENCE_CONFLICT`. Tái dùng giữa các request không bị phát hiện (không có bảng journal, xem Decisions); luật LWW theo `client_ts` vẫn quyết định dòng cuối nên dữ liệu không sai.
 - **Payload quá lớn** → `413 PAYLOAD_TOO_LARGE` (giới hạn số change mỗi batch theo contract; ADR `D6` gửi tối đa 100 change).
 - **Đề dùng lại cho nhiều Assignment có deadline chồng nhau**: có rủi ro lộ đáp án qua Assignment hết hạn sớm hơn (contract §9 blocker 5) — Stream A không giải quyết, giữ quy tắc theo từng Assignment.
 
@@ -155,10 +155,28 @@ Là một Teacher, tôi muốn bấm "Gợi ý AI" cho bài Writing đã nộp v
 - **SC-006**: Độ phủ dòng module `attempt` ≥ 60% (`NFR-MNT-01`); `node scripts/check-traceability.mjs` xanh.
 - **SC-007**: Handoff `H1` (migration + khung module) và `H4` (`API-28`, `API-31` trên staging) bàn giao đúng mốc §3 của sprint-2-planning; `H5` phần `API-29`, `API-30` + job.
 
-## Assumptions & Open Questions
+## Decisions (đề xuất, chờ Tech Lead + ERD owner xác nhận trên PR)
 
-- **Journal `(clientId, clientSeq)` / receipt bền vững** chưa có trong ERD v1 (contract §9 blocker 1, ASM-24). Sprint 2 chỉ phát hiện `SEQUENCE_CONFLICT` trong cùng batch và dựa vào `idempotency_keys` cho retry; không thêm bảng mới khi chưa có Tech Lead + ERD owner duyệt.
-- **Khóa ký anchor**: dùng HMAC-SHA256 với biến môi trường `ANCHOR_SIGNING_SECRET` (chỉ cấu hình trên Railway/`.env` local, `.env.example` để placeholder). Chính sách xoay khóa chưa chốt; đổi khóa giữa giờ thi làm anchor cũ mất hiệu lực.
+### D-A1. Không thêm bảng journal `(clientId, clientSeq)` trong Sprint 2 (contract §9 blocker 1, ASM-24)
+
+Bảng journal/receipt (một dòng cho mỗi change server đã nhận) phục vụ ba việc: phát hiện tái dùng `clientSeq` giữa các request, trả lại đúng ACK từng change khi client gom batch khác, và biên nhận bền vững khi xử lý bất đồng bộ. Sprint 2 **không** thêm bảng này vì:
+
+- Nhận và ghi change nằm trong **một transaction đồng bộ** (không hàng đợi): server sập trước commit thì rollback, client không có ACK và tự gửi lại; journal ghi cùng transaction cũng bị rollback nên không giúp thêm.
+- Dữ liệu vẫn đúng nhờ LWW theo `client_ts` do server tính: gửi lại change đã ghi → `DUPLICATE`, bản cũ → `SUPERSEDED`; client coi cả hai là đã ACK (ADR `D7`).
+- Retry cùng batch đã được `idempotency_keys` xử lý; client cấp `clientSeq` trong transaction IndexedDB nên tái dùng chỉ xảy ra khi có bug (ADR `D3`).
+
+**Bảo đảm của Sprint 2**: không mất hoặc ghi đè sai câu trả lời đã ACK; `SEQUENCE_CONFLICT` chỉ phát hiện trong cùng batch; không tuyên bố crash-safe tuyệt đối — change gửi sát `closeAt` đúng lúc server sập và gửi lại sau `closeAt` sẽ bị `GRACE_EXPIRED`.
+**Phase 2 (nếu cần)**: bảng `attempt_change_receipts(attempt_id, client_id, client_seq, payload_hash, client_ts, outcome, received_at)`, `PK(attempt_id, client_id, client_seq)`, kèm chính sách dọn dẹp; phải qua ERD owner duyệt.
+
+### D-A2. Khóa ký `anchorToken` và xoay khóa
+
+- `ANCHOR_SIGNING_SECRET`: khóa hiện tại (≥ 32 byte ngẫu nhiên), luôn dùng để **ký**. Production không khởi động nếu thiếu hoặc quá ngắn.
+- `ANCHOR_SIGNING_SECRET_PREVIOUS` *(tùy chọn)*: khóa cũ, chỉ dùng để **kiểm**. Server kiểm bằng khóa hiện tại trước, sai thì thử khóa cũ. Không đổi định dạng token hay contract.
+- Chỉ cấu hình trên Railway / `.env` local; `.env.example` để placeholder; test dùng khóa cố định trong setup.
+- **Xoay định kỳ**: (1) sinh khóa mới; (2) đặt `PREVIOUS = khóa cũ`, `SECRET = khóa mới`, redeploy; (3) chờ tới khi không còn Attempt `in_progress` bắt đầu trước lúc đổi khóa (anchor chỉ có hiệu lực tới `closeAt`); (4) xóa `PREVIOUS`, redeploy. Không học sinh nào bị ảnh hưởng.
+- **Khẩn cấp khi lộ khóa**: đổi ngay, không giữ `PREVIOUS`. Client lấy anchor mới qua `API-31` khi kết nối lại; change đang chờ mang anchor cũ bị `REJECTED INVALID_ANCHOR` — chấp nhận được khi khóa đã lộ.
+
+## Assumptions & Open Questions
 - **Hàm chấm Reading (`H2`)** do Stream C cung cấp; tới khi có, test `API-30` Reading dùng port giả. Writing không phụ thuộc `H2`.
 - **Owner test case**: `testing-and-quality.md` ghi Vũ là owner `TC-015`, `TC-023`, `TC-036`; sprint-2-planning §2.2 giao các TC này cho Stream A. Spec này theo sprint-2-planning: Quang viết test integration, Vũ (`T-035`) tổng hợp coverage/traceability. Cần cập nhật cột owner trong `testing-and-quality.md` sau khi PO duyệt.
 - **`T-039`** chỉ làm khi PO kéo SHOULD; nhà cung cấp LLM chưa chọn, CI chỉ dùng mock (ngân sách < 10 USD).

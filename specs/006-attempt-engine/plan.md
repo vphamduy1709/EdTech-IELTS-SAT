@@ -40,7 +40,7 @@ backend/
 │   └── migrations/
 │       ├── <ts>_attempts_and_grades/         # H1: 4 bảng + CHECK + index (DB Design §7, §8)
 │       └── <ts>_ai_jobs/                     # opt T-039 (DB Design §9)
-├── .env.example                              # + ANCHOR_SIGNING_SECRET, ATTEMPT_AUTOCLOSE_INTERVAL_MS, FEATURE_AI_SUGGEST (placeholder)
+├── .env.example                              # + ANCHOR_SIGNING_SECRET(_PREVIOUS), ATTEMPT_AUTOCLOSE_INTERVAL_MS, FEATURE_AI_SUGGEST (placeholder)
 └── src/
     ├── server.ts                             # Khởi động job tự đóng (+ opt worker AI) sau app.listen; không chạy trong test
     ├── app.ts                                # Nối attempt router + adapter AssignmentAttemptPort/ClassroomPorts thật
@@ -100,7 +100,7 @@ Mọi response đặt `Cache-Control: no-store`. Ánh xạ trạng thái (contra
 
 ### 2. `anchorToken` (`anchor.ts`, contract §7.2 ASM-API-09)
 
-- Định dạng `v1.<base64url(payload)>.<base64url(HMAC-SHA256(secret, payload))>`, payload `{ o: orgId, u: userId, a: attemptId, iat: giờ phát (ms), end: endsAt (ms) }`. Khóa từ `ANCHOR_SIGNING_SECRET` (bắt buộc khi khởi động production; thiếu thì server từ chối start). Không đưa bí mật vào JSON.
+- Định dạng `v1.<base64url(payload)>.<base64url(HMAC-SHA256(secret, payload))>`, payload `{ o: orgId, u: userId, a: attemptId, iat: giờ phát (ms), end: endsAt (ms) }`. Ký bằng `ANCHOR_SIGNING_SECRET`; kiểm bằng khóa này rồi tới `ANCHOR_SIGNING_SECRET_PREVIOUS` nếu có (xoay khóa không làm hỏng bài đang thi, quy trình ở spec `D-A2`). Production từ chối khởi động khi thiếu khóa hoặc khóa < 32 byte. Không đưa bí mật vào JSON.
 - Kiểm tra: chữ ký (`timingSafeEqual`), `a` = Attempt trên path, `u`/`o` = người dùng hiện tại, `end` = `attempts.ends_at`, `iat <= giờ nhận`. Sai bất kỳ → `REJECTED INVALID_ANCHOR` cho change đó.
 - `clientTs = iat + elapsedMs`; `elapsedMs < 0` → schema `422`; `clientTs > giờ nhận` → `FUTURE_TIMESTAMP`; `clientTs >= endsAt` → `CHANGE_AFTER_CUTOFF`.
 - Phát anchor mới ở `API-28`, `API-31`, `API-29` khi `giờ DB < endsAt`; ngược lại `anchorToken = null`.
@@ -199,14 +199,15 @@ Mọi response đặt `Cache-Control: no-store`. Ánh xạ trạng thái (contra
 
 | Biến | Mặc định | Ghi chú |
 | --- | --- | --- |
-| `ANCHOR_SIGNING_SECRET` | — (bắt buộc ở production) | Chuỗi ngẫu nhiên ≥ 32 byte; chỉ cấu hình trên Railway / `.env` local |
+| `ANCHOR_SIGNING_SECRET` | — (bắt buộc ở production) | Khóa ký hiện tại, chuỗi ngẫu nhiên ≥ 32 byte; chỉ cấu hình trên Railway / `.env` local |
+| `ANCHOR_SIGNING_SECRET_PREVIOUS` | — (tùy chọn) | Khóa cũ chỉ để kiểm trong lúc xoay khóa (spec `D-A2`); xóa khi hết Attempt cũ |
 | `ATTEMPT_AUTOCLOSE_INTERVAL_MS` | `15000` | Chu kỳ job tự đóng, 15 000–30 000 |
 | `FEATURE_AI_SUGGEST` | `false` | *SHOULD* `T-039` |
 | `AI_PROVIDER`, `AI_API_KEY` | — | *SHOULD*; tên cuối cùng chốt khi chọn nhà cung cấp; không commit |
 
 ## Risks
 
-- **Không có journal bền vững cho `(clientId, clientSeq)`** (contract §9 blocker 1): crash giữa lúc nhận và commit chỉ được bảo vệ bởi idempotency của cả batch; không tuyên bố crash-safe đầy đủ.
+- **Không có journal bền vững cho `(clientId, clientSeq)`** (contract §9 blocker 1, quyết định spec `D-A1`): dữ liệu vẫn đúng nhờ transaction đồng bộ + LWW + `idempotency_keys`; còn rủi ro hẹp là change gửi sát `closeAt` đúng lúc server sập sẽ bị `GRACE_EXPIRED` khi gửi lại. Không tuyên bố crash-safe tuyệt đối.
 - **`H2` trễ** chặn kết quả Reading thật của `API-30`: dùng port giả trong test, ưu tiên merge Writing trước.
 - **Railway ngủ/khởi động lại**: lượt quét lúc startup đóng bài quá hạn trong lúc downtime; độ trễ đóng tối đa bằng chu kỳ job.
 - **Đề dùng lại với deadline chồng nhau** có thể lộ đáp án qua Assignment hết hạn sớm (contract §9 blocker 5) — ghi nhận, chờ PO.

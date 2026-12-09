@@ -18,7 +18,7 @@ description: "Task list for F05 Attempt Engine, Server Timer & Answer Sync (Spri
 - [ ] T002 Tạo migration `backend/prisma/migrations/<ts>_attempts_and_grades/migration.sql`: 4 bảng, CHECK enum (`status`, `submit_source`, `result_status`, `grades.status`, `criterion`), CHECK band `numeric(2,1)` 0–9 bước 0,5, `UNIQUE(assignment_id, student_id)`, partial index `(ends_at) WHERE status = 'in_progress'`, index `(student_id, submitted_at)`, `UNIQUE(attempt_id, question_id)` của `grades`, `PK(grade_id, criterion)`; chạy trên DB local qua `DIRECT_URL`, kiểm `prisma migrate diff` sạch
 - [ ] T003 Mời Khánh (Stream C) review T001–T002 trước khi merge; ghi kết quả review vào mô tả PR `H1`
 - [ ] T004 [P] Tạo khung module `backend/src/modules/attempt/` (routes, controller, schema, service, policy, mapper, ports) và mount router trong `backend/src/app.ts` (`/api/v1/assignments/:assignmentId/attempts`, `/api/v1/attempts/:attemptId/*`), endpoint trả `501` tới khi cài xong
-- [ ] T005 [P] Thêm placeholder `ANCHOR_SIGNING_SECRET`, `ATTEMPT_AUTOCLOSE_INTERVAL_MS`, `FEATURE_AI_SUGGEST` vào `backend/.env.example` (không giá trị thật) và cập nhật mục trạng thái trong `backend/README.md`
+- [ ] T005 [P] Thêm placeholder `ANCHOR_SIGNING_SECRET`, `ANCHOR_SIGNING_SECRET_PREVIOUS`, `ATTEMPT_AUTOCLOSE_INTERVAL_MS`, `FEATURE_AI_SUGGEST` vào `backend/.env.example` (không giá trị thật) và cập nhật mục trạng thái trong `backend/README.md`
 
 **Checkpoint `H1`**: PR merge vào `main`; báo Vũ, Khánh, Quân pull schema mới.
 
@@ -27,8 +27,8 @@ description: "Task list for F05 Attempt Engine, Server Timer & Answer Sync (Spri
 ## Phase 2: Foundational — Clock, Anchor, Ports (`T-027`) — Blocking cho US1–US4
 
 - [ ] T006 [P] Viết `backend/src/modules/attempt/attempt.clock.ts`: `ServerClock` (`SELECT clock_timestamp()`) và `FixedClock` cho test; mọi service nhận clock qua tham số/DI
-- [ ] T007 [P] Viết unit test `backend/src/modules/attempt/__tests__/anchor.test.ts` (token hợp lệ, sửa payload, sai chữ ký, sai Attempt/user/org, `endsAt` lệch, `iat` tương lai) — viết trước T008
-- [ ] T008 Cài `backend/src/modules/attempt/anchor.ts` (HMAC-SHA256, `timingSafeEqual`, định dạng `v1.<payload>.<sig>`); server từ chối khởi động production khi thiếu `ANCHOR_SIGNING_SECRET`
+- [ ] T007 [P] Viết unit test `backend/src/modules/attempt/__tests__/anchor.test.ts` (token hợp lệ, sửa payload, sai chữ ký, sai Attempt/user/org, `endsAt` lệch, `iat` tương lai; xoay khóa: token ký bằng khóa cũ vẫn hợp lệ khi có `ANCHOR_SIGNING_SECRET_PREVIOUS`, bị từ chối khi không còn khóa cũ) — viết trước T008
+- [ ] T008 Cài `backend/src/modules/attempt/anchor.ts` (HMAC-SHA256, `timingSafeEqual`, định dạng `v1.<payload>.<sig>`); ký bằng `ANCHOR_SIGNING_SECRET`, kiểm thêm `ANCHOR_SIGNING_SECRET_PREVIOUS` nếu có (spec `D-A2`); server từ chối khởi động production khi thiếu khóa hoặc khóa < 32 byte
 - [ ] T009 [P] Thêm `sessionExpiresAt` vào `AuthUser` trong `backend/src/middleware/authenticate.ts` và `backend/src/modules/auth/auth.types.ts` (phục vụ `REAUTH_REQUIRED`); test auth hiện có vẫn xanh
 - [ ] T010 [P] Viết port đề an toàn `backend/src/modules/exam/exam.student-view.ts`: `getSafeExam` (whitelist theo `SafeReadingExam`/`SafeWritingExam`, không JOIN `question_keys`) và `listQuestionMeta` (id, type, option IDs, `essayQuestionId`) cho validate
 - [ ] T011 Định nghĩa port tiêu thụ trong `backend/src/modules/attempt/attempt.ports.ts`: `AttemptAccessPort` (enrollment + trạng thái lớp/Assignment + mốc thời gian, qua module sở hữu), `ReadingGraderPort` (`H2`) kèm `fakeReadingGrader` cho test
@@ -105,6 +105,8 @@ description: "Task list for F05 Attempt Engine, Server Timer & Answer Sync (Spri
 - [ ] T034 Chạy `npm --prefix backend run lint`, `npm --prefix backend run build`, `npm --prefix backend run test:coverage`; độ phủ dòng module `attempt` ≥ 60%; ghi kết quả kiểm tra vào cuối file này như các spec Sprint 1
 - [ ] T035 Ghi chú tích hợp backend `T-027`/`T-029` (quyết định thực tế, sai khác so với plan) vào `plan.md`; cập nhật `backend/README.md` mục trạng thái API-28..31
 - [ ] T036 Đề nghị PO cập nhật owner `TC-015`, `TC-023`, `TC-036` trong `docs/planning/testing-and-quality.md` theo sprint-2-planning §2.2 (hiện ghi Vũ)
+- [ ] T037 Ghi quy trình xoay khóa anchor (spec `D-A2`) vào `backend/README.md` để người vận hành Railway làm theo
+- [ ] T038 Xin Tech Lead + ERD owner xác nhận quyết định `D-A1` (không thêm bảng journal trong Sprint 2) trên PR spec; ghi kết quả vào `spec.md`
 
 ---
 
