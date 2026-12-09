@@ -17,6 +17,7 @@ Thư mục này chứa các đặc tả triển khai theo từng Feature theo qu
 | Folder | Feature | Sprint Tasks | Owner |
 | --- | --- | --- | --- |
 | [009-student-home-demo-e2e](009-student-home-demo-e2e/spec.md) | Trang chủ học sinh, staging, dữ liệu demo và E2E | T-032, T-036, T-038, T-043. SHOULD gồm T-041 và T-042 | Quân (cụm D, T-026) |
+| [`006-attempt-engine/`](006-attempt-engine/spec.md) | Attempt Engine, Server Timer & Answer Sync (`F05` — Sprint 2, Stream A) | `T-027`, `T-029` *(SHOULD: `T-039`)* | Quang |
 
 ## Quy ước làm việc
 
