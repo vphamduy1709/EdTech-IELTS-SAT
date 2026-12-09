@@ -1,4 +1,4 @@
-import { BookOpen, CalendarDays, ClipboardList, FileText, GraduationCap, LogOut, Menu, X } from "lucide-react";
+import { BookOpen, CalendarDays, ClipboardList, FileText, GraduationCap, House, LogOut, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../features/auth/useAuth.ts";
@@ -46,6 +46,7 @@ export function AppLayout({ title, children }: AppLayoutProps) {
       <aside id="app-sidebar" className="app-sidebar">
         <div className="app-brand"><GraduationCap aria-hidden="true" /><div><strong>IELTS &amp; SAT</strong><small>{title}</small></div></div>
         <nav aria-label="Điều hướng chính">
+          {user?.role === "STUDENT" && <NavLink end to="/student" onClick={() => setMenuOpen(false)}><House aria-hidden="true" />Trang chủ</NavLink>}
           <NavLink to={user ? `${base}/classes` : "/"} onClick={() => setMenuOpen(false)}><BookOpen aria-hidden="true" />{user?.role === "STUDENT" ? "Lớp của tôi" : "Lớp học"}</NavLink>
           {user?.role === "TEACHER" && <NavLink to="/teacher/exams" onClick={() => setMenuOpen(false)}><FileText aria-hidden="true" />Đề thi</NavLink>}
           {user && (

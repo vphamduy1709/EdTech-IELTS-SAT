@@ -11,11 +11,11 @@ Các ô biểu thị công việc cần nghiệm thu. T-026 là nguồn phân c�
 
 - [ ] Chạy TC-035 trên staging mới. Mở URL công khai, đăng nhập và xác nhận bộ demo đủ 1 giáo viên, 2 lớp, 15 học sinh, 3 đề. Ghi cách tái hiện trong `e2e/README.md`.
 - [ ] Xin Vũ review, kiểm tra CI, merge T-038 và lưu bằng chứng staging cho H3 trước 20:00.
-- [ ] Bắt đầu T-032. Nối API-39 vào hai phần bài sắp hết hạn và buổi học sắp tới của `hs-trang-chu`.
+- [x] Nối API-39 vào hai phần bài sắp hết hạn và buổi học sắp tới của `hs-trang-chu`. [Thẻ T-032 trên Trello](https://trello.com/c/ARiyrn8q)
 
 ## Thứ Tư 09/12 · T-032 và TC-030
 
-- [ ] Đối chiếu T-013, kiểm tra lớp ngoài quyền, dữ liệu rỗng và lỗi tải. Kiểm tra trên Chrome, Edge, Firefox từ 1280 × 720.
+- [x] Đối chiếu bố cục T-013, kiểm tra lớp ngoài quyền, dữ liệu rỗng và lỗi tải. TC-030 đạt trên Chromium, Edge và Firefox ở 1280 × 720 trên local.
 - [ ] Hoàn thành review và merge T-032. Chạy TC-030 bằng học sinh demo trên API thật, lưu kết quả và chuẩn bị dữ liệu độc lập cho E2E.
 
 ## Trước H6 · Thứ Sáu 11/12, 20:00

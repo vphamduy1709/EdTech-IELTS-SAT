@@ -9,6 +9,7 @@ import {
 } from "./modules/classroom/classroom.routes.js";
 import { createExamRouter } from "./modules/exam/exam.routes.js";
 import { createAssignmentRouter } from "./modules/assignment/assignment.routes.js";
+import { createDashboardRouter } from "./modules/dashboard/dashboard.routes.js";
 import { hasOpenAssignment } from "./modules/assignment/assignment.service.js";
 import { emptyAttemptPort, type AssignmentAttemptPort } from "./modules/assignment/ports.js";
 import { originCheck } from "./middleware/originCheck.js";
@@ -49,6 +50,7 @@ export function createApp(attemptPort: AssignmentAttemptPort = emptyAttemptPort)
   }));
   app.use("/api/v1/exams", createExamRouter());
   app.use("/api/v1/assignments", createAssignmentRouter(attemptPort));
+  app.use("/api/v1/dashboard", createDashboardRouter(attemptPort));
 
   app.use(errorHandler);
 

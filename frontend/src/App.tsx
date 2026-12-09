@@ -14,6 +14,7 @@ import { TeacherAssignmentsPage } from "./features/assignment/TeacherAssignments
 import { AssignmentSubmissionsPage } from "./features/assignment/AssignmentSubmissionsPage.tsx";
 import { StudentAssignmentDetailPage, StudentAssignmentsPage } from "./features/assignment/StudentAssignmentsPage.tsx";
 import { MockExamRoomPage } from "./features/exam-room/MockExamRoomPage.tsx";
+import { StudentHomePage } from "./features/dashboard/StudentHomePage.tsx";
 
 function Landing() {
   const { user } = useAuth();
@@ -66,13 +67,13 @@ export function App() {
               </ProtectedRoute>
             }
           >
-            <Route index element={<Navigate to="classes" replace />} />
+            <Route index element={<StudentHomePage />} />
             <Route path="classes" element={<StudentClassesPage />} />
             <Route path="classes/:classId" element={<StudentClassesPage />} />
             <Route path="schedule" element={<StudentSchedulePage />} />
             <Route path="assignments" element={<StudentAssignmentsPage />} />
             <Route path="assignments/:assignmentId" element={<StudentAssignmentDetailPage />} />
-            <Route path="*" element={<Navigate to="/student/classes" replace />} />
+            <Route path="*" element={<Navigate to="/student" replace />} />
           </Route>
           <Route
             element={

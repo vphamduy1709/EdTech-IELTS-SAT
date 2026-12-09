@@ -15,6 +15,8 @@ Tạo bài và lịch tương đối với ngày demo để học sinh luôn th�
 
 [OpenAPI và kiểu phản hồi](<../../docs/architecture/Overall Design/API contract/03-api-contract-v1.1.openapi.yaml>) · [Sơ đồ tuần tự](<../../docs/architecture/Overall Design/sequence diagram/04-sequence-diagram-v1.1.md>)
 
+Trang chủ dùng `/student` làm đích sau khi học sinh đăng nhập. Thao tác bắt đầu hoặc tiếp tục điều hướng đến trang chi tiết bài giao. Khi T-027/T-028 nối luồng thi thật, trang chi tiết xử lý bước mở phòng thi và backend cung cấp trạng thái attempt qua `AssignmentAttemptPort`.
+
 ## Kiểm thử và bàn giao
 
 Vitest kiểm tra lọc dữ liệu theo học sinh, thứ tự hạn nộp, mảng rỗng và truy cập sai vai trò. Playwright kiểm tra TC-030 từ đăng nhập đến trang chủ với backend thật. Dùng dữ liệu độc lập cho các lượt thi E2E để một lần nộp bài không làm sai lần chạy tiếp theo. Tái sử dụng các test UC-04/UC-06 hiện có, bổ sung phần còn thiếu của Sprint 2.

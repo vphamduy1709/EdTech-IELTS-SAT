@@ -1,14 +1,7 @@
 import { useId } from "react";
 import type { SessionView } from "./classroom.api.ts";
+import { isMeetingUrl } from "./meeting-url.ts";
 import "./classroom.css";
-
-function isMeetingUrl(value: string) {
-  try {
-    return ["http:", "https:"].includes(new URL(value).protocol);
-  } catch {
-    return false;
-  }
-}
 
 interface Props {
   sessions: SessionView[];

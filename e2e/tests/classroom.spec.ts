@@ -19,7 +19,11 @@ async function actor(browser: Browser, baseURL: string, role: "TEACHER" | "STUDE
   await page.getByLabel("Email", { exact: true }).fill(email);
   await page.getByLabel("Mật khẩu", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
-  await expect(page).toHaveURL(new RegExp(`/${role.toLowerCase()}/classes$`));
+  await expect(page).toHaveURL(role === "TEACHER" ? /\/teacher\/classes$/ : /\/student$/);
+  if (role === "STUDENT") {
+    await page.getByRole("navigation", { name: "Điều hướng chính" }).getByRole("link", { name: "Lớp của tôi" }).click();
+    await expect(page).toHaveURL(/\/student\/classes$/);
+  }
   return { context, page, fullName };
 }
 

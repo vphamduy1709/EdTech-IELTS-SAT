@@ -275,12 +275,26 @@ export async function createSession(
   return toSessionView(session);
 }
 
-/** API-15: buổi chưa kết thúc (endsAt > now) của mọi lớp active đang ghi danh; có phân trang (v1.1.1). */
-export async function listUpcomingSessions(user: AuthUser, opts: { page: number; pageSize: number }) {
-  const where: Prisma.ClassSessionWhereInput = {
-    endsAt: { gt: new Date() },
+function upcomingSessionScope(user: AuthUser, now: Date): Prisma.ClassSessionWhereInput {
+  return {
+    endsAt: { gt: now },
     class: { orgId: user.orgId, status: "active", enrollments: { some: { studentId: user.id, removedAt: null } } },
   };
+}
+
+/** API-39: cùng phạm vi lịch API-15, dùng đồng hồ của transaction dashboard. */
+export async function listStudentHomeSessions(user: AuthUser, now: Date, db: Prisma.TransactionClient) {
+  const rows = await db.classSession.findMany({
+    where: upcomingSessionScope(user, now),
+    orderBy: sessionOrder,
+    include: { class: { select: { name: true } } },
+  });
+  return rows.map(toSessionView);
+}
+
+/** API-15: buổi chưa kết thúc (endsAt > now) của mọi lớp active đang ghi danh; có phân trang (v1.1.1). */
+export async function listUpcomingSessions(user: AuthUser, opts: { page: number; pageSize: number }) {
+  const where = upcomingSessionScope(user, new Date());
   const [rows, total] = await prisma.$transaction([
     prisma.classSession.findMany({
       where,
