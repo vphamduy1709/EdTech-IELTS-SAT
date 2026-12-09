@@ -19,3 +19,17 @@ Thư mục mã nguồn phía server (deploy trên **Railway**, kết nối **Sup
 - `band_scales`: đã seed bảng Academic Reading 40 câu và bảng Reading ngắn 13 câu (1 passage, khớp UC-04); đề có số câu khác cần bảng riêng do nhóm xác nhận. Dockerfile không chạy seed, phải seed riêng lên Supabase.
 - ASG dùng giờ PostgreSQL cho danh sách và cổng thời gian. Lưu trữ lớp bị chặn khi còn bài giao chưa hết hạn. Dữ liệu lượt làm và kiểm tra Attempt đang mở sẽ được nối qua `AssignmentAttemptPort` ở T-027. Xem [plan F04](../specs/004-assignment/plan.md).
 - `429 RATE_LIMITED` chờ nhóm chốt ngưỡng.
+
+## Script dữ liệu demo (`T-038` / `NFR-DEP-01`)
+
+Chạy lệnh sau để khởi tạo (hoặc cập nhật lại an toàn — idempotent) bộ dữ liệu demo gồm **1 giáo viên, 2 lớp, 15 học sinh, 3 đề thi** (2 đề Reading 13 câu + 1 đề Writing Task 2), lịch buổi học và bài giao:
+
+```sh
+npm --prefix backend run seed:demo
+```
+
+- **Tài khoản demo mặc định:**
+  - Giáo viên: `teacher.demo@edtech.local`
+  - Học sinh: `student01.demo@edtech.local` … `student15.demo@edtech.local`
+  - Mật khẩu mặc định: `DemoPassword123!` (có thể ghi đè qua biến môi trường `DEMO_SEED_PASSWORD`).
+- **Chạy trên staging (Supabase):** cung cấp `DATABASE_URL` và `DIRECT_URL` qua biến môi trường (không commit `.env`), chạy `npm --prefix backend run prisma:deploy` rồi `npm --prefix backend run seed:demo`.
