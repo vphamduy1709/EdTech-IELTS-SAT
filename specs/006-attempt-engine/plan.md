@@ -168,7 +168,7 @@ Mọi response đặt `Cache-Control: no-store`. Ánh xạ trạng thái (contra
 ### 8. Migration `H1` (một migration chung, Stream C review)
 
 - `attempts`, `attempt_answers` đúng DB Design §7 (enum = `text + CHECK`; `band numeric(2,1)` CHECK `0–9` bước `0,5`; `UNIQUE(assignment_id, student_id)`; partial index `(ends_at) WHERE status = 'in_progress'`; index `(student_id, submitted_at)`; FK `attempt_answers.question_id → questions.id`).
-- `grades`, `grade_items` đúng DB Design §8 (`UNIQUE(attempt_id, question_id)`, `PK(grade_id, criterion)`, CHECK band; `grade_items.band` cho phép null vì nháp có thể thiếu điểm; `grades.ai_job_id` là cột uuid, FK tới `ai_jobs` thêm ở migration `T-039` nếu làm). `grade_annotations` (SHOULD) không nằm trong `H1`.
+- `grades`, `grade_items` đúng DB Design §8 (`UNIQUE(attempt_id, question_id)`, `PK(grade_id, criterion)`, CHECK band; `grade_items.band`, `grades.overall_band`, `grades.published_at` cho phép null vì nháp có thể thiếu điểm (khớp `specs/008-grading-results/data-model.md`); `grades.ai_job_id` là cột uuid, FK tới `ai_jobs` thêm ở migration `T-039` nếu làm). `grade_annotations` (SHOULD) không nằm trong `H1`.
 - CHECK/partial index viết bằng SQL trong file migration (Prisma không sinh được); kiểm `prisma migrate diff` sạch sau khi áp.
 - Stream C (Khánh) review migration trước khi merge (008 `T002`); không stream nào tạo migration trùng cho 4 bảng này.
 
