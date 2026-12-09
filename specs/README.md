@@ -12,6 +12,12 @@ Thư mục này chứa các đặc tả triển khai theo từng Feature theo qu
 | [`004-assignment/`](004-assignment/spec.md) | Assignments, Deadlines & 5 Statuses (`F04`) | `T-020`, `T-021`, `T-024` | Quang, Quân |
 | [`005-exam-room-ui/`](005-exam-room-ui/spec.md) | Exam Room UI (Mock Data) & Autosave Spike (`F05` — Sprint 1) | `T-013`, `T-022`, `T-023` | Khánh, Quân, Vũ |
 
+## Sprint 2 Specifications
+
+| Folder | Feature | Sprint Tasks | Owner |
+| --- | --- | --- | --- |
+| [`006-attempt-engine/`](006-attempt-engine/spec.md) | Attempt Engine, Server Timer & Answer Sync (`F05` — Sprint 2, Stream A) | `T-027`, `T-029` *(SHOULD: `T-039`)* | Quang |
+
 ## Quy ước làm việc
 
 - Mỗi feature có 3 file cốt lõi: `spec.md`, `plan.md`, `tasks.md`.
