@@ -436,8 +436,10 @@
       "feature": "F09",
       "testType": "Integration",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/shared/seed/__tests__/demo-seed.test.ts"
+      ]
     },
     {
       "id": "TC-036",
