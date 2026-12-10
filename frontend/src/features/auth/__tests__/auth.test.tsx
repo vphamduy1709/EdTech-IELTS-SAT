@@ -102,8 +102,8 @@ describe("[FR-AUTH-01] registration form", () => {
     fireEvent.click(screen.getByLabelText("Học sinh"));
     fireEvent.click(screen.getByRole("button", { name: "Đăng ký" }));
 
-    expect(await screen.findByRole("heading", { name: "Lớp của tôi" })).toBeInTheDocument();
-    expect(window.location.pathname).toBe("/student/classes");
+    expect(await screen.findByRole("heading", { name: `Chào ${student.fullName}` })).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/student");
     expect(JSON.parse(window.localStorage.getItem(STORAGE_KEY)!)).toMatchObject({ role: "STUDENT" });
     expect(JSON.parse(fetchMock().mock.calls[0][1]!.body as string)).toMatchObject({ role: "STUDENT" });
   });
@@ -178,8 +178,8 @@ describe("[FR-AUTH-03] client-side route guard (server still enforces)", () => {
     go("/teacher");
     render(<App />);
 
-    expect(await screen.findByRole("heading", { name: "Lớp của tôi" })).toBeInTheDocument();
-    expect(window.location.pathname).toBe("/student/classes");
+    expect(await screen.findByRole("heading", { name: `Chào ${student.fullName}` })).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/student");
   });
 });
 

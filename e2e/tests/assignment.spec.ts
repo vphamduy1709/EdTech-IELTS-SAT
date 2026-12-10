@@ -18,7 +18,7 @@ async function signIn(browser: Browser, origin: string, role: "TEACHER" | "STUDE
   await page.getByLabel("Email", { exact: true }).fill(email);
   await page.getByLabel("Mật khẩu", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
-  await expect(page).toHaveURL(new RegExp(`/${role.toLowerCase()}/classes$`));
+  await expect(page).toHaveURL(role === "TEACHER" ? /\/teacher\/classes$/ : /\/student$/);
   return { context, page, fullName };
 }
 

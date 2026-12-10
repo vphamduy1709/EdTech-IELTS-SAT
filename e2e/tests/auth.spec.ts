@@ -46,7 +46,7 @@ test("[FR-AUTH-01] register validates fields, keeps inputs on error, rejects dup
     await expect(dupPage.getByLabel("Email", { exact: true })).toHaveValue(teacherEmail.toUpperCase());
     await expect(dupPage.getByLabel("Mật khẩu", { exact: true })).toHaveValue("");
 
-    // Đăng ký Student hợp lệ -> chuyển sang /student/classes và bị chặn khi vào route của Teacher.
+    // Student đăng ký thành công và trở về trang chủ nếu truy cập route Teacher.
     const studentPage = await studentCtx.newPage();
     await studentPage.goto("/register");
     await studentPage.getByLabel("Họ và tên", { exact: true }).fill("Học Sinh E2E");
@@ -54,11 +54,11 @@ test("[FR-AUTH-01] register validates fields, keeps inputs on error, rejects dup
     await studentPage.getByLabel("Mật khẩu", { exact: true }).fill(PASSWORD);
     await studentPage.getByLabel("Học sinh", { exact: true }).check();
     await studentPage.getByRole("button", { name: "Đăng ký", exact: true }).click();
-    await expect(studentPage).toHaveURL(/\/student\/classes$/);
+    await expect(studentPage).toHaveURL(/\/student$/);
     await expect(studentPage.getByRole("navigation", { name: "Điều hướng chính" }).getByRole("link", { name: "Lịch học", exact: true })).toBeVisible();
 
     await studentPage.goto("/teacher/classes");
-    await expect(studentPage).toHaveURL(/\/student\/classes$/);
+    await expect(studentPage).toHaveURL(/\/student$/);
   } finally {
     await teacherCtx.close();
     await duplicateCtx.close();
@@ -97,14 +97,14 @@ test("[FR-AUTH-02][TC-002] login persists across reload, logout revokes session 
     await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
     await expect(page.getByRole("alert")).toHaveText("Email hoặc mật khẩu không đúng.");
 
-    // Đăng nhập đúng -> vào /student/classes và giữ phiên sau khi F5 reload.
+    // Student vào trang chủ và giữ phiên sau khi tải lại.
     await page.getByLabel("Mật khẩu", { exact: true }).fill(PASSWORD);
     await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
-    await expect(page).toHaveURL(/\/student\/classes$/);
+    await expect(page).toHaveURL(/\/student$/);
     await expect(page.getByText("Minh Học Sinh", { exact: true })).toBeVisible();
 
     await page.reload();
-    await expect(page).toHaveURL(/\/student\/classes$/);
+    await expect(page).toHaveURL(/\/student$/);
     await expect(page.getByText("Minh Học Sinh", { exact: true })).toBeVisible();
 
     // Lưu lại cookie HttpOnly trước khi đăng xuất để kiểm tra thu hồi phiên phía server (BR-AUTH-05).

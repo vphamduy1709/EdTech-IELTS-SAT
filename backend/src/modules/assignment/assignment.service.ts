@@ -74,6 +74,7 @@ export async function createAssignment(user: AuthUser, input: AssignmentInput, t
 }
 
 const READ_SNAPSHOT = { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead };
+const SUBMISSION_GRACE_MS = 30_000;
 
 async function serverNow(db: Prisma.TransactionClient) {
   const [row] = await db.$queryRaw<Array<{ now: Date }>>`SELECT now() AS now`;
@@ -127,6 +128,37 @@ export function listAssignments(
       total,
     };
   }, READ_SNAPSHOT);
+}
+
+/** API-39: chỉ bài chưa nộp của lớp active, gồm Attempt đang trong thời gian ân hạn. */
+export async function listDueStudentAssignments(
+  user: AuthUser, now: Date, port: AssignmentAttemptPort, db: Prisma.TransactionClient,
+) {
+  const classes = await listAssignmentClassScope(user, db);
+  const activeClassIds = classes.filter(({ status }) => status === "active").map(({ id }) => id);
+  if (activeClassIds.length === 0) return [];
+
+  const rows = await db.assignment.findMany({
+    where: {
+      orgId: user.orgId,
+      status: "active",
+      classId: { in: activeClassIds },
+      dueAt: { gte: new Date(+now - SUBMISSION_GRACE_MS) },
+    },
+    orderBy: [{ dueAt: "asc" }, { id: "asc" }],
+  });
+  if (rows.length === 0) return [];
+
+  const attempts = await port.listStudentAttempts(user, rows.map(({ id }) => id), db);
+  const byAssignment = new Map(attempts.map((attempt) => [attempt.assignmentId, attempt]));
+  const due = rows.filter((row) => {
+    const attempt = byAssignment.get(row.id);
+    if (attempt?.status === "submitted") return false;
+    return row.dueAt >= now
+      || (attempt?.status === "in_progress" && +now <= +attempt.endsAt + SUBMISSION_GRACE_MS);
+  });
+  const exam = await examSummaries(user.orgId, due, db);
+  return due.map((row) => toStudentAssignment(row, exam(row.examId), now, true, byAssignment.get(row.id)));
 }
 
 async function loadAssignment(user: AuthUser, id: string, db: Prisma.TransactionClient) {

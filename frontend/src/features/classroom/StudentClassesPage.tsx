@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import type { FormEvent } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ApiError } from "../../lib/api-client.ts";
 import { ClassroomDialog } from "./ClassroomDialog.tsx";
 import { PaginationControls } from "../../components/PaginationControls.tsx";
@@ -14,7 +14,8 @@ export function StudentClassesPage() {
   const navigate = useNavigate();
   const [page, setPage] = useState(1);
   const [revision, setRevision] = useState(0);
-  const [joinOpen, setJoinOpen] = useState(false);
+  const [search, setSearch] = useSearchParams();
+  const joinOpen = search.get("join") === "1";
   const [joinCode, setJoinCode] = useState("");
   const [preview, setPreview] = useState<api.JoinPreview | null>(null);
   const [previewCode, setPreviewCode] = useState("");
@@ -23,6 +24,13 @@ export function StudentClassesPage() {
   const [message, setMessage] = useState("");
   const loadClasses = useCallback(() => api.listClasses({ page, pageSize: 10 }), [page]);
   const classes = useResource(loadClasses, revision);
+
+  function setJoinOpen(open: boolean) {
+    const next = new URLSearchParams(search);
+    if (open) next.set("join", "1");
+    else next.delete("join");
+    setSearch(next, { replace: true });
+  }
 
   function closeJoin() {
     if (busy) return;
@@ -54,7 +62,6 @@ export function StudentClassesPage() {
     try {
       const result = await api.joinClass(previewCode);
       setMessage(result.alreadyJoined ? "Bạn đã tham gia lớp này." : "Đã tham gia lớp thành công.");
-      setJoinOpen(false);
       setPreview(null); setJoinCode(""); setPage(1); setRevision((n) => n + 1);
       navigate(`/student/classes/${result.class.id}`);
     } catch (reason) {

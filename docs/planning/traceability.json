@@ -379,8 +379,10 @@
       "feature": "F07",
       "testType": "E2E",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/student-home.spec.ts"
+      ]
     },
     {
       "id": "TC-031",

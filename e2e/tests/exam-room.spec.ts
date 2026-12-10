@@ -14,7 +14,7 @@ test.beforeEach(async ({ page, baseURL }) => {
   await page.getByLabel("Email", { exact: true }).fill(email);
   await page.getByLabel("Mật khẩu", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
-  await expect(page).toHaveURL(/\/student\/classes$/);
+  await expect(page).toHaveURL(/\/student$/);
 });
 
 test("[FR-TAKE-02][FR-TAKE-03][FR-TAKE-10][TC-016] resize, scroll independently and navigate Reading states", async ({ page }) => {
