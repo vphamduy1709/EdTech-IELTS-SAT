@@ -22,7 +22,7 @@ Thư mục mã nguồn phía server (deploy trên **Railway**, kết nối **Sup
 
 ### Khóa ký anchorToken (`ANCHOR_SIGNING_SECRET`)
 
-Production không khởi động nếu thiếu khóa hoặc khóa ngắn hơn 32 byte. Local/test tự sinh khóa tạm (token mất hiệu lực khi khởi động lại). Tạo khóa: `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`.
+Production thiếu khóa (hoặc khóa ngắn hơn 32 byte) vẫn khởi động, ghi lỗi `[config]` vào log, và chỉ API phòng thi (API-28..31) trả `503` cho tới khi đặt biến. Local/test tự sinh khóa tạm (token mất hiệu lực khi khởi động lại). Tạo khóa: `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`.
 
 Đổi khóa trên Railway mà không làm hỏng bài đang thi (spec 006 `D-A2`):
 
