@@ -211,3 +211,16 @@ Mọi response đặt `Cache-Control: no-store`. Ánh xạ trạng thái (contra
 - **`H2` trễ** chặn kết quả Reading thật của `API-30`: dùng port giả trong test, ưu tiên merge Writing trước.
 - **Railway ngủ/khởi động lại**: lượt quét lúc startup đóng bài quá hạn trong lúc downtime; độ trễ đóng tối đa bằng chu kỳ job.
 - **Đề dùng lại với deadline chồng nhau** có thể lộ đáp án qua Assignment hết hạn sớm (contract §9 blocker 5) — ghi nhận, chờ PO.
+
+## Ghi chú tích hợp T-027 (10/12/2026)
+
+Sai khác so với thiết kế ở trên, đã chốt khi làm PR `feat/T-027-attempt-engine`:
+
+- **Chấm Reading (`H2`)**: chưa có trên `main`. `ReadingGraderPort` mặc định là `null`, nên `API-30` với đề Reading trả `503 SERVICE_UNAVAILABLE` (không nộp, không ghi đáp án) và job tự đóng bỏ qua bài Reading. Lý do: `ReadingResult` của contract bắt buộc `GRADED` + `band`, không có trạng thái chờ. Khi Khánh merge `H2`, truyền adapter thật vào `defaultAttemptDeps.readingGrader` (T024). Chữ ký port tạm ở `attempt.ports.ts`, cần chốt ở `H0`.
+- **`API-28` không lưu `idempotency_keys`**: `UNIQUE(assignment_id, student_id)` + `INSERT … ON CONFLICT DO NOTHING` đã bảo đảm không tạo lần hai, và contract yêu cầu gửi lại trả snapshot mới (200, `resumed = true`) chứ không phát lại response cũ.
+- **Upsert dùng Prisma `upsert`** thay cho `$executeRaw … WHERE excluded.client_ts > …`: Attempt đã bị khóa `FOR UPDATE` trước khi đọc giờ và so `clientTs`, nên các batch chạy tuần tự và kết quả giống upsert có điều kiện.
+- **Định dạng `response`**: MCQ lưu khóa `A/B/...` (đổi từ option UUID trên wire), TFNG/YNNG lưu `{"choice"}`, điền từ `{"text"}`, xóa đáp án lưu `{"choice": null}` / `{"text": null}`, Writing `{"text", "word_count"}` với xuống dòng chuẩn hóa về LF.
+- **Đồng hồ**: `AttemptClock` (`clock_timestamp()` sau khi khóa); test truyền đồng hồ giả qua `createApp(port, { clock })`. Job đọc giờ từ cùng clock.
+- **Job tự đóng**: mỗi Attempt một transaction (`FOR UPDATE SKIP LOCKED`), lô 200, `submitted_at` = giờ DB lúc đóng; chu kỳ kẹp trong 15–30 s.
+- **Port liên module**: `assignment/assignment.attempt-port.ts`, `classroom.policy.lockStudentClass` (khóa lớp `FOR SHARE` để bắt đầu làm bài không vượt qua lưu trữ lớp), `exam/exam.student-view.ts`, `grading/grade-status.port.ts`, `auth.service.findUserFullName`.
+- **Chưa làm trong T-027**: `API-29` + test hai thiết bị (T-029), `WritingPublishedResult` trong `API-31` (cần `API-34/35` của Stream C; hiện Writing luôn trả `SUBMITTED`), quét bảo mật đệ quy riêng (T032; hiện kiểm trong `attempt.start.test.ts`).

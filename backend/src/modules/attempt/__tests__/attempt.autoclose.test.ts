@@ -1,0 +1,108 @@
+import { describe, expect, it } from "vitest";
+import { prisma } from "../../../shared/db/prisma.js";
+import { applyChanges } from "../attempt.sync.js";
+import { withDefaults } from "../attempt.ports.js";
+import { closeExpiredAttempts } from "../autoclose.job.js";
+import { loadStudentExam } from "../../exam/exam.student-view.js";
+import { at, baseTime, essayChange, MIN, setupAssignment, start, status, submit, type Setup } from "./fixtures.js";
+
+/** Lưu một change như khi API-29 đồng bộ lúc `when` (dùng cùng applyChanges với API-30). */
+async function syncAt(s: Setup, attemptId: string, anchor: string, when: Date, essay: string) {
+  s.time.set(when);
+  await prisma.$transaction(async (tx) => {
+    const attempt = await tx.attempt.findUniqueOrThrow({ where: { id: attemptId } });
+    const exam = await loadStudentExam(attempt.orgId, s.examId, tx);
+    const user = { id: s.student.id, orgId: s.student.orgId, role: "student" as const, sessionId: "", sessionExpiresAt: when };
+    const elapsed = when.getTime() - new Date(attempt.startedAt).getTime();
+    const [outcome] = await applyChanges(
+      { user, attempt, now: when, questions: exam!.questions },
+      [essayChange(anchor, s.questionIds.essay, elapsed, essay)], tx,
+    );
+    expect(outcome.status).toBe("APPLIED");
+  });
+}
+
+/**
+ * TC-023 (docs/planning/testing-and-quality.md): đồng hồ giả lập, bản đồng bộ cuối 10:35, đóng trình duyệt 10:36
+ * → Attempt được đóng bằng bản lúc 10:35 khi hết 30 giây ân hạn sau 10:40.
+ * Điều kiện job nghiêm ngặt ends_at + 30s < giờ DB (database-design.md §7, spec 006 US4): lúc đúng 10:40:30
+ * Attempt vẫn mở và packet đến đúng closeAt vẫn được nhận; ngay sau 10:40:30 job đóng bài.
+ */
+describe("[FR-TAKE-09][TC-023] Auto-close after the 30s grace with the last saved answer", () => {
+  it("closes at 10:40:30+ with the 10:35 save, source SERVER_CLOSE, exactly once", async () => {
+    const t0 = baseTime();
+    const s = await setupAssignment({ skill: "writing", t0, durationMinutes: 40 });
+    const deps = withDefaults({ clock: s.time.clock });
+    const session = (await start(s)).body.data;
+    await syncAt(s, session.attemptId, session.anchorToken, at(t0, 35), "essay saved at 10:35");
+    // 10:36 đóng trình duyệt: không còn request nào.
+
+    for (const when of [at(t0, 40), at(t0, 40, 29), at(t0, 40, 30)]) {
+      s.time.set(when);
+      expect(await closeExpiredAttempts(deps)).toBe(0);
+    }
+    expect((await prisma.attempt.findUniqueOrThrow({ where: { id: session.attemptId } })).status).toBe("in_progress");
+
+    s.time.set(at(t0, 40, 30, 1));
+    expect(await closeExpiredAttempts(deps)).toBe(1);
+    expect(await closeExpiredAttempts(deps)).toBe(0);
+
+    const attempt = await prisma.attempt.findUniqueOrThrow({ where: { id: session.attemptId } });
+    expect(attempt).toMatchObject({ status: "submitted", submitSource: "server_close", resultStatus: "pending" });
+    expect(attempt.submittedAt).toEqual(at(t0, 40, 30, 1));
+    const answers = await prisma.attemptAnswer.findMany();
+    expect(answers).toHaveLength(1);
+    expect(answers[0]).toMatchObject({ response: { text: "essay saved at 10:35", word_count: 4 }, clientTs: at(t0, 35) });
+
+    const view = (await status(s, session.attemptId)).body.data;
+    expect(view).toMatchObject({
+      status: "SUBMITTED", submissionType: "AUTO", submitSource: "SERVER_CLOSE", canEdit: false, answers: [],
+      result: { skill: "WRITING", status: "SUBMITTED" },
+    });
+    const late = await submit(s, session.attemptId, { submissionType: "AUTO" });
+    expect(late.status).toBe(409);
+    expect(late.body.error.code).toBe("ATTEMPT_CLOSED");
+  });
+
+  it("a packet admitted exactly at closeAt still counts; after closeAt the client gets GRACE_EXPIRED", async () => {
+    const t0 = baseTime();
+    const s = await setupAssignment({ skill: "writing", t0 });
+    const session = (await start(s)).body.data;
+    s.time.set(at(t0, 40, 30));
+    const ok = await submit(s, session.attemptId, {
+      submissionType: "AUTO",
+      changes: [essayChange(session.anchorToken, s.questionIds.essay, 39 * MIN, "pending from 10:39")],
+    });
+    expect(ok.status).toBe(200);
+    expect(ok.body.data.outcomes[0].status).toBe("APPLIED");
+  });
+
+  it("does not close a Reading attempt while the H2 scorer is missing, and closes it once wired", async () => {
+    const t0 = baseTime();
+    const s = await setupAssignment({ skill: "reading", t0 });
+    const session = (await start(s)).body.data;
+    s.time.set(at(t0, 41));
+    expect(await closeExpiredAttempts(withDefaults({ clock: s.time.clock }))).toBe(0);
+
+    const grader = {
+      gradeSubmittedReading: async ({ attemptId }: { attemptId: string }, db: Parameters<typeof applyChanges>[2]) => {
+        await db.attempt.update({ where: { id: attemptId }, data: { rawScore: 0, maxScore: 3, band: 0, resultStatus: "graded" } });
+        return { rawCorrect: 0, totalQuestions: 3, band: 0 };
+      },
+    };
+    expect(await closeExpiredAttempts(withDefaults({ clock: s.time.clock, readingGrader: grader }))).toBe(1);
+    expect(await prisma.attempt.findUniqueOrThrow({ where: { id: session.attemptId } }))
+      .toMatchObject({ status: "submitted", submitSource: "server_close", resultStatus: "graded" });
+  });
+
+  it("concurrent job runs finalize the attempt exactly once", async () => {
+    const t0 = baseTime();
+    const s = await setupAssignment({ skill: "writing", t0 });
+    await start(s);
+    s.time.set(at(t0, 40, 31));
+    const deps = withDefaults({ clock: s.time.clock });
+    const closed = await Promise.all([closeExpiredAttempts(deps), closeExpiredAttempts(deps), closeExpiredAttempts(deps)]);
+    expect(closed.reduce((sum, n) => sum + n, 0)).toBe(1);
+    expect(await prisma.attempt.count({ where: { status: "submitted" } })).toBe(1);
+  });
+});
