@@ -18,3 +18,19 @@ API-36 early response is `409 REVIEW_NOT_AVAILABLE` (non-submitted Attempt: `409
 
 - Reading scorer input must be a frozen Reading answer snapshot plus authorized key snapshot and pinned band scale for the exact question count; output must include raw score, max score, band and per-question correctness for persistence. Quang and Khánh must agree exact TypeScript signature, error behavior and transaction boundary before H2.
 - Student result route must carry the `attemptId` required by API-35/36. Confirm the exact frontend URL with Vũ/Quang before routing; do not infer it from the API path.
+
+### H0 Reading handoff proposal (T-030 / H2; pending confirmation)
+
+Adapt the provisional T-027 port in [attempt.ports.ts](../../../backend/src/modules/attempt/attempt.ports.ts). This is a review proposal, not an approved contract or an API v1.1.1 change. T001 stays open.
+
+```ts
+gradeSubmittedReading(
+  input: { attemptId: string; orgId: string; examId: string },
+  tx: Prisma.TransactionClient,
+): Promise<{ rawCorrect: number; totalQuestions: number; band: number }>;
+```
+
+- **Cluster A owns finalization.** Manual submit and auto-close call the same port after freezing answers and setting the attempt to submitted, using the caller's transaction and attempt lock. The H2 adapter neither opens a second transaction nor commits independently.
+- **Cluster C owns scoring and persistence.** The adapter uses scoped server-side reads of the frozen answers, authorized keys and the exam's pinned band scale for the exact question count. It persists `AttemptAnswer.is_correct/score` and `Attempt.raw_score/max_score/band/result_status` atomically and returns only the aggregate above. No answer keys or per-question correctness are added to submit/status responses.
+- **Proposed failure behavior.** If the pinned scale is missing, mismatched or invalid, use the internal reason `READING_CONFIG_UNAVAILABLE`, fail closed and roll back the caller's transaction. Proposed external response is the existing API-30 `503 SERVICE_UNAVAILABLE` without scoring internals; confirm the mapping with Cluster A before implementing. Do not fall back to another table, scale linearly or save a partial grade.
+- **Handoff validation.** Before wiring it in, test stable repeat finalization, atomic rollback on a missing scale and aggregate-only output. T007–T008 stay in `grading`; Cluster A owns API-30 and auto-close wiring. The exact student result URL remains a separate H0 decision.
