@@ -56,8 +56,8 @@ frontend/src/features/exam-room/SplitPane.tsx # existing T-022 primitive
 
 | Handoff | Owner → receiver | Deliverable |
 | --- | --- | --- |
-| H0 | Khánh + Quang/Vũ → A/B | Confirm scorer signature and student result URL by 12:00 Monday; no new endpoint |
-| H1 | Quang → C | One shared Prisma migration with attempt and grading tables; C reviews |
+| H0 | Khánh + Quang/Vũ → A/B | Confirm scorer signature and student result URL (planned 07/12, not yet recorded as of 10/12); no new endpoint |
+| H1 | Quang → C | One shared Prisma migration with attempt and grading tables; C reviews (commit `27a12b1` on `feat/T-027-attempt-schema`, not yet on `main` as of 10/12) |
 | H2 | Khánh → Quang/A | Reading scorer and fixed types for manual submit and auto-close |
 | H5 | Khánh → C frontend/A | API-32..34 staged after review, dependent on H1 and submitted Writing |
 | H6 | Khánh → B/D | `hs-ket-qua` and `gv-cham` integrated with API-35/36 and API-32..34 |
@@ -66,4 +66,4 @@ H2 precedes API-30 integration. API-35/36 require submitted Reading; API-32..34 
 
 ## Test ownership
 
-Khánh's implementation PR carries scorer/rubric Vitest unit tests (TC-025, TC-028), API security/publication integration tests (TC-026, TC-029, TC-004 scoped checks) with `[FR-*][TC-xxx]` or `[NFR-*][TC-xxx]` titles. Quân owns UI E2E TC-027 in proposed division; Vũ aggregates coverage/traceability under T-035. Only implementation PR changes `traceability.json` status to `implemented`.
+**Baseline** (`testing-and-quality.md`, `sprint-plan.md`): TC-025/028/029 owner Vũ (T-035), TC-004/026 owner Khánh (T-037), TC-027 E2E owner Quân; T-031/T-034/T-040 frontend owner Quân. **Proposal (T-026 draft, pending PO)**: Khánh's implementation PR also carries scorer/rubric unit tests (TC-025, TC-028) and publication integration test (TC-029). Until PO approves, the baseline owners apply. All titles use `[FR-*][TC-xxx]` or `[NFR-*][TC-xxx]`. Only implementation PR changes `traceability.json` status to `implemented`.

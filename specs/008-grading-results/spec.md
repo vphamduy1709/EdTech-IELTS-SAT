@@ -76,6 +76,8 @@ Giáo viên có thể yêu cầu và xem trạng thái gợi ý AI trên màn ch
 - **FR-GRD-07** (SHOULD, chỉ T-040 frontend): Hiển thị yêu cầu và trạng thái gợi ý, cho giáo viên chủ động chấp nhận/sửa; AI không công bố điểm (`BR-GRD-06`, `NFR-PERF-02`, `NFR-SEC-04`, `UC-07`). Backend AI thuộc T-039 của Cluster A.
 - **NFR-SEC-01** (T-037): Kiểm chứng phiên 24 giờ, mật khẩu băm và không ghi bí mật vào log (`TC-004`).
 - **NFR-SEC-02** (T-037): Kiểm chứng phản hồi trước và sau deadline + 30 giây, kể cả `isCorrect` và các alias (`TC-026`).
+- **NFR-PERF-01** (T-037): Kiểm thử tải thao tác chính (đăng nhập, mở đề, lưu bài, nộp bài) p95 < 500 ms với 50 học sinh × 20 bài được giao; bổ sung API-35 kết quả trong kịch bản tải.
+- **NFR-SEC-03** (T-037): Quét bí mật trong repo/CI (gitleaks) và kiểm tra không có khóa Supabase/Railway/LLM trong mã, log hay bundle frontend.
 - **NFR-MNT-01** (MUST): Unit/integration test cho logic chấm điểm và bảo mật đạt mục tiêu độ phủ nghiệp vụ ít nhất 60%; test truy vết theo `TC-025`, `TC-026`, `TC-028`, `TC-029`, `TC-004`.
 - **FR-AUTH-03** (MUST): Mọi thao tác chấm/xem kết quả kiểm tra vai trò, quyền sở hữu lớp hoặc bài và quyền xem lịch sử tại server; người không có quyền không nhận dữ liệu bài làm.
 
@@ -95,12 +97,13 @@ Giáo viên có thể yêu cầu và xem trạng thái gợi ý AI trên màn ch
 - **SC-003**: 4/4 ví dụ làm tròn BR-GRD-04 cho đúng band.
 - **SC-004**: Nháp Writing không lộ điểm/nhận xét; bản đủ bốn điểm công bố một lần và học sinh thấy cả bốn tiêu chí, nhận xét, band.
 - **SC-005**: 100% tác vụ MUST tiếp tục được hoàn thành khi chức năng AI tắt.
+- **SC-006** (T-037): Kịch bản tải 50 học sinh × 20 bài đạt p95 < 500 ms cho thao tác chính; quét bí mật không phát hiện bí mật thật.
 
 ## Assumptions and approval boundaries
 
 - Google Doc T-026 là **bản nháp planning**, chưa merge vào `main` ngày 07/12. Việc chuyển T-031/T-034/T-040 sang Khánh, hạn 13/12, các mốc H0–H6 và cờ SHOULD là kế hoạch chờ PO duyệt; `docs/planning/sprint-plan.md` vẫn là baseline hiện hành.
-- H0 cần chốt giao diện hàm chấm Reading và URL trang kết quả trước 12:00 ngày 07/12; chưa áp đặt URL/hàm mới ngoài hợp đồng đã duyệt.
-- H1: Quang sở hữu **một migration chung** cho `attempts`, `attempt_answers`, `grades`, `grade_items`; Cluster C chỉ review, không tạo migration trùng.
+- H0 (dự kiến 07/12, **chưa ghi nhận kết quả** tại 10/12): chốt giao diện hàm chấm Reading và URL trang kết quả; chưa áp đặt URL/hàm mới ngoài hợp đồng đã duyệt.
+- H1: Quang sở hữu **một migration chung** cho `attempts`, `attempt_answers`, `grades`, `grade_items`; Cluster C chỉ review, không tạo migration trùng. Trạng thái 10/12: đã có commit `27a12b1` trên nhánh `feat/T-027-attempt-schema`, chưa merge vào `main`.
 - H2: Khánh bàn giao hàm chấm Reading cho Cluster A để API-30 và job tự đóng gọi cùng một hàm.
 - H5: Khánh bàn giao API-32..34; H6: bàn giao `hs-ket-qua` và `gv-cham` cho Cluster B/D tích hợp, theo mốc bản nháp T-026.
 - T-035 của Vũ tổng hợp coverage/traceability; unit và integration cho logic Cluster C thuộc PR Cluster C. TC-027 E2E do Quân theo bản nháp; TC-025/028/029 và TC-026/004 có owner trong baseline khác nhau, cần cập nhật sau planning.

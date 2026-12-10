@@ -12,6 +12,14 @@ Thư mục này chứa các đặc tả triển khai theo từng Feature theo qu
 | [`004-assignment/`](004-assignment/spec.md) | Assignments, Deadlines & 5 Statuses (`F04`) | `T-020`, `T-021`, `T-024` | Quang, Quân |
 | [`005-exam-room-ui/`](005-exam-room-ui/spec.md) | Exam Room UI (Mock Data) & Autosave Spike (`F05` — Sprint 1) | `T-013`, `T-022`, `T-023` | Khánh, Quân, Vũ |
 
+## Sprint 2 Specifications
+
+| Folder | Feature | Sprint Tasks | Owner |
+| --- | --- | --- | --- |
+| [`008-grading-results/`](008-grading-results/spec.md) | Grading & Results (`F06`, Cluster C) — Draft for PO review | `T-030`, `T-031`, `T-033`, `T-034`, `T-037`, `T-040` (SHOULD) | Khánh (đề xuất T-026; baseline xem `sprint-plan.md`) |
+
+> `008` chưa có `007`: số thư mục giữ nguyên để không phá nhánh `feat/008-grading-results`; `006-attempt-engine` được thêm vào bảng này khi merge với `main`.
+
 ## Quy ước làm việc
 
 - Mỗi feature có 3 file cốt lõi: `spec.md`, `plan.md`, `tasks.md`.

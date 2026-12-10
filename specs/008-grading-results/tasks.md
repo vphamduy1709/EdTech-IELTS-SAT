@@ -53,6 +53,7 @@
 ## Phase 7: Polish and cross-cutting (MUST)
 
 - [ ] T021 Add `[NFR-SEC-01][TC-004]` scoped session/log regression test and `[NFR-SEC-02][TC-026]` response audit in `backend/src/modules/grading/__tests__/grading-security.integration.test.ts`; coordinate preexisting auth checks with Vũ to avoid duplicate coverage.
+- [ ] T021a Run `[NFR-PERF-01]` load scenario (50 students × 20 assignments; login, open exam, save, submit, API-35) and record p95 results; confirm gitleaks `[NFR-SEC-03]` passes in CI and no secret appears in logs/frontend bundle. Owner per research decision 7.
 - [ ] T022 Meet NFR-MNT-01 and update `docs/planning/traceability.json` only for TC tests actually implemented by this PR, with real test paths; run `node scripts/check-traceability.mjs` and backend/frontend lint, build and coverage commands from `specs/008-grading-results/quickstart.md`; target ≥60% business-logic coverage.
 - [ ] T023 Coordinate Quân's TC-027 Playwright E2E and H6 integration, record handoff and unresolved issues in `specs/008-grading-results/research.md`; do not mark Quân's test implemented before it exists.
 
