@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { assertAnchorConfig, signAnchor, verifyAnchor } from "../anchor.js";
+import { checkAnchorConfig, signAnchor, verifyAnchor } from "../anchor.js";
 import { countWords, essayToStored, readingToStored, sameAnswer, storedToWire } from "../attempt.answers.js";
 
 const claims = { o: "org", u: "user", a: "attempt", iat: 1_000, end: 2_000 };
@@ -30,14 +30,18 @@ describe("[NFR-TIME-01] anchorToken signing (spec 006 D-A2)", () => {
     expect(verifyAnchor(oldToken)).toBeNull();
   });
 
-  it("refuses to start production without a strong key", () => {
+  it("never stops the server; without a strong key in production only anchor use fails with 503", () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("ANCHOR_SIGNING_SECRET", "");
-    expect(() => assertAnchorConfig()).toThrow(/ANCHOR_SIGNING_SECRET/);
+    expect(checkAnchorConfig()).toEqual([expect.stringContaining("ANCHOR_SIGNING_SECRET")]);
+    expect(() => signAnchor(claims)).toThrow(expect.objectContaining({ status: 503, code: "SERVICE_UNAVAILABLE" }));
+    expect(() => verifyAnchor("v1.a.b")).toThrow(expect.objectContaining({ status: 503 }));
     vi.stubEnv("ANCHOR_SIGNING_SECRET", "short");
-    expect(() => assertAnchorConfig()).toThrow(/32/);
+    expect(checkAnchorConfig()).toHaveLength(2);
+    expect(() => signAnchor(claims)).toThrow(expect.objectContaining({ status: 503 }));
     vi.stubEnv("ANCHOR_SIGNING_SECRET", NEW);
-    expect(() => assertAnchorConfig()).not.toThrow();
+    expect(checkAnchorConfig()).toEqual([]);
+    expect(verifyAnchor(signAnchor(claims))).toEqual(claims);
   });
 });
 

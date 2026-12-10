@@ -100,7 +100,7 @@ Mọi response đặt `Cache-Control: no-store`. Ánh xạ trạng thái (contra
 
 ### 2. `anchorToken` (`anchor.ts`, contract §7.2 ASM-API-09)
 
-- Định dạng `v1.<base64url(payload)>.<base64url(HMAC-SHA256(secret, payload))>`, payload `{ o: orgId, u: userId, a: attemptId, iat: giờ phát (ms), end: endsAt (ms) }`. Ký bằng `ANCHOR_SIGNING_SECRET`; kiểm bằng khóa này rồi tới `ANCHOR_SIGNING_SECRET_PREVIOUS` nếu có (xoay khóa không làm hỏng bài đang thi, quy trình ở spec `D-A2`). Production từ chối khởi động khi thiếu khóa hoặc khóa < 32 byte. Không đưa bí mật vào JSON.
+- Định dạng `v1.<base64url(payload)>.<base64url(HMAC-SHA256(secret, payload))>`, payload `{ o: orgId, u: userId, a: attemptId, iat: giờ phát (ms), end: endsAt (ms) }`. Ký bằng `ANCHOR_SIGNING_SECRET`; kiểm bằng khóa này rồi tới `ANCHOR_SIGNING_SECRET_PREVIOUS` nếu có (xoay khóa không làm hỏng bài đang thi, quy trình ở spec `D-A2`). Production thiếu khóa hoặc khóa < 32 byte: server vẫn chạy, API phòng thi trả `503` (sửa 10/12 sau sự cố deploy Railway). Không đưa bí mật vào JSON.
 - Kiểm tra: chữ ký (`timingSafeEqual`), `a` = Attempt trên path, `u`/`o` = người dùng hiện tại, `end` = `attempts.ends_at`, `iat <= giờ nhận`. Sai bất kỳ → `REJECTED INVALID_ANCHOR` cho change đó.
 - `clientTs = iat + elapsedMs`; `elapsedMs < 0` → schema `422`; `clientTs > giờ nhận` → `FUTURE_TIMESTAMP`; `clientTs >= endsAt` → `CHANGE_AFTER_CUTOFF`.
 - Phát anchor mới ở `API-28`, `API-31`, `API-29` khi `giờ DB < endsAt`; ngược lại `anchorToken = null`.
