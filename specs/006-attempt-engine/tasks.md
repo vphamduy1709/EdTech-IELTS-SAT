@@ -14,11 +14,11 @@ description: "Task list for F05 Attempt Engine, Server Timer & Answer Sync (Spri
 
 **Purpose**: Mở khóa Stream B, C, D càng sớm càng tốt.
 
-- [ ] T001 Thêm model `Attempt`, `AttemptAnswer`, `Grade`, `GradeItem` vào `backend/prisma/schema.prisma` theo DB Design §7, §8 (tên cột snake_case qua `@map`, quan hệ tới `Assignment`, `User`, `Organization`, `Question`)
-- [ ] T002 Tạo migration `backend/prisma/migrations/<ts>_attempts_and_grades/migration.sql`: 4 bảng, CHECK enum (`status`, `submit_source`, `result_status`, `grades.status`, `criterion`), CHECK band `numeric(2,1)` 0–9 bước 0,5, `UNIQUE(assignment_id, student_id)`, partial index `(ends_at) WHERE status = 'in_progress'`, index `(student_id, submitted_at)`, `UNIQUE(attempt_id, question_id)` của `grades`, `PK(grade_id, criterion)`; chạy trên DB local qua `DIRECT_URL`, kiểm `prisma migrate diff` sạch
+- [x] T001 Thêm model `Attempt`, `AttemptAnswer`, `Grade`, `GradeItem` vào `backend/prisma/schema.prisma` theo DB Design §7, §8 (tên cột snake_case qua `@map`, quan hệ tới `Assignment`, `User`, `Organization`, `Question`)
+- [x] T002 Tạo migration `backend/prisma/migrations/<ts>_attempts_and_grades/migration.sql`: 4 bảng, CHECK enum (`status`, `submit_source`, `result_status`, `grades.status`, `criterion`), CHECK band `numeric(2,1)` 0–9 bước 0,5, `UNIQUE(assignment_id, student_id)`, partial index `(ends_at) WHERE status = 'in_progress'`, index `(student_id, submitted_at)`, `UNIQUE(attempt_id, question_id)` của `grades`, `PK(grade_id, criterion)`; chạy trên DB local qua `DIRECT_URL`, kiểm `prisma migrate diff` sạch
 - [ ] T003 Mời Khánh (Stream C) review T001–T002 trước khi merge; ghi kết quả review vào mô tả PR `H1`
-- [ ] T004 [P] Tạo khung module `backend/src/modules/attempt/` (routes, controller, schema, service, policy, mapper, ports) và mount router trong `backend/src/app.ts` (`/api/v1/assignments/:assignmentId/attempts`, `/api/v1/attempts/:attemptId/*`), endpoint trả `501` tới khi cài xong
-- [ ] T005 [P] Thêm placeholder `ANCHOR_SIGNING_SECRET`, `ANCHOR_SIGNING_SECRET_PREVIOUS`, `ATTEMPT_AUTOCLOSE_INTERVAL_MS`, `FEATURE_AI_SUGGEST` vào `backend/.env.example` (không giá trị thật) và cập nhật mục trạng thái trong `backend/README.md`
+- [ ] T004 [P] Tạo khung module `backend/src/modules/attempt/` (routes, controller, schema, service, policy, mapper, ports) và mount router trong `backend/src/app.ts` (`/api/v1/assignments/:assignmentId/attempts`, `/api/v1/attempts/:attemptId/*`), endpoint trả `501` tới khi cài xong. *Ghi chú 10/12: PR `H1` chỉ tạo test schema, không mount route `501` vì contract không định nghĩa mã này; khung module và router làm cùng US1.*
+- [x] T005 [P] Thêm placeholder `ANCHOR_SIGNING_SECRET`, `ANCHOR_SIGNING_SECRET_PREVIOUS`, `ATTEMPT_AUTOCLOSE_INTERVAL_MS`, `FEATURE_AI_SUGGEST` vào `backend/.env.example` (không giá trị thật) và cập nhật mục trạng thái trong `backend/README.md`
 
 **Checkpoint `H1`**: PR merge vào `main`; báo Vũ, Khánh, Quân pull schema mới.
 
