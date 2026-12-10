@@ -328,7 +328,8 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/grading/__tests__/reading-scorer.unit.test.ts"
+        "backend/src/modules/grading/__tests__/reading-scorer.unit.test.ts",
+        "backend/src/modules/grading/__tests__/reading-handoff.integration.test.ts"
       ]
     },
     {

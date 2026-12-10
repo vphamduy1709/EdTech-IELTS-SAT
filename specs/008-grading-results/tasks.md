@@ -1,6 +1,6 @@
 # Tasks: Cluster C — Grading & Results
 
-**Input**: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md), [data-model.md](data-model.md), [contracts/grading-api.md](contracts/grading-api.md), [quickstart.md](quickstart.md). All boxes remain open: this is a future implementation plan, not work completed today.
+**Input**: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md), [data-model.md](data-model.md), [contracts/grading-api.md](contracts/grading-api.md), [quickstart.md](quickstart.md). The boxes below distinguish work implemented on the T-030 feature branch from pending cross-cluster decisions and delivery.
 
 **Tests**: Explicitly required by AGENTS.md and constitution. Use Vitest, `[FR-*][TC-xxx]` or `[NFR-*][TC-xxx]`, no `.skip`/`.only`/`.fixme`; update traceability registry only with implemented tests.
 
@@ -18,10 +18,10 @@
 
 **Goal**: One stable score at submission. **Independent test**: known answers and band table yield expected raw/max/band, duplicate finalization stable.
 
-- [ ] T005 [US1] Write `[FR-GRD-01][TC-025]` scorer unit tests in `backend/src/modules/grading/__tests__/reading-scorer.unit.test.ts` for MCQ, TFNG/YNNG, fill, blank, exact band-scale lookup and missing table.
-- [ ] T006 [US1] Implement pure scorer in `backend/src/modules/grading/reading-scorer.ts` using `specs/008-grading-results/data-model.md` `AttemptAnswer.is_correct`, `AttemptAnswer.score`, `Attempt.raw_score`, `Attempt.max_score`, `Attempt.band`; consume pinned scale from existing `backend/src/modules/grading/band-scale.port.ts` and avoid fabricated short-exam bands.
-- [ ] T007 [US1] Add transaction-safe persistence adapter in `backend/src/modules/grading/reading-grade.service.ts` citing `specs/008-grading-results/data-model.md` `Attempt.status`, `Attempt.raw_score`, `Attempt.max_score`, `Attempt.band`, `Attempt.result_status`, `AttemptAnswer.is_correct`, `AttemptAnswer.score`; keep submit/auto-close orchestration in Cluster A.
-- [ ] T008 [US1] Deliver H2 scorer export/type and contract tests in `backend/src/modules/grading/__tests__/reading-handoff.integration.test.ts`; coordinate call into Cluster A's API-30/job without editing `backend/src/modules/attempt/` on this branch.
+- [x] T005 [US1] Write `[FR-GRD-01][TC-025]` scorer unit tests in `backend/src/modules/grading/__tests__/reading-scorer.unit.test.ts` for MCQ, TFNG/YNNG, fill, blank, exact band-scale lookup and missing table.
+- [x] T006 [US1] Implement pure scorer in `backend/src/modules/grading/reading-scorer.ts` using `specs/008-grading-results/data-model.md` `AttemptAnswer.is_correct`, `AttemptAnswer.score`, `Attempt.raw_score`, `Attempt.max_score`, `Attempt.band`; consume pinned scale from existing `backend/src/modules/grading/band-scale.port.ts` and avoid fabricated short-exam bands.
+- [x] T007 [US1] Add transaction-safe persistence adapter in `backend/src/modules/grading/reading-grade.service.ts` citing `specs/008-grading-results/data-model.md` `Attempt.status`, `Attempt.raw_score`, `Attempt.max_score`, `Attempt.band`, `Attempt.result_status`, `AttemptAnswer.is_correct`, `AttemptAnswer.score`; keep submit/auto-close orchestration in Cluster A.
+- [ ] T008 [US1] Deliver H2 scorer export/type and contract tests in `backend/src/modules/grading/__tests__/reading-handoff.integration.test.ts`; coordinate call into Cluster A's API-30/job without editing `backend/src/modules/attempt/` on this branch. Adapter and contract tests are implemented on the feature branch; Cluster A confirmation and production wiring remain open.
 
 ## Phase 4: User Story 2 — Student results and review (P1, MUST; T-031 and T-037 security)
 
