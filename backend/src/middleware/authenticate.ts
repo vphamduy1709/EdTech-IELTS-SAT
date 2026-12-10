@@ -41,6 +41,7 @@ export const authenticate = asyncHandler(
       orgId: membership.orgId,
       role: membership.role as Role,
       sessionId: session.id,
+      sessionExpiresAt: session.expiresAt,
     };
     next();
   },

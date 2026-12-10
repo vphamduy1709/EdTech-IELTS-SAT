@@ -25,7 +25,7 @@ export interface AssignmentAttemptPort {
   hasOpenAttempt(classId: string, studentId?: string, db?: Prisma.TransactionClient): Promise<boolean>;
 }
 
-// Sprint 1 chưa có bảng attempts. Lắp adapter ở createApp khi AttemptManagement sẵn sàng.
+// Dùng cho test không cần dữ liệu Attempt. createApp mặc định dùng prismaAttemptPort (modules/attempt).
 export const emptyAttemptPort: AssignmentAttemptPort = {
   listStudentAttempts: async () => [],
   listSubmittedAssignmentIds: async () => [],

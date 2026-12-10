@@ -29,6 +29,20 @@ export async function lockOwnedClass(user: AuthUser, classId: string, tx: Prisma
   return { cls: await loadOwnedClass(user, classId, tx), now: rows[0].now };
 }
 
+/**
+ * AttemptManagement (API-28..31): lớp mà Student đang ghi danh (removed_at IS NULL), khóa FOR SHARE để bắt đầu
+ * làm bài không vượt qua lưu trữ lớp (lockOwnedClass giữ FOR UPDATE). Không ghi danh → null.
+ */
+export async function lockStudentClass(user: AuthUser, classId: string, tx: Prisma.TransactionClient) {
+  const rows = await tx.$queryRaw<Array<{ status: string }>>`
+    SELECT c.status FROM classes c
+    JOIN enrollments e ON e.class_id = c.id
+    WHERE c.id = ${classId}::uuid AND c.org_id = ${user.orgId}::uuid
+      AND e.student_id = ${user.id}::uuid AND e.removed_at IS NULL
+    FOR SHARE OF c`;
+  return rows[0] ? { active: rows[0].status === "active" } : null;
+}
+
 /** Scope cho AssignmentManagement, gồm lớp archived để đọc lịch sử khi còn ghi danh. */
 export function listAssignmentClassScope(user: AuthUser, db: Prisma.TransactionClient, classId?: string) {
   return db.class.findMany({

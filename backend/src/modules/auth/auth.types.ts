@@ -10,6 +10,8 @@ export interface AuthUser {
   orgId: string;
   role: Role;
   sessionId: string;
+  /** auth_sessions.expires_at, để API-28 yêu cầu đăng nhập lại khi phiên không đủ thời gian làm bài (BR-AUTH-05). */
+  sessionExpiresAt: Date;
 }
 
 export function toApiRole(role: string): ApiRole | null {

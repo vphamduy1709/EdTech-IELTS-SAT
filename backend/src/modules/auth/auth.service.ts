@@ -129,3 +129,9 @@ export async function revokeSession(sessionId: string): Promise<void> {
     data: { revokedAt: new Date() },
   });
 }
+
+/** Port cho AttemptManagement: tên thí sinh hiển thị trong phòng thi (AttemptSessionDto.candidateName). */
+export async function findUserFullName(userId: string, db: Prisma.TransactionClient): Promise<string> {
+  const user = await db.user.findUniqueOrThrow({ where: { id: userId }, select: { fullName: true } });
+  return user.fullName;
+}

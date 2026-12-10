@@ -52,4 +52,11 @@ export const errors = {
   validation: (details: ErrorDetail[], code = "VALIDATION_ERROR") =>
     new AppError(422, code, "Dữ liệu không hợp lệ.", details),
   serviceUnavailable: (message: string) => new AppError(503, "SERVICE_UNAVAILABLE", message),
+  // Attempt (API contract v1.1.1 API-28..31, §7.2)
+  reauthRequired: () =>
+    new AppError(401, "REAUTH_REQUIRED", "Phiên đăng nhập sắp hết hạn, hãy đăng nhập lại trước khi bắt đầu làm bài."),
+  assignmentNotOpen: () => new AppError(409, "ASSIGNMENT_NOT_OPEN", "Bài giao chưa mở hoặc đã quá hạn."),
+  attemptClosed: () => new AppError(409, "ATTEMPT_CLOSED", "Bài làm đã nộp."),
+  attemptExpired: () => new AppError(409, "ATTEMPT_EXPIRED", "Bài làm đã hết giờ."),
+  graceExpired: () => new AppError(409, "GRACE_EXPIRED", "Đã hết 30 giây ân hạn, không nhận thêm thay đổi."),
 };

@@ -17,7 +17,7 @@ description: "Task list for F05 Attempt Engine, Server Timer & Answer Sync (Spri
 - [x] T001 Thêm model `Attempt`, `AttemptAnswer`, `Grade`, `GradeItem` vào `backend/prisma/schema.prisma` theo DB Design §7, §8 (tên cột snake_case qua `@map`, quan hệ tới `Assignment`, `User`, `Organization`, `Question`)
 - [x] T002 Tạo migration `backend/prisma/migrations/<ts>_attempts_and_grades/migration.sql`: 4 bảng, CHECK enum (`status`, `submit_source`, `result_status`, `grades.status`, `criterion`), CHECK band `numeric(2,1)` 0–9 bước 0,5, `UNIQUE(assignment_id, student_id)`, partial index `(ends_at) WHERE status = 'in_progress'`, index `(student_id, submitted_at)`, `UNIQUE(attempt_id, question_id)` của `grades`, `PK(grade_id, criterion)`; chạy trên DB local qua `DIRECT_URL`, kiểm `prisma migrate diff` sạch
 - [ ] T003 Mời Khánh (Stream C) review T001–T002 trước khi merge; ghi kết quả review vào mô tả PR `H1`
-- [ ] T004 [P] Tạo khung module `backend/src/modules/attempt/` (routes, controller, schema, service, policy, mapper, ports) và mount router trong `backend/src/app.ts` (`/api/v1/assignments/:assignmentId/attempts`, `/api/v1/attempts/:attemptId/*`), endpoint trả `501` tới khi cài xong. *Ghi chú 10/12: PR `H1` chỉ tạo test schema, không mount route `501` vì contract không định nghĩa mã này; khung module và router làm cùng US1.*
+- [x] T004 [P] Tạo khung module `backend/src/modules/attempt/` (routes, controller, schema, service, policy, mapper, ports) và mount router trong `backend/src/app.ts` (`/api/v1/assignments/:assignmentId/attempts`, `/api/v1/attempts/:attemptId/*`), endpoint trả `501` tới khi cài xong. *Ghi chú 10/12: PR `H1` chỉ tạo test schema, không mount route `501` vì contract không định nghĩa mã này; khung module và router làm cùng US1.*
 - [x] T005 [P] Thêm placeholder `ANCHOR_SIGNING_SECRET`, `ANCHOR_SIGNING_SECRET_PREVIOUS`, `ATTEMPT_AUTOCLOSE_INTERVAL_MS`, `FEATURE_AI_SUGGEST` vào `backend/.env.example` (không giá trị thật) và cập nhật mục trạng thái trong `backend/README.md`
 
 **Checkpoint `H1`**: PR merge vào `main`; báo Vũ, Khánh, Quân pull schema mới.
@@ -26,12 +26,12 @@ description: "Task list for F05 Attempt Engine, Server Timer & Answer Sync (Spri
 
 ## Phase 2: Foundational — Clock, Anchor, Ports (`T-027`) — Blocking cho US1–US4
 
-- [ ] T006 [P] Viết `backend/src/modules/attempt/attempt.clock.ts`: `ServerClock` (`SELECT clock_timestamp()`) và `FixedClock` cho test; mọi service nhận clock qua tham số/DI
-- [ ] T007 [P] Viết unit test `backend/src/modules/attempt/__tests__/anchor.test.ts` (token hợp lệ, sửa payload, sai chữ ký, sai Attempt/user/org, `endsAt` lệch, `iat` tương lai; xoay khóa: token ký bằng khóa cũ vẫn hợp lệ khi có `ANCHOR_SIGNING_SECRET_PREVIOUS`, bị từ chối khi không còn khóa cũ) — viết trước T008
-- [ ] T008 Cài `backend/src/modules/attempt/anchor.ts` (HMAC-SHA256, `timingSafeEqual`, định dạng `v1.<payload>.<sig>`); ký bằng `ANCHOR_SIGNING_SECRET`, kiểm thêm `ANCHOR_SIGNING_SECRET_PREVIOUS` nếu có (spec `D-A2`); server từ chối khởi động production khi thiếu khóa hoặc khóa < 32 byte
-- [ ] T009 [P] Thêm `sessionExpiresAt` vào `AuthUser` trong `backend/src/middleware/authenticate.ts` và `backend/src/modules/auth/auth.types.ts` (phục vụ `REAUTH_REQUIRED`); test auth hiện có vẫn xanh
-- [ ] T010 [P] Viết port đề an toàn `backend/src/modules/exam/exam.student-view.ts`: `getSafeExam` (whitelist theo `SafeReadingExam`/`SafeWritingExam`, không JOIN `question_keys`) và `listQuestionMeta` (id, type, option IDs, `essayQuestionId`) cho validate
-- [ ] T011 Định nghĩa port tiêu thụ trong `backend/src/modules/attempt/attempt.ports.ts`: `AttemptAccessPort` (enrollment + trạng thái lớp/Assignment + mốc thời gian, qua module sở hữu), `ReadingGraderPort` (`H2`) kèm `fakeReadingGrader` cho test
+- [x] T006 [P] Viết `backend/src/modules/attempt/attempt.clock.ts`: `ServerClock` (`SELECT clock_timestamp()`) và `FixedClock` cho test; mọi service nhận clock qua tham số/DI
+- [x] T007 [P] Viết unit test `backend/src/modules/attempt/__tests__/anchor.test.ts` (token hợp lệ, sửa payload, sai chữ ký, sai Attempt/user/org, `endsAt` lệch, `iat` tương lai; xoay khóa: token ký bằng khóa cũ vẫn hợp lệ khi có `ANCHOR_SIGNING_SECRET_PREVIOUS`, bị từ chối khi không còn khóa cũ) — viết trước T008
+- [x] T008 Cài `backend/src/modules/attempt/anchor.ts` (HMAC-SHA256, `timingSafeEqual`, định dạng `v1.<payload>.<sig>`); ký bằng `ANCHOR_SIGNING_SECRET`, kiểm thêm `ANCHOR_SIGNING_SECRET_PREVIOUS` nếu có (spec `D-A2`); server từ chối khởi động production khi thiếu khóa hoặc khóa < 32 byte
+- [x] T009 [P] Thêm `sessionExpiresAt` vào `AuthUser` trong `backend/src/middleware/authenticate.ts` và `backend/src/modules/auth/auth.types.ts` (phục vụ `REAUTH_REQUIRED`); test auth hiện có vẫn xanh
+- [x] T010 [P] Viết port đề an toàn `backend/src/modules/exam/exam.student-view.ts`: `getSafeExam` (whitelist theo `SafeReadingExam`/`SafeWritingExam`, không JOIN `question_keys`) và `listQuestionMeta` (id, type, option IDs, `essayQuestionId`) cho validate
+- [x] T011 Định nghĩa port tiêu thụ trong `backend/src/modules/attempt/attempt.ports.ts`: `AttemptAccessPort` (enrollment + trạng thái lớp/Assignment + mốc thời gian, qua module sở hữu), `ReadingGraderPort` (`H2`) kèm `fakeReadingGrader` cho test
 
 ---
 
@@ -40,10 +40,10 @@ description: "Task list for F05 Attempt Engine, Server Timer & Answer Sync (Spri
 **Goal**: Một Attempt duy nhất, giờ kết thúc theo DB, resume giữ nguyên thời gian.
 **Independent Test**: `201` rồi `200` cùng ID/giờ; resume 20:20 còn ~40 phút; `REAUTH_REQUIRED`; ngoài cổng `409`.
 
-- [ ] T012 [P] [US1] Viết integration test `backend/src/modules/attempt/__tests__/attempt.start.test.ts`: tạo lần đầu, resume (`T-API-06`), N request song song chỉ 1 dòng, đúng tại `due_at` còn 0 giây + `anchorToken = null`, `ASSIGNMENT_NOT_OPEN`, `ATTEMPT_EXPIRED`/`ATTEMPT_CLOSED`, `REAUTH_REQUIRED` chỉ khi tạo mới, `CLASS_ARCHIVED`, học sinh không ghi danh, retry cùng `operationKey` trả snapshot mới / khác payload `409`
-- [ ] T013 [US1] Cài `startOrResume` trong `backend/src/modules/attempt/attempt.service.ts`: kiểm quyền qua `AttemptAccessPort`, `runIdempotent` (`API-28`), `INSERT … ON CONFLICT (assignment_id, student_id) DO NOTHING`, `ends_at = least(started_at + duration, due_at)`, dùng lại `isAssignmentStartOpen` của F04
-- [ ] T014 [US1] Cài `getAttemptStatus` (`API-31`): `serverNow` mới, `canEdit = now < endsAt`, anchor chỉ khi `canEdit`, `answers` chỉ khi `in_progress`, đã đóng trả kết quả tổng hợp, `answers = []`
-- [ ] T015 [US1] Cài `attempt.mapper.ts` (DTO `AttemptSessionDto`, `AttemptStatusView`, `AnswerSnapshot`; chuyển `response` jsonb ↔ `value`/`essay`; loại `is_correct`, `score`) và controller/routes `API-28`, `API-31` với `originCheck`, `requireRole("student")`, `Cache-Control: no-store`
+- [x] T012 [P] [US1] Viết integration test `backend/src/modules/attempt/__tests__/attempt.start.test.ts`: tạo lần đầu, resume (`T-API-06`), N request song song chỉ 1 dòng, đúng tại `due_at` còn 0 giây + `anchorToken = null`, `ASSIGNMENT_NOT_OPEN`, `ATTEMPT_EXPIRED`/`ATTEMPT_CLOSED`, `REAUTH_REQUIRED` chỉ khi tạo mới, `CLASS_ARCHIVED`, học sinh không ghi danh, retry cùng `operationKey` trả snapshot mới / khác payload `409`
+- [x] T013 [US1] Cài `startOrResume` trong `backend/src/modules/attempt/attempt.service.ts`: kiểm quyền qua `AttemptAccessPort`, `runIdempotent` (`API-28`), `INSERT … ON CONFLICT (assignment_id, student_id) DO NOTHING`, `ends_at = least(started_at + duration, due_at)`, dùng lại `isAssignmentStartOpen` của F04
+- [x] T014 [US1] Cài `getAttemptStatus` (`API-31`): `serverNow` mới, `canEdit = now < endsAt`, anchor chỉ khi `canEdit`, `answers` chỉ khi `in_progress`, đã đóng trả kết quả tổng hợp, `answers = []`
+- [x] T015 [US1] Cài `attempt.mapper.ts` (DTO `AttemptSessionDto`, `AttemptStatusView`, `AnswerSnapshot`; chuyển `response` jsonb ↔ `value`/`essay`; loại `is_correct`, `score`) và controller/routes `API-28`, `API-31` với `originCheck`, `requireRole("student")`, `Cache-Control: no-store`
 - [ ] T016 [US1] Deploy staging, kiểm `API-28`/`API-31` qua `/api/*` rewrite, bàn giao `H4` cho Vũ (ghi chú tích hợp trong `plan.md`)
 
 **Checkpoint**: Stream B bắt đầu nối `HttpSyncTransport` với API thật.
@@ -56,7 +56,7 @@ description: "Task list for F05 Attempt Engine, Server Timer & Answer Sync (Spri
 **Independent Test**: Đảo thứ tự, trùng lặp, hai `clientId` → outcome và dòng cuối đúng (`T-API-08`).
 
 - [ ] T017 [P] [US2] Viết unit test `backend/src/modules/attempt/__tests__/attempt.sync.test.ts` cho phân loại `APPLIED`/`DUPLICATE`/`SUPERSEDED`/`TIMESTAMP_CONFLICT`, cutoff `clientTs = endsAt`, `FUTURE_TIMESTAMP`, `INVALID_ANSWER` (sai dạng, option không tồn tại, câu không thuộc đề), `SEQUENCE_CONFLICT` trong batch, `value = null` xóa đáp án, cờ Xem lại được lưu
-- [ ] T018 [US2] Cài `applyChanges` trong `backend/src/modules/attempt/attempt.sync.ts`: khóa Attempt `FOR UPDATE`, giờ DB sau khóa, kiểm anchor → `clientTs` → cutoff → câu/dạng, upsert `$executeRaw` có `WHERE excluded.client_ts > attempt_answers.client_ts`, cập nhật `last_synced_at`, outcome giữ thứ tự input
+- [x] T018 [US2] Cài `applyChanges` trong `backend/src/modules/attempt/attempt.sync.ts`: khóa Attempt `FOR UPDATE`, giờ DB sau khóa, kiểm anchor → `clientTs` → cutoff → câu/dạng, upsert `$executeRaw` có `WHERE excluded.client_ts > attempt_answers.client_ts`, cập nhật `last_synced_at`, outcome giữ thứ tự input
 - [ ] T019 [US2] Cài `syncAnswers` (`API-29`): `409 ATTEMPT_CLOSED` / `GRACE_EXPIRED` (giờ nhận `> closeAt`), `runIdempotent` lưu outcome và replay với `canonical` + anchor mới, ACK sau commit, giới hạn batch `413`/`422`
 - [ ] T020 [US2] Viết integration test `API-29` trên DB thật trong `backend/src/modules/attempt/__tests__/attempt.sync.integration.test.ts`: hai thiết bị, gói cũ đến sau bị `SUPERSEDED`, retry cùng key, chéo học sinh `404`, Origin sai `403`
 
@@ -67,9 +67,9 @@ description: "Task list for F05 Attempt Engine, Server Timer & Answer Sync (Spri
 **Goal**: Hoàn tất đúng một lần, chỉ tính thay đổi trước `endsAt`, nhận gói trễ ≤ 30 giây.
 **Independent Test**: `TC-015` với đồng hồ giả lập.
 
-- [ ] T021 [P] [US3] Viết integration test `backend/src/modules/attempt/__tests__/attempt.time.test.ts` với tiêu đề `[FR-TAKE-01][TC-015]`: `ends_at = min(start + duration, deadline)` (ví dụ 21:30 + 60 phút, deadline 22:00); Attempt kết thúc 10:40, chỉnh giờ máy lùi 30 phút và nộp 10:41 → change sau 10:40 bị từ chối; gói 10:40:20 nhận change 10:39:50, từ chối change 10:40:10; gói 10:40:31 `409 GRACE_EXPIRED`
-- [ ] T022 [US3] Cài `finalizeAttempt` trong `backend/src/modules/attempt/attempt.finalize.ts`: chuẩn hóa `CRLF → LF` + `word_count`, `status = submitted`, `submitted_at`, `submit_source`; Reading gọi `ReadingGraderPort.gradeAttempt(tx, attemptId)`, Writing `result_status = pending`
-- [ ] T023 [US3] Cài `submitAttempt` (`API-30`): `runIdempotent` replay nguyên văn, khóa `FOR UPDATE`, `AUTO` trước `endsAt` → `422`, trong ân hạn → `client_timeout`, áp `changes` qua `applyChanges`, đã nộp → `409 ATTEMPT_CLOSED`, response `SubmitResult` chỉ có kết quả tổng hợp
+- [x] T021 [P] [US3] Viết integration test `backend/src/modules/attempt/__tests__/attempt.time.test.ts` với tiêu đề `[FR-TAKE-01][TC-015]`: `ends_at = min(start + duration, deadline)` (ví dụ 21:30 + 60 phút, deadline 22:00); Attempt kết thúc 10:40, chỉnh giờ máy lùi 30 phút và nộp 10:41 → change sau 10:40 bị từ chối; gói 10:40:20 nhận change 10:39:50, từ chối change 10:40:10; gói 10:40:31 `409 GRACE_EXPIRED`
+- [x] T022 [US3] Cài `finalizeAttempt` trong `backend/src/modules/attempt/attempt.finalize.ts`: chuẩn hóa `CRLF → LF` + `word_count`, `status = submitted`, `submitted_at`, `submit_source`; Reading gọi `ReadingGraderPort.gradeAttempt(tx, attemptId)`, Writing `result_status = pending`
+- [x] T023 [US3] Cài `submitAttempt` (`API-30`): `runIdempotent` replay nguyên văn, khóa `FOR UPDATE`, `AUTO` trước `endsAt` → `422`, trong ân hạn → `client_timeout`, áp `changes` qua `applyChanges`, đã nộp → `409 ATTEMPT_CLOSED`, response `SubmitResult` chỉ có kết quả tổng hợp
 - [ ] T024 [US3] Khi Stream C merge `H2`: thay `fakeReadingGrader` bằng port thật trong `createApp`, thêm test Reading nộp bài có `raw_score`/`band` thật
 
 ---
@@ -79,9 +79,9 @@ description: "Task list for F05 Attempt Engine, Server Timer & Answer Sync (Spri
 **Goal**: Bài quá hạn tự đóng bằng bản lưu cuối, kể cả sau downtime.
 **Independent Test**: `TC-023` với đồng hồ giả lập.
 
-- [ ] T025 [P] [US4] Viết integration test `backend/src/modules/attempt/__tests__/attempt.autoclose.test.ts` với tiêu đề `[FR-TAKE-09][TC-023]`: đồng bộ cuối 10:35, đóng trình duyệt 10:36; chạy job lúc 10:40:29 vẫn mở, ngay sau 10:40:30 đóng bằng bản 10:35 với `submit_source = server_close`; race `API-30` ↔ job chỉ finalize một lần; hai lượt job song song không đóng trùng
-- [ ] T026 [US4] Cài `backend/src/modules/attempt/autoclose.job.ts`: `runAutoCloseOnce(clock)` (`FOR UPDATE SKIP LOCKED`, `ends_at + 30s < now`, lô 50, lặp tới hết) và `startAutoCloseJob()` (chạy ngay lúc startup + `setInterval`, chống chồng lượt); gọi từ `backend/src/server.ts`, không gọi trong `createApp`
-- [ ] T027 [US4] Cung cấp adapter thật cho `AssignmentAttemptPort` và `ClassroomPorts.hasOpenAttempt` trong `backend/src/modules/attempt/attempt.ports.ts`, thay `emptyAttemptPort` trong `backend/src/app.ts`; chạy lại test F04 (`TC-012`, `TC-014`) và classroom để chắc không vỡ
+- [x] T025 [P] [US4] Viết integration test `backend/src/modules/attempt/__tests__/attempt.autoclose.test.ts` với tiêu đề `[FR-TAKE-09][TC-023]`: đồng bộ cuối 10:35, đóng trình duyệt 10:36; chạy job lúc 10:40:29 vẫn mở, ngay sau 10:40:30 đóng bằng bản 10:35 với `submit_source = server_close`; race `API-30` ↔ job chỉ finalize một lần; hai lượt job song song không đóng trùng
+- [x] T026 [US4] Cài `backend/src/modules/attempt/autoclose.job.ts`: `runAutoCloseOnce(clock)` (`FOR UPDATE SKIP LOCKED`, `ends_at + 30s < now`, lô 50, lặp tới hết) và `startAutoCloseJob()` (chạy ngay lúc startup + `setInterval`, chống chồng lượt); gọi từ `backend/src/server.ts`, không gọi trong `createApp`
+- [x] T027 [US4] Cung cấp adapter thật cho `AssignmentAttemptPort` và `ClassroomPorts.hasOpenAttempt` trong `backend/src/modules/attempt/attempt.ports.ts`, thay `emptyAttemptPort` trong `backend/src/app.ts`; chạy lại test F04 (`TC-012`, `TC-014`) và classroom để chắc không vỡ
 
 **Checkpoint `H5` (phần Stream A)**: `API-29`, `API-30`, job chạy trên staging; báo Stream B/C/D.
 
@@ -101,11 +101,11 @@ description: "Task list for F05 Attempt Engine, Server Timer & Answer Sync (Spri
 ## Phase 8: Polish & Cross-Cutting
 
 - [ ] T032 [P] Viết `backend/src/modules/attempt/__tests__/attempt.security.test.ts`: quét đệ quy mọi response `API-28..31` không có khóa `answer`/`key`/`isCorrect`/`score`/`explanation`/`accepted`; Teacher gọi API Student `403`; Student khác `404` (`NFR-SEC-02`, `FR-AUTH-03`)
-- [ ] T033 Cập nhật `docs/planning/traceability.json` (`TC-015`, `TC-023`; *opt* `TC-036`: `status: "implemented"`, `tests: [...]` đường dẫn thật) và chạy `node scripts/check-traceability.mjs`
-- [ ] T034 Chạy `npm --prefix backend run lint`, `npm --prefix backend run build`, `npm --prefix backend run test:coverage`; độ phủ dòng module `attempt` ≥ 60%; ghi kết quả kiểm tra vào cuối file này như các spec Sprint 1
-- [ ] T035 Ghi chú tích hợp backend `T-027`/`T-029` (quyết định thực tế, sai khác so với plan) vào `plan.md`; cập nhật `backend/README.md` mục trạng thái API-28..31
+- [x] T033 Cập nhật `docs/planning/traceability.json` (`TC-015`, `TC-023`; *opt* `TC-036`: `status: "implemented"`, `tests: [...]` đường dẫn thật) và chạy `node scripts/check-traceability.mjs`
+- [x] T034 Chạy `npm --prefix backend run lint`, `npm --prefix backend run build`, `npm --prefix backend run test:coverage`; độ phủ dòng module `attempt` ≥ 60%; ghi kết quả kiểm tra vào cuối file này như các spec Sprint 1
+- [x] T035 Ghi chú tích hợp backend `T-027`/`T-029` (quyết định thực tế, sai khác so với plan) vào `plan.md`; cập nhật `backend/README.md` mục trạng thái API-28..31
 - [ ] T036 Đề nghị PO cập nhật owner `TC-015`, `TC-023`, `TC-036` trong `docs/planning/testing-and-quality.md` theo sprint-2-planning §2.2 (hiện ghi Vũ)
-- [ ] T037 Ghi quy trình xoay khóa anchor (spec `D-A2`) vào `backend/README.md` để người vận hành Railway làm theo
+- [x] T037 Ghi quy trình xoay khóa anchor (spec `D-A2`) vào `backend/README.md` để người vận hành Railway làm theo
 - [ ] T038 Xin Tech Lead + ERD owner xác nhận quyết định `D-A1` (không thêm bảng journal trong Sprint 2) trên PR spec; ghi kết quả vào `spec.md`
 
 ---

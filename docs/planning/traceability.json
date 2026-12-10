@@ -203,8 +203,10 @@
       "feature": "F05",
       "testType": "Integration",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/attempt.time.test.ts"
+      ]
     },
     {
       "id": "TC-016",
@@ -300,8 +302,10 @@
       "feature": "F05",
       "testType": "Integration",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/attempt.autoclose.test.ts"
+      ]
     },
     {
       "id": "TC-024",
