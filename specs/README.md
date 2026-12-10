@@ -16,9 +16,10 @@ Thư mục này chứa các đặc tả triển khai theo từng Feature theo qu
 
 | Folder | Feature | Sprint Tasks | Owner |
 | --- | --- | --- | --- |
+| [`006-attempt-engine/`](006-attempt-engine/spec.md) | Attempt Engine, Server Timer & Answer Sync (`F05` — Sprint 2, Stream A) | `T-027`, `T-029` *(SHOULD: `T-039`)* | Quang |
 | [`008-grading-results/`](008-grading-results/spec.md) | Grading & Results (`F06`, Cluster C) — Draft for PO review | `T-030`, `T-031`, `T-033`, `T-034`, `T-037`, `T-040` (SHOULD) | Khánh (đề xuất T-026; baseline xem `sprint-plan.md`) |
 
-> `008` chưa có `007`: số thư mục giữ nguyên để không phá nhánh `feat/008-grading-results`; `006-attempt-engine` được thêm vào bảng này khi merge với `main`.
+> Chưa có thư mục `007`; số `008` giữ nguyên để không phá nhánh `feat/008-grading-results`.
 
 ## Quy ước làm việc
 

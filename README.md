@@ -99,7 +99,8 @@ docker compose up -d
 cp backend/.env.example backend/.env
 npm --prefix backend ci
 npm --prefix backend run prisma:deploy
-(cd backend && npx prisma db seed)   # creates the default organization
+(cd backend && npx prisma db seed)   # creates the default organization and band scales
+npm --prefix backend run seed:demo   # optional: seeds demo dataset (1 teacher, 2 classes, 15 students, 3 exams; NFR-DEP-01)
 npm --prefix backend run dev
 
 # 3. Frontend (http://localhost:5173; Vite proxies /api to the backend)
