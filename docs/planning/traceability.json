@@ -326,8 +326,11 @@
       "feature": "F06",
       "testType": "Unit",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/__tests__/reading-scorer.unit.test.ts",
+        "backend/src/modules/grading/__tests__/reading-handoff.integration.test.ts"
+      ]
     },
     {
       "id": "TC-026",

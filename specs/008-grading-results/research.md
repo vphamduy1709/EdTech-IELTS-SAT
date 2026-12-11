@@ -13,7 +13,7 @@
 ## Monday decision requests
 
 1. Approve or reject T-026 owner/deadline/handoff schedule and SHOULD activation/cut rules; update repo baseline through planning PR.
-2. Confirm H0 exact scorer interface and result route with Quang and Vũ.
+2. Confirm the [proposed H0 Reading handoff](contracts/grading-api.md#h0-reading-handoff-proposal-t-030--h2-pending-confirmation) with Khánh and Quang (signature, transaction ownership and error mapping), and confirm the exact student result route with Quang and Vũ. Khánh selected this proposal for the T-030 feature branch; Cluster A confirmation and the result URL remain open.
 3. Resolve BR-GRD-01 trim/word-limit proposal against ERD §12; confirm gap-fill normalization for tests.
 4. Reconcile BR-GRD-05 proposal label with API-34's four-score publication guard.
 5. Confirm short-exam band tables for any non-40-question Reading assignment.
