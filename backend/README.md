@@ -18,7 +18,7 @@ Thư mục mã nguồn phía server (deploy trên **Railway**, kết nối **Sup
 - Đã có AUTH API-01..03, CLS API-04..15, EXM API-18..23 và ASG API-24..27 theo [API contract](<../docs/architecture/Overall Design/API contract/03-api-contract-v1.1.md>). API-04/09/14/18/24 lưu `Idempotency-Key` trong bảng `idempotency_keys`. API-09/13 ghi `audit_logs`. API dùng `Cache-Control: no-store`.
 - `band_scales`: đã seed bảng Academic Reading 40 câu và bảng Reading ngắn 13 câu (1 passage, khớp UC-04); đề có số câu khác cần bảng riêng do nhóm xác nhận. Dockerfile không chạy seed, phải seed riêng lên Supabase.
 - ASG dùng giờ PostgreSQL cho danh sách và cổng thời gian. Lưu trữ lớp bị chặn khi còn bài giao chưa hết hạn. Dữ liệu lượt làm và kiểm tra Attempt đang mở sẽ được nối qua `AssignmentAttemptPort` ở T-027. Xem [plan F04](../specs/004-assignment/plan.md).
-- ATT (T-027): đã có API-28 (bắt đầu/tiếp tục), API-30 (nộp bài), API-31 (trạng thái) và job tự đóng bài sau 30 giây ân hạn (chạy từ `server.ts`). Giờ lấy từ PostgreSQL; client chỉ gửi `anchorToken` đã ký + `elapsedMs`. API-29 (đồng bộ) thuộc T-029. Nộp đề Reading trả `503` tới khi có hàm chấm `H2`. Xem [spec 006](../specs/006-attempt-engine/plan.md).
+- ATT (T-027): đã có API-28 (bắt đầu/tiếp tục), API-30 (nộp bài), API-31 (trạng thái) và job tự đóng bài sau 30 giây ân hạn (chạy từ `server.ts`). Giờ lấy từ PostgreSQL; client chỉ gửi `anchorToken` đã ký + `elapsedMs`. API-29 (đồng bộ) thuộc T-029. Nộp đề Reading chấm ngay bằng hàm `H2` (`grading/reading-grade.service.ts`); đề chưa khóa hoặc chưa gắn bảng band thì trả `503` và không nộp. Xem [spec 006](../specs/006-attempt-engine/plan.md).
 
 ### Khóa ký anchorToken (`ANCHOR_SIGNING_SECRET`)
 

@@ -4,7 +4,9 @@ import { describe, expect, it } from "vitest";
 import { prisma } from "../../../shared/db/prisma.js";
 import { dbClock } from "../attempt.clock.js";
 import { prismaAttemptPort } from "../attempt.port-adapter.js";
-import { at, baseTime, essayChange, MIN, readingChange, setupAssignment, start, status, submit } from "./fixtures.js";
+import { withDefaults } from "../attempt.ports.js";
+import { closeExpiredAttempts } from "../autoclose.job.js";
+import { at, baseTime, essayChange, MIN, OPTION_A, readingChange, setupAssignment, start, status, submit } from "./fixtures.js";
 
 /**
  * TC-015 (docs/planning/testing-and-quality.md): Attempt kết thúc 10:40 theo giờ hệ thống; chỉnh giờ máy lùi
@@ -182,17 +184,59 @@ describe("[FR-TAKE-08][FR-TAKE-06] API-30 submit", () => {
     expect(view).toMatchObject({ resultStatus: "GRADED", result: { status: "GRADED", rawCorrect: 1, totalQuestions: 3, band: 5.5 } });
   });
 
-  it("reading submit returns 503 and keeps the attempt open until the H2 scorer is wired", async () => {
+  it("reading submit returns 503 and saves nothing when it cannot be graded", async () => {
     const t0 = baseTime();
-    const s = await setupAssignment({ skill: "reading", t0 });
-    const session = (await start(s)).body.data;
+    for (const deps of [{ readingGrader: null }, {}]) {
+      // null: không có grader; {}: grader H2 mặc định nhưng đề chưa khóa và chưa gắn bảng band.
+      const s = await setupAssignment({ skill: "reading", t0, deps });
+      const session = (await start(s)).body.data;
+      const res = await submit(s, session.attemptId, {
+        changes: [readingChange(session.anchorToken, s.questionIds.tfng, 0, "TRUE")],
+      });
+      expect(res.status).toBe(503);
+      expect(res.body.error.code).toBe("SERVICE_UNAVAILABLE");
+      expect(await prisma.attemptAnswer.count()).toBe(0);
+      expect((await prisma.attempt.findUniqueOrThrow({ where: { id: session.attemptId } })).status).toBe("in_progress");
+    }
+  });
+
+  it("[T024] the default app grades Reading with the H2 scorer on submit and on auto-close", async () => {
+    const t0 = baseTime();
+    const prepare = async () => {
+      const s = await setupAssignment({ skill: "reading", t0 });
+      // Bảng band giả cho 3 câu (chỉ dùng trong test): n câu đúng → band n * 1.5.
+      const scale = await prisma.bandScale.create({
+        data: {
+          orgId: s.student.orgId, code: randomUUID(), skill: "reading", totalQuestions: 3,
+          mapping: [0, 1, 2, 3].map((n) => ({ min: n, max: n, band: n * 1.5 })),
+        },
+      });
+      await prisma.exam.update({ where: { id: s.examId }, data: { bandScaleId: scale.id, lockedAt: t0 } });
+      return { s, session: (await start(s)).body.data };
+    };
+
+    const { s, session } = await prepare();
+    s.time.set(at(t0, 10));
     const res = await submit(s, session.attemptId, {
-      changes: [readingChange(session.anchorToken, s.questionIds.tfng, 0, "TRUE")],
+      changes: [
+        readingChange(session.anchorToken, s.questionIds.mcq, MIN, OPTION_A, 1),
+        readingChange(session.anchorToken, s.questionIds.tfng, MIN, "FALSE", 2),
+        readingChange(session.anchorToken, s.questionIds.gap, MIN, "Zebracrossing", 3),
+      ],
     });
-    expect(res.status).toBe(503);
-    expect(res.body.error.code).toBe("SERVICE_UNAVAILABLE");
-    expect(await prisma.attemptAnswer.count()).toBe(0);
-    expect((await prisma.attempt.findUniqueOrThrow({ where: { id: session.attemptId } })).status).toBe("in_progress");
+    expect(res.status).toBe(200);
+    expect(res.body.data.result).toEqual({
+      attemptId: session.attemptId, skill: "READING", status: "GRADED", rawCorrect: 2, totalQuestions: 3, band: 3,
+    });
+    expect(JSON.stringify(res.body)).not.toMatch(/isCorrect|zebracrossing"|correct"/);
+    const view = (await status(s, session.attemptId)).body.data;
+    expect(view).toMatchObject({ resultStatus: "GRADED", result: { status: "GRADED", rawCorrect: 2, band: 3 } });
+
+    const auto = await prepare();
+    auto.s.time.set(at(t0, 41));
+    expect(await closeExpiredAttempts(withDefaults({ clock: auto.s.time.clock }))).toBe(1);
+    expect(await prisma.attempt.findUniqueOrThrow({ where: { id: auto.session.attemptId } }))
+      .toMatchObject({ status: "submitted", submitSource: "server_close", resultStatus: "graded", rawScore: 0, maxScore: 3 });
   });
 
   it("an anchor issued for another attempt or user is rejected", async () => {

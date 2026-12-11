@@ -59,7 +59,7 @@ async function createExam(orgId: string, ownerId: string, skill: "reading" | "wr
 
 /**
  * Teacher, lớp, học sinh đã ghi danh, đề đã xuất bản và bài giao. Giờ của bài giao tính theo t0.
- * App dùng đồng hồ giả; readingGrader để null như trên main tới khi có H2.
+ * App dùng đồng hồ giả và hàm chấm Reading H2 mặc định (truyền deps để thay).
  */
 export async function setupAssignment(opts: {
   skill?: "reading" | "writing";
