@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { prisma } from "../../../shared/db/prisma.js";
 import { applyChanges } from "../attempt.sync.js";
 import { withDefaults } from "../attempt.ports.js";
@@ -77,12 +77,18 @@ describe("[FR-TAKE-09][TC-023] Auto-close after the 30s grace with the last save
     expect(ok.body.data.outcomes[0].status).toBe("APPLIED");
   });
 
-  it("does not close a Reading attempt while the H2 scorer is missing, and closes it once wired", async () => {
+  it("leaves a Reading attempt open while it cannot be graded, and closes it once grading works", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "reading", t0 });
     const session = (await start(s)).body.data;
     s.time.set(at(t0, 41));
+    // Không có grader, hoặc grader H2 thật nhưng đề chưa khóa/chưa gắn bảng band: rollback, job sau thử lại.
+    expect(await closeExpiredAttempts(withDefaults({ clock: s.time.clock, readingGrader: null }))).toBe(0);
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
     expect(await closeExpiredAttempts(withDefaults({ clock: s.time.clock }))).toBe(0);
+    expect(log).toHaveBeenCalledWith("autoclose: không đóng được Attempt", session.attemptId, expect.any(String));
+    log.mockRestore();
+    expect((await prisma.attempt.findUniqueOrThrow({ where: { id: session.attemptId } })).status).toBe("in_progress");
 
     const grader = {
       gradeSubmittedReading: async ({ attemptId }: { attemptId: string }, db: Parameters<typeof applyChanges>[2]) => {

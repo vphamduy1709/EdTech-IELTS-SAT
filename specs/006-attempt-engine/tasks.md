@@ -70,7 +70,7 @@ description: "Task list for F05 Attempt Engine, Server Timer & Answer Sync (Spri
 - [x] T021 [P] [US3] Viết integration test `backend/src/modules/attempt/__tests__/attempt.time.test.ts` với tiêu đề `[FR-TAKE-01][TC-015]`: `ends_at = min(start + duration, deadline)` (ví dụ 21:30 + 60 phút, deadline 22:00); Attempt kết thúc 10:40, chỉnh giờ máy lùi 30 phút và nộp 10:41 → change sau 10:40 bị từ chối; gói 10:40:20 nhận change 10:39:50, từ chối change 10:40:10; gói 10:40:31 `409 GRACE_EXPIRED`
 - [x] T022 [US3] Cài `finalizeAttempt` trong `backend/src/modules/attempt/attempt.finalize.ts`: chuẩn hóa `CRLF → LF` + `word_count`, `status = submitted`, `submitted_at`, `submit_source`; Reading gọi `ReadingGraderPort.gradeAttempt(tx, attemptId)`, Writing `result_status = pending`
 - [x] T023 [US3] Cài `submitAttempt` (`API-30`): `runIdempotent` replay nguyên văn, khóa `FOR UPDATE`, `AUTO` trước `endsAt` → `422`, trong ân hạn → `client_timeout`, áp `changes` qua `applyChanges`, đã nộp → `409 ATTEMPT_CLOSED`, response `SubmitResult` chỉ có kết quả tổng hợp
-- [ ] T024 [US3] Khi Stream C merge `H2`: thay `fakeReadingGrader` bằng port thật trong `createApp`, thêm test Reading nộp bài có `raw_score`/`band` thật
+- [x] T024 [US3] Khi Stream C merge `H2`: thay `fakeReadingGrader` bằng port thật trong `createApp`, thêm test Reading nộp bài có `raw_score`/`band` thật
 
 ---
 
