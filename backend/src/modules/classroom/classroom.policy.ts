@@ -30,8 +30,10 @@ export async function lockOwnedClass(user: AuthUser, classId: string, tx: Prisma
 }
 
 /**
- * AttemptManagement (API-28..31): lớp mà Student đang ghi danh (removed_at IS NULL), khóa FOR SHARE để bắt đầu
- * làm bài không vượt qua lưu trữ lớp (lockOwnedClass giữ FOR UPDATE). Không ghi danh → null.
+ * AttemptManagement (API-28..31): lớp mà Student đang ghi danh (removed_at IS NULL). Khóa FOR SHARE cả lớp và dòng
+ * ghi danh tới hết transaction: lưu trữ lớp (lockOwnedClass, FOR UPDATE lớp) và xóa học sinh (removeStudent,
+ * FOR UPDATE ghi danh) không thể chen giữa lúc kiểm quyền và lúc tạo/ghi Attempt (BR-CLS-02, BR-CLS-06).
+ * Nếu bên xóa giữ khóa trước, Postgres kiểm lại dòng ghi danh đã cập nhật sau khi chờ nên trả null. Không ghi danh → null.
  */
 export async function lockStudentClass(user: AuthUser, classId: string, tx: Prisma.TransactionClient) {
   const rows = await tx.$queryRaw<Array<{ status: string }>>`
@@ -39,7 +41,7 @@ export async function lockStudentClass(user: AuthUser, classId: string, tx: Pris
     JOIN enrollments e ON e.class_id = c.id
     WHERE c.id = ${classId}::uuid AND c.org_id = ${user.orgId}::uuid
       AND e.student_id = ${user.id}::uuid AND e.removed_at IS NULL
-    FOR SHARE OF c`;
+    FOR SHARE OF c, e`;
   return rows[0] ? { active: rows[0].status === "active" } : null;
 }
 

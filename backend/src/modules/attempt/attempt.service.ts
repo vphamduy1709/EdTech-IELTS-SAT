@@ -10,10 +10,10 @@ import { errors } from "../../shared/http/errors.js";
 import { assertCanFinalize, finalizeAttempt } from "./attempt.finalize.js";
 import { closeAtOf, GRACE_MS, studentResult, submissionOf, timing, toAnswerSnapshot } from "./attempt.mapper.js";
 import type { AttemptDeps } from "./attempt.ports.js";
-import type { SubmitInput } from "./attempt.schema.js";
+import type { SubmitInput, SyncInput } from "./attempt.schema.js";
 import { applyChanges, loadAnswerRows } from "./attempt.sync.js";
 
-/** AttemptManagement: API-28, API-30, API-31 (specs/006-attempt-engine US1, US3; API contract v1.1.1 §7.2). */
+/** AttemptManagement: API-28..31 (specs/006-attempt-engine US1..US3; API contract v1.1.1 §7.2). */
 
 type Tx = Prisma.TransactionClient;
 
@@ -128,6 +128,44 @@ export function getAttemptStatus(user: AuthUser, attemptId: string, deps: Attemp
       answers: open ? await answerSnapshots(attempt.id, view, tx) : [],
       ...(open ? {} : { result: studentResult(attempt, view.skill) }),
     };
+  });
+}
+
+/**
+ * API-29 trong transaction của runIdempotent (FR-TAKE-06, NFR-REL-01..03, SEQ-12). Khóa Attempt, đọc giờ DB sau khóa,
+ * áp change theo LWW (cùng applyChanges với API-30). Đã nộp → 409 ATTEMPT_CLOSED (kiểm trước); giờ nhận > closeAt →
+ * 409 GRACE_EXPIRED. ACK trả sau commit; anchor mới chỉ khi còn sửa được (giống API-31).
+ */
+export async function syncAnswers(user: AuthUser, attemptId: string, input: SyncInput, deps: AttemptDeps, tx: Tx) {
+  const { attempt, access } = await loadOwnAttempt(user, attemptId, tx, true);
+  const now = await deps.clock.now(tx);
+  if (attempt.status === "submitted") throw errors.attemptClosed();
+  if (now > closeAtOf(attempt.endsAt)) throw errors.graceExpired();
+  const view = await requireExam(access, tx);
+  const outcomes = await applyChanges({ user, attempt, now, questions: view.questions }, input.changes, tx);
+  return { ...timing(attempt, now, now < attempt.endsAt && access.classActive), outcomes };
+}
+
+type SyncAck = Awaited<ReturnType<typeof syncAnswers>>;
+
+/**
+ * Replay API-29 cùng operationKey (API contract v1.1.1 §2, §7.2): không ghi lại, giữ status/code đã ghi nhưng
+ * `canonical`, `serverNow`, `anchorToken` lấy mới. Replay không phải lần nhận mới nên không kiểm closeAt;
+ * Attempt đã đóng thì không còn canonical để trả → 409 ATTEMPT_CLOSED.
+ */
+export function refreshSyncAck(user: AuthUser, attemptId: string, stored: SyncAck, deps: AttemptDeps) {
+  return prisma.$transaction(async (tx) => {
+    const { attempt, access } = await loadOwnAttempt(user, attemptId, tx, false);
+    if (attempt.status === "submitted") throw errors.attemptClosed();
+    const now = await deps.clock.now(tx);
+    const view = await requireExam(access, tx);
+    const rows = await loadAnswerRows(attempt.id, tx);
+    const outcomes = stored.outcomes.map((outcome) => {
+      const spec = view.questions.get(outcome.questionId);
+      const row = spec ? rows.get(outcome.questionId) : undefined;
+      return { ...outcome, canonical: row ? toAnswerSnapshot(row, spec) : null };
+    });
+    return { ...timing(attempt, now, now < attempt.endsAt && access.classActive), outcomes };
   });
 }
 

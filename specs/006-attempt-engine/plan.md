@@ -117,7 +117,7 @@ Mọi response đặt `Cache-Control: no-store`. Ánh xạ trạng thái (contra
 
 ### 4. Sync LWW (`API-29`, `attempt.sync.ts`, `SEQ-12`)
 
-1. Validate schema (`changes` không rỗng, giới hạn số change/kích thước theo contract → `413`/`422`). `runIdempotent` (operation `API-29`, resource `attemptId`): lần đầu lưu `outcomes`; replay trả lại `outcomes` đã lưu nhưng `canonical`, `serverNow`, `anchorToken` lấy mới.
+1. Validate schema `SyncInput` (strict; contract không đặt `minItems`/`maxItems` nên `changes` được rỗng, kích thước chặn bằng body 4 MiB → `413`; xem Ghi chú T-029). `runIdempotent` (operation `API-29`, resource `attemptId`): lần đầu lưu `outcomes`; replay trả lại `outcomes` đã lưu nhưng `canonical`, `serverNow`, `anchorToken` lấy mới.
 2. Transaction: `SELECT … FROM attempts WHERE id = $1 FOR UPDATE`; kiểm chủ sở hữu; `status = submitted` → `409 ATTEMPT_CLOSED`; lấy giờ DB; `> closeAt` → `409 GRACE_EXPIRED`.
 3. Với từng change theo thứ tự: kiểm anchor → tính `clientTs` → kiểm cutoff → kiểm câu thuộc đề của Attempt và đúng dạng (`ReadingChange` cho câu Reading, `WritingChange` cho câu `essay`; MCQ phải là option ID hợp lệ, TFNG thuộc tập giá trị, `value = null` để xóa) → trùng `(clientId, clientSeq)` khác payload trong batch → `SEQUENCE_CONFLICT`.
 4. Ghi bằng upsert có điều kiện (sprint-2-planning §4.1):
@@ -225,3 +225,14 @@ Sai khác so với thiết kế ở trên, đã chốt khi làm PR `feat/T-027-a
 - **Port liên module**: `assignment/assignment.attempt-port.ts`, `classroom.policy.lockStudentClass` (khóa lớp `FOR SHARE` để bắt đầu làm bài không vượt qua lưu trữ lớp), `exam/exam.student-view.ts`, `grading/grade-status.port.ts`, `auth.service.findUserFullName`.
 - **Chưa làm trong T-027**: `API-29` + test hai thiết bị (T-029), `WritingPublishedResult` trong `API-31` (cần `API-34/35` của Stream C; hiện Writing luôn trả `SUBMITTED`), quét bảo mật đệ quy riêng (T032; hiện kiểm trong `attempt.start.test.ts`).
 - **T024 (11/12/2026)**: Khánh merge `H2` (PR #37, `grading/reading-grade.service.ts`). `defaultAttemptDeps.readingGrader` dùng hàm thật, nên `API-30` và job chấm Reading trong cùng transaction. Đề chưa khóa/chưa gắn bảng band → `503`, rollback toàn bộ; job ghi log và thử lại ở lượt sau.
+
+## Ghi chú tích hợp T-029 (13/12/2026)
+
+Đã chốt với PO khi làm PR `feat/T-029-attempt-sync`:
+
+- **`API-29` dùng lại `applyChanges`** (đã có từ T-027 cho `API-30`), trong transaction của `runIdempotent` (operation `API-29`, resource `attemptId`). Thứ tự kiểm sau khi khóa Attempt: đã nộp → `409 ATTEMPT_CLOSED` (trước), giờ nhận `> closeAt` → `409 GRACE_EXPIRED`. Anchor mới chỉ khi `now < endsAt` và lớp còn hoạt động, giống `API-31`.
+- **Replay cùng `operationKey`**: `runIdempotent` trả thêm cờ `replayed` (chỉ bổ sung, các endpoint khác không đổi). `API-29` khi replay giữ nguyên `status`/`code` đã ghi, nhưng lấy mới `canonical` (dòng hiện tại của câu, `null` cho câu không thuộc đề), `serverNow` và `anchorToken` (contract §2, §7.2). Replay không phải lần nhận mới nên không kiểm `closeAt`; Attempt đã đóng → `409 ATTEMPT_CLOSED`.
+- **Batch rỗng hợp lệ**, không giới hạn số change phía server (contract `SyncInput` không có `minItems`/`maxItems`); client giới hạn 100 change/batch (ADR `D6`), keepalive ≤ 64 KB.
+- **Truy vết**: TC-019, TC-020, TC-021 là E2E (UI + mạng) phụ thuộc T-028 và do T-036 đóng; test backend của T-029 chỉ gắn tag `[FR-*]`/`[NFR-*]`, không đổi `traceability.json`.
+- **Sửa race xóa học sinh ↔ bắt đầu làm bài (BR-CLS-06)**: `lockStudentClass` khóa `FOR SHARE OF c, e` (thêm dòng ghi danh); `removeStudent` khóa dòng ghi danh `FOR UPDATE`, hỏi `hasOpenAttempt` và cập nhật `removed_at` (giờ DB) trong cùng transaction. Bên nào giữ khóa trước thì bên kia chờ: xóa sau thấy Attempt mới → `409 ACTIVE_ATTEMPT_EXISTS`; bắt đầu sau thấy đã bị xóa → `404`. `ClassroomPorts.hasOpenAttempt` nhận thêm `db`.
+- **Test**: `attempt.sync.test.ts` (unit LWW, T017), `attempt.sync.integration.test.ts` (API-29 trên DB thật, T020), `attempt.enrollment-race.test.ts` (race hai chiều).

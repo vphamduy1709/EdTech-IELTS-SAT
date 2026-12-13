@@ -222,7 +222,11 @@ export async function listStudents(user: AuthUser, classId: string, opts: { page
   };
 }
 
-/** API-13: xóa mềm; đã inactive vẫn 204; còn Attempt chưa đóng → 409 ACTIVE_ATTEMPT_EXISTS; có audit. */
+/**
+ * API-13: xóa mềm; đã inactive vẫn 204; còn Attempt chưa đóng → 409 ACTIVE_ATTEMPT_EXISTS; có audit.
+ * Khóa dòng ghi danh FOR UPDATE trước khi hỏi Attempt đang mở, trong cùng transaction với lúc xóa: bắt đầu làm bài
+ * giữ FOR SHARE dòng này (lockStudentClass) nên hai thao tác chạy tuần tự, không để lại Attempt mở của học sinh đã xóa.
+ */
 export async function removeStudent(
   user: AuthUser,
   classId: string,
@@ -230,22 +234,23 @@ export async function removeStudent(
   ports: ClassroomPorts = defaultClassroomPorts,
 ) {
   await loadOwnedClass(user, classId);
-  const enrollment = await prisma.enrollment.findUnique({
-    where: { classId_studentId: { classId, studentId } },
-  });
-  if (!enrollment) throw errors.notFound();
-  if (enrollment.removedAt !== null) return;
-
-  if (await ports.hasOpenAttempt(classId, studentId)) throw errors.activeAttemptExists();
-
   await prisma.$transaction(async (tx) => {
-    await tx.enrollment.update({ where: { id: enrollment.id }, data: { removedAt: new Date(), removedBy: user.id } });
+    const [locked] = await tx.$queryRaw<Array<{ id: string; removed_at: Date | null; now: Date }>>`
+      SELECT id, removed_at, now() AS now FROM enrollments
+      WHERE class_id = ${classId}::uuid AND student_id = ${studentId}::uuid
+      FOR UPDATE`;
+    if (!locked) throw errors.notFound();
+    if (locked.removed_at !== null) return;
+
+    if (await ports.hasOpenAttempt(classId, studentId, tx)) throw errors.activeAttemptExists();
+
+    await tx.enrollment.update({ where: { id: locked.id }, data: { removedAt: locked.now, removedBy: user.id } });
     await writeAudit(tx, {
       orgId: user.orgId,
       actorId: user.id,
       action: "class.student.remove",
       entityType: "enrollment",
-      entityId: enrollment.id,
+      entityId: locked.id,
       diff: { classId, studentId },
     });
   });
