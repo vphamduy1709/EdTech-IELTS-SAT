@@ -24,6 +24,12 @@ export const answerChangeSchema = z.union([readingChangeSchema, writingChangeSch
 
 export const startInputSchema = z.object({ operationKey }).strict();
 
+/** API-29. Contract không đặt minItems/maxItems: batch rỗng hợp lệ (chỉ lấy anchor mới), kích thước chặn bằng body 4 MiB → 413. */
+export const syncInputSchema = z.object({
+  operationKey,
+  changes: z.array(answerChangeSchema),
+}).strict();
+
 export const submitInputSchema = z.object({
   operationKey,
   changes: z.array(answerChangeSchema),
@@ -33,4 +39,5 @@ export const submitInputSchema = z.object({
 export type ReadingChange = z.infer<typeof readingChangeSchema>;
 export type WritingChange = z.infer<typeof writingChangeSchema>;
 export type AnswerChange = z.infer<typeof answerChangeSchema>;
+export type SyncInput = z.infer<typeof syncInputSchema>;
 export type SubmitInput = z.infer<typeof submitInputSchema>;

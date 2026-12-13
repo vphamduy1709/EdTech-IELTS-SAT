@@ -13,6 +13,11 @@ export interface StoredResponse {
   body: unknown;
 }
 
+/** Kết quả runIdempotent: `replayed = true` khi trả lại response đã lưu của lần trước (không chạy mutation). */
+export interface IdempotentResult extends StoredResponse {
+  replayed: boolean;
+}
+
 /** Header bắt buộc cho API-04/09/14/18/24/34. Thiếu hoặc sai độ dài → 422 VALIDATION_ERROR. */
 export function readIdempotencyKey(req: Request): string {
   const key = req.get(IDEMPOTENCY_HEADER);
@@ -50,14 +55,15 @@ function isIdempotencyUniqueViolation(err: unknown): boolean {
 /**
  * Chạy mutation một lần cho mỗi (org, user, operation, resource, key) (API contract v1.1.1 §2).
  * - Lần đầu: ghi key trong cùng transaction với mutation; mutation lỗi thì key không được lưu.
- * - Cùng key, cùng payload: trả lại đúng status/body đã lưu (người gọi phải kiểm tra quyền trước).
+ * - Cùng key, cùng payload: trả lại đúng status/body đã lưu với `replayed = true` (người gọi phải kiểm tra quyền trước;
+ *   API-29 dùng cờ này để làm mới canonical/anchor theo API contract v1.1.1 §2).
  * - Cùng key, khác payload: 409 IDEMPOTENCY_CONFLICT.
  * Request trùng đến song song sẽ chờ unique index của transaction trước rồi đọc lại kết quả đã commit.
  */
 export async function runIdempotent(
   opts: { user: AuthUser; operation: string; resource: string; key: string; payload: unknown },
   exec: (tx: Prisma.TransactionClient) => Promise<StoredResponse>,
-): Promise<StoredResponse> {
+): Promise<IdempotentResult> {
   const where = {
     orgId_userId_operation_resource_key: {
       orgId: opts.user.orgId,
@@ -69,11 +75,11 @@ export async function runIdempotent(
   };
   const requestHash = createHash("sha256").update(canonical(opts.payload)).digest("hex");
 
-  const replay = async (): Promise<StoredResponse | null> => {
+  const replay = async (): Promise<IdempotentResult | null> => {
     const existing = await prisma.idempotencyKey.findUnique({ where });
     if (!existing) return null;
     if (existing.requestHash !== requestHash) throw errors.idempotencyConflict();
-    return { status: existing.statusCode, body: existing.response };
+    return { status: existing.statusCode, body: existing.response, replayed: true };
   };
 
   const previous = await replay();
@@ -92,7 +98,7 @@ export async function runIdempotent(
           response: result.body === undefined ? Prisma.JsonNull : (result.body as Prisma.InputJsonValue),
         },
       });
-      return result;
+      return { ...result, replayed: false };
     });
   } catch (err) {
     if (isIdempotencyUniqueViolation(err)) {

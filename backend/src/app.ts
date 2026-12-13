@@ -52,7 +52,7 @@ export function createApp(
   app.use("/api/v1/class-sessions", createClassSessionRouter());
   app.use("/api/v1/classes", createClassroomRouter({
     hasOpenWork: async (classId, db) => await hasOpenAssignment(classId, db) || await attemptPort.hasOpenAttempt(classId, undefined, db),
-    hasOpenAttempt: (classId, studentId) => attemptPort.hasOpenAttempt(classId, studentId),
+    hasOpenAttempt: (classId, studentId, db) => attemptPort.hasOpenAttempt(classId, studentId, db),
   }));
   app.use("/api/v1/exams", createExamRouter());
   // API-28 nằm dưới /assignments nên router Attempt phải đứng trước router Assignment.

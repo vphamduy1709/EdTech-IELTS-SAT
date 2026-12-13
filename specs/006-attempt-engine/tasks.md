@@ -55,10 +55,10 @@ description: "Task list for F05 Attempt Engine, Server Timer & Answer Sync (Spri
 **Goal**: Ghi đúng bản cập nhật sau cùng cho từng câu, theo giờ server.
 **Independent Test**: Đảo thứ tự, trùng lặp, hai `clientId` → outcome và dòng cuối đúng (`T-API-08`).
 
-- [ ] T017 [P] [US2] Viết unit test `backend/src/modules/attempt/__tests__/attempt.sync.test.ts` cho phân loại `APPLIED`/`DUPLICATE`/`SUPERSEDED`/`TIMESTAMP_CONFLICT`, cutoff `clientTs = endsAt`, `FUTURE_TIMESTAMP`, `INVALID_ANSWER` (sai dạng, option không tồn tại, câu không thuộc đề), `SEQUENCE_CONFLICT` trong batch, `value = null` xóa đáp án, cờ Xem lại được lưu
+- [x] T017 [P] [US2] Viết unit test `backend/src/modules/attempt/__tests__/attempt.sync.test.ts` cho phân loại `APPLIED`/`DUPLICATE`/`SUPERSEDED`/`TIMESTAMP_CONFLICT`, cutoff `clientTs = endsAt`, `FUTURE_TIMESTAMP`, `INVALID_ANSWER` (sai dạng, option không tồn tại, câu không thuộc đề), `SEQUENCE_CONFLICT` trong batch, `value = null` xóa đáp án, cờ Xem lại được lưu
 - [x] T018 [US2] Cài `applyChanges` trong `backend/src/modules/attempt/attempt.sync.ts`: khóa Attempt `FOR UPDATE`, giờ DB sau khóa, kiểm anchor → `clientTs` → cutoff → câu/dạng, upsert `$executeRaw` có `WHERE excluded.client_ts > attempt_answers.client_ts`, cập nhật `last_synced_at`, outcome giữ thứ tự input
-- [ ] T019 [US2] Cài `syncAnswers` (`API-29`): `409 ATTEMPT_CLOSED` / `GRACE_EXPIRED` (giờ nhận `> closeAt`), `runIdempotent` lưu outcome và replay với `canonical` + anchor mới, ACK sau commit, giới hạn batch `413`/`422`
-- [ ] T020 [US2] Viết integration test `API-29` trên DB thật trong `backend/src/modules/attempt/__tests__/attempt.sync.integration.test.ts`: hai thiết bị, gói cũ đến sau bị `SUPERSEDED`, retry cùng key, chéo học sinh `404`, Origin sai `403`
+- [x] T019 [US2] Cài `syncAnswers` (`API-29`): `409 ATTEMPT_CLOSED` / `GRACE_EXPIRED` (giờ nhận `> closeAt`), `runIdempotent` lưu outcome và replay với `canonical` + anchor mới, ACK sau commit, giới hạn batch `413`/`422`. *Ghi chú 13/12: theo contract `SyncInput` không có `minItems`/`maxItems` nên batch rỗng hợp lệ (chỉ lấy anchor mới), `413` chỉ qua giới hạn body 4 MiB; client tự giới hạn 100 change (ADR `D6`).*
+- [x] T020 [US2] Viết integration test `API-29` trên DB thật trong `backend/src/modules/attempt/__tests__/attempt.sync.integration.test.ts`: hai thiết bị, gói cũ đến sau bị `SUPERSEDED`, retry cùng key, chéo học sinh `404`, Origin sai `403`
 
 ---
 
