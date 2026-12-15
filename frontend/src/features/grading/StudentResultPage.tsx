@@ -1,10 +1,16 @@
 import { useCallback, useEffect, useState } from "react";
+import { Navigate, useParams } from "react-router-dom";
 import { ApiError } from "../../lib/api-client.ts";
 import { useResource } from "../../lib/useResource.ts";
 import { getReadingReview, getStudentResult, type ReadingReview } from "./grading.api.ts";
 import "./student-result.css";
 
 const names = { TR: "Task Response", CC: "Coherence & Cohesion", LR: "Lexical Resource", GRA: "Grammatical Range & Accuracy" };
+
+export function StudentResultRoute() {
+  const { attemptId } = useParams();
+  return attemptId ? <StudentResultPage attemptId={attemptId} /> : <Navigate to="/student/assignments" replace />;
+}
 
 export function StudentResultPage({ attemptId }: { attemptId: string }) {
   return <StudentResultContent key={attemptId} attemptId={attemptId} />;

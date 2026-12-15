@@ -195,9 +195,15 @@ test("[FR-ASG-03][TC-013] học sinh thấy đủ năm trạng thái và cổng 
     await student.page.getByRole("button", { name: "Tải lại bài được giao" }).click();
     for (const entry of assigned) {
       await expect(card(entry.title).getByText(entry.label, { exact: true })).toBeVisible();
-      const start = card(entry.title).getByRole("button", { name: "Bắt đầu", exact: true });
-      if (entry.status === "OPEN") await expect(start).toBeEnabled();
-      else await expect(start).toBeDisabled();
+      if (entry.status === "SUBMITTED" || entry.status === "GRADED") {
+        await expect(card(entry.title).getByRole("link", { name: "Xem kết quả" }))
+          .toHaveAttribute("href", /\/student\/attempts\/[^/]+\/result$/);
+        await expect(card(entry.title).getByRole("button", { name: "Bắt đầu", exact: true })).toHaveCount(0);
+      } else {
+        const start = card(entry.title).getByRole("button", { name: "Bắt đầu", exact: true });
+        if (entry.status === "OPEN") await expect(start).toBeEnabled();
+        else await expect(start).toBeDisabled();
+      }
     }
     const filter = student.page.getByRole("group", { name: "Lọc theo trạng thái" });
     await filter.getByRole("button", { name: "Đang mở", exact: true }).click();
