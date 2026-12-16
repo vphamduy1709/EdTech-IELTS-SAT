@@ -1,0 +1,83 @@
+.grading {
+  --exam-surface: var(--surface);
+  --exam-border: var(--border);
+  --exam-bg: var(--background);
+  --exam-muted: var(--muted);
+  color: var(--foreground);
+  font-size: .875rem;
+}
+.grading a { color: var(--primary-ink); }
+.grading h1 { margin: .5rem 0; font-size: 1.75rem; }
+.grading .exam-split { height: max(480px, calc(100dvh - 215px)); margin-top: 1rem; }
+.grading .exam-panel, .grading dialog {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--elevation-card);
+}
+.grading h2, .grading label, .grading footer {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.grading h2 {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.grading h2 span, .grading b {
+  padding: .25rem .5rem;
+  font-size: .8rem;
+  border-radius: .5rem;
+  background: var(--skill-writing-bg);
+  color: var(--skill-writing);
+}
+.grading h2 span { margin-left: auto; color: var(--success); background: var(--success-bg); }
+.grading .essay { white-space: pre-wrap; padding: 0 1.25rem; line-height: 1.75rem; }
+.grading fieldset { min-width: 0; border: 0; margin: 0; padding: 0 1.25rem 1rem; }
+.grading label { margin: 1rem 0 .4rem; color: var(--muted); }
+.grading input, .grading textarea, .grading button {
+  font: inherit;
+  border-radius: .6rem;
+  border: 1px solid var(--border-strong);
+  padding: .5rem .75rem;
+  background: var(--surface);
+  color: var(--foreground);
+}
+.grading input { margin-left: auto; width: 5rem; text-align: center; font-weight: 600; }
+.grading textarea { width: 100%; resize: vertical; }
+.grading footer {
+  position: sticky;
+  bottom: 0;
+  flex-wrap: wrap;
+  padding: .875rem 1.25rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border-strong);
+}
+.grading footer div:first-child { margin-right: auto; }
+.grading strong { display: block; font-size: 1.5rem; }
+.grading small, .grading [role=alert] { width: 100%; color: var(--muted); }
+.grading [role=alert] { color: var(--error-strong); }
+.grading [role=status] { color: var(--success); }
+.grading [role=status]:empty { display: none; }
+.grading button { cursor: pointer; font-weight: 600; }
+.grading button:disabled { opacity: .55; cursor: default; }
+.grading .publish { background: var(--primary); color: var(--primary-foreground); }
+.grading button:enabled:hover { border-color: var(--primary-ink); box-shadow: var(--elevation-card); }
+.grading dialog { max-width: min(26rem, 95vw); padding: 1.5rem; }
+.grading dialog h2 { padding: 0 0 1rem; }
+.grading dialog::backdrop { background: rgb(0 0 0 / 35%); }
+@media (max-width: 850px) {
+  .grading .exam-split { display: block; height: auto; }
+  .grading .exam-divider { display: none; }
+  .grading .exam-panel:first-child { max-height: 45vh; margin-bottom: 1rem; }
+  .grading footer { position: static; }
+}
+
+@media (min-width: 851px) and (max-height: 800px) {
+  .grading fieldset { padding-bottom: .5rem; }
+  .grading label { margin: .5rem 0 .25rem; }
+  .grading input { padding-block: .25rem; }
+  .grading textarea { display: block; height: 2.8rem; padding-block: .2rem; }
+  .grading h2, .grading footer { padding-block: .625rem; }
+}

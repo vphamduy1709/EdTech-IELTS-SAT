@@ -1,3 +1,4 @@
+import { TeacherGradingPage } from "./features/grading/TeacherGradingPage.tsx";
 import { BrowserRouter, Link, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { AppLayout } from "./components/AppLayout.tsx";
 import { ProtectedRoute } from "./components/ProtectedRoute.tsx";
@@ -55,6 +56,7 @@ export function App() {
             <Route path="exams/:examId" element={<ExamEditorPage />} />
             <Route path="assignments" element={<TeacherAssignmentsPage />} />
             <Route path="assignments/:assignmentId/submissions" element={<AssignmentSubmissionsPage />} />
+            <Route path="assignments/:assignmentId/submissions/:attemptId/grading" element={<TeacherGradingPage />} />
             <Route path="*" element={<Navigate to="/teacher/classes" replace />} />
           </Route>
           <Route

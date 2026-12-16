@@ -68,7 +68,13 @@ function Submissions({ assignmentId }: { assignmentId: string }) {
                     <th scope="row">{row.fullName}</th>
                     <td><span className="assignment-badge" data-status={row.status}>{row.status === "SUBMITTED" ? "Đã nộp" : "Chưa nộp"}</span></td>
                     <td>{row.submittedAt ? <AssignmentTime value={row.submittedAt} /> : "—"}</td>
-                    <td>{row.band ?? "—"} {row.gradeStatus === "DRAFT" && <small>(nháp)</small>}</td>
+                    <td>{row.band ?? "—"} {row.gradeStatus === "DRAFT" && <small>(nháp)</small>}
+                      {detail.data?.skill === "WRITING" && row.status === "SUBMITTED" && row.attemptId && (
+                        <> <Link to={`${row.attemptId}/grading`} state={{ student: row.fullName }}>
+                          {row.gradeStatus === "PUBLISHED" ? "Xem bài" : row.gradeStatus === "DRAFT" ? "Chấm tiếp" : "Chấm bài"}
+                        </Link></>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
