@@ -15,6 +15,7 @@ import type { AssignmentAttemptPort } from "./modules/assignment/ports.js";
 import { createAttemptRouter } from "./modules/attempt/attempt.routes.js";
 import { prismaAttemptPort } from "./modules/attempt/attempt.port-adapter.js";
 import { type AttemptDeps, withDefaults } from "./modules/attempt/attempt.ports.js";
+import { createGradingRouter } from "./modules/grading/grading.routes.js";
 import { originCheck } from "./middleware/originCheck.js";
 import { errorHandler } from "./shared/http/error-handler.js";
 
@@ -57,6 +58,7 @@ export function createApp(
   app.use("/api/v1/exams", createExamRouter());
   // API-28 nằm dưới /assignments nên router Attempt phải đứng trước router Assignment.
   app.use("/api/v1", createAttemptRouter(withDefaults(attemptDeps)));
+  app.use("/api/v1", createGradingRouter(withDefaults(attemptDeps).clock));
   app.use("/api/v1/assignments", createAssignmentRouter(attemptPort));
   app.use("/api/v1/dashboard", createDashboardRouter(attemptPort));
 

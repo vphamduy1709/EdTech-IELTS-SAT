@@ -1,0 +1,128 @@
+import { randomUUID } from "node:crypto";
+import request from "supertest";
+import { describe, expect, it } from "vitest";
+import { prisma } from "../../../shared/db/prisma.js";
+import {
+  at, baseTime, OPTION_A, readingChange, setupAssignment, start, status, submit, type Setup,
+} from "../../attempt/__tests__/fixtures.js";
+
+const resultPath = (id: string) => `/api/v1/attempts/${id}/result`;
+const reviewPath = (id: string) => `/api/v1/attempts/${id}/reading-review`;
+const get = (s: Setup, path: string, cookie = s.cookie) => request(s.app).get(path).set("Cookie", cookie);
+
+async function submittedReading() {
+  const t0 = baseTime();
+  const s = await setupAssignment({ skill: "reading", t0 });
+  const scale = await prisma.bandScale.create({
+    data: { orgId: s.student.orgId, code: randomUUID(), skill: "reading", totalQuestions: 3,
+      mapping: Array.from({ length: 4 }, (_, score) => ({ min: score, max: score, band: score * 0.5 })) },
+  });
+  await prisma.exam.update({ where: { id: s.examId }, data: { bandScaleId: scale.id, lockedAt: t0 } });
+  const opened = await start(s);
+  expect(opened.status).toBe(201);
+  expect(containsSensitiveFields(opened.body)).toBe(false);
+  const { attemptId, anchorToken } = opened.body.data as { attemptId: string; anchorToken: string };
+  s.time.set(at(t0, 5));
+  const submitted = await submit(s, attemptId, { changes: [
+    readingChange(anchorToken, s.questionIds.mcq, 60_000, OPTION_A, 1),
+    readingChange(anchorToken, s.questionIds.tfng, 60_000, "FALSE", 2),
+  ] });
+  expect(submitted.status).toBe(200);
+  return { s, t0, attemptId };
+}
+
+function containsSensitiveFields(value: unknown): boolean {
+  return /"(?:correctAnswers|correct|isCorrect|answerKey|questionKey|key)"\s*:/.test(JSON.stringify(value));
+}
+
+describe("[FR-GRD-06][TC-026] Student result and review release", () => {
+  it("returns Reading aggregate at before/equal cutoff; releases answers only after DB time is strictly greater", async () => {
+    const { s, t0, attemptId } = await submittedReading();
+    for (const instant of [at(t0, 120, 29, 999), at(t0, 120, 30)]) {
+      s.time.set(instant);
+      const result = await get(s, resultPath(attemptId));
+      expect(result.status).toBe(200);
+      expect(result.headers["cache-control"]).toBe("no-store");
+      expect(result.body.data).toEqual({ attemptId, skill: "READING", status: "GRADED", rawCorrect: 1, totalQuestions: 3, band: 0.5 });
+      expect(containsSensitiveFields(result.body)).toBe(false);
+      const review = await get(s, reviewPath(attemptId));
+      expect(review.status).toBe(409);
+      expect(review.body.error.code).toBe("REVIEW_NOT_AVAILABLE");
+      expect(containsSensitiveFields(review.body)).toBe(false);
+      const safeStatus = await status(s, attemptId);
+      expect(safeStatus.status).toBe(200);
+      expect(containsSensitiveFields(safeStatus.body)).toBe(false);
+    }
+    s.time.set(at(t0, 120, 30, 1));
+    const review = await get(s, reviewPath(attemptId));
+    expect(review.status).toBe(200);
+    expect(review.body.data).toEqual({ attemptId, questions: [
+      { questionId: s.questionIds.mcq, number: 1, studentAnswer: OPTION_A, correctAnswers: [OPTION_A], correct: true },
+      { questionId: s.questionIds.tfng, number: 2, studentAnswer: "FALSE", correctAnswers: ["TRUE"], correct: false },
+      { questionId: s.questionIds.gap, number: 3, studentAnswer: null, correctAnswers: ["zebracrossing"], correct: false },
+    ] });
+    expect(containsSensitiveFields((await get(s, resultPath(attemptId))).body)).toBe(false);
+    expect(containsSensitiveFields((await status(s, attemptId)).body)).toBe(false);
+  });
+
+  it("rejects missing session, Teacher, foreign Student, and removed enrollment before disclosing results", async () => {
+    const { s, t0, attemptId } = await submittedReading();
+    s.time.set(at(t0, 121));
+    for (const path of [resultPath(attemptId), reviewPath(attemptId)]) {
+      expect((await request(s.app).get(path)).status).toBe(401);
+      expect((await get(s, path, s.teacherCookie)).status).toBe(403);
+      expect((await get(s, path, s.outsiderCookie)).status).toBe(404);
+      expect((await get(s, path, s.outsiderCookie)).body).not.toHaveProperty("data");
+    }
+    await prisma.enrollment.update({ where: { classId_studentId: { classId: s.classId, studentId: s.student.id } }, data: { removedAt: at(t0, 120) } });
+    for (const path of [resultPath(attemptId), reviewPath(attemptId)]) {
+      expect((await get(s, path)).status).toBe(404);
+    }
+  });
+
+  it("rejects an active attempt and a Writing review without querying keys", async () => {
+    const t0 = baseTime();
+    const s = await setupAssignment({ skill: "writing", t0 });
+    const opened = await start(s);
+    const attemptId = opened.body.data.attemptId as string;
+    expect((await get(s, resultPath(attemptId))).body.error.code).toBe("ATTEMPT_NOT_SUBMITTED");
+    expect((await get(s, reviewPath(attemptId))).body.error.code).toBe("ATTEMPT_NOT_SUBMITTED");
+    s.time.set(at(t0, 5));
+    expect((await submit(s, attemptId)).status).toBe(200);
+    expect((await get(s, reviewPath(attemptId))).body.error.code).toBe("WRONG_EXAM_SKILL");
+  });
+
+  it("shows Writing pending without draft values and published rubric only after publication", async () => {
+    const t0 = baseTime();
+    const s = await setupAssignment({ skill: "writing", t0 });
+    const opened = await start(s);
+    const attemptId = opened.body.data.attemptId as string;
+    s.time.set(at(t0, 5));
+    expect((await submit(s, attemptId)).status).toBe(200);
+    const grade = await prisma.grade.create({
+      data: { attemptId, questionId: s.questionIds.essay, graderId: s.teacher.id, status: "draft",
+        items: { create: [{ criterion: "TR", band: 7, comment: "Draft secret" }] } },
+    });
+    const pending = await get(s, resultPath(attemptId));
+    expect(pending.body.data).toEqual({ attemptId, skill: "WRITING", status: "SUBMITTED" });
+    expect(JSON.stringify(pending.body)).not.toContain("Draft secret");
+    await prisma.grade.update({ where: { id: grade.id }, data: {
+      status: "published", overallBand: 6.5, publishedAt: at(t0, 6),
+      items: { create: [
+        { criterion: "CC", band: 6.5, comment: "CC note" },
+        { criterion: "LR", band: 6.5, comment: "LR note" },
+        { criterion: "GRA", band: 6, comment: "GRA note" },
+      ] },
+    } });
+    await prisma.gradeItem.update({ where: { gradeId_criterion: { gradeId: grade.id, criterion: "TR" } }, data: { comment: "TR note" } });
+    await prisma.attempt.update({ where: { id: attemptId }, data: { resultStatus: "graded", band: 6.5 } });
+    const published = await get(s, resultPath(attemptId));
+    expect(published.status).toBe(200);
+    expect(published.body.data).toEqual({ attemptId, skill: "WRITING", status: "GRADED", band: 6.5, publishedCriteria: [
+      { criterion: "TR", score: 7, comment: "TR note" },
+      { criterion: "CC", score: 6.5, comment: "CC note" },
+      { criterion: "LR", score: 6.5, comment: "LR note" },
+      { criterion: "GRA", score: 6, comment: "GRA note" },
+    ] });
+  });
+});
