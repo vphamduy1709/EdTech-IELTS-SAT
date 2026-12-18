@@ -468,8 +468,11 @@
       "feature": "F06",
       "testType": "Integration",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/ai/__tests__/ai.test.ts",
+        "backend/src/modules/grading/ai/__tests__/ai.validate.unit.test.ts"
+      ]
     },
     {
       "id": "TC-037",
