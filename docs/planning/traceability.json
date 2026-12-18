@@ -355,8 +355,10 @@
       "feature": "F06",
       "testType": "E2E",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/assignment.spec.ts"
+      ]
     },
     {
       "id": "TC-028",
