@@ -22,6 +22,7 @@ Các test chạy frontend build, Express và PostgreSQL ở viewport desktop 128
   - **TC-016, FR-TAKE-02/03/10**: kéo thanh chia, hai bên cuộn độc lập, thanh điều hướng câu có 3 trạng thái (đã trả lời, chưa trả lời, đánh dấu xem lại) và nhảy đúng câu.
   - **TC-018, FR-TAKE-05**: bộ đếm từ Writing cập nhật khi gõ bài.
   - Xác nhận hoặc hủy nộp bài mô phỏng.
+- `tests/student-result.spec.ts` (T-031): Teacher tạo đề Reading 13 câu và giao bài, Student ghi danh, nộp bài qua API thật rồi mở trực tiếp trang kết quả; kiểm tra điểm tổng hợp và API-36 vẫn khóa review trước hạn server.
 - Mỗi test tạo tài khoản/email riêng và đóng browser context sau khi chạy; không TRUNCATE, không dựa vào tài khoản có sẵn.
 - TC-007 lưu ảnh `teacher-class.png`, `student-classes.png` trong `test-results/` để kiểm tra layout. Đây là output bị gitignore, không phải wireframe đã được nhóm duyệt.
 

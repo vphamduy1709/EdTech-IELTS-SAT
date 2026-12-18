@@ -38,6 +38,7 @@
 .assignment-crumb { display: inline-block; margin-bottom: 0.5rem; font-size: 0.875rem; }
 
 .assignment-page button,
+.assignment-page a.assignment-primary,
 .assignment-filter select,
 .assignment-fields input,
 .assignment-fields select {

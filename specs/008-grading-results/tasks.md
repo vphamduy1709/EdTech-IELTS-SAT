@@ -27,10 +27,10 @@
 
 **Goal**: Aggregate result now, question review only strictly after deadline + 30s. **Independent test**: API-35/36 boundary and owner tests plus both wireframe states.
 
-- [ ] T009 [US2] Write `[FR-GRD-06][TC-026]` integration tests in `backend/src/modules/grading/__tests__/result-security.integration.test.ts` for pre/equal/post cutoff, foreign student, safe exam DTO and absence of key/`isCorrect` aliases; cite `specs/008-grading-results/data-model.md` `Assignment.due_at`, `AttemptAnswer.is_correct`.
-- [ ] T010 [US2] Implement API-35/36 handlers and safe projections in `backend/src/modules/grading/grading.routes.ts` and `backend/src/modules/grading/result.service.ts`, citing `specs/008-grading-results/data-model.md` `Attempt.id`, `Attempt.status`, `Attempt.raw_score`, `Attempt.max_score`, `Attempt.band`, `Attempt.result_status`, `Assignment.due_at`, `AttemptAnswer.is_correct`, `Grade.status`, `Grade.published_at`, `Grade.overall_band`, `GradeItem.band`, `GradeItem.comment`; strictly use DB time and contract v1.1.1.
+- [x] T009 [US2] Write `[FR-GRD-06][TC-026]` integration tests in `backend/src/modules/grading/__tests__/result-security.integration.test.ts` for pre/equal/post cutoff, foreign student, safe exam DTO and absence of key/`isCorrect` aliases; cite `specs/008-grading-results/data-model.md` `Assignment.due_at`, `AttemptAnswer.is_correct`.
+- [x] T010 [US2] Implement API-35/36 handlers and safe projections in `backend/src/modules/grading/grading.routes.ts` and `backend/src/modules/grading/result.service.ts`, citing `specs/008-grading-results/data-model.md` `Attempt.id`, `Attempt.status`, `Attempt.raw_score`, `Attempt.max_score`, `Attempt.band`, `Attempt.result_status`, `Assignment.due_at`, `AttemptAnswer.is_correct`, `Grade.status`, `Grade.published_at`, `Grade.overall_band`, `GradeItem.band`, `GradeItem.comment`; strictly use DB time and contract v1.1.1.
 - [ ] T011 [P] [US2] Build `hs-ket-qua` result and gated review views in `frontend/src/features/grading/StudentResultPage.tsx` and `frontend/src/features/grading/grading.api.ts`; use API-35/36 and approved T-013 wireframe, subject to H0 URL confirmation.
-- [ ] T012 [US2] Write frontend state tests in `frontend/src/features/grading/__tests__/StudentResultPage.test.tsx` for Reading summary, locked/available review and pending/published Writing; never infer release from local clock.
+- [x] T012 [US2] Write frontend state tests in `frontend/src/features/grading/__tests__/StudentResultPage.test.tsx` for Reading summary, locked/available review and pending/published Writing; never infer release from local clock.
 
 ## Phase 5: User Story 3 — Teacher Writing grading (P1, MUST; T-033/T-034)
 

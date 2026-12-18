@@ -90,7 +90,8 @@ describe("[FR-CLS-02] join code generation", () => {
 
 describe("[FR-CLS-01][FR-CLS-05] input validation follows ClassInput/SessionInput", () => {
   it("rejects endsAt not after startsAt, pointing at /endsAt", () => {
-    const parsed = createSessionSchema.safeParse({ startsAt: hoursFromNow(1), endsAt: hoursFromNow(1), meetingUrl: MEET });
+    const startsAt = hoursFromNow(1);
+    const parsed = createSessionSchema.safeParse({ startsAt, endsAt: startsAt, meetingUrl: MEET });
     expect(parsed.success).toBe(false);
     expect(parsed.error?.issues[0].path).toEqual(["endsAt"]);
   });

@@ -64,10 +64,12 @@ export function StudentAssignmentsPage() {
                   <td><AssignmentTime value={assignment.deadline} /></td>
                   <td>{assignment.durationMinutes} phút</td>
                   <td><AssignmentStatus status={assignment.status} /></td>
-                  <td><button className="assignment-primary" type="button" disabled={!assignment.canStartOrResume}
-                    onClick={() => navigate(href)}>
-                    {assignment.attemptId && assignment.canStartOrResume ? "Tiếp tục" : "Bắt đầu"}
-                  </button></td>
+                  <td>{assignment.attemptId && (assignment.status === "SUBMITTED" || assignment.status === "GRADED")
+                    ? <Link className="assignment-primary" to={`/student/attempts/${assignment.attemptId}/result`}>Xem kết quả</Link>
+                    : <button className="assignment-primary" type="button" disabled={!assignment.canStartOrResume}
+                      onClick={() => navigate(href)}>
+                      {assignment.attemptId && assignment.canStartOrResume ? "Tiếp tục" : "Bắt đầu"}
+                    </button>}</td>
                 </tr>
               );
             })}</tbody>
@@ -105,6 +107,8 @@ function StudentAssignmentDetail({ assignmentId }: { assignmentId: string }) {
         <AssignmentTiming assignment={data} />
         {data.canStartOrResume && <p>Phòng làm bài chưa khả dụng.</p>}
         {data.status === "OPEN" && !data.canStartOrResume && <p>Đã hết thời gian chỉnh sửa bài làm.</p>}
+        {data.attemptId && (data.status === "SUBMITTED" || data.status === "GRADED") &&
+          <Link className="assignment-primary" to={`/student/attempts/${data.attemptId}/result`}>Xem kết quả</Link>}
       </section>}
       <div>
         <button type="button" disabled={loading} onClick={() => setRevision((value) => value + 1)}>Kiểm tra lại trạng thái</button>

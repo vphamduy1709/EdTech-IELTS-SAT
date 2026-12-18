@@ -15,6 +15,7 @@ import { AssignmentSubmissionsPage } from "./features/assignment/AssignmentSubmi
 import { StudentAssignmentDetailPage, StudentAssignmentsPage } from "./features/assignment/StudentAssignmentsPage.tsx";
 import { MockExamRoomPage } from "./features/exam-room/MockExamRoomPage.tsx";
 import { StudentHomePage } from "./features/dashboard/StudentHomePage.tsx";
+import { StudentResultRoute } from "./features/grading/StudentResultPage.tsx";
 
 function Landing() {
   const { user } = useAuth();
@@ -73,6 +74,7 @@ export function App() {
             <Route path="schedule" element={<StudentSchedulePage />} />
             <Route path="assignments" element={<StudentAssignmentsPage />} />
             <Route path="assignments/:assignmentId" element={<StudentAssignmentDetailPage />} />
+            <Route path="attempts/:attemptId/result" element={<StudentResultRoute />} />
             <Route path="*" element={<Navigate to="/student" replace />} />
           </Route>
           <Route
