@@ -2,6 +2,8 @@
 
 > Đồng bộ từ Google Sheet `Edtech SAT & IELTS` (tab `06 Backlog & Traceability`).
 
+> [T-037, kiểm tra local 18/12/2026](t-037-verification.md) · TC-004 (NFR-SEC-01) và TC-026 (NFR-SEC-02, FR-GRD-06) đạt hồi quy. TC-031 (NFR-PERF-01) đạt 3/3 ở phương án A, stress FAIL. Cần PO/reviewer xác nhận nhịp 120 giây. TC-032 (NFR-SEC-03) quét local sạch, đối chiếu CI theo SHA của PR. Giữ nguyên snapshot Sheet.
+
 > Ghi nhận local T-017 ngày 01/12/2026: TC-006 (FR-CLS-02/03) và TC-007 (FR-CLS-05/06) đã có test tự động tại `e2e/tests/classroom.spec.ts`, qua Chromium/Firefox/Edge ở 1280×720 với backend và PostgreSQL thật. Registry `traceability.json` đã cập nhật `implemented`. Các cột nghiệm thu và trạng thái Google Sheet trong snapshot dưới đây chưa được thay đổi; còn chờ PR/CI, review wireframe và staging.
 
 > Ghi nhận T-018 ngày 02/12/2026 (PR #16): TC-009, TC-010, TC-011 có test tự động tại `backend/src/modules/exam/__tests__/` và CI xanh. TC-010 lúc đó mới đạt phần server; phần giao diện và TC-008 đã hoàn tất ở T-019 (ghi chú bên dưới). Trạng thái trên Google Sheet cập nhật sau khi PR được merge; nghiệm thu vẫn Pending.

@@ -50,8 +50,11 @@
       "feature": "F01",
       "testType": "Security",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/auth/__tests__/auth.test.ts",
+        "backend/src/modules/grading/__tests__/grading-security.integration.test.ts"
+      ]
     },
     {
       "id": "TC-005",
@@ -407,8 +410,10 @@
       "feature": "F11",
       "testType": "Performance",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/perf/grading.spec.ts"
+      ]
     },
     {
       "id": "TC-032",
