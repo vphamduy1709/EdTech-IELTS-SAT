@@ -366,8 +366,10 @@
       "feature": "F06",
       "testType": "Unit",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/__tests__/writing-band.unit.test.ts"
+      ]
     },
     {
       "id": "TC-029",
@@ -377,8 +379,10 @@
       "feature": "F06",
       "testType": "Integration",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/__tests__/writing-publication.integration.test.ts"
+      ]
     },
     {
       "id": "TC-030",

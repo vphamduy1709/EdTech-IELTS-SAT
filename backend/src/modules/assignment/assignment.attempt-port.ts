@@ -1,6 +1,6 @@
 import type { Prisma } from "@prisma/client";
 import type { AuthUser } from "../auth/auth.types.js";
-import { lockStudentClass } from "../classroom/classroom.policy.js";
+import { loadOwnedClass, lockStudentClass } from "../classroom/classroom.policy.js";
 
 /**
  * Port AssignmentManagement → AttemptManagement (API contract v1.1.1 §7.4, SEQ-11/14).
@@ -43,4 +43,14 @@ export function findAssignmentExam(assignmentId: string, db: Prisma.TransactionC
 export async function listClassAssignmentIds(classId: string, db: Prisma.TransactionClient) {
   const rows = await db.assignment.findMany({ where: { classId }, select: { id: true } });
   return rows.map(({ id }) => id);
+}
+
+/** Only the class owner can grade an assignment, including after its deadline. */
+export async function ownedAssignmentExam(user: AuthUser, assignmentId: string, tx: Prisma.TransactionClient) {
+  const row = await tx.assignment.findFirst({
+    where: { id: assignmentId, orgId: user.orgId }, select: { classId: true, examId: true },
+  });
+  if (!row) return null;
+  await loadOwnedClass(user, row.classId, tx);
+  return row.examId;
 }
