@@ -1,59 +1,52 @@
 import { Flag } from "lucide-react";
-import { useLayoutEffect, useRef, useState } from "react";
-import { ExamRoom } from "./ExamRoom.tsx";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { ExamRoom, type ExamPersistence } from "./ExamRoom.tsx";
+import { mockReadingModel, questionsOf, type ReadingExamModel, type ReadingQuestionModel } from "./examModel.ts";
+import { readingExam } from "./mockData.ts";
+import type { DraftAnswer } from "./storage/localDraftStore.ts";
 import { saveIndicatorOf, type AutosaveController } from "./storage/useAutosave.ts";
-import { readingExam, readingQuestionId, type ReadingQuestion } from "./mockData.ts";
 import { QuestionNavigatorFooter } from "./QuestionNavigatorFooter.tsx";
 import { SplitPane } from "./SplitPane.tsx";
 
-const questionNumbers = readingExam.passages.map((passage) =>
-  passage.groups.flatMap((group) => group.questions.map(({ number }) => number)),
-);
-const allQuestions = questionNumbers.flat();
-
-function restoredState(autosave?: AutosaveController) {
-  const answers: Record<number, string> = {};
-  const flags = new Set<number>();
-  for (const number of allQuestions) {
-    const draft = autosave?.restored.get(readingQuestionId(number));
+function applyDrafts(
+  questions: readonly ReadingQuestionModel[],
+  drafts: ReadonlyMap<string, DraftAnswer> | undefined,
+  answers: Record<number, string>,
+  flags: Set<number>,
+) {
+  for (const { id, number } of questions) {
+    const draft = drafts?.get(id);
     if (draft?.kind !== "reading") continue;
     if (draft.value !== null) answers[number] = draft.value;
+    else delete answers[number];
     if (draft.markedForReview) flags.add(number);
+    else flags.delete(number);
   }
-  return { answers, flags };
 }
 
 function QuestionInput({ question, value, onChange }: {
-  question: ReadingQuestion;
+  question: ReadingQuestionModel;
   value: string;
   onChange: (value: string) => void;
 }) {
   const label = `${question.number} ${question.prompt}`;
   if (question.type === "gap_fill") {
-    const [before, after] = question.prompt.split("___");
-    return (
-      <p className="exam-gap">
-        {before}
-        <input type="text" aria-label={label} autoComplete="off" spellCheck={false} value={value} onChange={(event) => onChange(event.target.value)} />
-        {after}
-      </p>
-    );
+    const [before, ...rest] = question.prompt.split(/_{3,}/);
+    const input = <input type="text" aria-label={label} autoComplete="off" spellCheck={false} value={value} onChange={(event) => onChange(event.target.value)} />;
+    // Chỗ trống nằm trong đoạn chung của nhóm thì câu chỉ có ô nhập.
+    return rest.length ? <p className="exam-gap">{before}{input}{rest.join("___")}</p> : <p className="exam-gap">{question.prompt} {input}</p>;
   }
-
-  const choices = question.type === "mcq_single" ? question.options
-    : question.variant === "TFNG" ? ["True", "False", "Not Given"] : ["Yes", "No", "Not Given"];
 
   return (
     <>
       <p className="exam-question-prompt">{question.prompt}</p>
       <fieldset className={`exam-choices${question.type === "tfng" ? " exam-choices--inline" : ""}`} aria-label={label}>
-        {choices.map((option, index) => {
+        {question.options.map((option, index) => {
           const letter = String.fromCharCode(65 + index);
-          const choiceValue = question.type === "mcq_single" ? letter : option;
           return (
-            <label key={choiceValue} className="exam-choice">
-              <input type="radio" name={`question-${question.number}`} checked={value === choiceValue} onChange={() => onChange(choiceValue)} />
-              <span>{question.type === "mcq_single" && <b>{letter}</b>}{option}</span>
+            <label key={option.value} className="exam-choice">
+              <input type="radio" name={`question-${question.id}`} checked={value === option.value} onChange={() => onChange(option.value)} />
+              <span>{question.type === "mcq" && <b>{letter}</b>}{option.label}</span>
             </label>
           );
         })}
@@ -62,9 +55,30 @@ function QuestionInput({ question, value, onChange }: {
   );
 }
 
-export function ReadingExamRoom({ candidateName, autosave }: { candidateName: string; autosave?: AutosaveController }) {
-  const [answers, setAnswers] = useState<Record<number, string>>(() => restoredState(autosave).answers);
-  const [flags, setFlags] = useState<ReadonlySet<number>>(() => restoredState(autosave).flags);
+export function ReadingExamRoom({ candidateName, autosave, exam = mockReadingModel, durationSeconds = readingExam.durationSeconds, live }: {
+  candidateName: string;
+  autosave?: AutosaveController;
+  /** Đề hiển thị; mặc định là đề giả của T-022. */
+  exam?: ReadingExamModel;
+  durationSeconds?: number;
+  /** Phòng thi thật (T-028): nộp bài, đồng hồ theo server, thông báo. */
+  live?: Pick<ExamPersistence, "submit" | "endsAt" | "onTimeUp" | "notice">;
+}) {
+  const questionNumbers = useMemo(
+    () => exam.passages.map((passage) => passage.groups.flatMap((group) => group.questions.map(({ number }) => number))),
+    [exam],
+  );
+  const allQuestions = useMemo(() => questionNumbers.flat(), [questionNumbers]);
+  const questions = useMemo(() => questionsOf(exam), [exam]);
+  const idOf = useMemo(() => new Map(questions.map(({ number, id }) => [number, id])), [questions]);
+  const [initial] = useState(() => {
+    const answers: Record<number, string> = {};
+    const flags = new Set<number>();
+    applyDrafts(questions, autosave?.restored, answers, flags);
+    return { answers, flags };
+  });
+  const [answers, setAnswers] = useState<Record<number, string>>(initial.answers);
+  const [flags, setFlags] = useState<ReadonlySet<number>>(initial.flags);
   const [selection, setSelection] = useState({ passageIndex: 0, number: questionNumbers[0][0] });
   const passageContent = useRef<HTMLElement>(null);
   const questionContent = useRef<HTMLFieldSetElement>(null);
@@ -72,10 +86,26 @@ export function ReadingExamRoom({ candidateName, autosave }: { candidateName: st
   const navigateAfterRender = useRef(false);
 
   const { passageIndex, number: active } = selection;
-  const passage = readingExam.passages[passageIndex];
+  const passage = exam.passages[passageIndex];
   const currentNumbers = questionNumbers[passageIndex];
   const position = allQuestions.indexOf(active);
   const answeredQuestions = new Set(allQuestions.filter((number) => answers[number]?.trim()));
+
+  // Bản canonical mới hơn từ server (ví dụ học sinh sửa ở máy khác): áp vào giao diện.
+  const remote = autosave?.remote;
+  useEffect(() => {
+    if (!remote?.version) return;
+    setAnswers((previous) => {
+      const next = { ...previous };
+      applyDrafts(questions, remote.answers, next, new Set());
+      return next;
+    });
+    setFlags((previous) => {
+      const next = new Set(previous);
+      applyDrafts(questions, remote.answers, {}, next);
+      return next;
+    });
+  }, [remote, questions]);
 
   useLayoutEffect(() => {
     for (const content of [passageContent.current, questionContent.current]) {
@@ -102,7 +132,7 @@ export function ReadingExamRoom({ candidateName, autosave }: { candidateName: st
   }
 
   function persist(number: number, value: string | undefined, flagged: boolean) {
-    autosave?.save(readingQuestionId(number), { kind: "reading", value: value ? value : null, markedForReview: flagged });
+    autosave?.save(idOf.get(number)!, { kind: "reading", value: value ? value : null, markedForReview: flagged });
   }
 
   function answer(number: number, value: string) {
@@ -124,13 +154,14 @@ export function ReadingExamRoom({ candidateName, autosave }: { candidateName: st
   return (
     <ExamRoom
       candidateName={candidateName}
-      durationSeconds={readingExam.durationSeconds}
+      durationSeconds={durationSeconds}
       details={{ skill: "Reading", unanswered: allQuestions.length - answeredQuestions.size, flagged: flags.size }}
       persistence={autosave && {
         offline: autosave.offline,
         locked: autosave.locked,
         saveIndicator: saveIndicatorOf(autosave),
         onSubmitted: () => void autosave.clear(),
+        ...live,
       }}
       part={{
         title: `Part ${passageIndex + 1}`,
@@ -183,21 +214,24 @@ export function ReadingExamRoom({ candidateName, autosave }: { candidateName: st
           rightLabel="Câu hỏi"
           left={
             <article className="exam-passage" ref={passageContent} lang="en">
-              <h2>{passage.title}</h2>
+              <h2>{passage.title || `Passage ${passageIndex + 1}`}</h2>
               <div className="exam-passage-text">
-                {passage.paragraphs.map((paragraph, index) => <p key={paragraph}><b>{String.fromCharCode(65 + index)}</b>{paragraph}</p>)}
+                {passage.paragraphs.map((paragraph, index) => <p key={index}><b>{String.fromCharCode(65 + index)}</b>{paragraph}</p>)}
               </div>
             </article>
           }
           right={
             <fieldset className="exam-question-content" ref={questionContent} disabled={Boolean(autosave?.locked)}>
-              {passage.groups.map(({ instruction, questions }) => (
-                <section className="exam-question-group" key={questions[0].number}>
+              {passage.groups.map(({ id, instruction, sharedContent, questions: groupQuestions }) => (
+                <section className="exam-question-group" key={id}>
                   <header>
-                    <h2>Câu {questions[0].number}–{questions[questions.length - 1].number}</h2>
+                    <h2>Câu {groupQuestions[0].number}–{groupQuestions[groupQuestions.length - 1].number}</h2>
                     <p lang="en">{instruction}</p>
                   </header>
-                  {questions.map((question) => {
+                  {sharedContent && <div className="exam-shared-content" lang="en">
+                    {sharedContent.split(/\n+/).map((line, index) => <p key={index}>{line}</p>)}
+                  </div>}
+                  {groupQuestions.map((question) => {
                     const { number } = question;
                     const flagged = flags.has(number);
                     return (

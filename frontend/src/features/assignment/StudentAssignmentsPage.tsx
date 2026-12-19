@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Clock, KeyRound, Play, Save, Send } from "lucide-react";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import type { StartErrorCode } from "../exam-room/live/LiveExamRoomPage.tsx";
 import { PaginationControls } from "../../components/PaginationControls.tsx";
 import { useResource } from "../../lib/useResource.ts";
 import { AssignmentTime, AssignmentTiming } from "./AssignmentTiming.tsx";
@@ -87,10 +89,24 @@ export function StudentAssignmentDetailPage() {
   return <StudentAssignmentDetail key={assignmentId} assignmentId={assignmentId} />;
 }
 
+const startErrorMessages: Record<StartErrorCode, string> = {
+  REAUTH_REQUIRED: "Phiên đăng nhập còn ít hơn thời lượng bài. Đăng nhập lại trước khi bắt đầu để phiên không hết hạn giữa giờ thi. Bài chưa bắt đầu, đồng hồ chưa chạy.",
+  ASSIGNMENT_NOT_OPEN: "Bài chưa mở hoặc đã quá hạn nên chưa vào phòng thi được.",
+  ATTEMPT_CLOSED: "Bạn đã nộp bài này.",
+  ATTEMPT_EXPIRED: "Bài làm đã hết giờ. Hệ thống tự nộp bằng bản đã đồng bộ cuối cùng.",
+  CLASS_ARCHIVED: "Lớp đã lưu trữ nên không làm bài được nữa.",
+  UNAVAILABLE: "Chưa mở được bài làm. Hãy kiểm tra lại trạng thái bài rồi thử lại.",
+};
+
 function StudentAssignmentDetail({ assignmentId }: { assignmentId: string }) {
   const [revision, setRevision] = useState(0);
   const load = useCallback(() => getAssignment<StudentAssignment>(assignmentId), [assignmentId]);
   const { data, loading, error } = useResource(load, revision);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const startError = (location.state as { startError?: StartErrorCode } | null)?.startError;
+  const examPath = `/student/assignments/${assignmentId}/exam`;
+  const relogin = () => navigate(`/login?reauth=1&next=${encodeURIComponent(location.pathname)}`, { replace: true });
   return (
     <div className="assignment-page">
       <Link to="/student/assignments">← Bài được giao</Link>
@@ -103,7 +119,24 @@ function StudentAssignmentDetail({ assignmentId }: { assignmentId: string }) {
         </div>
         <h1>{data.title}</h1>
         <AssignmentTiming assignment={data} />
-        {data.canStartOrResume && <p>Phòng làm bài chưa khả dụng.</p>}
+        {startError && <p className="assignment-warning" role="alert">
+          {startError === "REAUTH_REQUIRED" && <KeyRound size={16} aria-hidden="true" />}{startErrorMessages[startError]}
+        </p>}
+        {data.canStartOrResume && <>
+          <div className="assignment-notes">
+            <p><strong>Lưu ý trước khi vào phòng thi</strong></p>
+            <ul>
+              <li><Clock size={16} aria-hidden="true" />Đồng hồ chạy theo giờ máy chủ và không dừng khi bạn rời trang.</li>
+              <li><Save size={16} aria-hidden="true" />Bài tự lưu trên máy và đồng bộ khi có mạng. Mất mạng vẫn làm tiếp được.</li>
+              <li><Send size={16} aria-hidden="true" />Hết giờ, bài tự nộp bằng bản lưu cuối cùng.</li>
+            </ul>
+          </div>
+          {startError === "REAUTH_REQUIRED"
+            ? <button type="button" className="assignment-primary" onClick={relogin}>Đăng nhập lại</button>
+            : <button type="button" className="assignment-primary" onClick={() => navigate(examPath)}>
+              <Play size={16} aria-hidden="true" />{data.attemptId ? "Tiếp tục làm bài" : "Bắt đầu làm bài"}
+            </button>}
+        </>}
         {data.status === "OPEN" && !data.canStartOrResume && <p>Đã hết thời gian chỉnh sửa bài làm.</p>}
       </section>}
       <div>

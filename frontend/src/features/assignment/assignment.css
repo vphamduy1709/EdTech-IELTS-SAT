@@ -234,6 +234,14 @@
 .assignment-table time { font-variant-numeric: tabular-nums; }
 
 .assignment-error { color: var(--error-strong); }
+.assignment-warning { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0; padding: 0.75rem 1rem; border: 1px solid var(--warning-border, #fee685); border-radius: var(--radius-control); color: var(--warning, #bb4d00); background: var(--warning-bg, #fffbeb); }
+.assignment-warning svg { flex: none; margin-top: 0.15rem; }
+.assignment-notes { display: grid; gap: 0.5rem; font-size: 0.875rem; }
+.assignment-notes p { margin: 0; }
+.assignment-notes ul { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.assignment-notes li { display: flex; gap: 0.625rem; align-items: flex-start; }
+.assignment-notes svg { flex: none; margin-top: 0.15rem; color: var(--primary, #2563eb); }
+.assignment-card > .assignment-primary { justify-self: start; }
 .assignment-success { margin: 0; padding: 0.75rem 1rem; border: 1px solid var(--success-border); border-radius: var(--radius-control); color: var(--success); background: var(--success-bg); }
 
 @media (max-width: 1023px) {
