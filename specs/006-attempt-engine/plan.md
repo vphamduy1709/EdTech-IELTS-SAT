@@ -203,7 +203,7 @@ Mọi response đặt `Cache-Control: no-store`. Ánh xạ trạng thái (contra
 | `ANCHOR_SIGNING_SECRET_PREVIOUS` | — (tùy chọn) | Khóa cũ chỉ để kiểm trong lúc xoay khóa (spec `D-A2`); xóa khi hết Attempt cũ |
 | `ATTEMPT_AUTOCLOSE_INTERVAL_MS` | `15000` | Chu kỳ job tự đóng, 15 000–30 000 |
 | `FEATURE_AI_SUGGEST` | `false` | *SHOULD* `T-039` |
-| `AI_PROVIDER`, `AI_API_KEY` | — | *SHOULD*; tên cuối cùng chốt khi chọn nhà cung cấp; không commit |
+| `AI_PROVIDER`, `GEMINI_API_KEY`, `AI_MODEL`, `AI_PRICE_*_PER_MTOK` | — | *SHOULD* `T-039`; xem `backend/README.md`; không commit |
 
 ## Risks
 
@@ -236,3 +236,15 @@ Sai khác so với thiết kế ở trên, đã chốt khi làm PR `feat/T-027-a
 - **Truy vết**: TC-019, TC-020, TC-021 là E2E (UI + mạng) phụ thuộc T-028 và do T-036 đóng; test backend của T-029 chỉ gắn tag `[FR-*]`/`[NFR-*]`, không đổi `traceability.json`.
 - **Sửa race xóa học sinh ↔ bắt đầu làm bài (BR-CLS-06)**: `lockStudentClass` khóa `FOR SHARE OF c, e` (thêm dòng ghi danh); `removeStudent` khóa dòng ghi danh `FOR UPDATE`, hỏi `hasOpenAttempt` và cập nhật `removed_at` (giờ DB) trong cùng transaction. Bên nào giữ khóa trước thì bên kia chờ: xóa sau thấy Attempt mới → `409 ACTIVE_ATTEMPT_EXISTS`; bắt đầu sau thấy đã bị xóa → `404`. `ClassroomPorts.hasOpenAttempt` nhận thêm `db`.
 - **Test**: `attempt.sync.test.ts` (unit LWW, T017), `attempt.sync.integration.test.ts` (API-29 trên DB thật, T020), `attempt.enrollment-race.test.ts` (race hai chiều).
+
+## Ghi chú tích hợp T-039 (18/12/2026)
+
+Quyết định khi cài đặt T-039 (Gemini được chọn khi duyệt kế hoạch; các mục còn lại reviewer xác nhận trong PR):
+
+- **Nhà cung cấp**: Gemini gói miễn phí (`gemini-4-hydrogen`, SDK `@google/genai`) cho demo, `mock` làm dự phòng; CI không gọi LLM thật. Chỉ gửi đề và bài luận, `store: false`.
+- **Nơi lưu**: chỉ ghi `ai_jobs.result`, **không** ghi `grade_items.ai_band`/`ai_comment`. Lý do: API-33 xóa rồi tạo lại `grade_items` nên gợi ý sẽ mất, và ghi sớm sẽ tạo bản nháp mà Teacher chưa lưu. `grades.ai_job_id` có FK nhưng để `null` vì API-33/34 không nhận `jobId`.
+- **Quá hạn theo giờ DB**: API-38 báo `AI_TIMEOUT` khi đủ 90 giây kể cả lúc worker dừng; API-37 đóng job quá hạn rồi cho tạo job mới.
+- **Dùng lại kết quả**: ngoài khóa của contract còn so `model`, để kết quả giả lập không bị dùng như gợi ý thật.
+- **Trích dẫn** không có trong bài làm cho cả kết quả không hợp lệ và được thử lại (bỏ qua khác biệt khoảng trắng, kiểu dấu nháy).
+- **Bài trống, quá 2.000 từ hoặc quá 20.000 ký tự** → `422 VALIDATION_ERROR`.
+- **Ngân sách**: cảnh báo log ở 5 USD, `AI_BUDGET_EXCEEDED` ở 10 USD, tính theo `AI_PRICE_*`. Lần gọi bị cắt vì quá hạn không có số token nên không được tính.

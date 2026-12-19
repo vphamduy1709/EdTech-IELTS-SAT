@@ -16,6 +16,8 @@ import { createWritingRouter } from "./modules/grading/writing.routes.js";
 import { createAttemptRouter } from "./modules/attempt/attempt.routes.js";
 import { prismaAttemptPort } from "./modules/attempt/attempt.port-adapter.js";
 import { type AttemptDeps, withDefaults } from "./modules/attempt/attempt.ports.js";
+import { createAiRouter } from "./modules/grading/ai/ai.routes.js";
+import { type AiDeps, defaultAiDeps } from "./modules/grading/ai/ai.service.js";
 import { createGradingRouter } from "./modules/grading/grading.routes.js";
 import { originCheck } from "./middleware/originCheck.js";
 import { errorHandler } from "./shared/http/error-handler.js";
@@ -23,6 +25,7 @@ import { errorHandler } from "./shared/http/error-handler.js";
 export function createApp(
   attemptPort: AssignmentAttemptPort = prismaAttemptPort,
   attemptDeps: Partial<AttemptDeps> = {},
+  aiDeps: AiDeps = defaultAiDeps(),
 ) {
   const app = express();
   const corsOrigin = process.env.CORS_ORIGIN ?? "http://localhost:5173";
@@ -59,6 +62,7 @@ export function createApp(
   app.use("/api/v1/exams", createExamRouter());
   // API-28 nằm dưới /assignments nên router Attempt phải đứng trước router Assignment.
   app.use("/api/v1", createWritingRouter());
+  app.use("/api/v1", createAiRouter(aiDeps));
   app.use("/api/v1", createAttemptRouter(withDefaults(attemptDeps)));
   app.use("/api/v1", createGradingRouter(withDefaults(attemptDeps).clock));
   app.use("/api/v1/assignments", createAssignmentRouter(attemptPort));

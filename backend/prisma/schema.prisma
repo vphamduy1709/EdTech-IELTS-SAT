@@ -299,7 +299,7 @@ model Grade {
   status         String      @default("draft") // draft | published
   overallBand    Decimal?    @map("overall_band") @db.Decimal(2, 1)
   generalComment String?     @map("general_comment")
-  aiJobId        String?     @map("ai_job_id") @db.Uuid // FK tới ai_jobs thêm khi làm T-039
+  aiJobId        String?     @map("ai_job_id") @db.Uuid // Chưa ghi: API-33/34 không nhận jobId
   version        Int         @default(1)
   publishedAt    DateTime?   @map("published_at") @db.Timestamptz(6)
   createdAt      DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
@@ -307,6 +307,7 @@ model Grade {
   attempt        Attempt     @relation(fields: [attemptId], references: [id], onDelete: Restrict)
   question       Question    @relation(fields: [questionId], references: [id], onDelete: Restrict)
   grader         User        @relation("GradeGrader", fields: [graderId], references: [id], onDelete: Restrict)
+  aiJob          AiJob?      @relation(fields: [aiJobId], references: [id], onDelete: Restrict)
   items          GradeItem[]
 
   @@unique([attemptId, questionId])
@@ -356,6 +357,35 @@ model AuditLog {
 
   @@index([entityType, entityId])
   @@map("audit_logs")
+}
+
+// Hàng đợi gợi ý AI (database-design.md §9, FR-GRD-07, T-039). Thuộc GradingManagement. Khóa đa hình target_type +
+// target_id, không khóa ngoại. result là gợi ý, không bao giờ là điểm chính thức (BR-AUTH-08).
+model AiJob {
+  id            String    @id @default(uuid()) @db.Uuid
+  orgId         String    @map("org_id") @db.Uuid
+  type          String // grade_writing
+  status        String    @default("queued") // queued | running | succeeded | failed | timeout
+  targetType    String    @map("target_type") // attempt
+  targetId      String    @map("target_id") @db.Uuid
+  requestedBy   String    @map("requested_by") @db.Uuid
+  inputHash     String    @map("input_hash") @db.VarChar(64)
+  model         String? // null khi chưa cấu hình nhà cung cấp
+  promptVersion String    @map("prompt_version")
+  result        Json?
+  error         String? // AI_TIMEOUT | AI_UNAVAILABLE | AI_INVALID_RESULT | AI_BUDGET_EXCEEDED
+  retryCount    Int       @default(0) @map("retry_count")
+  tokensIn      Int       @default(0) @map("tokens_in")
+  tokensOut     Int       @default(0) @map("tokens_out")
+  costUsd       Decimal   @default(0) @map("cost_usd") @db.Decimal(10, 6)
+  queuedAt      DateTime  @map("queued_at") @db.Timestamptz(6)
+  startedAt     DateTime? @map("started_at") @db.Timestamptz(6)
+  finishedAt    DateTime? @map("finished_at") @db.Timestamptz(6)
+  grades        Grade[]
+
+  @@index([status, queuedAt])
+  @@index([targetType, targetId])
+  @@map("ai_jobs")
 }
 
 // Bổ sung ngoài 24 bảng ERD v1 (quyết định nhóm 01/12/2026, API contract v1.1.1 §2, §7.4):

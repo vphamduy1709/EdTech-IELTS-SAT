@@ -20,6 +20,24 @@ Thư mục mã nguồn phía server (deploy trên **Railway**, kết nối **Sup
 - ASG dùng giờ PostgreSQL cho danh sách và cổng thời gian. Lưu trữ lớp bị chặn khi còn bài giao chưa hết hạn. Dữ liệu lượt làm và kiểm tra Attempt đang mở sẽ được nối qua `AssignmentAttemptPort` ở T-027. Xem [plan F04](../specs/004-assignment/plan.md).
 - ATT (T-027, T-029): đã có API-28 (bắt đầu/tiếp tục), API-29 (đồng bộ nền, LWW từng câu), API-30 (nộp bài), API-31 (trạng thái) và job tự đóng bài sau 30 giây ân hạn (chạy từ `server.ts`). Giờ lấy từ PostgreSQL; client chỉ gửi `anchorToken` đã ký + `elapsedMs`. API-29 nhận gói tới `closeAt` (= `endsAt` + 30 giây), chỉ ghi change có `clientTs < endsAt`; gửi lại cùng `operationKey` không ghi lại mà trả outcome cũ với `canonical`/anchor mới. Nộp đề Reading chấm ngay bằng hàm `H2` (`grading/reading-grade.service.ts`); đề chưa khóa hoặc chưa gắn bảng band thì trả `503` và không nộp. Xem [spec 006](../specs/006-attempt-engine/plan.md).
 
+- GRD gợi ý AI (T-039, SHOULD): đã có API-37/38 và worker `ai_jobs`, mặc định tắt. Xem mục dưới.
+
+### Gợi ý AI (`FEATURE_AI_SUGGEST`)
+
+API-37 chỉ tạo job; worker trong `server.ts` gọi LLM ngoài request, hạn 90 giây tính từ lúc tiếp nhận, tối đa 3 lần gọi. Kết quả chỉ nằm trong `ai_jobs.result`, không ghi vào bản chấm.
+
+| Biến | Giá trị |
+| --- | --- |
+| `FEATURE_AI_SUGGEST` | `true` để bật; khác `true` thì API-37/38 trả `404 FEATURE_DISABLED` |
+| `AI_PROVIDER` | `gemini` hoặc `mock` (nhận xét ghi rõ "[Giả lập]"). Thiếu thì job báo `AI_UNAVAILABLE` |
+| `GEMINI_API_KEY` | Tạo ở Google AI Studio; chỉ đặt trong `.env` local / Railway |
+| `AI_MODEL` | Mặc định `gemini-4-hydrogen` |
+| `AI_PRICE_INPUT_PER_MTOK`, `AI_PRICE_OUTPUT_PER_MTOK` | Gói miễn phí để `0`. Nếu bật billing phải đặt giá thật, nếu không trần 10 USD không có tác dụng |
+
+Dùng gói miễn phí thì **không bật billing** cho project Gemini và **chỉ gửi bài luận mẫu**: Google có thể dùng và đọc nội dung gửi lên gói này, và điều khoản không cho ứng dụng hướng tới người dưới 18 tuổi. Chỉ bật cờ cho tài khoản demo.
+
+Đổi `SYSTEM_PROMPT` hoặc schema thì phải tăng `PROMPT_VERSION` trong `src/modules/grading/ai/ai.provider.ts`.
+
 ### Khóa ký anchorToken (`ANCHOR_SIGNING_SECRET`)
 
 Production thiếu khóa (hoặc khóa ngắn hơn 32 byte) vẫn khởi động, ghi lỗi `[config]` vào log, và chỉ API phòng thi (API-28..31) trả `503` cho tới khi đặt biến. Local/test tự sinh khóa tạm (token mất hiệu lực khi khởi động lại). Tạo khóa: `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`.

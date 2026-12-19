@@ -24,7 +24,7 @@ Canonical source: `docs/architecture/database-design.md` §7–8 and `backend/pr
 | `GradeItem.band` | 0–9 step 0.5; incomplete draft may omit/null per API-33 (ERD §8) | C validates |
 | `GradeItem.comment` | Per-criterion text (ERD §8) | C writes, hides until publish |
 | `Grade.general_comment` | Optional overall comment, nullable (schema H1) | C writes, hides until publish |
-| `GradeItem.ai_band` / `GradeItem.ai_comment` | AI suggestion only, never the official `band` (BR-AUTH-08) | Written by T-039; T-040 reads; never shown to Student |
+| `GradeItem.ai_band` / `GradeItem.ai_comment` | AI suggestion only, never the official `band` (BR-AUTH-08) | Not written in MVP: T-039 stores suggestions only in `ai_jobs.result` and T-040 reads them via API-38 (see `specs/006-attempt-engine/plan.md`, T-039 notes); never shown to Student |
 
 State: submitted Reading → graded at finalization; submitted Writing → draft (Attempt pending) → published (Attempt graded). Published grades are immutable in MVP. `grade_annotations` and `ai_jobs` belong to optional AI scope; T-040 only consumes returned suggestions and creates no table.
 
