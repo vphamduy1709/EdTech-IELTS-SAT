@@ -1,3 +1,4 @@
+import { AiSuggestionPanel } from "./AiSuggestionPanel.tsx";
 import { useCallback, useRef, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { ApiError } from "../../lib/api-client.ts";
@@ -60,7 +61,11 @@ function Rubric({ work, reload }: { work: Work; reload: () => void }) {
   const invalid = rows.some(row => row.value && !valid(row.value));
 
   function change(index: number, patch: { value?: string; comment?: string }) {
-    setRows(rows.map((row, i) => i === index ? { ...row, ...patch } : row));
+    edit(rows.map((row, i) => i === index ? { ...row, ...patch } : row));
+  }
+
+  function edit(next: typeof rows) {
+    setRows(next);
     setStatus(null);
     setBand(null);
     setError("");
@@ -91,7 +96,18 @@ function Rubric({ work, reload }: { work: Work; reload: () => void }) {
   }
 
   return <>
-    <h2>Chấm theo 4 tiêu chí</h2>
+    {import.meta.env.VITE_FEATURE_AI_SUGGEST === "true" && !published && !conflict
+      ? <AiSuggestionPanel attemptId={work.attemptId} locked={locked}
+          canFill={rows.some(row => !row.value || !row.comment)}
+          apply={scores => edit(rows.map(row => {
+            const suggestion = scores.find(item => item.criterion === row.criterion);
+            return suggestion ? {
+              ...row,
+              value: row.value || suggestion.score.toFixed(1),
+              comment: row.comment || suggestion.comment,
+            } : row;
+          }))} />
+      : <h2>Chấm theo 4 tiêu chí</h2>}
     <fieldset disabled={locked}>
       {rows.map(({ criterion, value, comment }, i) => {
         const bad = !!value && !valid(value);
