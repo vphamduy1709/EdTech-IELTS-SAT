@@ -28,11 +28,12 @@ async function submittedReading() {
     readingChange(anchorToken, s.questionIds.tfng, 60_000, "FALSE", 2),
   ] });
   expect(submitted.status).toBe(200);
+  expect(containsSensitiveFields(submitted.body)).toBe(false);
   return { s, t0, attemptId };
 }
 
 function containsSensitiveFields(value: unknown): boolean {
-  return /"(?:correctAnswers|correct|isCorrect|answerKey|questionKey|key)"\s*:/.test(JSON.stringify(value));
+  return /"(?:correctAnswers?|correct|isCorrect|answerKeys?|questionKey|key|accepted|correctOptionId|correctValue|explanation|solution)"\s*:/i.test(JSON.stringify(value).replace(/[_-]/g, ""));
 }
 
 describe("[FR-GRD-06][TC-026] Student result and review release", () => {
@@ -61,7 +62,10 @@ describe("[FR-GRD-06][TC-026] Student result and review release", () => {
       { questionId: s.questionIds.tfng, number: 2, studentAnswer: "FALSE", correctAnswers: ["TRUE"], correct: false },
       { questionId: s.questionIds.gap, number: 3, studentAnswer: null, correctAnswers: ["zebracrossing"], correct: false },
     ] });
-    expect(containsSensitiveFields((await get(s, resultPath(attemptId))).body)).toBe(false);
+    const aggregate = await get(s, resultPath(attemptId));
+    expect(aggregate.status).toBe(200);
+    expect(aggregate.body.data).toEqual({ attemptId, skill: "READING", status: "GRADED", rawCorrect: 1, totalQuestions: 3, band: 0.5 });
+    expect(containsSensitiveFields(aggregate.body)).toBe(false);
     expect(containsSensitiveFields((await status(s, attemptId)).body)).toBe(false);
   });
 
