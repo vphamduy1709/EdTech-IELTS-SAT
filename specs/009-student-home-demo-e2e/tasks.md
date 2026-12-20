@@ -20,6 +20,12 @@ Các ô biểu thị công việc cần nghiệm thu. T-026 là nguồn phân c�
 
 ## Trước H6 · Thứ Sáu 11/12, 20:00
 
-- [ ] T-036 — Đối chiếu 4 kịch bản UC-04/UC-06. Chạy TC-017, TC-019, TC-020, TC-021, TC-022 và TC-027 khi các luồng liên quan sẵn sàng.
+- [ ] T-036 — Tổng hợp kết quả nghiệm thu UC-04/UC-06, chạy trên staging và ghi bằng chứng vào sheet 09.
 - [ ] T-043 — Chạy lại bộ hồi quy, cập nhật truy vết và sheet 09. Xác nhận 0 lỗi Critical/High còn mở trước chốt tính năng.
 - [ ] SHOULD — Chỉ bắt đầu T-041 sau khi T-032 đã merge và còn đủ thời gian. Sau T-041 mới ghép giao diện T-042 và chạy TC-037. Nếu H5 trễ, bỏ phần SHOULD theo T-026.
+
+## Theo dõi T-036
+
+- [x] Chạy lại TC-008 và TC-010 trong `e2e/tests/exam-authoring.spec.ts` cho hai kịch bản UC-04, cùng TC-027 chấm Writing trong `e2e/tests/assignment.spec.ts`. Cả ba ca đạt trên Chromium, Firefox và Edge ở local ngày 20/12/2026.
+- [x] Chạy ca API của UC-06 trong `e2e/tests/attempt-sync.spec.ts`. Cả ba trình duyệt xác nhận backend giữ 10 đáp án, cờ xem lại và thời điểm kết thúc khi học sinh đăng nhập từ phiên trình duyệt khác.
+- [ ] Khi T-028 nối phòng thi với API thật, hoàn thành TC-017 (đồng hồ), TC-019 (tự lưu), TC-020 (mất mạng và tự đồng bộ khi có mạng lại), TC-021 (khôi phục bài và đồng hồ) và TC-022 (xác nhận nộp từ phòng thi). So kết quả trên màn hình với API-31 và ghi bằng chứng kiểm thử.
