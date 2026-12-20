@@ -22,6 +22,15 @@ Thư mục mã nguồn phía server (deploy trên **Railway**, kết nối **Sup
 
 - GRD gợi ý AI (T-039, SHOULD): đã có API-37/38 và worker `ai_jobs`, mặc định tắt. Xem mục dưới.
 
+### Dashboard lớp và CSV (`FEATURE_CLASS_DASHBOARD`)
+
+Bật `FEATURE_CLASS_DASHBOARD=true` trên backend để dùng API-40 và API-42. Cờ mặc định tắt. Chỉ giáo viên sở hữu lớp được gọi hai endpoint.
+
+- `GET /api/v1/classes/{classId}/dashboard` trả số đủ điều kiện, số đã nộp, tỷ lệ nộp và band trung bình theo bài giao. Mẫu số lấy theo ASM-14, gồm học sinh còn ghi danh hoặc đã nộp bài đó. Chỉ band đã công khai được tính vào trung bình.
+- `GET /api/v1/classes/{classId}/scores.csv` trả tệp UTF-8 với các cột `assignmentId,studentId,fullName,skill,submittedAt,band`. Ô điểm để trống khi chưa có điểm công khai.
+
+[Hợp đồng API-40 và API-42](<../docs/architecture/Overall Design/API contract/03-api-contract-v1.1.md#api-40--get-apiv1classesclassiddashboard--getclassdashboard-should>)
+
 ### Gợi ý AI (`FEATURE_AI_SUGGEST`)
 
 API-37 chỉ tạo job; worker trong `server.ts` gọi LLM ngoài request, hạn 90 giây tính từ lúc tiếp nhận, tối đa 3 lần gọi. Kết quả chỉ nằm trong `ai_jobs.result`, không ghi vào bản chấm.

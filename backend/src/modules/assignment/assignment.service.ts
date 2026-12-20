@@ -81,7 +81,7 @@ async function serverNow(db: Prisma.TransactionClient) {
   return row.now;
 }
 
-async function examSummaries(orgId: string, rows: Assignment[], db: Prisma.TransactionClient) {
+async function examSummaries(orgId: string, rows: { examId: string }[], db: Prisma.TransactionClient) {
   const ids = [...new Set(rows.map(({ examId }) => examId))];
   const exams = await listAssignedExamSummaries(orgId, ids, db);
   const byId = new Map(exams.map((exam) => [exam.id, exam]));
@@ -90,6 +90,20 @@ async function examSummaries(orgId: string, rows: Assignment[], db: Prisma.Trans
     if (!exam) throw errors.notFound();
     return exam;
   };
+}
+
+/** Bài giao của lớp mà caller đã kiểm quyền sở hữu (API-40/42). */
+export async function listClassDashboardAssignments(orgId: string, classId: string, db: Prisma.TransactionClient) {
+  const rows = await db.assignment.findMany({
+    where: { orgId, classId },
+    select: { id: true, examId: true },
+    orderBy: [{ dueAt: "asc" }, { id: "asc" }],
+  });
+  const exam = await examSummaries(orgId, rows, db);
+  return rows.map(({ id, examId }) => {
+    const { title, skill } = exam(examId);
+    return { id, title, skill };
+  });
 }
 
 export function listAssignments(

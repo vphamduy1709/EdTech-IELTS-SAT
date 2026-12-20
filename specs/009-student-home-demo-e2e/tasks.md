@@ -22,7 +22,8 @@ Các ô biểu thị công việc cần nghiệm thu. T-026 là nguồn phân c�
 
 - [ ] T-036 — Tổng hợp kết quả nghiệm thu UC-04/UC-06, chạy trên staging và ghi bằng chứng vào sheet 09.
 - [ ] T-043 — Chạy lại bộ hồi quy, cập nhật truy vết và sheet 09. Xác nhận 0 lỗi Critical/High còn mở trước chốt tính năng.
-- [ ] SHOULD — Chỉ bắt đầu T-041 sau khi T-032 đã merge và còn đủ thời gian. Sau T-041 mới ghép giao diện T-042 và chạy TC-037. Nếu H5 trễ, bỏ phần SHOULD theo T-026.
+- [x] SHOULD · T-041 — Triển khai API-40/42 sau khi T-032 lên main. Kiểm chứng backend với 50 học sinh × 20 bài, quyền giáo viên sở hữu lớp và xuất CSV. Mặc định tắt bằng `FEATURE_CLASS_DASHBOARD`.
+- [ ] SHOULD · T-042 — Nối giao diện và nghiệm thu TC-037, gồm thời gian hiển thị dashboard và tải CSV từ trình duyệt.
 
 ## Theo dõi T-036
 
