@@ -9,7 +9,7 @@ import {
 } from "./modules/classroom/classroom.routes.js";
 import { createExamRouter } from "./modules/exam/exam.routes.js";
 import { createAssignmentRouter } from "./modules/assignment/assignment.routes.js";
-import { createDashboardRouter } from "./modules/dashboard/dashboard.routes.js";
+import { createClassDashboardRouter, createDashboardRouter } from "./modules/dashboard/dashboard.routes.js";
 import { hasOpenAssignment } from "./modules/assignment/assignment.service.js";
 import type { AssignmentAttemptPort } from "./modules/assignment/ports.js";
 import { createWritingRouter } from "./modules/grading/writing.routes.js";
@@ -55,6 +55,7 @@ export function createApp(
 
   app.use("/api/v1/auth", createAuthRouter());
   app.use("/api/v1/class-sessions", createClassSessionRouter());
+  app.use("/api/v1/classes", createClassDashboardRouter());
   app.use("/api/v1/classes", createClassroomRouter({
     hasOpenWork: async (classId, db) => await hasOpenAssignment(classId, db) || await attemptPort.hasOpenAttempt(classId, undefined, db),
     hasOpenAttempt: (classId, studentId, db) => attemptPort.hasOpenAttempt(classId, studentId, db),
