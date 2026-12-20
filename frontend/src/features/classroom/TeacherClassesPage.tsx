@@ -9,6 +9,7 @@ import { UpcomingSessionsList } from "./UpcomingSessionsList.tsx";
 import { useResource } from "../../lib/useResource.ts";
 import { useIdempotencyKey, withKey } from "../../lib/useIdempotencyKey.ts";
 import { TeacherAssignmentList } from "../assignment/TeacherAssignmentsPage.tsx";
+import { ClassDashboard } from "../dashboard/ClassDashboard.tsx";
 import * as api from "./classroom.api.ts";
 import "./classroom.css";
 
@@ -17,6 +18,9 @@ function classInput(values: ClassFormValues): api.ClassInput {
 }
 
 const isArchived = (cls: { archivedAt: string | null }) => cls.archivedAt !== null;
+const classTabs = [
+  ["students", "Học sinh"], ["sessions", "Buổi học"], ["assignments", "Bài đã giao"], ["dashboard", "Thống kê"],
+] as const;
 
 export function TeacherClassesPage() {
   const { classId } = useParams();
@@ -82,7 +86,8 @@ function TeacherClassDetail({ classId }: { classId: string }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [actionError, setActionError] = useState("");
-  const [tab, setTab] = useState<"students" | "sessions" | "assignments">("students");
+  const [tab, setTab] = useState<(typeof classTabs)[number][0]>("students");
+  const dashboardEnabled = import.meta.env.VITE_FEATURE_CLASS_DASHBOARD === "true";
   const [form, setForm] = useState<"edit" | "session" | null>(null);
   const codeKey = useIdempotencyKey();
   const sessionKey = useIdempotencyKey();
@@ -166,7 +171,7 @@ function TeacherClassDetail({ classId }: { classId: string }) {
             }} />
           </ClassroomDialog>}
         <div className="classroom-segmented" role="group" aria-label="Nội dung lớp">
-          {([["students", "Học sinh"], ["sessions", "Buổi học"], ["assignments", "Bài đã giao"]] as const).map(([value, label]) => (
+          {classTabs.filter(([value]) => value !== "dashboard" || dashboardEnabled).map(([value, label]) => (
             <button key={value} type="button" aria-pressed={tab === value} onClick={() => setTab(value)}>{label}</button>
           ))}
         </div>
@@ -175,6 +180,7 @@ function TeacherClassDetail({ classId }: { classId: string }) {
           <UpcomingSessionsList sessions={cls.sessions} heading="Lịch buổi học của lớp" emptyText="Lớp chưa có buổi học." />
         </div>}
         {tab === "assignments" && <div className="assignment-page"><TeacherAssignmentList classId={classId} classNames={new Map([[classId, cls.name]])} /></div>}
+        {dashboardEnabled && tab === "dashboard" && <ClassDashboard classId={classId} classRevision={revision} />}
       </>}
       {cls && tab === "students" && <section aria-labelledby="roster-title" className="classroom-panel classroom-table-wrap"><h2 id="roster-title">Học sinh trong lớp</h2>
         {roster.loading && <p role="status">Đang tải học sinh…</p>}

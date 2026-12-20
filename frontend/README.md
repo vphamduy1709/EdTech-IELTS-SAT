@@ -47,6 +47,12 @@ Frontend dùng `/api/v1` cùng origin qua proxy Vite (API contract v1.1 §2), co
 
 Xem [API contract v1.1.1](<../docs/architecture/Overall Design/API contract/03-api-contract-v1.1.md>) và [cách chạy TC-006/TC-007](../e2e/README.md).
 
+## Thống kê lớp T-042
+
+Trong chi tiết lớp của giáo viên, tab **Thống kê** hiển thị tỷ lệ nộp và band trung bình theo bài đã giao. Nút **Xuất CSV** tải bảng điểm của cả lớp.
+
+Đặt `VITE_FEATURE_CLASS_DASHBOARD=true` khi build frontend và `FEATURE_CLASS_DASHBOARD=true` trên backend để bật. Frontend gọi API-40/42 qua `/api/v1` cùng origin.
+
 ## Phòng thi mô phỏng T-022
 
 Khởi động backend và frontend theo hướng dẫn ở trên, đăng nhập bằng tài khoản Student rồi mở một trong hai đường dẫn:

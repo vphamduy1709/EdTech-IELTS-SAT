@@ -489,8 +489,10 @@
       "feature": "F07",
       "testType": "Performance",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/class-dashboard.spec.ts"
+      ]
     }
   ]
 }

@@ -61,11 +61,10 @@ function toFieldErrors(details: Array<{ path?: string; message: string }>): Reco
   return out;
 }
 
-/** Giữ nguyên envelope cho API danh sách; apiFetch vẫn tương thích với AUTH. */
-export async function apiRequest<T>(
+async function fetchResponse(
   path: string,
-  options: RequestOptions = {},
-): Promise<ApiResponse<T> | undefined> {
+  options: RequestOptions,
+): Promise<Response> {
   const { method = "GET", body, headers } = options;
   const res = await fetch(`${API_BASE}${path}`, {
     signal: options.signal,
@@ -75,11 +74,8 @@ export async function apiRequest<T>(
     body: body !== undefined ? JSON.stringify(body) : undefined,
   });
 
-  if (res.status === 204) return undefined;
-
-  const json = (await res.json().catch(() => ({}))) as ApiErrorBody & ApiResponse<T>;
-
   if (!res.ok) {
+    const json = (await res.json().catch(() => ({}))) as ApiErrorBody;
     // 401 ở API đăng nhập nghĩa là sai thông tin, không phải phiên hết hạn.
     if (res.status === 401 && path !== "/auth/login") {
       unauthorizedHandler?.();
@@ -92,9 +88,20 @@ export async function apiRequest<T>(
     );
   }
 
-  return json;
+  return res;
+}
+
+/** Giữ nguyên envelope cho API danh sách; apiFetch vẫn tương thích với AUTH. */
+export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<ApiResponse<T> | undefined> {
+  const res = await fetchResponse(path, options);
+  if (res.status === 204) return undefined;
+  return (await res.json().catch(() => ({}))) as ApiResponse<T>;
 }
 
 export async function apiFetch<T>(path: string, options: RequestOptions = {}): Promise<T | undefined> {
   return (await apiRequest<T>(path, options))?.data;
+}
+
+export async function apiFetchBlob(path: string, options: RequestOptions = {}): Promise<Blob> {
+  return (await fetchResponse(path, options)).blob();
 }

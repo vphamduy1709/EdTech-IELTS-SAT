@@ -25,6 +25,7 @@ Các test chạy frontend build, Express và PostgreSQL ở viewport desktop 128
 - `tests/student-result.spec.ts` (T-031): Teacher tạo đề Reading 13 câu và giao bài, Student ghi danh, nộp bài qua API thật rồi mở trực tiếp trang kết quả; kiểm tra điểm tổng hợp và API-36 vẫn khóa review trước hạn server.
 - `tests/attempt-sync.spec.ts` (T-036): kiểm tra API-28/29/31 trên PostgreSQL thật. Học sinh gửi hai đợt, mỗi đợt 5 đáp án, rồi đăng nhập từ browser context khác để xác nhận khôi phục đúng lượt làm, 10 đáp án, cờ xem lại và thời điểm kết thúc do server cấp. Các mốc IndexedDB, mất mạng và đồng hồ hiển thị được nghiệm thu khi T-028 nối phòng thi với API.
 - **TC-027, FR-GRD-02/03** trong `tests/assignment.spec.ts`: giáo viên mở bài Writing đã nộp, kiểm tra bài và số từ, nhập rubric 4 tiêu chí, lưu nháp và công bố qua backend thật.
+- **TC-037, FR-DSH-02/04, NFR-PERF-04** trong `tests/class-dashboard.spec.ts`: mở tab Thống kê của lớp có 50 học sinh và 20 bài giao, đo thời gian hiển thị và đọc tệp CSV tải từ trình duyệt. Xác nhận điểm đã công bố xuất hiện và điểm nháp được để trống.
 - Mỗi test tạo tài khoản/email riêng và đóng browser context sau khi chạy; không TRUNCATE, không dựa vào tài khoản có sẵn.
 - TC-007 lưu ảnh `teacher-class.png`, `student-classes.png` trong `test-results/` để kiểm tra layout. Đây là output bị gitignore, không phải wireframe đã được nhóm duyệt.
 
@@ -53,6 +54,8 @@ Push-Location backend
 npm exec -- prisma db seed
 Pop-Location
 npm --prefix backend run build
+$env:FEATURE_CLASS_DASHBOARD = "true"
+$env:VITE_FEATURE_CLASS_DASHBOARD = "true"
 npm --prefix frontend run build
 npm --prefix e2e test
 ```
@@ -81,5 +84,6 @@ npm --prefix e2e run report
 ## CI và truy vết
 
 Job E2E có PostgreSQL16 riêng, cài backend/frontend/e2e, generate Prisma, migrate, seed org mặc định, build hai ứng dụng rồi chạy Chromium + Firefox. Edge được kiểm tra local qua channel msedge, không tự cài Edge lên máy người dùng.
+CI bật hai cờ dashboard trong job E2E để TC-037 có thể mở màn và tải CSV.
 
 Test có tag [FR-*][TC-xxx]. TC-006, TC-007 và TC-013 được đăng ký trong [traceability.json](../docs/planning/traceability.json). Quy trình nghiệm thu nằm ở [development-process](../docs/planning/development-process.md).

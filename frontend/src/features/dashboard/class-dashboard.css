@@ -1,0 +1,20 @@
+.classroom-panel.class-dashboard {
+  min-width: 0;
+  padding: 0;
+}
+
+.class-dashboard-header {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.class-dashboard-header h2 { margin: 0; font-size: 1rem; }
+.class-dashboard-message { padding: 0.75rem 1rem; }
+.class-dashboard-table { min-width: 34rem; }
+.class-dashboard-table tbody tr:last-child > * { border-bottom: 0; }
+.class-dashboard-table tbody a { color: var(--primary-ink); }
+.class-dashboard-number { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.class-dashboard-rate { display: flex; align-items: center; gap: 0.5rem; }
+.class-dashboard-rate progress { width: 4rem; height: 0.5rem; accent-color: var(--primary); }

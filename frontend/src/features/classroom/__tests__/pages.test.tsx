@@ -29,11 +29,44 @@ beforeEach(() => {
   vi.mocked(api.listUpcomingSessions).mockResolvedValue({ data: [], pagination: { ...pagination, total: 0 } });
   vi.mocked(api.previewJoin).mockResolvedValue({ className: "IELTS B", teacherName: "Cô Lan" });
 });
-afterEach(() => { cleanup(); localStorage.clear(); vi.resetAllMocks(); vi.restoreAllMocks(); });
+afterEach(() => { cleanup(); localStorage.clear(); vi.resetAllMocks(); vi.restoreAllMocks(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
 function clickButton(name: string) {
   fireEvent.click(screen.getByRole("button", { name, exact: true }));
 }
+
+describe("[FR-DSH-02][FR-DSH-04] Class dashboard integration", () => {
+  it("omits the dashboard tab when the frontend flag is off", async () => {
+    vi.stubEnv("VITE_FEATURE_CLASS_DASHBOARD", "false");
+    const fetch = vi.fn();
+    vi.stubGlobal("fetch", fetch);
+    open("TEACHER", "/teacher/classes/class-a");
+    await screen.findByRole("heading", { name: "IELTS A" });
+    expect(screen.queryByRole("button", { name: "Thống kê", exact: true })).not.toBeInTheDocument();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("retries dashboard loading, shows an empty class and reports CSV errors", async () => {
+    vi.stubEnv("VITE_FEATURE_CLASS_DASHBOARD", "true");
+    const fetch = vi.fn()
+      .mockResolvedValueOnce(Response.json({ error: { message: "Không tải được thống kê." } }, { status: 503 }))
+      .mockResolvedValueOnce(Response.json({ data: { classId: "class-a", assignments: [] } }))
+      .mockResolvedValueOnce(Response.json({ error: { message: "Bạn không còn quyền tải CSV." } }, { status: 403 }));
+    vi.stubGlobal("fetch", fetch);
+    open("TEACHER", "/teacher/classes/class-a");
+    fireEvent.click(await screen.findByRole("button", { name: "Thống kê", exact: true }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Không tải được thống kê.");
+    expect(screen.getByRole("button", { name: "Xuất CSV" })).toBeDisabled();
+    clickButton("Tải lại");
+    expect(await screen.findByText("Lớp chưa có bài được giao.")).toBeVisible();
+    clickButton("Xuất CSV");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Bạn không còn quyền tải CSV.");
+    expect(screen.getByRole("button", { name: "Xuất CSV" })).toBeEnabled();
+    expect(fetch).toHaveBeenLastCalledWith("/api/v1/classes/class-a/scores.csv", expect.objectContaining({
+      credentials: "include", headers: { Accept: "text/csv" },
+    }));
+  });
+});
 
 describe("[FR-CLS-01][FR-CLS-02][FR-CLS-04][FR-CLS-05] Teacher page integration", () => {
   it("creates a class with ClassInput and an Idempotency-Key, then opens its detail", async () => {
