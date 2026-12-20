@@ -81,3 +81,16 @@
   .grading textarea { display: block; height: 2.8rem; padding-block: .2rem; }
   .grading h2, .grading footer { padding-block: .625rem; }
 }
+
+.grading .rubric-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.grading .rubric-title h2 { border: 0; }
+.grading .rubric-title button { display: flex; align-items: center; gap: .4rem; color: var(--primary-ink); }
+.grading .ai-note { margin: .75rem 1.25rem; overflow-wrap: anywhere; width: auto; }
+.grading .ai-note summary { cursor: pointer; color: var(--primary-ink); font-weight: 600; }
+.grading .ai-note p { line-height: 1.65; }
