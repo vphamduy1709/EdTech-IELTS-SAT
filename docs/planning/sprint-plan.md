@@ -20,6 +20,15 @@
 | Sprint 2<br>(Tuần 14–15 · 07/12–18/12) | Học sinh làm bài trên phòng thi mô phỏng IELTS on Computer không mất dữ liệu khi mất mạng hay tải lại trang; Reading tự chấm; giáo viên chấm Writing theo rubric và công bố điểm. | Phòng thi hoàn chỉnh (đồng hồ theo hệ thống, tự lưu, khôi phục) + Chấm Reading tự động + Chấm Writing theo rubric + Trang chủ học sinh | • Demo: Học sinh bắt đầu thi -> ngắt wifi và tải lại trang (bài và đồng hồ còn nguyên) -> Nộp bài -> nhận ngay band Reading -> Giáo viên chấm Writing 4 tiêu chí và công bố<br>• Bộ test E2E cho 4 kịch bản nghiệm thu UC-04, UC-06<br>• Báo cáo kiểm thử tải và quét bí mật<br>• URL staging công khai kèm script dữ liệu demo | • Không mất câu trả lời khi mất mạng hoặc tải lại trang (NFR-REL)<br>• Đổi giờ thiết bị không làm thay đổi thời gian làm bài; bài tự đóng sau 30 giây ân hạn (NFR-TIME)<br>• Đáp án không bao giờ gửi tới học sinh trước deadline (NFR-SEC-02)<br>• Band Writing làm tròn đúng quy tắc IELTS<br>• 35/35 FR MUST đạt DoD, 0 lỗi Critical/High tại mốc chốt 18/12 |
 | Tuần 16<br>(Phát hành · 21/12–25/12) | Nghiệm thu nội bộ, quay video demo, hoàn tất tài liệu và bảo vệ thành công. | Bản phát hành v1.0 + Video demo khoảng 7 phút + Báo cáo môn học & slide | • Checklist UAT đạt 100% trên 8 use case của SRS<br>• Video demo bám kịch bản 7 bước SRS mục 7.3<br>• Kho mã gắn tag v1.0 kèm README hướng dẫn chạy lại<br>• Ma trận truy vết FR -> issue -> test đầy đủ<br>• Báo cáo môn học và slide thuyết trình | • 13/13 NFR MUST đạt trên bản phát hành<br>• 7/7 bước demo chạy trơn tru<br>• Hồ sơ nộp đầy đủ trước 25/12 |
 
+### Sprint 3 (mới), mã `S3M`
+
+**Trạng thái:** phạm vi đã duyệt theo CR-10 ngày 27/12/2026, **lịch chưa chốt**. Ngày bắt đầu, các chặng, mốc kiểm tra và bảng task T-055 đến T-081 sẽ được ghi vào file này sau khi PO chốt lịch.
+
+- **Mục tiêu:** Giáo viên soạn, giao và chấm được bài Reading, Writing (Task 1 và Task 2), Listening và Speaking; học sinh làm bài trên phòng thi thật và nhận kết quả của cả 4 kỹ năng, không mất bài khi mất mạng.
+- **Khối lượng:** 122 SP MUST (115 SP việc mới, 7 SP còn lại của T-028 và T-036) và 32 SP SHOULD trong hàng đợi. Người phụ trách: Vũ.
+- **Đặc tả:** [`specs/010`](../../specs/010-skill-media-foundation/spec.md) đến [`specs/014`](../../specs/014-question-types-review/spec.md).
+- `S3M` khác `S3`, là tuần phát hành 21–25/12/2026.
+
 ## 3. Danh sách Task theo Sprint (`02 Sprint Planning`)
 
 | Task ID | Sprint | Sprint Start | Sprint End | Feature ID | Task Name | Task Description | Related FR IDs | Related NFR IDs | Priority | Assigned Role | Assigned Member | Support (Consulted) | Story Points | Complexity | Task Status | Planned Start | Planned End | Dependencies | Acceptance Criteria | Definition of Done |
