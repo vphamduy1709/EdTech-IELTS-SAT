@@ -2,11 +2,11 @@
 
 ## **1. Giới thiệu**
 
-FRD này đặc tả yêu cầu chức năng của bản MVP: 43 FR (35 MUST, 8 SHOULD) trong 8 module, đúng baseline SRS . Quy tắc nghiệp vụ, luồng ngoại lệ và tiêu chí nghiệm thu lấy từ Use Case Specification; mọi tính năng ngoài tài liệu này là ngoài phạm vi.
+FRD này đặc tả 65 FR (53 MUST, 12 SHOULD) trong 8 module: 43 FR của baseline MVP (35 MUST, 8 SHOULD) và 22 FR của Sprint 3 (mới) theo CR-10 (18 MUST, 4 SHOULD). Quy tắc nghiệp vụ, luồng ngoại lệ và tiêu chí nghiệm thu lấy từ Use Case Specification; mọi tính năng ngoài tài liệu này là ngoài phạm vi.
 
 ### **1.1 Phạm vi**
 
-- Sản phẩm: ứng dụng web giúp giáo viên IELTS quản lý lớp, soạn đề Reading và Writing Task 2, giao bài có deadline, chấm Writing theo rubric; học sinh làm bài trên giao diện mô phỏng IELTS on Computer.
+- Sản phẩm: ứng dụng web giúp giáo viên IELTS quản lý lớp, soạn đề Reading và Writing Task 2, giao bài có deadline, chấm Writing theo rubric (Sprint 3 (mới) thêm Listening, Speaking và Writing Task 1); học sinh làm bài trên giao diện mô phỏng IELTS on Computer.
 - Trình duyệt Chrome, Edge, Firefox bản mới nhất; Safari "best effort". Phòng thi chỉ hỗ trợ máy tính, màn hình từ 1280 × 720.
 - Giao diện tiếng Việt; nội dung đề thi tiếng Anh.
 
@@ -14,7 +14,7 @@ FRD này đặc tả yêu cầu chức năng của bản MVP: 43 FR (35 MUST, 8 
 
 - Mã yêu cầu FR-<MODULE>-<số> giữ nguyên theo SRS, dùng để truy vết sang thiết kế, issue GitHub và test case.
 - MUST: bắt buộc, nằm trong luồng demo chính; bước demo dùng tính năng SHOULD là tùy chọn (SRS mục 7.3). SHOULD: chỉ làm khi mọi MUST của module đã đạt Definition of Done, trước mốc 18/12/2026.
-- Cột Sprint theo Kế hoạch dự án mục 3.2: S1 (23/11 – 04/12), S2 (07/12 – 18/12). SHOULD chỉ được kéo vào S2 khi S1 đạt 100% kế hoạch.
+- Cột Sprint theo Kế hoạch dự án mục 3.2: S1 (23/11 – 04/12), S2 (07/12 – 18/12). SHOULD chỉ được kéo vào S2 khi S1 đạt 100% kế hoạch. Sprint 3 (mới) có mã S3M; lịch nằm trong `sprint-plan.md`.
 
 ### **1.3 Thuật ngữ**
 
@@ -24,7 +24,9 @@ FRD này đặc tả yêu cầu chức năng của bản MVP: 43 FR (35 MUST, 8 
 | Attempt (lượt làm bài) | Một lượt làm bài của học sinh cho một Assignment |
 | Dạng câu | Kiểu câu hỏi (Multiple Choice, TFNG, Điền từ); quyết định form nhập của giáo viên và cách trả lời của học sinh |
 | TFNG / YNNG | True / False / Not Given và biến thể Yes / No / Not Given |
-| TR, CC, LR, GRA | 4 tiêu chí chấm Writing: Task Response, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy |
+| TR, CC, LR, GRA | 4 tiêu chí chấm Writing Task 2: Task Response, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy. Task 1 dùng TA (Task Achievement) thay cho TR |
+| FC, LR, GRA, P | 4 tiêu chí chấm Speaking: Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, Pronunciation |
+| Bản ghi | File âm thanh của một câu trả lời Speaking |
 | Dịch vụ AI | Dịch vụ LLM bên ngoài, chỉ cung cấp gợi ý chấm Writing (FR-GRD-07) |
 
 ### **1.4 Giả định và tài liệu nguồn**
@@ -57,7 +59,10 @@ MVP có 3 vai trò người dùng (Guest, Teacher, Student) và 1 hệ thống n
 | Soạn, lưu nháp, xuất bản đề | Đề mình tạo | – |
 | Giao bài, xem danh sách nộp bài | Lớp mình sở hữu | – |
 | Làm bài thi | – | Bài được giao cho lớp mình |
-| Chấm Writing, công bố điểm | Lớp mình sở hữu | – |
+| Chấm Writing và Speaking, công bố điểm | Lớp mình sở hữu | – |
+| Tải audio, hình cho đề | Đề mình tạo | – |
+| Thu và gửi bản ghi | – | Lượt làm của mình |
+| Nghe bản ghi Speaking | Bài thuộc lớp mình sở hữu | Bài của mình |
 | Xem điểm, nhận xét, đáp án | Học sinh trong lớp mình | Của mình, theo FR-GRD-05, 06 |
 | Dashboard lớp, xuất CSV | Lớp mình sở hữu | – |
 
@@ -110,6 +115,7 @@ Quy tắc và ngoại lệ:
 | FR-ASG-02 | Ngoài khoảng \[mở, deadline\], hệ thống không cho bắt đầu làm bài; cổng tự đóng khi quá deadline. | MUST |
 | FR-ASG-03 | Student thấy danh sách bài được giao với trạng thái: Chưa mở / Đang mở / Đã nộp / Đã chấm / Quá hạn. | MUST |
 | FR-ASG-04 | Teacher xem danh sách nộp bài của từng bài được giao: ai đã nộp, nộp lúc nào, điểm, ai chưa nộp. | MUST |
+| FR-ASG-05 | Teacher giao đề của cả 4 kỹ năng. Với Listening và Speaking, hệ thống điền sẵn thời lượng tối thiểu, chặn giá trị nhỏ hơn và hiện đúng 5 trạng thái cho Student. (BR-ASG-01, 09, 10, 11) | MUST |
 
 Trạng thái Student thấy (FR-ASG-03; cột "Khi nào" là cách hiểu đề xuất của Use Case Specification):
 
@@ -117,8 +123,8 @@ Trạng thái Student thấy (FR-ASG-03; cột "Khi nào" là cách hiểu đề
 | --- | --- |
 | Chưa mở | Trước thời điểm mở |
 | Đang mở | Trong khoảng \[mở, deadline\] và chưa nộp |
-| Đã nộp | Đã nộp, chưa có điểm công bố (bài Writing chờ chấm) |
-| Đã chấm | Reading đã tự chấm, hoặc Writing đã được công bố |
+| Đã nộp | Đã nộp, chưa có điểm công bố (bài Writing hoặc Speaking chờ chấm) |
+| Đã chấm | Reading hoặc Listening đã tự chấm, hoặc Writing, Speaking đã được công bố |
 | Quá hạn | Qua deadline mà chưa bắt đầu làm |
 
 Quy tắc và ngoại lệ:
@@ -143,6 +149,14 @@ Teacher soạn đề Reading 1–3 passage với 3 dạng câu và đề Writing
 | FR-EXM-04 | Đề có 2 trạng thái Nháp / Đã xuất bản; đề được lưu nháp bất kỳ lúc nào. Chỉ xuất bản được khi mọi câu đủ trường bắt buộc và có đáp án; câu nào thiếu được đánh dấu cảnh báo. Đề đã được giao thì bị khóa toàn bộ nội dung ảnh hưởng tới hiển thị và chấm điểm (passage, nhóm câu, câu hỏi, thứ tự câu, đáp án, đề bài và số từ tối thiểu); chỉ tiêu đề còn sửa được. Muốn đổi nội dung thì tạo đề mới. | MUST |
 | FR-EXM-05 | Khi đề chưa được giao, Teacher thêm, xóa, đổi thứ tự câu và nhóm câu; số thứ tự câu tự đánh lại liên tục trong toàn đề. | MUST |
 | FR-EXM-06 | Hỗ trợ thêm dạng Matching Headings; thêm dạng mới không làm thay đổi các dạng đã có. | SHOULD |
+| FR-EXM-07 | Teacher tạo đề Listening gồm 1–4 part. Mỗi part có audio, transcript tùy chọn và các nhóm câu hỏi có hướng dẫn, dùng dạng Multiple Choice và Điền từ. (BR-EXM-08) | MUST |
+| FR-EXM-08 | Teacher tải audio lên, thấy tiến độ, thời lượng, nghe thử và thay file khi đề chưa giao. File sai loại hoặc quá dung lượng bị từ chối. (BR-EXM-09, BR-MED-01) | MUST |
+| FR-EXM-09 | Teacher tạo đề Speaking gồm câu hỏi Part 1, thẻ đề Part 2 và câu hỏi Part 3, có xem trước tổng thời gian. (BR-EXM-10) | MUST |
+| FR-EXM-10 | Hệ thống kiểm tra điều kiện xuất bản và khóa nội dung sau khi giao cho đề Listening và Speaking, như FR-EXM-04. (BR-EXM-07, 11) | MUST |
+| FR-EXM-11 | Teacher tạo đề Writing gồm Task 1 có hình, Task 2 hoặc cả hai. (BR-EXM-12) | MUST |
+| FR-EXM-12 | Hỗ trợ dạng Matching Information và Matching Features. (BR-EXM-13) | SHOULD |
+| FR-EXM-13 | Hỗ trợ dạng Multiple Choice nhiều đáp án, kèm bảng band cho các đề có số câu khác 13 và 40. (BR-EXM-13, BR-GRD-01) | SHOULD |
+| FR-EXM-14 | Hỗ trợ dạng gắn nhãn bản đồ, sơ đồ trên hình. (BR-EXM-13) | SHOULD |
 
 ### **4.2 Form nhập theo dạng câu**
 
@@ -191,6 +205,12 @@ Phòng thi là điểm nhấn kỹ thuật chính của MVP (UC-06): bố cục 
 | FR-TAKE-08 | Student bấm Nộp bài, xác nhận qua hộp thoại hiển thị số câu chưa trả lời. | MUST |
 | FR-TAKE-09 | Khi hết giờ, bài được tự động nộp; nếu thiết bị của học sinh mất kết nối hoặc đã đóng, hệ thống vẫn tự đóng Attempt bằng bản lưu cuối cùng | MUST |
 | FR-TAKE-10 | Student đánh dấu "Xem lại" cho từng câu. | MUST |
+| FR-TAKE-11 | Phòng thi Listening có thử loa, tải trước audio, câu hỏi theo part, thanh điều hướng câu, đánh dấu xem lại và đồng hồ. (BR-TAKE-01, 08) | MUST |
+| FR-TAKE-12 | Audio phát đúng một lần, không tua, không phát lại. Tải lại trang thì nghe tiếp từ vị trí đã ghi nhận. (BR-TAKE-09, 10) | MUST |
+| FR-TAKE-13 | Trước bài Speaking, Student cấp quyền micro, thu thử, nghe lại và xác nhận thông báo về bản ghi. (BR-TAKE-11, BR-MED-03) | MUST |
+| FR-TAKE-14 | Phòng thi Speaking hiện từng câu hỏi, đếm thời gian chuẩn bị và trả lời, tự thu và tự sang câu kế. (BR-TAKE-12) | MUST |
+| FR-TAKE-15 | Bản ghi được lưu trên máy, tự gửi và gửi lại khi có mạng. Student thấy trạng thái từng bản ghi và số câu chưa có bản ghi khi nộp bài. (BR-TAKE-13, 14, 15) | MUST |
+| FR-TAKE-16 | Phòng thi Writing cho chuyển qua lại giữa Task 1 và Task 2, mỗi task có bộ đếm từ riêng. (BR-EXM-12) | MUST |
 
 ### **5.2 Bố cục phòng thi**
 
@@ -200,6 +220,15 @@ Phòng thi là điểm nhấn kỹ thuật chính của MVP (UC-06): bố cục 
 | Thanh trên cùng | Tên thí sinh và đồng hồ đếm ngược; đổi màu khi còn 5 phút | Như Reading |
 | Thanh dưới cùng | Điều hướng câu: đã trả lời / chưa trả lời / xem lại | Không có |
 | Công cụ | Đánh dấu "Xem lại" từng câu | Bộ đếm từ thời gian thực |
+
+Bố cục Listening và Speaking (Sprint 3 (mới)):
+
+| Thành phần | Listening | Speaking |
+| --- | --- | --- |
+| Bố cục | Thanh trạng thái audio ở trên, câu hỏi của part hiện tại ở giữa | Một câu hỏi hoặc thẻ đề ở giữa, sóng âm và trạng thái thu bên dưới |
+| Thanh trên cùng | Tên thí sinh, đồng hồ, chỉnh âm lượng | Tên thí sinh, đồng hồ chung, part hiện tại |
+| Thanh dưới cùng | Điều hướng câu theo part | Tiến độ câu và trạng thái gửi từng bản ghi |
+| Công cụ | Đánh dấu Xem lại | Nút Xong câu này; ô ghi chú ở Part 2, không nộp |
 
 Font không chân, chỉ hỗ trợ máy tính từ 1280 × 720 (NFR-USA-01).
 
@@ -251,8 +280,15 @@ Reading được chấm tự động ngay khi nộp; Writing do Teacher chấm t
 | FR-GRD-03 | Form chấm có 4 tiêu chí TR, CC, LR, GRA; mỗi tiêu chí nhận điểm 0–9 bước 0,5 và một ô nhận xét. | MUST |
 | FR-GRD-04 | Band tổng = trung bình 4 tiêu chí, làm tròn theo quy tắc IELTS (.25 lên .5; .75 lên số nguyên kế tiếp). | MUST |
 | FR-GRD-05 | Teacher lưu nháp hoặc công bố kết quả; Student chỉ thấy điểm Writing sau khi công bố. | MUST |
-| FR-GRD-06 | Sau deadline + 30 giây ân hạn (NFR-TIME-02), Student xem lại bài Reading với đáp án đúng/sai từng câu; trước mốc này chỉ thấy số điểm. | MUST |
+| FR-GRD-06 | Sau deadline + 30 giây ân hạn (NFR-TIME-02), Student xem lại bài Reading với đáp án đúng/sai từng câu; trước mốc này chỉ thấy số điểm. Với câu Multiple Choice, câu trả lời và đáp án hiện bằng nhãn A, B, C kèm nội dung lựa chọn. | MUST |
 | FR-GRD-07 | AI gợi ý chấm: Teacher bấm "Gợi ý AI"; hệ thống xử lý mà không chặn thao tác của Teacher, rồi hiển thị band dự kiến cho 4 tiêu chí và danh sách lỗi ngữ pháp/từ vựng kèm trích dẫn. Teacher chấp nhận hoặc sửa, AI không tự công bố điểm. | SHOULD |
+| FR-GRD-08 | Bài Listening được chấm tự động khi nộp và quy đổi band theo bảng Listening. (BR-GRD-07) | MUST |
+| FR-GRD-09 | Sau deadline + 30 giây, Student xem đáp án từng câu, transcript và nghe lại audio. (BR-GRD-02, 08) | MUST |
+| FR-GRD-10 | Màn hình chấm Speaking chia đôi: câu hỏi và trình phát bên trái, form FC, LR, GRA, P bên phải. (BR-GRD-09, BR-TAKE-15) | MUST |
+| FR-GRD-11 | Teacher lưu nháp hoặc công bố điểm Speaking. Student chỉ thấy điểm, nhận xét và band sau khi công bố. (BR-GRD-10, 11) | MUST |
+| FR-GRD-12 | Màn hình chấm Writing hiện đề bài và số từ tối thiểu cạnh bài làm. (BR-GRD-03) | MUST |
+| FR-GRD-13 | Teacher chấm riêng Task 1 và Task 2, hệ thống tính band chung có trọng số. (BR-GRD-12) | MUST |
+| FR-GRD-14 | Màn xem lại hiện passage hoặc transcript, câu hỏi, câu trả lời, đáp án và giải thích. (BR-GRD-02) | SHOULD |
 
 ### **6.2 Quy tắc chấm Reading**
 
@@ -276,6 +312,14 @@ Trung bình 4 tiêu chí được làm tròn về nửa band gần nhất. Các 
 - Lưu nháp: Student chưa thấy gì, bài hiện trạng thái Đã nộp.
 - Còn tiêu chí chưa có điểm: không cho công bố, đánh dấu tiêu chí còn thiếu (đề xuất).
 - Kết quả chấm ghi người chấm; sau khi công bố, Student thấy điểm 4 tiêu chí, nhận xét từng tiêu chí và band tổng.
+
+Đề Writing hai task: band chung = (trung bình Task 1 + 2 × trung bình Task 2) / 3, chỉ làm tròn một lần ở bước cuối (BR-GRD-12). Ví dụ: 6.0 và 7.0 cho band 6.5; 5.0 và 6.5 cho band 6.0. Gợi ý AI chỉ hỗ trợ Task 2.
+
+### **6.3A Quy tắc chấm Listening và Speaking**
+
+- Listening dùng quy tắc so đáp án của Reading và bảng band riêng cho đề 40 câu (BR-GRD-07).
+- Speaking có một bộ điểm FC, LR, GRA, P cho cả bài; band là trung bình 4 tiêu chí, làm tròn như Writing (BR-GRD-09, 10).
+- Không công bố điểm Speaking khi thiếu tiêu chí hoặc khi còn bản ghi đang trong 15 phút chờ (BR-GRD-11).
 
 ### **6.4 Gợi ý AI (FR-GRD-07)**
 
@@ -312,18 +356,18 @@ Thông báo qua email hoặc Zalo nằm ngoài phạm vi MVP (SRS 7.2).
 
 ## **8. Truy vết use case – yêu cầu**
 
-8 use case phủ 33/35 FR MUST; FR-ASG-03, FR-DSH-01 (MUST) và 5 FR SHOULD chưa gắn với use case nào trong SRS mục 5.1.
+8 use case phủ 51/53 FR MUST; FR-ASG-03, FR-DSH-01 (MUST) và 5 FR SHOULD chưa gắn với use case nào trong SRS mục 5.1.
 
 | Use case | Tác nhân | FR MUST | FR SHOULD | NFR chính | Bước demo |
 | --- | --- | --- | --- | --- | --- |
 | UC-01 Đăng ký / đăng nhập | Guest | AUTH-01, 02, 03 | – | SEC-01 | – |
 | UC-02 Quản lý lớp và buổi học | Teacher | CLS-01, 02, 04, 05 | CLS-07 | – | – |
 | UC-03 Tham gia lớp bằng mã | Student | CLS-03, 06 | – | – | – |
-| UC-04 Soạn đề Reading / Writing | Teacher | EXM-01..05 | EXM-06 | – | 1 |
-| UC-05 Giao bài cho lớp | Teacher | ASG-01, 02, 04 | – | – | 2, 6 |
-| UC-06 Làm bài thi | Student | TAKE-01..10 | – | REL-01..03, TIME-01..02, SEC-02, USA-01 | 3 |
-| UC-07 Chấm Writing theo rubric | Teacher, Dịch vụ AI | GRD-02..05 | GRD-07 | PERF-02, SEC-04 | 5 |
-| UC-08 Xem kết quả và đáp án | Student | GRD-01, 06 | – | SEC-02 | 4 |
+| UC-04 Soạn đề 4 kỹ năng | Teacher | EXM-01..05, 07..11 | EXM-06, 12, 13, 14 | SEC-05, 06 | 1 |
+| UC-05 Giao bài cho lớp | Teacher | ASG-01, 02, 04, 05 | – | – | 2, 6 |
+| UC-06 Làm bài thi | Student | TAKE-01..16 | – | REL-01..05, TIME-01..03, SEC-02, 05, 06, USA-01, 03, PERF-05 | 3 |
+| UC-07 Chấm Writing và Speaking theo rubric | Teacher, Dịch vụ AI | GRD-02..05, 10..13 | GRD-07 | PERF-02, SEC-04, 05 | 5 |
+| UC-08 Xem kết quả và đáp án | Student | GRD-01, 06, 08, 09 | GRD-14 | SEC-02, 05 | 4 |
 
 Yêu cầu chưa thuộc use case nào (theo Use Case Specification mục 11):
 
@@ -338,7 +382,7 @@ Bước 6 của demo (dashboard lớp) dùng FR-DSH-02, nên UC-09 cần có tr�
 
 ## **9. Ràng buộc phi chức năng gắn với tính năng**
 
-NFR đầy đủ (18 yêu cầu) nằm trong SRS mục 4; bảng dưới chỉ nêu các NFR làm thay đổi hành vi chức năng.
+NFR đầy đủ (26 yêu cầu) nằm trong SRS mục 4; bảng dưới chỉ nêu các NFR làm thay đổi hành vi chức năng.
 
 | Mã | Ràng buộc | Áp dụng cho | Ưu tiên |
 | --- | --- | --- | --- |
@@ -354,10 +398,18 @@ NFR đầy đủ (18 yêu cầu) nằm trong SRS mục 4; bảng dưới chỉ n
 | NFR-PERF-02 | Gợi ý AI không chặn giao diện: xác nhận trong 300 ms, có trạng thái xử lý, quá 90 giây thì báo thất bại | FR-GRD-07 | SHOULD |
 | NFR-SEC-04 | Kết quả AI được kiểm tra định dạng và miền giá trị, thử lại tối đa 2 lần | FR-GRD-07 | SHOULD |
 | NFR-PERF-04 | Thống kê và dashboard dưới 1 giây | FR-DSH-02, 03 | SHOULD |
+| NFR-REL-04 | Bản ghi đang thu được lưu trên máy theo từng khúc tối đa 5 giây. Đóng tab hoặc tải lại trang làm mất nhiều nhất 5 giây cuối. | FR-TAKE-15 | MUST |
+| NFR-REL-05 | Sau khi audio đã tải xong, mất mạng không làm gián đoạn việc nghe và trả lời. | FR-TAKE-11 | MUST |
+| NFR-TIME-03 | Server nhận file bản ghi tối đa 15 phút sau giờ kết thúc, chỉ với bản ghi đã đăng ký trước giờ kết thúc + 30 giây. | FR-TAKE-15 | MUST |
+| NFR-SEC-05 | Audio, hình và bản ghi không truy cập công khai được. Link có hạn tối đa 10 phút và chỉ cấp sau khi kiểm tra quyền. | FR-EXM-08, FR-GRD-10, 11 | MUST |
+| NFR-SEC-06 | Server kiểm tra loại và dung lượng thật của file: audio đề tối đa 50 MB, hình tối đa 5 MB, bản ghi tối đa 10 MB mỗi câu. | FR-EXM-08, FR-TAKE-15 | MUST |
+| NFR-SEC-07 | Bản ghi Speaking tự xóa sau 90 ngày kể từ khi công bố điểm. | FR-TAKE-13 | SHOULD |
+| NFR-USA-03 | Thu âm chạy trên Chrome, Edge và Firefox bản mới nhất. Trình duyệt không hỗ trợ được báo trước khi bắt đầu lượt làm. | FR-TAKE-13, 14 | MUST |
+| NFR-PERF-05 | Audio của đề Listening 30 phút tải xong trong 20 giây với mạng 10 Mbps. | FR-TAKE-11 | SHOULD |
 
 ## **10. Tổng hợp phạm vi và câu hỏi mở**
 
-MVP có 43 FR: 35 MUST nằm trọn trong 2 sprint (18 FR ở S1, 17 FR ở S2) và 8 SHOULD chỉ làm khi còn dư năng lực, mục tiêu tối thiểu 2/8.
+Baseline MVP có 43 FR: 35 MUST nằm trọn trong 2 sprint (18 FR ở S1, 17 FR ở S2) và 8 SHOULD chỉ làm khi còn dư năng lực, mục tiêu tối thiểu 2/8. Sprint 3 (mới) thêm 18 MUST và 4 SHOULD theo CR-10.
 
 ### **10.1 Số yêu cầu theo module**
 
@@ -365,13 +417,13 @@ MVP có 43 FR: 35 MUST nằm trọn trong 2 sprint (18 FR ở S1, 17 FR ở S2) 
 | --- | --- | --- | --- |
 | AUTH – Xác thực | 3 | 0 | S1 |
 | CLS – Lớp học | 6 | 1 | S1 |
-| EXM – Soạn đề | 5 | 1 | S1 |
-| ASG – Giao bài | 4 | 0 | S1 |
-| TAKE – Làm bài | 10 | 0 | S2 |
-| GRD – Chấm bài | 6 | 1 | S2 |
+| EXM – Soạn đề | 10 | 4 | S1, S3M |
+| ASG – Giao bài | 5 | 0 | S1, S3M |
+| TAKE – Làm bài | 16 | 0 | S2, S3M |
+| GRD – Chấm bài | 12 | 2 | S2, S3M |
 | DSH – Thống kê | 1 | 3 | S2 |
 | NTF – Thông báo | 0 | 2 | – |
-| **Tổng** | **35** | **8** |  |
+| **Tổng** | **53** | **12** |  |
 
 Thứ tự làm SHOULD khi còn dư năng lực (Product Description mục 1.3):
 
