@@ -1,5 +1,7 @@
 # Sequence Diagram — Nền tảng luyện thi IELTS (MVP)
 
+> **Sprint 3 (mới), CR-10, 27/12/2026:** file này mô tả API v1.1.1. Bản v1.2 sẽ thêm SEQ-21 (tải file), SEQ-22 (nghe Listening), SEQ-23 (thu và nộp Speaking), SEQ-24 (chấm Speaking) và sửa SEQ-07, 08, 09, 11, 13, 14, 15, 16. Các sơ đồ này được vẽ trong task backend của từng kỹ năng. Luồng bằng chữ đã có ở mục 7.8 của [System Architecture v1.3](<../system architecture/01-system-architecture-v1.3.md>).
+
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | SD-04 |

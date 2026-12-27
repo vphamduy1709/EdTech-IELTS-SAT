@@ -1,4 +1,6 @@
-# **1. System Architecture — v1.2**
+# **1. System Architecture — v1.3**
+
+> **Sprint 3 (mới), CR-10, 27/12/2026:** bản tóm lược này đã thêm phần Listening, Speaking và Writing hai task ở mức component, dữ liệu và API. Các hình vẫn là bản v1.2. Phần mới chưa được triển khai.
 
 **Architecture Pattern & Overall Design**
 
@@ -10,23 +12,24 @@ Stack: Vite + React + TypeScript (Vercel); Node.js + Express + TypeScript (Railw
 
 **Hình 1. Kiến trúc logic rút gọn (SA-01 v1.2, §4.0).**
 
-Phạm vi: 8 module nghiệp vụ, 11 component chính, 10 frontend subcomponent và 8 API group. NTF là SHOULD; AI là mở rộng của GRD, không cản luồng MUST. Các actor: Guest, Teacher, Student và AIService (ngoài hệ thống).
+Phạm vi: 9 module nghiệp vụ, 12 component chính, 12 frontend subcomponent và 9 API group. NTF là SHOULD; AI là mở rộng của GRD, không cản luồng MUST. Các actor: Guest, Teacher, Student và AIService (ngoài hệ thống).
 
 ### **1.1. Component responsibilities & data architecture**
 
 | **Component** | **Trách nhiệm** |
 | --- | --- |
-| WebFrontend | Giao diện, timer, local draft, autosave, recovery. |
+| WebFrontend | Giao diện, timer, local draft, autosave, recovery; phát audio một lần và thu âm (Sprint 3 (mới)). |
 | WebApi | Routing, session/Origin, validation, DTO, error mapping, audit. |
 | AuthManagement | User, membership, đăng ký/đăng nhập/đăng xuất. |
 | ClassManagement | Lớp, mã tham gia, enrollment, lịch, nhận xét. |
-| ExamManagement | Soạn đề, publish, khóa nội dung, safe exam DTO. |
+| ExamManagement | Soạn đề cho 4 kỹ năng, publish, khóa nội dung, safe exam DTO. |
 | AssignmentManagement | Giao bài, eligibility, danh sách và trạng thái. |
-| AttemptManagement | Start/resume, sync, cutoff, submit, lưu điểm Reading. |
-| GradingManagement | Reading scoring, rubric Writing, publish, AI jobs. |
+| AttemptManagement | Start/resume, sync, cutoff, submit, lưu điểm Reading và Listening, vị trí nghe, đăng ký bản ghi. |
+| GradingManagement | Reading và Listening scoring, rubric Writing (từng task) và Speaking, publish, AI jobs. |
+| MediaManagement | Cấp link có hạn, kiểm tra file, quản lý audio, hình và bản ghi trong kho riêng tư (Sprint 3 (mới)). |
 | DashboardManagement | Tổng hợp qua read ports; không đọc DB trực tiếp. |
 | NotificationManagement | Thông báo, dedupe và nhắc hạn (SHOULD). |
-| BackgroundJobs | Lập lịch, claim job, finalize, retry/recovery. |
+| BackgroundJobs | Lập lịch, claim job, finalize, retry/recovery, dọn file. |
 
 #### **ERD v1 — mapping quyền sở hữu**
 
@@ -35,9 +38,9 @@ Phạm vi: 8 module nghiệp vụ, 11 component chính, 10 frontend subcomponent
 | Identity & Tenancy (4) | AuthManagement: organizations, users, org\_members, auth\_sessions. |
 | Classroom (4) | ClassManagement: classes, enrollments, class\_sessions, session\_notes. |
 | Content (6) | ExamManagement: exams, exam\_sections, question\_groups, questions, question\_keys; GradingManagement: band\_scales. |
-| Assignment & Attempt (3) | AssignmentManagement: assignments; AttemptManagement: attempts, attempt\_answers. |
+| Assignment & Attempt (4) | AssignmentManagement: assignments; AttemptManagement: attempts, attempt\_answers, attempt\_playbacks (Sprint 3 (mới)). |
 | Grading (3) | GradingManagement: grades, grade\_items, grade\_annotations. |
-| Platform (4) | GradingManagement: ai\_jobs; NotificationManagement: notifications; WebApi: audit\_logs; ExamManagement: media\_files (Phase 2). |
+| Platform (5) | GradingManagement: ai\_jobs; NotificationManagement: notifications; WebApi: audit\_logs, idempotency\_keys; MediaManagement: media\_files (Sprint 3 (mới)). |
 
 Một organization mặc định; role lấy từ org\_members. UTC/timestamptz, hiển thị theo organizations.timezone; DB now() quyết định thời gian. Unique (assignment\_id, student\_id) và (attempt\_id, question\_id). Mỗi bảng có một owner ghi chính; đọc liên module qua port. ERD chi tiết đã có trong tài liệu chung.
 
@@ -51,13 +54,15 @@ Reliability & time. Lưu local ≤1s, sync online ≤10s; flush best effort trư
 
 Security. Argon2id + salt; opaque session cookie HttpOnly/Secure/SameSite=Lax, hạn 24h, revoke logout. Check Origin cho mutation, role/org/owner/enrollment ở server. Không gửi answer keys trước deadline + 30 giây ân hạn hoặc điểm Writing nháp; không cache key/token.
 
+Media (Sprint 3 (mới)). Audio, hình và bản ghi nằm trong kho riêng tư; trình duyệt tải trực tiếp bằng link tối đa 10 phút, cấp sau khi kiểm tra quyền. Transcript được bảo vệ như đáp án. Bản ghi đăng ký trước endsAt + 30 giây, file được chờ tới endsAt + 15 phút.
+
 Deployment & quality. Public HTTPS URL, PostgreSQL connection pool, worker không phụ thuộc request; CI test/review/secret scan, coverage nghiệp vụ ≥60%, seed demo. Mục tiêu p95 <500 ms với 50 Student × 20 Assignment; AI ACK ≤300 ms, timeout 90s, tối đa 2 retry sai format (SHOULD).
 
 #### **Các blocker trước triển khai**
 
 Offline cold reload mất monotonic anchor chưa chứng minh được ±2s; dữ liệu chưa sync không chuyển máy được. ERD chưa đủ durable admission/idempotency journal; cần test race tại cutoff/restart, chốt band scale theo số câu, kiểm chứng worker hosting miễn phí. Tránh dùng lại đề có deadline chồng nhau. Class Diagram bên ngoài chưa đối chiếu. Các chính sách archive/remove, sửa đề/điểm và gia hạn giữ theo assumptions đã duyệt.
 
-Nguồn chi tiết: 01-system-architecture-v1.2.md (§2, 4–14); ERD v1 và SRS/BR trong Project Description cuối cùng.
+Nguồn chi tiết: [01-system-architecture-v1.3.md](<Overall Design/system architecture/01-system-architecture-v1.3.md>) (§2, 4–14); ERD v1 và SRS/BR trong Project Description cuối cùng.
 
 ## **2. Sequence Diagram — v1.1**
 
@@ -123,7 +128,7 @@ SEQ-15/17 · API-32–34/37–38 · FR-GRD-02..05/07, NFR-PERF-02, NFR-SEC-04
 
 TR/CC/LR/GRA: 0–9 bước 0,5; trung bình làm tròn nửa band, .25/.75 làm tròn lên. AI ≤300ms ACK, timeout 90s, tối đa 2 retry kết quả sai format; chấm tay vẫn chạy, AI không tự công bố. Writing draft ẩn; publish cập nhật resultStatus=GRADED cùng audit trong transaction.
 
-Các luồng còn lại (lớp, ghi danh, lịch, dashboard, notification, review chi tiết) nằm trong 04-sequence-diagram-v1.1.md; coverage đầy đủ 44/44 thuộc bản kỹ thuật, không phải sáu hình trên.
+Các luồng còn lại (lớp, ghi danh, lịch, dashboard, notification, review chi tiết) nằm trong 04-sequence-diagram-v1.1.md; coverage đầy đủ 44/44 thuộc bản kỹ thuật, không phải sáu hình trên. SEQ-21 đến 24 của Sprint 3 (mới) sẽ được vẽ trong task backend của từng kỹ năng.
 
 ## **3. API Contract — v1.1**
 
@@ -216,6 +221,21 @@ Path tương đối so với /api/v1. G = Guest; T = Teacher; S = Student; \* = 
 
 Nguồn: 03-endpoint-registry-v1.1.csv và 04-endpoint-sequence-coverage-v1.1.csv.
 
+### **3.2A. API mới của Sprint 3 (mới) — contract v1.2**
+
+Tất cả là MUST, chưa triển khai. Chi tiết và phần thay đổi của API cũ: [03-api-contract-v1.2.md](<Overall Design/API contract/03-api-contract-v1.2.md>).
+
+| **API-ID** | **Method / path** | **operationId** | **Role** | **SEQ** |
+| --- | --- | --- | --- | --- |
+| API-45 | POST /media/uploads | createUpload | T | 21 |
+| API-46 | POST /media/{mediaId}/complete | completeUpload | T/S | 21, 23 |
+| API-47 | GET /media/{mediaId}/url | getMediaUrl | T/S | 21–24 |
+| API-48 | PUT /attempts/{attemptId}/playback | savePlayback | S | 22 |
+| API-49 | POST /attempts/{attemptId}/recordings | registerRecording | S | 23 |
+| API-50 | GET /attempts/{attemptId}/speaking-submission | getSpeakingSubmission | T | 24 |
+| API-51 | PUT /attempts/{attemptId}/speaking-grade | saveSpeakingDraft | T | 24 |
+| API-52 | POST /attempts/{attemptId}/speaking-grade/publish | publishSpeakingGrade | T | 24 |
+
 ### **3.3. Attempt API — contract trọng tâm**
 
 **API-28 startOrResume: POST /assignments/{assignmentId}/attempts**
@@ -246,4 +266,4 @@ SubmitInput: operationKey, changes\[\], submissionType (MANUAL/AUTO). Merge pend
 
 Tham chiếu kỹ thuật: 03-api-contract-v1.1.md, 03-api-contract-v1.1.openapi.yaml (101 schemas, v1.1.1), 03-endpoint-registry-v1.1.csv; 04-sequence-diagram-v1.1.md và ZIP PlantUML; 05-cross-document-consistency-checklist-v1.1.md. Nguồn yêu cầu: EdTech Ielts & SAT final cuoi cung .docx (97 trang).
 
-Trạng thái: bản tóm lược của baseline đã duyệt; 43 FR, 18 NFR và 44 endpoint được truy vết trong bản đầy đủ. Chưa render bằng PlantUML chính thức, chưa kiểm thử triển khai, chưa đối chiếu Class Diagram bên ngoài; blocker ghi tại §1.2 và checklist.
+Trạng thái: bản tóm lược của baseline đã duyệt; 43 FR, 18 NFR và 44 endpoint của MVP được truy vết trong bản đầy đủ; Sprint 3 (mới) thêm 22 FR, 8 NFR và 8 endpoint. Chưa render bằng PlantUML chính thức, chưa kiểm thử triển khai, chưa đối chiếu Class Diagram bên ngoài; blocker ghi tại §1.2 và checklist.

@@ -12,7 +12,7 @@ Tài liệu này mô tả quy trình làm việc chuẩn hiện tại của nhó
 | **Kế hoạch Sprint & Task** | Danh sách `T-001..T-054`, phân công, lịch và DoD | [`sprint-plan.md`](sprint-plan.md) |
 | **Đặc tả gốc (Docs)** | SRS, FRD, NFR, Business Rules, Use Cases, ERD, API Contract | [`docs/README.md`](../README.md) |
 | **Đặc tả theo Feature (`specs/`)** | `spec.md`, `plan.md`, `tasks.md` cho từng feature (Spec Kit) | [`specs/README.md`](../../specs/README.md) |
-| **Kiểm thử & Truy vết** | 37 test case (`TC-001..TC-037`), hướng dẫn test, registry tự động | [`testing-and-quality.md`](testing-and-quality.md), [`testing-guide.md`](testing-guide.md), [`traceability.json`](traceability.json) |
+| **Kiểm thử & Truy vết** | 66 test case (`TC-001..TC-066`), hướng dẫn test, registry tự động | [`testing-and-quality.md`](testing-and-quality.md), [`testing-guide.md`](testing-guide.md), [`traceability.json`](traceability.json) |
 
 **Tech stack đã chốt:**
 - **Backend:** Node.js + Express + TypeScript + Prisma + Vitest (deploy trên **Railway**).
