@@ -272,8 +272,14 @@ function LiveExamFinished({ finished, skill, detailPath }: { finished: Finished;
       <section className="exam-completion-card">
         <h1>{title}</h1>
         <p>{body}</p>
+        {finished.kind === "submitted" && finished.result.result.skill === "READING" && (
+          <p>Band Reading <strong>{finished.result.result.band.toFixed(1)}</strong> · Câu đúng {finished.result.result.rawCorrect} / {finished.result.result.totalQuestions}</p>
+        )}
         <div className="exam-completion-actions">
-          <Link className="exam-button exam-button--primary" to={detailPath}>Xem bài được giao</Link>
+          {finished.kind === "submitted" && (
+            <Link className="exam-button exam-button--primary" to={`/student/attempts/${finished.result.attemptId}/result`}>Xem kết quả</Link>
+          )}
+          <Link className={`exam-button${finished.kind === "submitted" ? "" : " exam-button--primary"}`} to={detailPath}>Xem bài được giao</Link>
           <Link className="exam-button" to="/student">Về trang chủ</Link>
         </div>
       </section>

@@ -194,7 +194,8 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/assignment/__tests__/assignment.test.ts"
+        "backend/src/modules/assignment/__tests__/assignment.test.ts",
+        "e2e/tests/assignment.spec.ts"
       ]
     },
     {
@@ -234,8 +235,8 @@
       "feature": "F05",
       "testType": "E2E",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": ["e2e/tests/live-exam-uat.spec.ts"]
     },
     {
       "id": "TC-018",
@@ -247,7 +248,8 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "e2e/tests/exam-room.spec.ts"
+        "e2e/tests/exam-room.spec.ts",
+        "e2e/tests/assignment.spec.ts"
       ]
     },
     {
@@ -259,8 +261,8 @@
       "feature": "F05",
       "testType": "E2E",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": ["e2e/tests/live-exam-uat.spec.ts"]
     },
     {
       "id": "TC-020",
@@ -270,8 +272,8 @@
       "feature": "F05",
       "testType": "E2E",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": ["e2e/tests/live-exam-uat.spec.ts"]
     },
     {
       "id": "TC-021",
@@ -282,8 +284,8 @@
       "feature": "F05",
       "testType": "E2E",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": ["e2e/tests/live-exam-uat.spec.ts"]
     },
     {
       "id": "TC-022",
@@ -293,8 +295,8 @@
       "feature": "F05",
       "testType": "E2E",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": ["e2e/tests/live-exam-uat.spec.ts"]
     },
     {
       "id": "TC-023",
@@ -346,7 +348,8 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/grading/__tests__/result-security.integration.test.ts"
+        "backend/src/modules/grading/__tests__/result-security.integration.test.ts",
+        "e2e/tests/student-result.spec.ts"
       ]
     },
     {
@@ -386,7 +389,8 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/grading/__tests__/writing-publication.integration.test.ts"
+        "backend/src/modules/grading/__tests__/writing-publication.integration.test.ts",
+        "e2e/tests/assignment.spec.ts"
       ]
     },
     {

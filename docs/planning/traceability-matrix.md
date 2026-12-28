@@ -2,6 +2,8 @@
 
 > Đồng bộ từ Google Sheet `Edtech SAT & IELTS` (tab `06 Backlog & Traceability`).
 
+> [T-045, kiểm thử local 28/12/2026](uat-t045.md) · 57 ca Playwright trên Chromium, Firefox, Edge có kết quả Pass (54/57 lần đầu; retest 18/18 của ba file sửa từ đó); backend 266/266, frontend 184/184. TC-013/014, TC-017–022, TC-026/027/029 đã kiểm chứng tích hợp trên ứng viên T-028 `57a62c4` cùng thay đổi T-045. Registry đã cập nhật liên kết test; chờ PR/CI, nghiệm thu staging và xác nhận Sheet trước khi cập nhật trạng thái bản phát hành.
+
 > [T-037, kiểm tra local 18/12/2026](t-037-verification.md) · TC-004 (NFR-SEC-01) và TC-026 (NFR-SEC-02, FR-GRD-06) đạt hồi quy. TC-031 (NFR-PERF-01) đạt 3/3 ở phương án A, stress FAIL. Cần PO/reviewer xác nhận nhịp 120 giây. TC-032 (NFR-SEC-03) quét local sạch, đối chiếu CI theo SHA của PR. Giữ nguyên snapshot Sheet.
 
 > Ghi nhận local T-017 ngày 01/12/2026: TC-006 (FR-CLS-02/03) và TC-007 (FR-CLS-05/06) đã có test tự động tại `e2e/tests/classroom.spec.ts`, qua Chromium/Firefox/Edge ở 1280×720 với backend và PostgreSQL thật. Registry `traceability.json` đã cập nhật `implemented`. Các cột nghiệm thu và trạng thái Google Sheet trong snapshot dưới đây chưa được thay đổi; còn chờ PR/CI, review wireframe và staging.

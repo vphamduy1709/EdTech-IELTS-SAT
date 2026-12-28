@@ -2,6 +2,8 @@
 
 > Đồng bộ từ Google Sheet `Edtech SAT & IELTS` (tab `09 Testing & Quality`).
 
+> [Biên bản T-045 ngày 28/12/2026](uat-t045.md) ghi kết quả kiểm thử local, sổ lỗi và nội dung đề xuất cập nhật sheet 09 sau review. Trạng thái nghiệm thu của bản phát hành tiếp tục theo Google Sheet.
+
 | Test Case ID | Related Requirement | Feature | Test Type | Test Scenario | Expected Result | Planned Sprint | Test Status | Actual Result | Bug ID | Severity | Tester | Fix Owner | Found in Sprint | Retest Status | Regression Required | Acceptance Status | Source |  | Tổng số test case | 37 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | TC-001 | FR-AUTH-01 | F01 | Integration | Đăng ký với email đã tồn tại hoặc mật khẩu dưới 8 ký tự | Bị từ chối kèm thông báo lỗi; email hợp lệ đăng ký được với vai trò đã chọn | S1 | Pass | Vitest pass (auth.test.ts); CI main 68716cf xanh; PR #9 |  |  | Vũ |  |  |  |  | Pending | FR-AUTH-01 |  | Pass | 21 |
