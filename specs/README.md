@@ -24,7 +24,7 @@ Thư mục này chứa các đặc tả triển khai theo từng Feature theo qu
 
 ## Sprint 3 (mới) Specifications
 
-Phạm vi đã duyệt theo CR-10 ngày 27/12/2026, mã sprint `S3M`, chưa chốt lịch. Mọi task do Vũ phụ trách. `plan.md` và `tasks.md` được sinh khi bắt đầu từng spec.
+Phạm vi đã duyệt theo CR-10 ngày 27/12/2026, mã sprint `S3M`, lịch nằm trong `docs/planning/sprint-plan.md`. Mọi task do Vũ phụ trách. `plan.md` và `tasks.md` được sinh khi bắt đầu từng spec.
 
 | Folder | Feature | Sprint Tasks | Ưu tiên |
 | --- | --- | --- | --- |

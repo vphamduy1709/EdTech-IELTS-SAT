@@ -45,7 +45,7 @@ Thư mục `docs/` là **Single Source of Truth** cho toàn bộ nền tảng lu
 
 | Tài liệu | Nội dung chính |
 |---|---|
-| [sprint-plan.md](planning/sprint-plan.md) | Phân công nhân sự, Sprint Goals, DoD và danh sách Task (`T-001`..`T-054`) |
+| [sprint-plan.md](planning/sprint-plan.md) | Phân công nhân sự, Sprint Goals, DoD và danh sách Task (`T-001`..`T-081`) |
 | [traceability-matrix.md](planning/traceability-matrix.md) | Ma trận truy vết `FR/NFR ↔ Use Case ↔ Task ↔ Test Case` |
 | [testing-and-quality.md](planning/testing-and-quality.md) | Kế hoạch kiểm thử và danh sách Test Cases (`TC-001`..`TC-066`) |
 | [testing-guide.md](planning/testing-guide.md) | Hướng dẫn viết, chạy và truy vết test (Vitest, Playwright, CI) |

@@ -29,7 +29,7 @@ This file is the entry point for AI coding agents working on this repository. Re
 | Target API contract for Sprint 3 (new) (v1.2, 52 endpoints, OpenAPI; CR-10) | [`03-api-contract-v1.2.md`](<docs/architecture/Overall Design/API contract/03-api-contract-v1.2.md>), [`03-api-contract-v1.2.openapi.yaml`](<docs/architecture/Overall Design/API contract/03-api-contract-v1.2.openapi.yaml>) |
 | System architecture v1.3 (components, ADRs, flows) | [`01-system-architecture-v1.3.md`](<docs/architecture/Overall Design/system architecture/01-system-architecture-v1.3.md>) |
 | Database design (ERD v1: 24 tables + `idempotency_keys` added 2026-12-01; §12 is the Sprint 3 (new) extension, 26 tables) | [`docs/architecture/database-design.md`](docs/architecture/database-design.md) |
-| Sprint plan & task list (`T-001`..`T-054`) | [`docs/planning/sprint-plan.md`](docs/planning/sprint-plan.md) |
+| Sprint plan & task list (`T-001`..`T-081`) | [`docs/planning/sprint-plan.md`](docs/planning/sprint-plan.md) |
 | Development process & testing guide | [`docs/planning/development-process.md`](docs/planning/development-process.md), [`docs/planning/testing-guide.md`](docs/planning/testing-guide.md) |
 | QA test cases & traceability | [`docs/planning/testing-and-quality.md`](docs/planning/testing-and-quality.md), [`docs/planning/traceability-matrix.md`](docs/planning/traceability-matrix.md), [`docs/planning/traceability.json`](docs/planning/traceability.json) |
 | Backend modules | [`backend/README.md`](backend/README.md) |

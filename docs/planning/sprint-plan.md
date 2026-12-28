@@ -22,12 +22,63 @@
 
 ### Sprint 3 (mới), mã `S3M`
 
-**Trạng thái:** phạm vi đã duyệt theo CR-10 ngày 27/12/2026, **lịch chưa chốt**. Ngày bắt đầu, các chặng, mốc kiểm tra và bảng task T-055 đến T-081 sẽ được ghi vào file này sau khi PO chốt lịch.
+**Trạng thái:** phạm vi duyệt theo CR-10 ngày 27/12/2026; lịch lập ngày 28/12/2026 theo ngày thuyết trình **07/01/2027** do PO cung cấp. Các chặng sau 07/01 là dự kiến, tính lại theo tốc độ thật sau chặng 1.
 
 - **Mục tiêu:** Giáo viên soạn, giao và chấm được bài Reading, Writing (Task 1 và Task 2), Listening và Speaking; học sinh làm bài trên phòng thi thật và nhận kết quả của cả 4 kỹ năng, không mất bài khi mất mạng.
-- **Khối lượng:** 122 SP MUST (115 SP việc mới, 7 SP còn lại của T-028 và T-036) và 32 SP SHOULD trong hàng đợi. Người phụ trách: Vũ.
+- **Khối lượng:** 122 SP MUST (115 SP việc mới, 7 SP còn lại của T-028 và T-036) và 32 SP SHOULD trong hàng đợi. Người phụ trách mọi task: Vũ. Mỗi PR vẫn cần một thành viên khác review.
+- **Cách tính:** 15 SP trong 10 ngày làm việc (D-04, Pending), làm lần lượt từng task. Đã trừ 01/01, 07/01 và Tết 04/02–10/02; 16/04, 30/04 và 03/05 là ngày nghỉ dự kiến.
 - **Đặc tả:** [`specs/010`](../../specs/010-skill-media-foundation/spec.md) đến [`specs/014`](../../specs/014-question-types-review/spec.md).
 - `S3M` khác `S3`, là tuần phát hành 21–25/12/2026.
+
+**Trước buổi thuyết trình 07/01/2027**
+
+| Ngày | Việc | Nếu không đạt |
+| --- | --- | --- |
+| 30/12 | T-028 vào `main`; phòng thi chạy dữ liệu thật trên staging | Dừng mọi việc khác để hoàn tất T-028 |
+| 04/01 | T-036: E2E mất mạng, khôi phục và nộp bài đạt | Trình diễn luồng đã thử tay, ghi lỗi còn lại |
+| 05/01 | T-058 xong; cuối ngày ngừng thêm tính năng | Chuyển T-058 sang sau 08/01, không giữ buổi trình diễn lại để chờ |
+| 06/01 | Tập dượt trên staging với dữ liệu demo, quay video dự phòng | Dùng video dự phòng nếu staging lỗi |
+| 07/01 | Trình diễn Reading và Writing Task 2; Listening, Speaking và Writing Task 1 trình bày là kế hoạch "Sprint 3 (mới)" | – |
+
+Các task phát hành T-045 đến T-050 (UAT, bản v1.0, video, báo cáo) vẫn theo Sprint 3 cũ và cần xong trước 07/01.
+
+**Các chặng**
+
+| Chặng | Kết quả | SP | Thời gian |
+| --- | --- | --- | --- |
+| 1 | Reading và Writing Task 2 trên phòng thi thật, sẵn sàng trình diễn | 15 | 27/12 – 05/01 |
+| 2 | Tách kỹ năng, lưu file, Writing Task 1 và đề Writing đủ hai task | 26 | 08/01 – 02/02 |
+| 3 | Trọn luồng Listening | 31 | 02/02 – 09/03 |
+| 4 | Trọn luồng Speaking | 42 | 10/03 – 19/04 |
+| Nghiệm thu | E2E cả 4 kỹ năng, thử micro thật | 8 | 20/04 – 27/04 |
+| **Tổng** |  | **122** |  |
+
+**Mốc kiểm tra sau buổi thuyết trình**
+
+| Ngày | Phải đạt | Nếu không đạt |
+| --- | --- | --- |
+| 13/01 | T-057 xong; so SP đã xong với mức 1,5 SP mỗi ngày | Tính lại lịch các chặng sau theo tốc độ thật |
+| 02/02 | Soạn, làm và chấm trọn một đề Writing hai task | PO quyết định lùi Listening |
+| 09/03 | Làm và chấm trọn một đề Listening | PO quyết định lùi Speaking hoặc thêm người |
+| 19/04 | Chốt tính năng, chỉ còn sửa lỗi | Tắt cờ của kỹ năng chưa đạt, vẫn phát hành phần còn lại |
+| 27/04 | TC-057 đạt trên staging, review tổng kết | Ghi phần còn lại vào sprint sau |
+
+**Hàng đợi SHOULD** (32 SP, chỉ kéo vào sau khi xong MUST, theo thứ tự): T-052, T-076, T-077, T-078, T-079, T-080, T-081. T-081 phải xong trước khi bản ghi Speaking đầu tiên đủ 90 ngày sau công bố.
+
+**Definition of Done**
+
+- Mọi FR và NFR MUST mới đạt tiêu chí nghiệm thu; TC-038 đến TC-058, TC-060 và TC-061 đạt.
+- TC-017 và TC-019 đến TC-022 đạt trên phòng thi thật.
+- Không còn lỗi Critical hoặc High; coverage nghiệp vụ từ 60%.
+- Mỗi PR có 1 review, 5 job CI xanh và truy vết đầy đủ.
+- API contract v1.2 khớp bản đang chạy trên staging.
+
+T-028 và T-036 giữ dòng cũ ở mục 3; phần còn lại (2 SP và 5 SP) do Vũ làm theo lịch dưới đây.
+
+| Task | Việc còn lại | SP | Bắt đầu | Kết thúc |
+| --- | --- | --- | --- | --- |
+| T-028 | Đẩy nhánh, cập nhật theo `main`, review và merge phòng thi thật | 2 | 2026-12-28 | 2026-12-30 |
+| T-036 | E2E phòng thi: mất mạng, khôi phục, nộp bài | 5 | 2026-12-30 | 2027-01-04 |
 
 ## 3. Danh sách Task theo Sprint (`02 Sprint Planning`)
 
@@ -87,3 +138,30 @@
 | T-052 | Backlog |  |  | F03 | (SHOULD) Dạng câu Matching Headings | Thêm dạng câu thứ 4 cho đề Reading | FR-EXM-06 |  | SHOULD | Backend | Quang |  | 3.0 | Medium | Not Started |  |  |  | Thêm dạng mới không làm thay đổi các dạng đã có | Merge qua Pull Request có 1 review, CI xanh; unit và integration test pass; tài liệu API cập nhật; quyền được kiểm tra phía server |
 | T-053 | Backlog |  |  | F07 | (SHOULD) Biểu đồ tiến bộ band theo thời gian | Biểu đồ đường band Reading và Writing của từng học sinh | FR-DSH-03 | NFR-PERF-04 | SHOULD | Frontend | Quân |  | 3.0 | Medium | Not Started |  |  |  | Teacher và chính học sinh đó xem được | Merge qua Pull Request có review, CI xanh; giao diện khớp wireframe và nối API thật; chạy trên Chrome, Edge, Firefox từ 1280 × 720 |
 | T-054 | Backlog |  |  | F08 | (SHOULD) Thông báo trong ứng dụng và nhắc hạn | Chuông thông báo bài mới, bài Writing đã chấm; nhắc hạn dưới 24 giờ | FR-NTF-01, FR-NTF-02 |  | SHOULD | Backend | Khánh |  | 5.0 | Medium | Not Started |  |  |  | Chuông báo khi có bài mới hoặc bài đã chấm; nhắc hạn khi còn dưới 24 giờ mà chưa nộp | Merge qua Pull Request có 1 review, CI xanh; unit và integration test pass; tài liệu API cập nhật; quyền được kiểm tra phía server |
+| T-055 | S3M | 2026-12-27 | 2027-04-27 | F09 | Ghi CR-10, đưa bộ tài liệu đã duyệt vào repo, phần kiến trúc chung và API contract v1.2 | Sprint 3 (mới), chặng 1 | N/A | NFR-MNT-02 | MUST | Documentation | Vũ |  | 5.0 | Medium | In Progress | 2026-12-27 | 2026-12-30 |  | Bộ tài liệu Sprint 3 (mới) được review và merge vào `main` | Tài liệu được review và khớp bản đang triển khai |
+| T-056 | S3M | 2026-12-27 | 2027-04-27 | F05 | Wireframe soạn đề, phòng thi, chấm cho Listening và Speaking | Sprint 3 (mới), chặng 3 | N/A | NFR-USA-01 | MUST | UI/UX | Vũ |  | 5.0 | Medium | Not Started | 2027-02-02 | 2027-02-12 |  | Có wireframe soạn đề, phòng thi và chấm cho Listening, Speaking | Wireframe và mockup được nhóm duyệt; khớp ảnh tham chiếu IELTS on Computer (NFR-USA-01) |
+| T-057 | S3M | 2026-12-27 | 2027-04-27 | F05 | Tách phân nhánh kỹ năng, cờ tính năng | Sprint 3 (mới), chặng 2 | FR-ASG-05 |  | MUST | Backend | Vũ |  | 5.0 | Medium | Not Started | 2027-01-08 | 2027-01-13 |  | Đạt TC-038, TC-043, TC-057 | Merge qua Pull Request có 1 review, CI xanh; unit và integration test pass; tài liệu API cập nhật; quyền được kiểm tra phía server |
+| T-058 | S3M | 2026-12-27 | 2027-04-27 | F06 | Đề bài ở màn chấm Writing, nhãn đáp án trắc nghiệm | Sprint 3 (mới), chặng 1 | FR-GRD-06, FR-GRD-12 |  | MUST | Frontend | Vũ |  | 3.0 | Low | Not Started | 2027-01-04 | 2027-01-05 |  | Đạt TC-026, TC-056 | Merge qua Pull Request có review, CI xanh; giao diện khớp wireframe và nối API thật; chạy trên Chrome, Edge, Firefox từ 1280 × 720 |
+| T-059 | S3M | 2026-12-27 | 2027-04-27 | F03 | Lưu file riêng tư, link có hạn, kiểm tra file | Sprint 3 (mới), chặng 2 | FR-EXM-08 | NFR-SEC-05, NFR-SEC-06 | MUST | Backend | Vũ |  | 8.0 | High | Not Started | 2027-01-13 | 2027-01-20 | T-055, T-057 | Đạt TC-040, TC-041 | Merge qua Pull Request có 1 review, CI xanh; unit và integration test pass; tài liệu API cập nhật; quyền được kiểm tra phía server |
+| T-060 | S3M | 2026-12-27 | 2027-04-27 | F05 | Thử nghiệm thu âm trên 3 trình duyệt, viết ADR | Sprint 3 (mới), chặng 4 | N/A | NFR-USA-03 | MUST | Analysis | Vũ |  | 3.0 | Low | Not Started | 2027-03-10 | 2027-03-11 |  | Đạt TC-050, TC-058 | Tài liệu được PO duyệt và lưu trong thư mục dự án |
+| T-061 | S3M | 2026-12-27 | 2027-04-27 | F03 | Backend đề Listening: soạn, xuất bản, giao | Sprint 3 (mới), chặng 3 | FR-ASG-05, FR-EXM-07, FR-EXM-10 |  | MUST | Backend | Vũ |  | 5.0 | Medium | Not Started | 2027-02-12 | 2027-02-17 | T-055, T-057 | Đạt TC-038, TC-039, TC-042, TC-043, TC-057 | Merge qua Pull Request có 1 review, CI xanh; unit và integration test pass; tài liệu API cập nhật; quyền được kiểm tra phía server |
+| T-062 | S3M | 2026-12-27 | 2027-04-27 | F05 | Ghi nhận vị trí nghe, cấp audio cho lượt làm | Sprint 3 (mới), chặng 3 | FR-TAKE-12 |  | MUST | Backend | Vũ |  | 5.0 | Medium | Not Started | 2027-02-18 | 2027-02-23 | T-059, T-061 | Đạt TC-045, TC-046 | Merge qua Pull Request có 1 review, CI xanh; unit và integration test pass; tài liệu API cập nhật; quyền được kiểm tra phía server |
+| T-063 | S3M | 2026-12-27 | 2027-04-27 | F06 | Chấm Listening, bảng band, xem lại kèm transcript | Sprint 3 (mới), chặng 3 | FR-GRD-08, FR-GRD-09 |  | MUST | Backend | Vũ |  | 3.0 | Low | Not Started | 2027-02-23 | 2027-02-25 | T-061 | Đạt TC-048, TC-049 | Merge qua Pull Request có 1 review, CI xanh; unit và integration test pass; tài liệu API cập nhật; quyền được kiểm tra phía server |
+| T-064 | S3M | 2026-12-27 | 2027-04-27 | F03 | Giao diện soạn đề Listening và tải audio | Sprint 3 (mới), chặng 3 | FR-EXM-07, FR-EXM-08 |  | MUST | Frontend | Vũ |  | 5.0 | Medium | Not Started | 2027-02-25 | 2027-03-02 | T-056, T-059, T-061 | Đạt TC-039, TC-040, TC-057 | Merge qua Pull Request có review, CI xanh; giao diện khớp wireframe và nối API thật; chạy trên Chrome, Edge, Firefox từ 1280 × 720 |
+| T-065 | S3M | 2026-12-27 | 2027-04-27 | F05 | Phòng thi Listening | Sprint 3 (mới), chặng 3 | FR-TAKE-11, FR-TAKE-12 | NFR-REL-05, NFR-PERF-05 | MUST | Frontend | Vũ |  | 8.0 | High | Not Started | 2027-03-02 | 2027-03-09 | T-028, T-056, T-062 | Đạt TC-044, TC-045, TC-046, TC-059 | Merge qua Pull Request có review, CI xanh; giao diện khớp wireframe và nối API thật; chạy trên Chrome, Edge, Firefox từ 1280 × 720 |
+| T-066 | S3M | 2026-12-27 | 2027-04-27 | F03 | Backend đề Speaking: soạn, xuất bản, giao | Sprint 3 (mới), chặng 4 | FR-ASG-05, FR-EXM-09, FR-EXM-10 |  | MUST | Backend | Vũ |  | 5.0 | Medium | Not Started | 2027-03-12 | 2027-03-17 | T-057 | Đạt TC-038, TC-039, TC-042, TC-043, TC-057 | Merge qua Pull Request có 1 review, CI xanh; unit và integration test pass; tài liệu API cập nhật; quyền được kiểm tra phía server |
+| T-067 | S3M | 2026-12-27 | 2027-04-27 | F03 | Giao diện soạn đề Speaking | Sprint 3 (mới), chặng 4 | FR-EXM-09 |  | MUST | Frontend | Vũ |  | 3.0 | Low | Not Started | 2027-03-17 | 2027-03-19 | T-056, T-066 | Đạt TC-042, TC-057 | Merge qua Pull Request có review, CI xanh; giao diện khớp wireframe và nối API thật; chạy trên Chrome, Edge, Firefox từ 1280 × 720 |
+| T-068 | S3M | 2026-12-27 | 2027-04-27 | F05 | Nhận bản ghi, xử lý đến muộn hoặc thiếu, đóng bài | Sprint 3 (mới), chặng 4 | FR-TAKE-15 | NFR-TIME-03 | MUST | Backend | Vũ |  | 8.0 | High | Not Started | 2027-03-19 | 2027-03-26 | T-059, T-060, T-066 | Đạt TC-052, TC-053 | Merge qua Pull Request có 1 review, CI xanh; unit và integration test pass; tài liệu API cập nhật; quyền được kiểm tra phía server |
+| T-069 | S3M | 2026-12-27 | 2027-04-27 | F05 | Phòng thi Speaking: thử micro, đếm giờ, thu âm | Sprint 3 (mới), chặng 4 | FR-TAKE-13, FR-TAKE-14 |  | MUST | Frontend | Vũ |  | 8.0 | High | Not Started | 2027-03-26 | 2027-04-02 | T-028, T-056, T-060 | Đạt TC-050, TC-051 | Merge qua Pull Request có review, CI xanh; giao diện khớp wireframe và nối API thật; chạy trên Chrome, Edge, Firefox từ 1280 × 720 |
+| T-070 | S3M | 2026-12-27 | 2027-04-27 | F05 | Lưu bản ghi trên máy và tự gửi lại | Sprint 3 (mới), chặng 4 | FR-TAKE-15 | NFR-REL-04 | MUST | Frontend | Vũ |  | 5.0 | Medium | Not Started | 2027-04-05 | 2027-04-08 | T-060, T-068 | Đạt TC-052, TC-053 | Merge qua Pull Request có review, CI xanh; giao diện khớp wireframe và nối API thật; chạy trên Chrome, Edge, Firefox từ 1280 × 720 |
+| T-071 | S3M | 2026-12-27 | 2027-04-27 | F06 | Backend chấm Speaking, nháp và công bố | Sprint 3 (mới), chặng 4 | FR-GRD-10, FR-GRD-11 |  | MUST | Backend | Vũ |  | 5.0 | Medium | Not Started | 2027-04-08 | 2027-04-13 | T-066 | Đạt TC-054, TC-055 | Merge qua Pull Request có 1 review, CI xanh; unit và integration test pass; tài liệu API cập nhật; quyền được kiểm tra phía server |
+| T-072 | S3M | 2026-12-27 | 2027-04-27 | F06 | Màn chấm và màn kết quả Speaking | Sprint 3 (mới), chặng 4 | FR-GRD-10, FR-GRD-11 |  | MUST | Frontend | Vũ |  | 5.0 | Medium | Not Started | 2027-04-13 | 2027-04-19 | T-056, T-071 | Đạt TC-054, TC-055 | Merge qua Pull Request có review, CI xanh; giao diện khớp wireframe và nối API thật; chạy trên Chrome, Edge, Firefox từ 1280 × 720 |
+| T-073 | S3M | 2026-12-27 | 2027-04-27 | F11 | E2E nghiệm thu 4 kỹ năng, hồi quy, thử micro thật | Sprint 3 (mới), nghiệm thu | N/A | NFR-REL-04, NFR-REL-05, NFR-USA-03 | MUST | QA/Testing | Vũ |  | 8.0 | High | Not Started | 2027-04-20 | 2027-04-27 | T-055 đến T-072 | Đạt TC-044, TC-050, TC-052, TC-057, TC-058 | Test tự động chạy trong CI; kết quả và lỗi ghi ở sheet 09; ma trận truy vết cập nhật |
+| T-074 | S3M | 2026-12-27 | 2027-04-27 | F06 | Backend Writing hai task và band có trọng số | Sprint 3 (mới), chặng 2 | FR-EXM-11, FR-GRD-13 |  | MUST | Backend | Vũ |  | 5.0 | Medium | Not Started | 2027-01-20 | 2027-01-25 | T-059 | Đạt TC-060, TC-061 | Merge qua Pull Request có 1 review, CI xanh; unit và integration test pass; tài liệu API cập nhật; quyền được kiểm tra phía server |
+| T-075 | S3M | 2026-12-27 | 2027-04-27 | F05 | Giao diện soạn, làm và chấm Writing hai task | Sprint 3 (mới), chặng 2 | FR-EXM-11, FR-TAKE-16, FR-GRD-13 |  | MUST | Frontend | Vũ |  | 8.0 | High | Not Started | 2027-01-26 | 2027-02-02 | T-028, T-058, T-074 | Đạt TC-060, TC-061 | Merge qua Pull Request có review, CI xanh; giao diện khớp wireframe và nối API thật; chạy trên Chrome, Edge, Firefox từ 1280 × 720 |
+| T-076 | S3M |  |  | F03 | (SHOULD) Matching Information và Matching Features | Sprint 3 (mới), hàng đợi SHOULD | FR-EXM-12 |  | SHOULD | Backend | Vũ |  | 5.0 | Medium | Not Started |  |  |  | Đạt TC-062 | Merge qua Pull Request có 1 review, CI xanh; unit và integration test pass; tài liệu API cập nhật; quyền được kiểm tra phía server |
+| T-077 | S3M |  |  | F03 | (SHOULD) Chọn nhiều đáp án và bảng band cho số câu khác | Sprint 3 (mới), hàng đợi SHOULD | FR-EXM-13 |  | SHOULD | Backend | Vũ |  | 5.0 | Medium | Not Started |  |  |  | Đạt TC-063 | Merge qua Pull Request có 1 review, CI xanh; unit và integration test pass; tài liệu API cập nhật; quyền được kiểm tra phía server |
+| T-078 | S3M |  |  | F03 | (SHOULD) Giao diện các dạng câu mới | Sprint 3 (mới), hàng đợi SHOULD | FR-EXM-12, FR-EXM-13, FR-EXM-14 |  | SHOULD | Frontend | Vũ |  | 8.0 | High | Not Started |  |  |  | Đạt TC-062, TC-063, TC-064 | Merge qua Pull Request có review, CI xanh; giao diện khớp wireframe và nối API thật; chạy trên Chrome, Edge, Firefox từ 1280 × 720 |
+| T-079 | S3M |  |  | F06 | (SHOULD) Xem lại kèm đề và giải thích | Sprint 3 (mới), hàng đợi SHOULD | FR-GRD-14 |  | SHOULD | Frontend | Vũ |  | 5.0 | Medium | Not Started |  |  |  | Đạt TC-065 | Merge qua Pull Request có review, CI xanh; giao diện khớp wireframe và nối API thật; chạy trên Chrome, Edge, Firefox từ 1280 × 720 |
+| T-080 | S3M |  |  | F03 | (SHOULD) Gắn nhãn bản đồ, sơ đồ | Sprint 3 (mới), hàng đợi SHOULD | FR-EXM-14 |  | SHOULD | Backend | Vũ |  | 3.0 | Low | Not Started |  |  |  | Đạt TC-064 | Merge qua Pull Request có 1 review, CI xanh; unit và integration test pass; tài liệu API cập nhật; quyền được kiểm tra phía server |
+| T-081 | S3M |  |  | F05 | (SHOULD) Tự xóa bản ghi sau 90 ngày | Sprint 3 (mới), hàng đợi SHOULD | N/A | NFR-SEC-07 | SHOULD | Backend | Vũ |  | 3.0 | Low | Not Started |  |  |  | Đạt TC-066 | Merge qua Pull Request có 1 review, CI xanh; unit và integration test pass; tài liệu API cập nhật; quyền được kiểm tra phía server |
