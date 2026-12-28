@@ -115,7 +115,7 @@ describe("[FR-ASG-02][FR-ASG-03] cổng vào bài dựa vào API chi tiết", ()
     fireEvent.click(start);
     expect(await screen.findByRole("heading", { name: assignment.title })).toBeVisible();
     expect(screen.getByText("Quá hạn", { exact: true })).toBeVisible();
-    expect(screen.queryByText("Phòng làm bài chưa khả dụng.")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Bắt đầu làm bài" })).not.toBeInTheDocument();
   });
 });
 

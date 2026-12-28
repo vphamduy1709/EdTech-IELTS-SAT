@@ -210,7 +210,7 @@ test("[FR-ASG-03][TC-013] học sinh thấy đủ năm trạng thái và cổng 
     await expect(card("Bài quá hạn")).toHaveCount(0);
     await card("Bài đang mở").getByRole("button", { name: "Bắt đầu", exact: true }).click();
     await expect(student.page.getByRole("heading", { name: "Bài đang mở", exact: true })).toBeVisible();
-    await expect(student.page.getByText("Phòng làm bài chưa khả dụng.")).toBeVisible();
+    await expect(student.page.getByRole("button", { name: "Bắt đầu làm bài", exact: true })).toBeEnabled();
   } finally {
     await teacher.context.close();
     await student.context.close();

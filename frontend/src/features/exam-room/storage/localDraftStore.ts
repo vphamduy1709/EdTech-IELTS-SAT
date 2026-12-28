@@ -53,11 +53,20 @@ export interface DraftStore {
   listPending(scope: DraftScope): Promise<LocalDraftRecord[]>;
   applyOutcomes(scope: DraftScope, outcomes: readonly ChangeOutcome[]): Promise<OutcomeResult>;
   clearAttempt(scope: DraftScope): Promise<void>;
+  /** Mọi bản nháp của một người dùng trên máy này (mọi Attempt), dùng khi đăng xuất. */
+  listUserDrafts(owner: DraftOwner): Promise<LocalDraftRecord[]>;
+  clearUser(owner: DraftOwner): Promise<void>;
   close(): void;
 }
 
+export type DraftOwner = Pick<DraftScope, "orgId" | "userId">;
+
 export const attemptKeyOf = ({ orgId, userId, attemptId }: DraftScope) => `${orgId}:${userId}:${attemptId}`;
 export const draftKeyOf = (scope: DraftScope, questionId: string) => `${attemptKeyOf(scope)}:${questionId}`;
+const ownerPrefixOf = ({ orgId, userId }: DraftOwner) => `${orgId}:${userId}:`;
+/** attemptId của một bản ghi (key = orgId:userId:attemptId:questionId). */
+export const attemptIdOf = (record: LocalDraftRecord, owner: DraftOwner) =>
+  record.attemptKey.slice(ownerPrefixOf(owner).length);
 
 function buildRecord(
   scope: DraftScope, questionId: string, answer: DraftAnswer, stamp: ElapsedStamp, clientId: string, clientSeq: number,
@@ -261,6 +270,25 @@ export class IndexedDbDraftStore implements DraftStore {
     await transactionDone(tx);
   }
 
+  async listUserDrafts(owner: DraftOwner): Promise<LocalDraftRecord[]> {
+    const prefix = ownerPrefixOf(owner);
+    const tx = this.db.transaction(DRAFTS, "readonly");
+    // Số bản ghi trên một máy nhỏ (vài bài × vài chục câu): đọc hết rồi lọc theo tiền tố key là đủ.
+    const rows = await requestToPromise(tx.objectStore(DRAFTS).getAll() as IDBRequest<LocalDraftRecord[]>);
+    return rows.filter((row) => row.key.startsWith(prefix)).sort(bySeq);
+  }
+
+  async clearUser(owner: DraftOwner): Promise<void> {
+    const prefix = ownerPrefixOf(owner);
+    const tx = this.db.transaction(DRAFTS, "readwrite");
+    const store = tx.objectStore(DRAFTS);
+    const keysRequest = store.getAllKeys();
+    keysRequest.onsuccess = () => {
+      for (const key of keysRequest.result) if (String(key).startsWith(prefix)) store.delete(key);
+    };
+    await transactionDone(tx);
+  }
+
   close(): void {
     this.db.close();
   }
@@ -306,6 +334,16 @@ export class MemoryDraftStore implements DraftStore {
   async clearAttempt(scope: DraftScope) {
     const attemptKey = attemptKeyOf(scope);
     for (const [key, row] of this.rows) if (row.attemptKey === attemptKey) this.rows.delete(key);
+  }
+
+  async listUserDrafts(owner: DraftOwner) {
+    const prefix = ownerPrefixOf(owner);
+    return [...this.rows.values()].filter((row) => row.key.startsWith(prefix)).sort(bySeq);
+  }
+
+  async clearUser(owner: DraftOwner) {
+    const prefix = ownerPrefixOf(owner);
+    for (const key of [...this.rows.keys()]) if (key.startsWith(prefix)) this.rows.delete(key);
   }
 
   close(): void {}

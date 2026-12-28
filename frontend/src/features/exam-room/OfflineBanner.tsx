@@ -1,12 +1,25 @@
-import { RefreshCw, WifiOff } from "lucide-react";
+import { AlarmClock, RefreshCw, WifiOff } from "lucide-react";
 import { useEffect, useState } from "react";
 
 /**
  * `session`: phòng thi mô phỏng T-022, bài chỉ nằm trong phiên.
  * `device`: đã có tự lưu trên máy (T-023), dùng đúng chữ của thiết kế đã chốt.
  */
-export function OfflineBanner({ offline, variant = "session" }: { offline: boolean; variant?: "session" | "device" }) {
+export function OfflineBanner({ offline, variant = "session", nearDeadline = false }: {
+  offline: boolean;
+  variant?: "session" | "device";
+  /** Offline và còn dưới 5 phút: bài chỉ được tính nếu đồng bộ trước giờ kết thúc + 30 giây (NFR-REL-02). */
+  nearDeadline?: boolean;
+}) {
   if (!offline) return null;
+  if (variant === "device" && nearDeadline) {
+    return (
+      <div className="exam-banner exam-banner--urgent" role="alert">
+        <AlarmClock size={20} aria-hidden="true" />
+        <p><strong>Cần kết nối lại trước khi hết giờ để bài làm được tính</strong> · Bài vẫn được lưu trên máy, nhưng chỉ được tính khi đồng bộ được lên hệ thống.</p>
+      </div>
+    );
+  }
   return variant === "device" ? (
     <div className="exam-banner" role="status">
       <WifiOff size={20} aria-hidden="true" />
