@@ -37,6 +37,7 @@ export interface ApiResponse<T> {
 }
 
 interface RequestOptions {
+  signal?: AbortSignal;
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: unknown;
   headers?: Record<string, string>;
@@ -67,6 +68,7 @@ export async function apiRequest<T>(
 ): Promise<ApiResponse<T> | undefined> {
   const { method = "GET", body, headers } = options;
   const res = await fetch(`${API_BASE}${path}`, {
+    signal: options.signal,
     method,
     credentials: "include",
     headers: { ...(body !== undefined ? { "Content-Type": "application/json" } : {}), ...headers },

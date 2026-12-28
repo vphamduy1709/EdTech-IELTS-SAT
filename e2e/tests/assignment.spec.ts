@@ -195,9 +195,15 @@ test("[FR-ASG-03][TC-013] học sinh thấy đủ năm trạng thái và cổng 
     await student.page.getByRole("button", { name: "Tải lại bài được giao" }).click();
     for (const entry of assigned) {
       await expect(card(entry.title).getByText(entry.label, { exact: true })).toBeVisible();
-      const start = card(entry.title).getByRole("button", { name: "Bắt đầu", exact: true });
-      if (entry.status === "OPEN") await expect(start).toBeEnabled();
-      else await expect(start).toBeDisabled();
+      if (entry.status === "SUBMITTED" || entry.status === "GRADED") {
+        await expect(card(entry.title).getByRole("link", { name: "Xem kết quả" }))
+          .toHaveAttribute("href", /\/student\/attempts\/[^/]+\/result$/);
+        await expect(card(entry.title).getByRole("button", { name: "Bắt đầu", exact: true })).toHaveCount(0);
+      } else {
+        const start = card(entry.title).getByRole("button", { name: "Bắt đầu", exact: true });
+        if (entry.status === "OPEN") await expect(start).toBeEnabled();
+        else await expect(start).toBeDisabled();
+      }
     }
     const filter = student.page.getByRole("group", { name: "Lọc theo trạng thái" });
     await filter.getByRole("button", { name: "Đang mở", exact: true }).click();
@@ -205,6 +211,78 @@ test("[FR-ASG-03][TC-013] học sinh thấy đủ năm trạng thái và cổng 
     await card("Bài đang mở").getByRole("button", { name: "Bắt đầu", exact: true }).click();
     await expect(student.page.getByRole("heading", { name: "Bài đang mở", exact: true })).toBeVisible();
     await expect(student.page.getByText("Phòng làm bài chưa khả dụng.")).toBeVisible();
+  } finally {
+    await teacher.context.close();
+    await student.context.close();
+  }
+});
+
+test("[FR-GRD-02][TC-027] [FR-GRD-03][TC-027] chấm Writing từ danh sách nộp đến công bố", async ({ browser, baseURL }, testInfo) => {
+  const origin = new URL(baseURL!).origin;
+  const teacher = await signIn(browser, origin, "TEACHER");
+  const student = await signIn(browser, origin, "STUDENT");
+  const { page, context } = teacher;
+  try {
+    const cls = await mutate(context, origin, "/classes", { name: "Writing", description: "", targetBand: 6 }, 201);
+    await mutate(student.context, origin, "/classes/join", { code: cls.joinCode }, 200);
+    const assignment = await mutate(context, origin, "/assignments", {
+      classId: cls.id, examId: await exam(context, origin, "Writing Task 2"),
+      opensAt: new Date(Date.now() - 60_000).toISOString(),
+      deadline: new Date(Date.now() + 3600_000).toISOString(), durationMinutes: 45,
+    }, 201);
+    const start = await mutate(student.context, origin, `/assignments/${assignment.id}/attempts`, {
+      operationKey: randomUUID(),
+    }, 201);
+    const essay = "Some students prefer practical courses.";
+    const path = `/attempts/${start.attemptId}`;
+    await mutate(student.context, origin, path + "/submit", {
+      operationKey: randomUUID(), submissionType: "MANUAL",
+      changes: [{ clientId: randomUUID(), clientSeq: 1, anchorToken: start.anchorToken,
+        elapsedMs: 0, questionId: start.exam.essayQuestionId, essay }],
+    }, 200);
+    await page.goto(`/teacher/assignments/${assignment.id}/submissions`);
+    await page.getByRole("link", { name: "Chấm bài" }).click();
+    const left = page.getByRole("region", { name: "Bài làm" });
+    await expect(left).toContainText(essay);
+    await expect(left).toContainText("5 từ");
+    const right = page.getByRole("region", { name: "Phiếu chấm" });
+    expect((await right.boundingBox())!.x).toBeGreaterThanOrEqual((await left.boundingBox())!.x + (await left.boundingBox())!.width);
+    const publish = page.getByRole("button", { name: "Công bố", exact: true });
+    const criteria = ["TR", "CC", "LR", "GRA"];
+    const bands = ["6.5", "6.5", "6.0", "6.0"];
+    for (const [i, key] of criteria.entries()) {
+      await expect(publish).toBeDisabled();
+      const input = page.getByLabel("Điểm " + key);
+      await input.fill("6.25");
+      await expect(page.getByRole("button", { name: "Lưu nháp" })).toBeDisabled();
+      for (const boundary of ["0", "9"]) {
+        await input.fill(boundary);
+        await expect(page.getByRole("button", { name: "Lưu nháp" })).toBeEnabled();
+      }
+      await input.fill(bands[i]);
+      await page.getByLabel("Nhận xét " + key).fill("Feedback " + key);
+    }
+    await page.getByRole("button", { name: "Lưu nháp" }).click();
+    await expect(page.getByText("Đã lưu nháp")).toBeVisible();
+    await page.reload();
+    await expect(page.getByText("Đã lưu nháp")).toBeVisible();
+    for (const [i, key] of criteria.entries()) {
+      await expect(page.getByLabel("Điểm " + key)).toHaveValue(bands[i]);
+      await expect(page.getByLabel("Nhận xét " + key)).toHaveValue("Feedback " + key);
+    }
+    await page.screenshot({ path: testInfo.outputPath("grading.png") });
+    await publish.click();
+    const response = page.waitForResponse(r => r.url().endsWith(path + "/writing-grade/publish"));
+    await page.getByRole("button", { name: "Xác nhận công bố" }).click();
+    expect((await (await response).json()).data).toMatchObject({ status: "PUBLISHED", overallBand: 6.5 });
+    await expect(page.getByText("Đã công bố")).toBeVisible();
+    await page.reload();
+    await expect(page.getByText("Đã công bố")).toBeVisible();
+    await expect(page.getByText("6.5", { exact: true })).toBeVisible();
+    await expect(page.getByLabel("Điểm TR")).toBeDisabled();
+    await page.getByRole("link", { name: /Danh sách nộp bài/ }).click();
+    await expect(page.getByRole("link", { name: "Xem bài" })).toBeVisible();
+    expect((await student.context.request.get("/api/v1" + path + "/writing-work")).status()).toBe(403);
   } finally {
     await teacher.context.close();
     await student.context.close();

@@ -1,3 +1,4 @@
+import { TeacherGradingPage } from "./features/grading/TeacherGradingPage.tsx";
 import { BrowserRouter, Link, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { AppLayout } from "./components/AppLayout.tsx";
 import { ProtectedRoute } from "./components/ProtectedRoute.tsx";
@@ -16,6 +17,7 @@ import { StudentAssignmentDetailPage, StudentAssignmentsPage } from "./features/
 import { MockExamRoomPage } from "./features/exam-room/MockExamRoomPage.tsx";
 import { LiveExamRoomPage } from "./features/exam-room/live/LiveExamRoomPage.tsx";
 import { StudentHomePage } from "./features/dashboard/StudentHomePage.tsx";
+import { StudentResultRoute } from "./features/grading/StudentResultPage.tsx";
 
 function Landing() {
   const { user } = useAuth();
@@ -56,6 +58,7 @@ export function App() {
             <Route path="exams/:examId" element={<ExamEditorPage />} />
             <Route path="assignments" element={<TeacherAssignmentsPage />} />
             <Route path="assignments/:assignmentId/submissions" element={<AssignmentSubmissionsPage />} />
+            <Route path="assignments/:assignmentId/submissions/:attemptId/grading" element={<TeacherGradingPage />} />
             <Route path="*" element={<Navigate to="/teacher/classes" replace />} />
           </Route>
           <Route
@@ -74,6 +77,7 @@ export function App() {
             <Route path="schedule" element={<StudentSchedulePage />} />
             <Route path="assignments" element={<StudentAssignmentsPage />} />
             <Route path="assignments/:assignmentId" element={<StudentAssignmentDetailPage />} />
+            <Route path="attempts/:attemptId/result" element={<StudentResultRoute />} />
             <Route path="*" element={<Navigate to="/student" replace />} />
           </Route>
           <Route

@@ -81,6 +81,16 @@ export async function listAssignmentRoster(
   return { items: items.map(({ student }) => student), total: await db.enrollment.count({ where }) };
 }
 
+/** Học sinh còn ghi danh của lớp mà caller đã kiểm quyền sở hữu (ASM-14). */
+export async function listActiveClassStudents(classId: string, db: Prisma.TransactionClient) {
+  const rows = await db.enrollment.findMany({
+    where: { classId, removedAt: null },
+    select: { student: { select: { id: true, fullName: true } } },
+    orderBy: { studentId: "asc" },
+  });
+  return rows.map(({ student }) => student);
+}
+
 /** Người xem lớp: owner, hoặc student đang ghi danh (removed_at IS NULL); lớp archived vẫn đọc được. */
 export async function loadViewableClass(user: AuthUser, classId: string): Promise<Class> {
   const cls = await prisma.class.findFirst({

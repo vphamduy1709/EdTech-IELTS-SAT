@@ -115,7 +115,7 @@ describe("[FR-AUTH-01][TC-001] registration", () => {
   });
 });
 
-describe("[NFR-SEC-01] password storage and session lifetime", () => {
+describe("[NFR-SEC-01][TC-004] password storage and session lifetime", () => {
   it("stores an argon2id hash, never the plain password", async () => {
     const app = createApp();
     await request(app).post(REGISTER).set("Origin", ORIGIN).send(validRegister);

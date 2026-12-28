@@ -59,4 +59,8 @@ export const errors = {
   attemptClosed: () => new AppError(409, "ATTEMPT_CLOSED", "Bài làm đã nộp."),
   attemptExpired: () => new AppError(409, "ATTEMPT_EXPIRED", "Bài làm đã hết giờ."),
   graceExpired: () => new AppError(409, "GRACE_EXPIRED", "Đã hết 30 giây ân hạn, không nhận thêm thay đổi."),
+  // Student results (API-35/36, FR-GRD-05/06)
+  attemptNotSubmitted: () => new AppError(409, "ATTEMPT_NOT_SUBMITTED", "Bài làm chưa được nộp."),
+  reviewNotAvailable: () => new AppError(409, "REVIEW_NOT_AVAILABLE", "Đáp án chưa được công bố."),
+  wrongExamSkill: () => new AppError(422, "WRONG_EXAM_SKILL", "Chỉ xem đáp án cho bài Reading."),
 };

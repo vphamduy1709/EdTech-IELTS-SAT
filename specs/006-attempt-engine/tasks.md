@@ -91,10 +91,10 @@ description: "Task list for F05 Attempt Engine, Server Timer & Answer Sync (Spri
 
 **Điều kiện bắt đầu**: PO kéo SHOULD, Phase 1–6 xong, Stream C có `T-033`. Mặc định `FEATURE_AI_SUGGEST=false`.
 
-- [ ] T028 [US5] Thêm model `AiJob` + migration `<ts>_ai_jobs` theo DB Design §9 (index `(status, queued_at)`, `(target_type, target_id)`) và FK `grades.ai_job_id`
-- [ ] T029 [P] [US5] Viết integration test `backend/src/modules/grading/ai/__tests__/ai.test.ts` với tiêu đề `[FR-GRD-07][TC-036]` dùng `MockAiProvider`: `202` ≤ 300 ms, reuse `200`, `409 AI_JOB_IN_PROGRESS`, chậm quá 90 giây → `FAILED AI_TIMEOUT`, sai định dạng thử lại tối đa 2 lần rồi `FAILED`, không ghi `band`/`status`/`result_status`, cờ tắt → `404 FEATURE_DISABLED`
-- [ ] T030 [US5] Cài `ai.provider.ts`, `ai.validate.ts`, `ai.service.ts`, `ai.routes.ts` (`API-37`, `API-38`) trong `backend/src/modules/grading/ai/`, phối hợp Khánh để không đụng file của Stream C
-- [ ] T031 [US5] Cài `ai.worker.ts` (claim `FOR UPDATE SKIP LOCKED`, timeout tổng 90 s, ≤ 2 retry, ghi token/chi phí), khởi động từ `server.ts` chỉ khi cờ bật; API key chỉ trên Railway
+- [x] T028 [US5] Thêm model `AiJob` + migration `<ts>_ai_jobs` theo DB Design §9 (index `(status, queued_at)`, `(target_type, target_id)`) và FK `grades.ai_job_id`
+- [x] T029 [P] [US5] Viết integration test `backend/src/modules/grading/ai/__tests__/ai.test.ts` với tiêu đề `[FR-GRD-07][TC-036]` dùng `MockAiProvider`: `202` ≤ 300 ms, reuse `200`, `409 AI_JOB_IN_PROGRESS`, chậm quá 90 giây → `FAILED AI_TIMEOUT`, sai định dạng thử lại tối đa 2 lần rồi `FAILED`, không ghi `band`/`status`/`result_status`, cờ tắt → `404 FEATURE_DISABLED`
+- [x] T030 [US5] Cài `ai.provider.ts`, `ai.validate.ts`, `ai.service.ts`, `ai.routes.ts` (`API-37`, `API-38`) trong `backend/src/modules/grading/ai/`, phối hợp Khánh để không đụng file của Stream C
+- [x] T031 [US5] Cài `ai.worker.ts` (claim `FOR UPDATE SKIP LOCKED`, timeout tổng 90 s, ≤ 2 retry, ghi token/chi phí), khởi động từ `server.ts` chỉ khi cờ bật; API key chỉ trên Railway
 
 ---
 

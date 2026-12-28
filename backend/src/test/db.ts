@@ -1,3 +1,4 @@
+import { hashFixture, studentProfile } from "./argon-profile.js";
 import type { Express } from "express";
 import request from "supertest";
 import { prisma } from "../shared/db/prisma.js";
@@ -28,11 +29,12 @@ export async function createUser(opts: {
   password?: string;
 }) {
   const org = await prisma.organization.findUniqueOrThrow({ where: { slug: DEFAULT_ORG_SLUG } });
+  const hash = studentProfile && opts.role === "student" ? hashFixture : hashPassword;
   const user = await prisma.user.create({
     data: {
       email: opts.email.toLowerCase(),
       fullName: opts.fullName ?? opts.email,
-      passwordHash: await hashPassword(opts.password ?? TEST_PASSWORD),
+      passwordHash: await hash(opts.password ?? TEST_PASSWORD),
     },
   });
   await prisma.orgMember.create({

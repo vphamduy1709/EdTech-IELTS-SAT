@@ -80,7 +80,7 @@ Các điểm giao cắt bắt buộc giữa 4 cụm việc (để mở khóa nh�
    - `API-37` chỉ tạo bản ghi `ai_jobs` và trả `202 Accepted` trong `≤ 300 ms`; lời gọi LLM chạy bất đồng bộ trong worker (timeout `90s`, retry tối đa `2` lần).
    - API key của LLM chỉ cấu hình qua biến môi trường Railway, không commit vào repo.
    - Cache/deduplicate bằng `input_hash` để tránh gọi lặp tốn chi phí (ngân sách dưới $10).
-   - AI chỉ được ghi `ai_band` và `ai_comment`, tuyệt đối không ghi đè điểm chính thức (`band`) hay trạng thái công bố (`result_status`).
+   - AI chỉ được ghi `ai_jobs.result` (chốt ở `T-039`, thay cho `ai_band`/`ai_comment`), tuyệt đối không ghi đè điểm chính thức (`band`) hay trạng thái công bố (`result_status`).
    - CI và test tự động chỉ dùng mock AI service, không gọi LLM thật.
 10. **Dashboard Query Performance — Optional (Stream D):** Thống kê tỷ lệ nộp và band trung bình (`API-40`) phải tính bằng một câu query `GROUP BY` trên `attempts.band`, không lặp N+1 theo từng học sinh (`NFR-PERF-04`, `< 1s`).
 11. **Submit & Publish Atomicity (Streams A, C):**

@@ -50,8 +50,11 @@
       "feature": "F01",
       "testType": "Security",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/auth/__tests__/auth.test.ts",
+        "backend/src/modules/grading/__tests__/grading-security.integration.test.ts"
+      ]
     },
     {
       "id": "TC-005",
@@ -341,8 +344,10 @@
       "feature": "F06",
       "testType": "Security",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/__tests__/result-security.integration.test.ts"
+      ]
     },
     {
       "id": "TC-027",
@@ -353,8 +358,10 @@
       "feature": "F06",
       "testType": "E2E",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/assignment.spec.ts"
+      ]
     },
     {
       "id": "TC-028",
@@ -364,8 +371,10 @@
       "feature": "F06",
       "testType": "Unit",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/__tests__/writing-band.unit.test.ts"
+      ]
     },
     {
       "id": "TC-029",
@@ -375,8 +384,10 @@
       "feature": "F06",
       "testType": "Integration",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/__tests__/writing-publication.integration.test.ts"
+      ]
     },
     {
       "id": "TC-030",
@@ -399,8 +410,10 @@
       "feature": "F11",
       "testType": "Performance",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/perf/grading.spec.ts"
+      ]
     },
     {
       "id": "TC-032",
@@ -460,8 +473,11 @@
       "feature": "F06",
       "testType": "Integration",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/ai/__tests__/ai.test.ts",
+        "backend/src/modules/grading/ai/__tests__/ai.validate.unit.test.ts"
+      ]
     },
     {
       "id": "TC-037",
