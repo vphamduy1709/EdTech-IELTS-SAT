@@ -1,0 +1,74 @@
+name: PR Metadata & UC Link Check
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  check-uc-link:
+    name: Quy tắc 2 — Code PR phải link UC
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify UC, Task, and AC in code PRs
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            if (!pr) {
+              core.info("Not a pull_request event; skipping.");
+              return;
+            }
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pr.number,
+              per_page: 100,
+            });
+
+            const codePaths = ["backend/", "frontend/", "e2e/"];
+            const isCodePr = files.some((file) =>
+              codePaths.some((prefix) => file.filename.startsWith(prefix))
+            );
+
+            if (!isCodePr) {
+              core.info("Non-code PR (no backend/, frontend/, or e2e/ changes) — UC link check skipped.");
+              return;
+            }
+
+            const title = pr.title || "";
+            const body = pr.body || "";
+            const text = `${title}\n${body}`;
+            const errors = [];
+
+            if (!/\bUC-\d{2,}\b/.test(text)) {
+              errors.push("Thiếu mã Use Case (Quy tắc 2): hãy gắn ít nhất một mã như `UC-08` trong tiêu đề hoặc mô tả PR.");
+            }
+            if (/\bUC-XX\b/.test(text)) {
+              errors.push("Vẫn còn placeholder `UC-XX` chưa điền trong mô tả PR.");
+            }
+            if (!/\bT-\d{3,}\b/.test(text)) {
+              errors.push("Thiếu mã Task: hãy gắn mã task như `T-031` trong tiêu đề hoặc mô tả PR.");
+            }
+            if (/\bT-XXX\b/.test(text)) {
+              errors.push("Vẫn còn placeholder `T-XXX` chưa điền trong mô tả PR.");
+            }
+            if (!/Acceptance Criteria|\bAC-\d+\b/i.test(body)) {
+              errors.push("Thiếu mục Acceptance Criteria (`AC-1`, `AC-2`, ...) trong mô tả PR.");
+            }
+            if (body.includes("<mô tả tiêu chí nghiệm thu")) {
+              errors.push("Vẫn còn placeholder `<mô tả tiêu chí nghiệm thu ...>` chưa điền trong mục AC.");
+            }
+
+            if (errors.length > 0) {
+              core.setFailed(
+                "PR code chưa đạt chuẩn truy vết (Quy tắc 2):\n- " + errors.join("\n- ")
+              );
+              return;
+            }
+
+            core.info("PR metadata check PASSED (UC, Task, and AC verified).");
