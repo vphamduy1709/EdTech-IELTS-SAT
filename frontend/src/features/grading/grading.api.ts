@@ -7,7 +7,11 @@ export type StudentResult =
 
 export interface ReadingReview {
   attemptId: string;
-  questions: Array<{ questionId: string; number: number; studentAnswer: string | null; correctAnswers: string[]; correct: boolean }>;
+  questions: Array<{
+    questionId: string; number: number; studentAnswer: string | null; correctAnswers: string[]; correct: boolean;
+    /** Dạng hiển thị, ví dụ "B. nội dung lựa chọn"; null khi bỏ trống. studentAnswer của trắc nghiệm là UUID, không hiện cho học sinh. */
+    studentAnswerLabel: string | null; correctAnswerLabels: string[];
+  }>;
 }
 
 async function required<T>(value: Promise<T | undefined>): Promise<T> {

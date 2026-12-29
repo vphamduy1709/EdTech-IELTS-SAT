@@ -6,7 +6,7 @@ const attemptId = "10000000-0000-4000-8000-000000000001";
 const assignmentId = "20000000-0000-4000-8000-000000000001";
 const resultPath = `/student/attempts/${attemptId}/result`;
 const result = { attemptId, skill: "READING", status: "GRADED", rawCorrect: 19, totalQuestions: 26, band: 6.5 };
-const review = { attemptId, questions: [{ questionId: "30000000-0000-4000-8000-000000000001", number: 1, studentAnswer: "A", correctAnswers: ["B"], correct: false }] };
+const review = { attemptId, questions: [{ questionId: "30000000-0000-4000-8000-000000000001", number: 1, studentAnswer: "A", correctAnswers: ["B"], studentAnswerLabel: "A", correctAnswerLabels: ["B"], correct: false }] };
 const assignment = {
   id: assignmentId, classId: "40000000-0000-4000-8000-000000000001", examId: "50000000-0000-4000-8000-000000000001",
   title: "Reading Mock 01", skill: "READING", opensAt: "2026-12-04T10:00:00Z", deadline: "2026-12-04T11:00:00Z",

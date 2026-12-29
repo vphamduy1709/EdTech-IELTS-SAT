@@ -3,7 +3,7 @@ import { Link, MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, expect, it, vi } from "vitest";
 import { TeacherGradingPage } from "../TeacherGradingPage.tsx";
 
-const work = { attemptId: "a", essay: "My essay", wordCount: 2, criteria: [], gradeStatus: null, overallBand: null };
+const work = { attemptId: "a", prompt: "Discuss both views.", minWords: 250, essay: "My essay", wordCount: 2, criteria: [], gradeStatus: null, overallBand: null };
 const scores = ["TR", "CC", "LR", "GRA"].map(criterion => ({ criterion, score: 7, comment: "Good " + criterion }));
 const ack = { jobId: "job", status: "PENDING" };
 const result = { ...ack, status: "SUCCEEDED", suggestion: {
