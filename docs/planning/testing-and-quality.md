@@ -2,6 +2,8 @@
 
 > Đồng bộ từ Google Sheet `Edtech SAT & IELTS` (tab `09 Testing & Quality`).
 
+> [Biên bản T-045 ngày 28/12/2026](uat-t045.md) ghi kết quả kiểm thử local, sổ lỗi và nội dung đề xuất cập nhật sheet 09 sau review. Trạng thái nghiệm thu của bản phát hành tiếp tục theo Google Sheet.
+
 > Sprint 3 (mới), CR-10 ngày 27/12/2026: thêm TC-038 đến TC-066 (23 MUST, 6 SHOULD), mã sprint `S3M`, tất cả Not Run. `S3M` khác `S3` là tuần phát hành 21–25/12/2026. TC-058 thử tay với micro thật nên sẽ ghi `manual` trong `traceability.json` khi có kết quả. Phải chạy lại trong Sprint 3 (mới): TC-017, 019, 020, 021, 022 (phòng thi thật), TC-024 (bố cục), TC-026, 029 (bảo mật đáp án và điểm nháp), TC-031 (tải). Người review PR kiểm tra lại test của phần đó vì Vũ vừa viết vừa chạy test.
 
 | Test Case ID | Related Requirement | Feature | Test Type | Test Scenario | Expected Result | Planned Sprint | Test Status | Actual Result | Bug ID | Severity | Tester | Fix Owner | Found in Sprint | Retest Status | Regression Required | Acceptance Status | Source |  | Tổng số test case | 66 |

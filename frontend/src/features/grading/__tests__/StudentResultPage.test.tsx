@@ -37,7 +37,7 @@ describe("[FR-GRD-06] Student review rendering", () => {
   it("shows a retryable review error without answers", async () => {
     result.mockResolvedValue({ attemptId: "a", skill: "READING", status: "GRADED", rawCorrect: 1, totalQuestions: 1, band: 4 });
     review.mockRejectedValueOnce(new Error("Network unavailable"));
-    review.mockResolvedValueOnce({ attemptId: "a", questions: [{ questionId: "q", number: 1, studentAnswer: "A", correctAnswers: ["B"], correct: false }] });
+    review.mockResolvedValueOnce({ attemptId: "a", questions: [{ questionId: "q", number: 1, studentAnswer: "A", correctAnswers: ["B"], studentAnswerLabel: "A", correctAnswerLabels: ["B"], correct: false }] });
     render(<StudentResultPage attemptId="a" />);
     expect(await screen.findByRole("alert")).toHaveTextContent("Không thể kiểm tra đáp án");
     expect(screen.queryByText("Đáp án đúng")).not.toBeInTheDocument();
@@ -48,8 +48,8 @@ describe("[FR-GRD-06] Student review rendering", () => {
   it("shows per-question answers only after API-36 returns them", async () => {
     result.mockResolvedValue({ attemptId: "a", skill: "READING", status: "GRADED", rawCorrect: 1, totalQuestions: 2, band: 4 });
     review.mockResolvedValue({ attemptId: "a", questions: [
-      { questionId: "q1", number: 1, studentAnswer: "A", correctAnswers: ["A"], correct: true },
-      { questionId: "q2", number: 2, studentAnswer: null, correctAnswers: ["B"], correct: false },
+      { questionId: "q1", number: 1, studentAnswer: "A", correctAnswers: ["A"], studentAnswerLabel: "A", correctAnswerLabels: ["A"], correct: true },
+      { questionId: "q2", number: 2, studentAnswer: null, correctAnswers: ["B"], studentAnswerLabel: null, correctAnswerLabels: ["B"], correct: false },
     ] });
     render(<StudentResultPage attemptId="a" />);
     expect(await screen.findByText("Đáp án đúng")).toBeInTheDocument();
@@ -58,9 +58,19 @@ describe("[FR-GRD-06] Student review rendering", () => {
     expect(screen.queryByText("Câu 1")).not.toBeInTheDocument();
     expect(screen.getByText("Câu 2")).toBeInTheDocument();
   });
+  it("shows option labels and text instead of internal ids", async () => {
+    result.mockResolvedValue({ attemptId: "a", skill: "READING", status: "GRADED", rawCorrect: 0, totalQuestions: 1, band: 4 });
+    review.mockResolvedValue({ attemptId: "a", questions: [{ questionId: "q", number: 1, correct: false,
+      studentAnswer: "uuid-b", correctAnswers: ["uuid-a"], studentAnswerLabel: "B. 1900", correctAnswerLabels: ["A. 1890"] }] });
+    render(<StudentResultPage attemptId="a" />);
+    expect(await screen.findByRole("cell", { name: "B. 1900" })).toBeInTheDocument();
+    expect(screen.getByRole("cell", { name: "A. 1890" })).toBeInTheDocument();
+    expect(screen.queryByText(/uuid-/)).not.toBeInTheDocument();
+  });
+
   it("keeps an error response from revealing old review data", async () => {
     result.mockResolvedValue({ attemptId: "a", skill: "READING", status: "GRADED", rawCorrect: 1, totalQuestions: 1, band: 4 });
-    review.mockResolvedValueOnce({ attemptId: "a", questions: [{ questionId: "q", number: 1, studentAnswer: "A", correctAnswers: ["B"], correct: false }] })
+    review.mockResolvedValueOnce({ attemptId: "a", questions: [{ questionId: "q", number: 1, studentAnswer: "A", correctAnswers: ["B"], studentAnswerLabel: "A", correctAnswerLabels: ["B"], correct: false }] })
       .mockRejectedValueOnce(new ApiError(409, "REVIEW_NOT_AVAILABLE", "Locked", {}));
     render(<StudentResultPage attemptId="a" />);
     expect(await screen.findByText("Đáp án đúng")).toBeInTheDocument();

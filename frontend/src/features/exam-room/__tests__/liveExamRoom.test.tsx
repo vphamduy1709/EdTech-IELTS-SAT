@@ -32,6 +32,11 @@ async function waitUntilEditable() {
   await waitFor(() => expect(editableFieldset()).not.toBeDisabled());
 }
 
+function expectReadingResult() {
+  expect(screen.getByText(/Band Reading/)).toHaveTextContent("Band Reading 2.5 · Câu đúng 1 / 3");
+  expect(screen.getByRole("link", { name: "Xem kết quả" })).toHaveAttribute("href", `/student/attempts/${ATTEMPT_ID}/result`);
+}
+
 function goOffline() {
   server.online = false;
   online.mockReturnValue(false);
@@ -146,6 +151,30 @@ describe("live exam room (T-028)", { timeout: 15_000 }, () => {
     expect(server.answers.get(Q_TFNG)?.value).toBe("TRUE");
     await waitFor(async () => expect(await draftRows()).toEqual([]));
     expect(screen.getByRole("link", { name: "Xem bài được giao" })).toHaveAttribute("href", `/student/assignments/${ASSIGNMENT_ID}`);
+    expectReadingResult();
+  });
+
+  it("[FR-TAKE-08][FR-GRD-01] still shows the result when the submit response was lost and the attempt is already closed", async () => {
+    openApp();
+    await waitUntilEditable();
+    server.status = "SUBMITTED";
+    fireEvent.click(screen.getByRole("button", { name: "Nộp bài" }));
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Nộp bài" }));
+    expect(await screen.findByRole("heading", { name: "Bài làm đã đóng" })).toBeInTheDocument();
+    await screen.findByRole("link", { name: "Xem kết quả" });
+    expectReadingResult();
+  });
+
+  it("[FR-TAKE-09] offers no result while the server has not closed the attempt yet", async () => {
+    openApp();
+    await waitUntilEditable();
+    server.failNext.sync = { status: 409, code: "GRACE_EXPIRED" };
+    fireEvent.click(within(questionGroup(2)).getByRole("radio", { name: "False" }));
+    expect(await screen.findByRole("heading", { name: "Bài làm đã đóng" }, { timeout: 3000 })).toBeInTheDocument();
+    await waitFor(() => expect(vi.mocked(fetch).mock.calls.some(([url]) => String(url).endsWith("/status"))).toBe(true));
+    await act(async () => { await Promise.resolve(); });
+    expect(screen.queryByRole("link", { name: "Xem kết quả" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Xem bài được giao" })).toHaveClass("exam-button--primary");
   });
 
   it("[FR-TAKE-08] keeps the dialog open with a retry when the submit request cannot reach the server", async () => {

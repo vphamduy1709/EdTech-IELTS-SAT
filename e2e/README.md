@@ -1,6 +1,6 @@
 # End-to-End Tests — Playwright
 
-Các test chạy frontend build, Express và PostgreSQL ở viewport desktop 1280×720. Kịch bản giao bài dùng dữ liệu kiểm thử cho các thông tin lượt làm và điểm còn phụ thuộc Sprint 2.
+Các test chạy frontend build, Express và PostgreSQL ở viewport desktop 1280×720. Kịch bản giao bài, lượt thi, nộp bài, điểm và công bố Writing dùng API thật cùng dữ liệu kiểm thử riêng.
 
 ## Kịch bản
 
@@ -12,8 +12,9 @@ Các test chạy frontend build, Express và PostgreSQL ở viewport desktop 128
   - **TC-006, FR-CLS-02/03**: đăng nhập Teacher/Student, tạo lớp, xem trước tên lớp/giáo viên, chỉ join sau xác nhận, tạo lại mã, mã cũ hết hiệu lực, enrollment cũ vẫn giữ, tham gia lớp thứ hai và reload.
   - **TC-007, FR-CLS-05/06**: Teacher tạo lịch cho hai lớp, chặn giờ kết thúc không hợp lệ, Student thấy lịch của cả hai lớp theo thứ tự và mở được link. Chỉ website Meet bên ngoài được thay bằng HTML tĩnh để tránh truy cập dịch vụ thật.
 - `tests/assignment.spec.ts`:
-  - Teacher giao một đề đã xuất bản, báo lỗi sai hạn nộp, thử lại bằng cùng `Idempotency-Key` khi rớt phản hồi và xem danh sách nộp.
-  - **TC-013, FR-ASG-03**: Student ghi danh muộn và kiểm tra đủ năm trạng thái. Giờ mở, quá hạn và bài đang mở dùng API thật. Test bổ sung các trường về lượt làm cho hai trạng thái Đã nộp và Đã chấm vào phản hồi API thật, vì T-027 chưa lưu Attempt. Bảng nộp của Teacher cũng áp dụng cách này để kiểm tra cách hiển thị điểm nháp.
+  - **TC-014, FR-ASG-01/04**: Teacher giao một đề đã xuất bản, báo lỗi sai hạn nộp, thử lại bằng cùng `Idempotency-Key` khi rớt phản hồi và xem danh sách nộp, điểm nháp của Attempt thật.
+  - **TC-013, FR-ASG-03**: Student ghi danh muộn, kiểm tra đủ năm trạng thái từ API thật sau khi tạo Attempt, nộp bài và công bố điểm; kiểm tra server chặn bắt đầu khi quá hạn.
+  - **TC-018/027/029**: Student viết và nộp Writing trong phòng thi thật, đếm từ trực tiếp, thấy cảnh báo thiếu từ và kết quả chờ chấm; Teacher mở bài, nhập rubric, lưu nháp và công bố; Student nhận band và nhận xét sau công bố.
 - `tests/exam-authoring.spec.ts` (T-019):
   - **TC-008, FR-EXM-01/02**: Teacher tạo đề Reading, thêm passage giữ xuống dòng, form đổi theo dạng câu (TFNG có ô nhận định, biến thể và 3 nút đáp án, không còn lựa chọn A–D), câu mới lấy dạng câu liền trước, hỏi xác nhận khi đổi dạng câu đã có dữ liệu, đổi thứ tự thì số câu đánh lại, lưu nháp, reload và xuất bản.
   - **TC-010, FR-EXM-04** (phần giao diện): đề 13 câu seed qua API-18/21, câu 9 Điền từ chưa có đáp án → Xuất bản bị chặn, câu 9 được đánh dấu và cuộn tới, đề vẫn Nháp; bổ sung đáp án thì xuất bản được.
@@ -22,9 +23,9 @@ Các test chạy frontend build, Express và PostgreSQL ở viewport desktop 128
   - **TC-016, FR-TAKE-02/03/10**: kéo thanh chia, hai bên cuộn độc lập, thanh điều hướng câu có 3 trạng thái (đã trả lời, chưa trả lời, đánh dấu xem lại) và nhảy đúng câu.
   - **TC-018, FR-TAKE-05**: bộ đếm từ Writing cập nhật khi gõ bài.
   - Xác nhận hoặc hủy nộp bài mô phỏng.
-- `tests/student-result.spec.ts` (T-031): Teacher tạo đề Reading 13 câu và giao bài, Student ghi danh, nộp bài qua API thật rồi mở trực tiếp trang kết quả; kiểm tra điểm tổng hợp và API-36 vẫn khóa review trước hạn server.
-- `tests/attempt-sync.spec.ts` (T-036): kiểm tra API-28/29/31 trên PostgreSQL thật. Học sinh gửi hai đợt, mỗi đợt 5 đáp án, rồi đăng nhập từ browser context khác để xác nhận khôi phục đúng lượt làm, 10 đáp án, cờ xem lại và thời điểm kết thúc do server cấp. Các mốc IndexedDB, mất mạng và đồng hồ hiển thị được nghiệm thu khi T-028 nối phòng thi với API.
-- **TC-027, FR-GRD-02/03** trong `tests/assignment.spec.ts`: giáo viên mở bài Writing đã nộp, kiểm tra bài và số từ, nhập rubric 4 tiêu chí, lưu nháp và công bố qua backend thật.
+- `tests/student-result.spec.ts` (T-031/T-045, **TC-026**): Teacher tạo đề Reading 13 câu và giao bài, Student ghi danh, nộp bài qua API thật rồi mở trang kết quả; kiểm tra điểm tổng hợp, API-36 khóa review trước deadline + 30 giây, mở review sau mốc này và lọc câu sai.
+- `tests/attempt-sync.spec.ts` (T-036): kiểm tra API-28/29/31 trên PostgreSQL thật. Học sinh gửi hai đợt, mỗi đợt 5 đáp án, rồi đăng nhập từ browser context khác để xác nhận khôi phục đúng lượt làm, 10 đáp án, cờ xem lại và thời điểm kết thúc do server cấp.
+- `tests/live-exam-uat.spec.ts` (T-045, **TC-017/019/020/021/022**): phòng thi thật kiểm tra đồng hồ server dù chỉnh giờ máy, cảnh báo 5 phút, lưu IndexedDB ≤ 1s và đồng bộ server ≤ 10s, tiếp tục làm khi offline, kết nối lại, reload, resume từ phiên thứ hai và giữ câu trả lời cập nhật mới nhất; kiểm tra xác nhận nộp, band và đường dẫn kết quả Reading.
 - Mỗi test tạo tài khoản/email riêng và đóng browser context sau khi chạy; không TRUNCATE, không dựa vào tài khoản có sẵn.
 - TC-007 lưu ảnh `teacher-class.png`, `student-classes.png` trong `test-results/` để kiểm tra layout. Đây là output bị gitignore, không phải wireframe đã được nhóm duyệt.
 
@@ -82,4 +83,4 @@ npm --prefix e2e run report
 
 Job E2E có PostgreSQL16 riêng, cài backend/frontend/e2e, generate Prisma, migrate, seed org mặc định, build hai ứng dụng rồi chạy Chromium + Firefox. Edge được kiểm tra local qua channel msedge, không tự cài Edge lên máy người dùng.
 
-Test có tag [FR-*][TC-xxx]. TC-006, TC-007 và TC-013 được đăng ký trong [traceability.json](../docs/planning/traceability.json). Quy trình nghiệm thu nằm ở [development-process](../docs/planning/development-process.md).
+Test có tag [FR-*][TC-xxx], được đăng ký trong [traceability.json](../docs/planning/traceability.json). Quy trình nghiệm thu nằm ở [development-process](../docs/planning/development-process.md), checklist T-045 tại [uat-t045.md](../docs/planning/uat-t045.md).

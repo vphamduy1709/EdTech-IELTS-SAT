@@ -29,5 +29,5 @@ description: "Task list for F05 Live Exam Room Client (Sprint 2, Stream B)"
 - [x] T010 Vitest: `liveExamRoom.test.tsx` (11 kịch bản), `liveSession.test.ts`, `httpSyncTransport.test.ts`, `logoutDrafts.test.ts`, `roleHome.test.ts`, bổ sung `localDraftStore.test.ts`
 - [x] T011 Cập nhật E2E `assignment.spec.ts` (nút Bắt đầu làm bài thay chữ "Phòng làm bài chưa khả dụng.")
 - [ ] T012 Kiểm tra thủ công trên staging với backend thật (Chrome, Edge, Firefox ≥ 1280×720): mất mạng, tải lại, hết giờ
-- [ ] T013 (Stream D) Playwright `TC-019`, `TC-020`, `TC-021` trên route phòng thi thật
+- [x] T013 (Stream D) Playwright `TC-019`, `TC-020`, `TC-021` trên route phòng thi thật — đạt local Chromium, Firefox, Edge trong nhánh tích hợp [T-045](../../docs/planning/uat-t045.md), 28/12/2026.
 - [ ] T014 (Tùy chọn `D-10`) Service Worker cache app shell
