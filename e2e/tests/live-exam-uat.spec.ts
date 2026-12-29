@@ -80,11 +80,15 @@ test("[FR-TAKE-04][NFR-TIME-01][TC-017] đồng hồ phòng thi thật theo serv
   const student = await signIn(browser, origin, "STUDENT");
   try {
     const assignment = await assignReading(teacher.context, student.context, origin, 315_000);
+    // Cài đồng hồ giả trước khi mở trang để setFixedTime không làm performance.now() nhảy về 0.
+    await student.page.clock.install();
     const attempt = await openExam(student.page, assignment.id);
     expect(attempt.endsAt).toBe(assignment.deadline);
     expect(secondsOf(await timer(student.page).innerText())).toBeGreaterThan(300);
     await checkTimer(student.page, attempt.attemptId);
     await student.page.clock.setFixedTime(new Date(Date.now() - 1_800_000));
+    // Đồng hồ phòng thi vẽ lại mỗi 250ms: chờ qua ít nhất một nhịp để không đọc số cũ.
+    await student.page.waitForTimeout(500);
     await checkTimer(student.page, attempt.attemptId);
     await expect(timer(student.page).locator("..")).toHaveClass(/exam-timer--warning/, { timeout: 22_000 });
     expect(secondsOf(await timer(student.page).innerText())).toBeLessThanOrEqual(300);

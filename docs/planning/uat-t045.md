@@ -8,7 +8,7 @@
 
 - T-045 trong [Sprint plan](sprint-plan.md) yêu cầu nghiệm thu đủ 8 use case và sửa lỗi; tiêu chí hoàn thành là 100% bước UAT đạt, không còn lỗi Critical/High, CI xanh, cập nhật sheet 09 và truy vết.
 - Nguồn kịch bản: [Đặc tả UC-01–UC-08](../requirements/use-case-specification.md), [Testing & Quality](testing-and-quality.md), đặc tả trong `specs/001-auth` đến `specs/009-student-home-demo-e2e`.
-- Nhánh `chore/T-045-uat` dựa trên `origin/main` tại `cb78c19` (#48), tích hợp fast-forward ứng viên T-028 `57a62c4` từ `origin/feat/T-028-autosave-ui`. Tại thời điểm bắt đầu T-028 chưa merge vào `main`.
+- Nhánh `chore/T-045-uat` dựa trên `origin/main` tại `cb78c19` (#48), tích hợp fast-forward ứng viên T-028 `57a62c4` từ `origin/feat/T-028-autosave-ui`. Tại thời điểm bắt đầu T-028 chưa merge vào `main`; T-028 đã merge qua PR #49 (`0c1cbc6`) ngày 28/12/2026.
 - Node.js 22, PostgreSQL 16 local (database kiểm thử riêng), frontend build + backend Express, Playwright ở 1280 × 720 trên Chromium, Firefox, Edge; dữ liệu riêng được tạo qua API. Feature AI mặc định tắt.
 
 ## 2. Checklist nghiệm thu 8 use case
@@ -30,7 +30,7 @@ Mỗi dòng là một nhóm bước cần nghiệm thu. Chạy thủ công bằn
 
 | ID | Use case | Hiện tượng | Mức độ | Thay đổi | Retest |
 | --- | --- | --- | --- | --- | --- |
-| UAT-01 | UC-06, UC-08 | Màn hình phòng thi T-028 sau khi nộp Reading chỉ thông báo đã nộp; thiếu band, số câu đúng và đường dẫn trực tiếp đến kết quả. | Medium | Hiển thị điểm tổng hợp trả về từ API-30, thêm nút Xem kết quả cho Reading/Writing. | Pass local, 3/3 trình duyệt |
+| UAT-01 | UC-06, UC-08 | Màn hình phòng thi T-028 sau khi nộp Reading chỉ thông báo đã nộp; thiếu band, số câu đúng và đường dẫn trực tiếp đến kết quả. | Medium | Hiển thị điểm tổng hợp trả về từ API-30, thêm nút Xem kết quả cho Reading/Writing. Khi bài đã đóng mà máy không nhận được phản hồi nộp (rớt mạng, nộp ở thiết bị khác), lấy điểm qua API-31. | Pass local, 3/3 trình duyệt; phần API-31 retest 29/12/2026 trên Chromium, Firefox |
 | UAT-02 | UC-05 | Kịch bản hồi quy cũ tự gắn trạng thái đã nộp/đã chấm vào phản hồi assignment nên có thể bỏ sót lỗi tích hợp. | Khoảng trống kiểm thử | Thay bằng Attempt thực, nộp bài, lưu nháp và công bố qua API; kiểm tra trạng thái đọc từ server. | Pass local, 3/3 trình duyệt |
 | UAT-03 | UC-06 | Kịch bản phiên thứ hai điều hướng trước khi đăng nhập xong, dẫn đến redirect về login và timeout. | Lỗi kịch bản test | Đợi URL Student sau login, chờ nút tiếp tục và giới hạn thời gian chờ phản hồi. | Pass local, 3/3 trình duyệt |
 
@@ -62,7 +62,7 @@ Mỗi dòng là một nhóm bước cần nghiệm thu. Chạy thủ công bằn
 ## 5. Điều kiện đóng T-045
 
 - [x] Hoàn thành các ca tự động local, lưu kết quả thực tế và lỗi.
-- [ ] Đồng bộ bản T-028 được review/merge; phối hợp với Vũ xác nhận T-044 và bản MVP cần nghiệm thu.
+- [ ] T-028 đã merge vào `main` (PR #49); còn phối hợp với Vũ xác nhận T-044 và bản MVP cần nghiệm thu.
 - [ ] Review PR T-045, CI xanh, sửa lỗi được merge.
 - [ ] Xác nhận môi trường staging và dữ liệu demo an toàn theo T-038/TC-035, thực hiện lại 8 UC. Mở link Meet/Zoom thực tế, so wireframe T-013, kiểm tra phiên hết hạn, mất mạng/hết giờ trên ba trình duyệt. TC-024 cần review thiết kế.
 - [ ] Cập nhật kết quả và lỗi vào [sheet 09 Testing & Quality](https://docs.google.com/spreadsheets/d/12tfJTA9rHRxsa90sGkOkNe0ls29i1syI1T-9xZG_jMY/edit#gid=109); cập nhật trạng thái nghiệm thu sau khi PO/nhóm xác nhận.
