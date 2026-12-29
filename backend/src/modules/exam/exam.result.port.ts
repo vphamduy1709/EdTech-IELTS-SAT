@@ -1,9 +1,15 @@
 import type { Prisma } from "@prisma/client";
 
-/** Result reads only need the skill; never load keys for API-35. */
+/** Result reads only need exam metadata/skill; never load keys for API-35. */
+export async function loadResultExamMeta(orgId: string, examId: string, tx: Prisma.TransactionClient) {
+  const exam = await tx.exam.findFirst({ where: { id: examId, orgId }, select: { skill: true, title: true } });
+  if (!exam || (exam.skill !== "reading" && exam.skill !== "writing")) return null;
+  return { skill: exam.skill, title: exam.title };
+}
+
 export async function loadResultExamSkill(orgId: string, examId: string, tx: Prisma.TransactionClient) {
-  const exam = await tx.exam.findFirst({ where: { id: examId, orgId }, select: { skill: true } });
-  return exam?.skill === "reading" || exam?.skill === "writing" ? exam.skill : null;
+  const meta = await loadResultExamMeta(orgId, examId, tx);
+  return meta ? meta.skill : null;
 }
 
 /** Key-bearing port. GradingService must call it only after owner and DB-time checks. */

@@ -5,7 +5,10 @@ import type { AuthUser } from "../auth/auth.types.js";
 export function loadOwnedResultAttempt(user: AuthUser, attemptId: string, tx: Prisma.TransactionClient) {
   return tx.attempt.findFirst({
     where: { id: attemptId, orgId: user.orgId, studentId: user.id },
-    select: { id: true, assignmentId: true, status: true, resultStatus: true, rawScore: true, maxScore: true, band: true },
+    select: {
+      id: true, assignmentId: true, status: true, resultStatus: true,
+      rawScore: true, maxScore: true, band: true, startedAt: true, submittedAt: true,
+    },
   });
 }
 

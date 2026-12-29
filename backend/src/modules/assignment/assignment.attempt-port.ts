@@ -11,6 +11,8 @@ export interface StudentAssignmentAccess {
   id: string;
   orgId: string;
   classId: string;
+  className: string;
+  targetBand: number | null;
   examId: string;
   opensAt: Date;
   dueAt: Date;
@@ -31,7 +33,7 @@ export async function loadStudentAssignmentAccess(
   });
   if (!row) return null;
   const cls = await lockStudentClass(user, row.classId, tx);
-  return cls ? { ...row, classActive: cls.active } : null;
+  return cls ? { ...row, className: cls.name, targetBand: cls.targetBand, classActive: cls.active } : null;
 }
 
 /** Job tự đóng bài: đề của Assignment (không cần quyền người dùng). */
