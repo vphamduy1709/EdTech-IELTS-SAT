@@ -21,6 +21,8 @@ interface Grade {
 
 export interface Work extends Omit<Grade, "status"> {
   attemptId: string;
+  prompt: string;
+  minWords: number;
   essay: string;
   wordCount: number;
   gradeStatus: Grade["status"] | null;

@@ -11,7 +11,7 @@ import { criteria, parseRubric, writingBand } from "./writing-band.js";
 // specs/008-grading-results/data-model.md §Grade/GradeItem: one grade per attempt and essay.
 export function getWritingWork(user: AuthUser, attemptId: string) {
   return prisma.$transaction(async tx => {
-    const { questionId, essay, wordCount } = await loadWritingSubmission(user, attemptId, tx, false);
+    const { questionId, prompt, minWords, essay, wordCount } = await loadWritingSubmission(user, attemptId, tx, false);
     const grade = await tx.grade.findUnique({
       where: { attemptId_questionId: { attemptId, questionId } }, include: { items: true },
     });
@@ -20,7 +20,7 @@ export function getWritingWork(user: AuthUser, attemptId: string) {
       return item ? [{ criterion, score: item.band === null ? null : Number(item.band), comment: item.comment ?? "" }] : [];
     });
     return {
-      attemptId, essay, wordCount, gradeStatus: grade?.status.toUpperCase() ?? null, criteria: items,
+      attemptId, prompt, minWords, essay, wordCount, gradeStatus: grade?.status.toUpperCase() ?? null, criteria: items,
       overallBand: grade?.overallBand == null ? null : Number(grade.overallBand),
     };
   }, { isolationLevel: "RepeatableRead" });

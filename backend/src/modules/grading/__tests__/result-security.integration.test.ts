@@ -3,14 +3,14 @@ import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { prisma } from "../../../shared/db/prisma.js";
 import {
-  at, baseTime, OPTION_A, readingChange, setupAssignment, start, status, submit, type Setup,
+  at, baseTime, OPTION_A, OPTION_B, readingChange, setupAssignment, start, status, submit, type Setup,
 } from "../../attempt/__tests__/fixtures.js";
 
 const resultPath = (id: string) => `/api/v1/attempts/${id}/result`;
 const reviewPath = (id: string) => `/api/v1/attempts/${id}/reading-review`;
 const get = (s: Setup, path: string, cookie = s.cookie) => request(s.app).get(path).set("Cookie", cookie);
 
-async function submittedReading() {
+async function submittedReading(answers: { mcq: string; tfng: string; gap?: string } = { mcq: OPTION_A, tfng: "FALSE" }) {
   const t0 = baseTime();
   const s = await setupAssignment({ skill: "reading", t0 });
   const scale = await prisma.bandScale.create({
@@ -24,8 +24,9 @@ async function submittedReading() {
   const { attemptId, anchorToken } = opened.body.data as { attemptId: string; anchorToken: string };
   s.time.set(at(t0, 5));
   const submitted = await submit(s, attemptId, { changes: [
-    readingChange(anchorToken, s.questionIds.mcq, 60_000, OPTION_A, 1),
-    readingChange(anchorToken, s.questionIds.tfng, 60_000, "FALSE", 2),
+    readingChange(anchorToken, s.questionIds.mcq, 60_000, answers.mcq, 1),
+    readingChange(anchorToken, s.questionIds.tfng, 60_000, answers.tfng, 2),
+    ...(answers.gap === undefined ? [] : [readingChange(anchorToken, s.questionIds.gap, 60_000, answers.gap, 3)]),
   ] });
   expect(submitted.status).toBe(200);
   expect(containsSensitiveFields(submitted.body)).toBe(false);
@@ -33,7 +34,7 @@ async function submittedReading() {
 }
 
 function containsSensitiveFields(value: unknown): boolean {
-  return /"(?:correctAnswers?|correct|isCorrect|answerKeys?|questionKey|key|accepted|correctOptionId|correctValue|explanation|solution)"\s*:/i.test(JSON.stringify(value).replace(/[_-]/g, ""));
+  return /"(?:correctAnswers?|correctAnswerLabels?|studentAnswerLabel|correct|isCorrect|answerKeys?|questionKey|key|accepted|correctOptionId|correctValue|explanation|solution)"\s*:/i.test(JSON.stringify(value).replace(/[_-]/g, ""));
 }
 
 describe("[FR-GRD-06][TC-026] Student result and review release", () => {
@@ -58,15 +59,28 @@ describe("[FR-GRD-06][TC-026] Student result and review release", () => {
     const review = await get(s, reviewPath(attemptId));
     expect(review.status).toBe(200);
     expect(review.body.data).toEqual({ attemptId, questions: [
-      { questionId: s.questionIds.mcq, number: 1, studentAnswer: OPTION_A, correctAnswers: [OPTION_A], correct: true },
-      { questionId: s.questionIds.tfng, number: 2, studentAnswer: "FALSE", correctAnswers: ["TRUE"], correct: false },
-      { questionId: s.questionIds.gap, number: 3, studentAnswer: null, correctAnswers: ["zebracrossing"], correct: false },
+      { questionId: s.questionIds.mcq, number: 1, studentAnswer: OPTION_A, correctAnswers: [OPTION_A],
+        studentAnswerLabel: "A. 1890", correctAnswerLabels: ["A. 1890"], correct: true },
+      { questionId: s.questionIds.tfng, number: 2, studentAnswer: "FALSE", correctAnswers: ["TRUE"],
+        studentAnswerLabel: "FALSE", correctAnswerLabels: ["TRUE"], correct: false },
+      { questionId: s.questionIds.gap, number: 3, studentAnswer: null, correctAnswers: ["zebracrossing"],
+        studentAnswerLabel: null, correctAnswerLabels: ["zebracrossing"], correct: false },
     ] });
     const aggregate = await get(s, resultPath(attemptId));
     expect(aggregate.status).toBe(200);
     expect(aggregate.body.data).toEqual({ attemptId, skill: "READING", status: "GRADED", rawCorrect: 1, totalQuestions: 3, band: 0.5 });
     expect(containsSensitiveFields(aggregate.body)).toBe(false);
     expect(containsSensitiveFields((await status(s, attemptId)).body)).toBe(false);
+  });
+
+  it("labels a wrong choice, NOT GIVEN and a cleared answer without internal ids", async () => {
+    const { s, t0, attemptId } = await submittedReading({ mcq: OPTION_B, tfng: "NOT_GIVEN", gap: " " });
+    s.time.set(at(t0, 121));
+    const { questions } = (await get(s, reviewPath(attemptId)).expect(200)).body.data;
+    expect(questions.map((q: { studentAnswerLabel: string | null; correctAnswerLabels: string[] }) =>
+      [q.studentAnswerLabel, q.correctAnswerLabels])).toEqual([
+      ["B. 1900", ["A. 1890"]], ["NOT GIVEN", ["TRUE"]], [null, ["zebracrossing"]],
+    ]);
   });
 
   it("rejects missing session, Teacher, foreign Student, and removed enrollment before disclosing results", async () => {

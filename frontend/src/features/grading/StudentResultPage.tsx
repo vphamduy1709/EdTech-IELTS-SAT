@@ -64,7 +64,7 @@ function StudentResultContent({ attemptId }: { attemptId: string }) {
         {reviewState === "available" && review && <>
           <div className="student-result-heading"><h2>Đáp án từng câu</h2><button type="button" aria-pressed={onlyWrong} onClick={() => setOnlyWrong(!onlyWrong)}>{onlyWrong ? "Tất cả" : "Chỉ câu sai"}</button></div>
           {review.questions.length === 0 ? <p>Chưa có câu hỏi để xem lại.</p> : onlyWrong && review.questions.every((question) => question.correct) ? <p>Không có câu sai.</p> : <div className="student-result-table-wrap"><table><thead><tr><th scope="col">Câu</th><th scope="col">Bạn trả lời</th><th scope="col">Đáp án đúng</th><th scope="col">Kết quả</th></tr></thead>
-            <tbody>{review.questions.filter((question) => !onlyWrong || !question.correct).map((question) => <tr key={question.questionId}><th scope="row">Câu {question.number}</th><td>{question.studentAnswer ?? "Bỏ trống"}</td><td>{question.correctAnswers.join(" / ")}</td><td>{question.correct ? "Đúng" : "Sai"}</td></tr>)}</tbody></table></div>}
+            <tbody>{review.questions.filter((question) => !onlyWrong || !question.correct).map((question) => <tr key={question.questionId}><th scope="row">Câu {question.number}</th><td>{question.studentAnswerLabel ?? "Bỏ trống"}</td><td>{question.correctAnswerLabels.join(" / ")}</td><td>{question.correct ? "Đúng" : "Sai"}</td></tr>)}</tbody></table></div>}
         </>}
         <button type="button" disabled={reviewState === "loading"} onClick={refreshReview}>Kiểm tra lại đáp án</button>
       </section>

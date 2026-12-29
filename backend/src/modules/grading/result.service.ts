@@ -14,7 +14,7 @@ const GRACE_MS = 30_000;
 const CRITERIA = ["TR", "CC", "LR", "GRA"] as const;
 const choiceKey = z.object({ correct: z.string().min(1) });
 const gapKey = z.object({ accepted: z.array(z.string().min(1)).min(1) });
-const mcqContent = z.object({ options: z.array(z.object({ id: z.string().uuid(), key: z.string().min(1) })) });
+const mcqContent = z.object({ options: z.array(z.object({ id: z.string().uuid(), key: z.string().min(1), text: z.string() })) });
 const tfngContent = z.object({ variant: z.enum(["TFNG", "YNNG"]).nullable().optional() });
 const gapContent = z.object({ max_words: z.number().int().positive() });
 
@@ -61,6 +61,16 @@ export function getStudentResult(user: AuthUser, attemptId: string) {
 
 type ReleasedQuestion = NonNullable<Awaited<ReturnType<typeof loadReleasedReadingQuestions>>>["questions"][number];
 
+/** API-36 v1.2: dạng hiển thị của một đáp án wire, để giao diện không in UUID của lựa chọn (FR-GRD-06). */
+function displayLabel(question: ReleasedQuestion, answer: string | null): string | null {
+  if (!answer?.trim()) return null;
+  if (question.type === "mcq_single") {
+    const option = mcqContent.parse(question.content).options.find(({ id }) => id === answer);
+    return option ? `${option.key}. ${option.text}` : null;
+  }
+  return question.type === "tfng" ? answer.replaceAll("_", " ") : answer;
+}
+
 function reviewQuestionSpec(question: ReleasedQuestion): { spec: QuestionSpec; correctAnswers: string[] } {
   if (question.type === "mcq_single") {
     const content = mcqContent.safeParse(question.content);
@@ -104,9 +114,11 @@ export function getReadingReview(user: AuthUser, attemptId: string, clock: Attem
       const { spec, correctAnswers } = reviewQuestionSpec(question);
       const answer = byId.get(question.id);
       if (answer && answer.isCorrect === null) throw unavailable();
-      return { questionId: question.id, number: question.number,
-        studentAnswer: answer ? storedToWire(spec, answer.response) : null,
-        correctAnswers, correct: answer?.isCorrect === true };
+      const studentAnswer = answer ? storedToWire(spec, answer.response) : null;
+      return { questionId: question.id, number: question.number, studentAnswer, correctAnswers,
+        studentAnswerLabel: displayLabel(question, studentAnswer),
+        correctAnswerLabels: correctAnswers.map((value) => displayLabel(question, value) ?? value),
+        correct: answer?.isCorrect === true };
     });
     return { attemptId, questions };
   });
