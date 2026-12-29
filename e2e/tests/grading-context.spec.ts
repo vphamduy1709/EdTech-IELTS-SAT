@@ -2,10 +2,9 @@ import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
 import { mutate, signIn } from "../fixtures/reading-assignment";
 
-// Kịch bản của TC-056 (Sprint 3 mới). Gắn thẻ TC khi tài liệu Sprint 3 có trên main.
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-/i;
 
-test("[FR-GRD-02] giáo viên thấy đề bài và số từ tối thiểu cạnh bài làm", async ({ browser, baseURL }) => {
+test("[FR-GRD-12][TC-056] giáo viên thấy đề bài và số từ tối thiểu cạnh bài làm", async ({ browser, baseURL }) => {
   const origin = new URL(baseURL!).origin;
   const teacher = await signIn(browser, origin, "TEACHER");
   const student = await signIn(browser, origin, "STUDENT");
@@ -37,7 +36,7 @@ test("[FR-GRD-02] giáo viên thấy đề bài và số từ tối thiểu cạ
   }
 });
 
-test("[FR-GRD-06] học sinh xem lại câu trắc nghiệm bằng nhãn và nội dung lựa chọn", async ({ browser, baseURL }) => {
+test("[FR-GRD-06][TC-056] học sinh xem lại câu trắc nghiệm bằng nhãn và nội dung lựa chọn", async ({ browser, baseURL }) => {
   test.setTimeout(100_000); // Chờ thật qua deadline + 30 giây ân hạn.
   const origin = new URL(baseURL!).origin;
   const teacher = await signIn(browser, origin, "TEACHER");

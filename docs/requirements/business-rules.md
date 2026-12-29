@@ -68,6 +68,10 @@ Tài liệu được tổng hợp từ 8 tài liệu hiện có trong thư mục
 | Xem điểm, nhận xét, đáp án | Không | Học sinh trong lớp mình sở hữu | Chỉ bài làm của chính mình (theo quy tắc công bố/deadline) |
 | Dashboard lớp, xuất bảng điểm CSV | Không | Chỉ lớp mình sở hữu | Không |
 | Biểu đồ tiến bộ cá nhân | Không | Học sinh trong lớp mình sở hữu | Chỉ của chính mình |
+| Tải audio, hình cho đề | Không | Chỉ đề mình tạo | Không |
+| Thu và gửi bản ghi | Không | Không | Chỉ lượt làm của mình |
+| Nghe bản ghi Speaking | Không | Bài thuộc lớp mình sở hữu | Chỉ bài của mình |
+| Chấm và công bố Speaking | Không | Bài thuộc lớp mình sở hữu | Không |
 
 ## **3. Quy tắc Quản lý Lớp học & Buổi học (BR-CLS)**
 
@@ -100,14 +104,21 @@ Tài liệu được tổng hợp từ 8 tài liệu hiện có trong thư mục
 • Teacher được lưu Nháp ở bất kỳ thời điểm nào, kể cả khi chưa nhập đủ nội dung hoặc đáp án.
 • Đề Reading chỉ được chuyển sang Đã xuất bản khi **mọi câu hỏi** có đủ trường bắt buộc và có đáp án.
 • Đề Writing chỉ được Đã xuất bản khi đề bài không rỗng.
-• Nếu vi phạm điều kiện xuất bản: từ chối xuất bản, giữ nguyên trạng thái Nháp, đánh dấu cảnh báo tất cả các câu/mục lỗi và tự động cuộn màn hình tới lỗi đầu tiên. | FR-EXM-04, UC-04 |
-| **BR-EXM-07** | **Khóa đề đã giao:** Khi một đề thi đã được giao cho lớp (đã có Assignment), Teacher không được phép sửa nội dung (passage, nhóm câu, câu hỏi, thứ tự câu, đề bài, số từ tối thiểu) và đáp án của đề đó nữa để bảo toàn tính chính xác của điểm số và câu trả lời đối với các bài đã nộp; chỉ tiêu đề còn sửa được. Muốn đổi nội dung thì tạo đề mới. | FR-EXM-04, UC-04, UC-05 |
+• Nếu vi phạm điều kiện xuất bản: từ chối xuất bản, giữ nguyên trạng thái Nháp, đánh dấu cảnh báo tất cả các câu/mục lỗi và tự động cuộn màn hình tới lỗi đầu tiên.
+• Đề Listening và Speaking dùng điều kiện xuất bản ở BR-EXM-11, đề Writing có Task 1 theo BR-EXM-12. | FR-EXM-04, UC-04 |
+| **BR-EXM-07** | **Khóa đề đã giao:** Khi một đề thi đã được giao cho lớp (đã có Assignment), Teacher không được phép sửa nội dung (passage, nhóm câu, câu hỏi, thứ tự câu, đề bài, số từ tối thiểu) và đáp án của đề đó nữa để bảo toàn tính chính xác của điểm số và câu trả lời đối với các bài đã nộp; chỉ tiêu đề còn sửa được. Muốn đổi nội dung thì tạo đề mới. Audio, transcript, hình, câu hỏi và thẻ đề Speaking cũng bị khóa. | FR-EXM-04, UC-04, UC-05 |
+| **BR-EXM-08** | **Cấu trúc đề Listening:** 1 đến 4 part. Mỗi part có một audio, transcript tùy chọn và các nhóm câu hỏi, tối đa 10 câu. Số thứ tự câu liên tục toàn đề. Sprint này dùng hai dạng câu: Multiple Choice một đáp án và Điền từ. | FR-EXM-07, IELTS |
+| **BR-EXM-09** | **File audio:** MP3 hoặc M4A, tối đa 50 MB mỗi file. Thời lượng do hệ thống đọc từ file, Teacher không tự nhập. | FR-EXM-08 |
+| **BR-EXM-10** | **Cấu trúc đề Speaking:** 1 đến 3 part. Part 1 có 1–12 câu hỏi; Part 2 có một thẻ đề gồm chủ đề và tối đa 4 gợi ý; Part 3 có 1–8 câu hỏi. | FR-EXM-09, IELTS |
+| **BR-EXM-11** | **Điều kiện xuất bản:** Listening cần đủ audio ở mọi part và mọi câu có đáp án. Speaking cần mọi part có câu hỏi, và Part 2 có chủ đề. Thiếu thì giữ Nháp và đánh dấu lỗi như BR-EXM-06. | FR-EXM-10 |
+| **BR-EXM-12** | **Đề Writing hai task:** Task 1 có đề bài, một hình PNG hoặc JPG và tối thiểu 150 từ. Task 2 giữ BR-EXM-05. Đề có thể gồm Task 1, Task 2 hoặc cả hai. Đề có Task 1 không xuất bản được khi thiếu đề bài hoặc hình. | FR-EXM-11, IELTS |
+| **BR-EXM-13** | **Dạng câu mới:** Matching Headings, Matching Information, Matching Features, chọn nhiều đáp án, gắn nhãn hình. Với câu chọn nhiều đáp án, mỗi đáp án đúng được 1 điểm và chiếm một số thứ tự. Học sinh không chọn được quá số lượng yêu cầu. (`\[SHOULD\]`) | FR-EXM-06, 12, 13, 14 |
 
 ## **5. Quy tắc Giao bài & Thời hạn (BR-ASG)**
 
 | **Mã BR** | **Quy tắc nghiệp vụ** | **Nguồn tham chiếu** |
 | --- | --- | --- |
-| **BR-ASG-01** | **Điều kiện giao bài:** Chỉ những đề ở trạng thái Đã xuất bản mới được giao cho lớp (Assignment). Nếu đề đang ở trạng thái Nháp, hệ thống chặn thao tác giao và nhắc Teacher xuất bản đề trước. Đề Reading chưa có bảng quy đổi band cho đúng số câu của đề cũng bị chặn giao (BR-GRD-01). Teacher chỉ được giao bài cho lớp do mình sở hữu. | FR-ASG-01, UC-05 |
+| **BR-ASG-01** | **Điều kiện giao bài:** Chỉ những đề ở trạng thái Đã xuất bản mới được giao cho lớp (Assignment). Nếu đề đang ở trạng thái Nháp, hệ thống chặn thao tác giao và nhắc Teacher xuất bản đề trước. Đề Reading chưa có bảng quy đổi band cho đúng số câu của đề cũng bị chặn giao (BR-GRD-01). Teacher chỉ được giao bài cho lớp do mình sở hữu. Đề Listening cũng bị chặn giao khi chưa có bảng band cho đúng số câu (BR-GRD-07). | FR-ASG-01, UC-05 |
 | **BR-ASG-02** | **Ràng buộc thời gian của Assignment:** Khi giao bài, Teacher phải thiết lập thời điểm mở, deadline và thời lượng làm bài (phút). Trong đó: deadline bắt buộc phải sau thời điểm mở, và thời lượng phải là một số phút nguyên dương (> 0). Nếu không hợp lệ, không tạo Assignment và báo lỗi tại ô tương ứng. | FR-ASG-01, UC-05, FRD 3.2 |
 | **BR-ASG-03** | **Giới hạn lượt làm bài:** Mỗi học sinh chỉ được thực hiện tối đa **1 Attempt** (1 lượt làm bài) cho mỗi Assignment. | SRS mục 2.5 & 6, UC-05 |
 | **BR-ASG-04** | **Kiểm soát cổng mở/đóng bài:** Ngoài khoảng thời gian \[thời điểm mở, deadline\] (tính theo giờ server), hệ thống khóa nút Bắt đầu và từ chối tạo Attempt. Cổng vào làm bài tự động đóng khi qua deadline. | FR-ASG-02, UC-05, UC-06 |
@@ -119,9 +130,13 @@ end\_at = min(start\_at + duration, deadline)
 • Đang mở: Trong khoảng \[thời điểm mở, deadline\] và chưa nộp.
 • Đã nộp: Đã nộp bài nhưng chưa có điểm công bố (áp dụng cho bài Writing chờ chấm).
 • Đã chấm: Bài Reading đã tự chấm ngay khi nộp, hoặc bài Writing đã được Teacher công bố điểm.
-• Quá hạn: Đã qua deadline mà Student chưa bắt đầu làm bài. | FR-ASG-03, UC-05 |
+• Quá hạn: Đã qua deadline mà Student chưa bắt đầu làm bài.
+• Listening theo cách của Reading, Speaking theo cách của Writing (BR-ASG-10). | FR-ASG-03, UC-05 |
 | **BR-ASG-07** | **Học sinh tham gia lớp muộn:** Học sinh ghi danh vào lớp sau thời điểm Assignment được tạo vẫn nhìn thấy bài được giao đó và được phép làm bài nếu thời điểm hiện tại vẫn nằm trong khoảng \[thời điểm mở, deadline\]. | UC-05, FRD 3.2 |
 | **BR-ASG-08** | **Theo dõi danh sách nộp bài:** Với từng Assignment, Teacher xem được danh sách học sinh trong lớp kèm trạng thái: ai đã nộp, thời điểm nộp, điểm số và ai chưa nộp. | FR-ASG-04, UC-05 |
+| **BR-ASG-09** | **Thời lượng tối thiểu**: Listening bằng tổng audio + 2 phút kiểm tra + 1 phút tải, làm tròn lên phút. Speaking bằng tổng thời gian chuẩn bị và trả lời của mọi câu. Form giao bài điền sẵn mức này và không nhận số nhỏ hơn. | FR-ASG-05 |
+| **BR-ASG-10** | **Trạng thái:** Listening nộp xong là Đã chấm. Speaking nộp xong là Đã nộp, và thành Đã chấm khi Teacher công bố. | FR-ASG-03, 05 |
+| **BR-ASG-11** | **Bắt đầu sát deadline:** nếu thời gian còn lại ngắn hơn thời lượng tối thiểu, hệ thống cảnh báo rằng bài sẽ bị cắt và chỉ tạo lượt làm khi Student xác nhận. BR-ASG-05 không đổi. | FR-ASG-05, FR-TAKE-01 |
 
 ## **6. Quy tắc Phòng thi, Thời gian & Toàn vẹn Dữ liệu (BR-TAKE)**
 
@@ -130,7 +145,8 @@ end\_at = min(start\_at + duration, deadline)
 | **BR-TAKE-01** | **Giao diện & Công cụ phòng thi:** Phòng thi tuân thủ bố cục IELTS on Computer:
 • Thanh trên cùng hiển thị tên thí sinh và đồng hồ đếm ngược (đổi màu cảnh báo khi còn **≤ 5 phút**).
 • **Reading:** Chia đôi màn hình (passage bên trái, câu hỏi bên phải), cho phép kéo thanh chia, hai bên cuộn độc lập; thanh điều hướng câu ở chân trang hiển thị 3 trạng thái (đã trả lời, chưa trả lời, đánh dấu xem lại) và bấm nhảy câu trực tiếp.
-• **Writing Task 2:** Đề bài bên trái, ô soạn thảo bên phải kèm bộ đếm từ cập nhật theo thời gian thực. | FR-TAKE-02..05, FR-TAKE-10, NFR-USA-01 |
+• **Writing Task 2:** Đề bài bên trái, ô soạn thảo bên phải kèm bộ đếm từ cập nhật theo thời gian thực.
+• Bố cục phòng thi Listening và Speaking theo FRD mục 5.2. | FR-TAKE-02..05, FR-TAKE-10, NFR-USA-01 |
 | **BR-TAKE-02** | **Tính toàn vẹn thời gian (Server Authority):** Mọi mốc start\_at, end\_at và đồng hồ đếm ngược đều do **giờ hệ thống (server)** quyết định; client chỉ hiển thị. Việc học sinh thay đổi đồng hồ trên thiết bị cá nhân tuyệt đối không làm thay đổi thời gian còn lại hay kéo dài end\_at. Client không gửi thời gian lên server; thời điểm cập nhật của mỗi câu trả lời do server suy ra từ mốc giờ server cộng đồng hồ đơn điệu của trình duyệt, không dùng giờ máy. | NFR-TIME-01, UC-06 |
 | **BR-TAKE-03** | **Tự lưu & Làm bài khi mất mạng:**
 • Mọi thay đổi câu trả lời phải được lưu cục bộ trên thiết bị trong vòng **≤ 1 giây** và đồng bộ lên server chậm nhất **≤ 10 giây** sau thay đổi.
@@ -143,7 +159,15 @@ end\_at = min(start\_at + duration, deadline)
 • Khi đến end\_at, nếu thiết bị đang trực tuyến, bài làm được tự động nộp.
 • Server chấp nhận gói nộp bài đến trễ tối đa **30 giây** sau end\_at để bù độ trễ mạng, nhưng chỉ ghi nhận các câu trả lời có thời điểm cập nhật (theo giờ server, BR-TAKE-02) trước **`end\_at`** (mọi sửa đổi sau end\_at bị từ chối).
 • Sau mốc end\_at + 30 giây, nếu thiết bị vẫn mất kết nối hoặc đã đóng trình duyệt, server tự động đóng Attempt và chấm điểm dựa trên bản lưu đồng bộ cuối cùng có thời điểm cập nhật trước end\_at. | FR-TAKE-09, NFR-TIME-02, UC-06 |
-| **BR-TAKE-07** | **Chống lộ đáp án trong đề thi:** Dữ liệu đề thi gửi về trình duyệt của Student trong suốt quá trình làm bài tuyệt đối không được chứa đáp án đúng. | NFR-SEC-02, UC-06 |
+| **BR-TAKE-07** | **Chống lộ đáp án trong đề thi:** Dữ liệu đề thi gửi về trình duyệt của Student trong suốt quá trình làm bài tuyệt đối không được chứa đáp án đúng. Quy tắc này áp dụng cho cả transcript Listening. | NFR-SEC-02, UC-06 |
+| **BR-TAKE-08** | **Chuẩn bị nghe:** Student thử loa trước khi bắt đầu. Sau khi bắt đầu, trình duyệt tải xong toàn bộ audio rồi mới cho phát. | FR-TAKE-11 |
+| **BR-TAKE-09** | **Nghe một lần:** các part phát lần lượt, không có nút tạm dừng, tua hay phát lại. Student vẫn sửa được câu trả lời của part đã nghe cho tới khi hết giờ. | FR-TAKE-12, IELTS |
+| **BR-TAKE-10** | **Tải lại trang khi đang nghe:** audio tiếp tục từ vị trí xa nhất đã ghi nhận, lệch tối đa 5 giây. Đồng hồ làm bài vẫn chạy trong lúc tải lại. | FR-TAKE-12, FR-TAKE-07 |
+| **BR-TAKE-11** | **Chuẩn bị nói:** Student phải cấp quyền micro, thu thử và nghe lại được trước khi nút Bắt đầu mở. | FR-TAKE-13 |
+| **BR-TAKE-12** | **Nhịp thu âm:** Part 2 có 60 giây chuẩn bị và tối đa 120 giây nói. Part 1 tối đa 45 giây mỗi câu, Part 3 tối đa 60 giây mỗi câu. Hết giờ thì tự dừng và sang câu kế. Không được thu lại. | FR-TAKE-14, IELTS |
+| **BR-TAKE-13** | **Gửi bản ghi:** mỗi bản ghi được lưu trên máy trước, rồi gửi ngay sau khi thu xong. Bản trên máy chỉ xóa khi server xác nhận. | FR-TAKE-15 |
+| **BR-TAKE-14** | **Bản ghi đến muộn:** thông tin bản ghi phải tới server trước giờ kết thúc + 30 giây. File âm thanh được chờ thêm tối đa 15 phút sau giờ kết thúc. Phần thu sau giờ kết thúc không được tính. | FR-TAKE-15, NFR-TIME-03 |
+| **BR-TAKE-15** | **Thiếu bản ghi:** bài vẫn được nộp hoặc tự đóng. Câu thiếu hiện Không có bản ghi cho cả Teacher và Student. | FR-TAKE-15, FR-GRD-10 |
 
 ## **7. Quy tắc Chấm bài, Làm tròn Band & Công bố Kết quả (BR-GRD)**
 
@@ -156,7 +180,8 @@ end\_at = min(start\_at + duration, deadline)
 • Tổng số câu đúng được quy đổi sang band điểm IELTS theo bảng quy đổi cấu hình ứng với số câu của đề: đề 40 câu dùng bảng Academic, đề có số câu khác dùng bảng riêng đã được nhóm xác nhận; không quy đổi tuyến tính về thang 40. | FR-GRD-01, SRS mục 2.5, UC-08 |
 | **BR-GRD-02** | **Kiểm soát hiển thị đáp án Reading theo Deadline:**
 • **Trước deadline + 30 giây ân hạn:** Student chỉ xem được số câu đúng và band điểm; server **tuyệt đối không gửi đáp án đúng** trong dữ liệu trả về để tránh lộ đáp án cho học sinh khác chưa thi.
-• **Sau deadline + 30 giây ân hạn:** Student mở lại bài và xem được kết quả đúng/sai từng câu kèm đáp án đúng. | FR-GRD-06, NFR-SEC-02, UC-08 |
+• **Sau deadline + 30 giây ân hạn:** Student mở lại bài và xem được kết quả đúng/sai từng câu kèm đáp án đúng.
+• Quy tắc này áp dụng cho cả Listening. Câu trả lời và đáp án trắc nghiệm hiện bằng nhãn A, B, C kèm nội dung lựa chọn, không hiện mã nội bộ. | FR-GRD-06, NFR-SEC-02, UC-08 |
 | **BR-GRD-03** | **Chấm Writing theo Rubric 4 tiêu chí:** Teacher chấm trên màn hình chia đôi (bài làm kèm số từ bên trái, form chấm bên phải). Form chấm gồm 4 tiêu chí: TR (Task Response), CC (Coherence & Cohesion), LR (Lexical Resource), GRA (Grammatical Range & Accuracy). Mỗi tiêu chí nhận điểm từ **0 đến 9 theo bước 0,5** và kèm một ô nhận xét riêng. Bản chấm phải lưu thông tin người chấm. | FR-GRD-02, FR-GRD-03, SRS mục 6, UC-07 |
 | **BR-GRD-04** | **Quy tắc làm tròn Band tổng Writing:** Band tổng bằng trung bình cộng 4 tiêu chí, làm tròn về nửa band gần nhất theo quy tắc: phần lẻ .25 làm tròn lên .5, phần lẻ .75 làm tròn lên số nguyên kế tiếp.
 *Ví dụ chuẩn kiểm thử:* (6.5+6+6+6)/4 = 6.125 → 6.0; (6.5+6.5+6+6)/4 = 6.25 → 6.5; (7+6.5+6.5+6.5)/4 = 6.625 → 6.5; (7+7+6.5+6.5)/4 = 6.75 → 7.0. *(Xem Mục 10 về đối chiếu quy chuẩn IDP/BC).* | FR-GRD-04, UC-07 |
@@ -168,6 +193,25 @@ end\_at = min(start\_at + duration, deadline)
 • Kết quả AI trả về phải được kiểm tra hợp lệ về định dạng và miền giá trị (band 0–9, bước 0,5); nếu sai định dạng, hệ thống tự thử lại **tối đa 2 lần** rồi mới báo lỗi.
 • Nếu quá 90 giây tính từ lúc tiếp nhận (gồm cả các lần tự thử lại) hoặc dịch vụ AI lỗi/tắt, hệ thống báo thất bại kèm nút Thử lại; toàn bộ điểm Teacher đã nhập tay phải được giữ nguyên.
 • Teacher có toàn quyền chấp nhận hoặc chỉnh sửa từng điểm gợi ý; AI không bao giờ tự công bố điểm. Mọi tính năng MUST phải hoạt động bình thường khi dịch vụ AI tắt. | FR-GRD-07, NFR-PERF-02, NFR-SEC-04, UC-07 |
+| **BR-GRD-07** | **Chấm Listening:** dùng quy tắc so đáp án của BR-GRD-01. Đề 40 câu dùng bảng Listening trong phần dưới. Số câu khác cần bảng riêng được nhóm xác nhận. | FR-GRD-08 |
+| **BR-GRD-08** | **Xem lại Listening:** sau deadline + 30 giây, Student xem đáp án, transcript và nghe lại audio không giới hạn. | FR-GRD-09 |
+| **BR-GRD-09** | **Rubric Speaking:** FC (Fluency & Coherence), LR (Lexical Resource), GRA (Grammatical Range & Accuracy), P (Pronunciation). Mỗi tiêu chí 0–9, bước 0,5, có ô nhận xét. Một bộ điểm cho cả bài, không chấm từng part. | FR-GRD-10, IELTS |
+| **BR-GRD-10** | **Band Speaking:** trung bình 4 tiêu chí, làm tròn như BR-GRD-04. | FR-GRD-11 |
+| **BR-GRD-11** | **Nháp và công bố Speaking:** theo BR-GRD-05. Không công bố khi thiếu tiêu chí hoặc khi còn bản ghi đang trong 15 phút chờ. Không sửa sau công bố. | FR-GRD-11 |
+| **BR-GRD-12** | **Writing hai task:** Task 1 chấm TA, CC, LR, GRA. Band chung = (trung bình Task 1 + 2 × trung bình Task 2) / 3, chỉ làm tròn một lần ở bước cuối. Đề chỉ có một task thì band chung là band của task đó. Không công bố khi một task còn thiếu tiêu chí. | FR-GRD-13, IELTS |
+
+### **7.1 Bảng band Listening 40 câu (BR-GRD-07)**
+
+| Số câu đúng | Band | Số câu đúng | Band |
+| --- | --- | --- | --- |
+| 39–40 | 9.0 | 23–25 | 6.0 |
+| 37–38 | 8.5 | 18–22 | 5.5 |
+| 35–36 | 8.0 | 16–17 | 5.0 |
+| 32–34 | 7.5 | 13–15 | 4.5 |
+| 30–31 | 7.0 | 11–12 | 4.0 |
+| 26–29 | 6.5 | 0–10 | chưa chốt |
+
+IDP ghi rõ đây là mức trung bình và có thể thay đổi nhẹ theo từng đề. IDP không công bố mức dưới 11 câu. Vì vậy band của bài đúng 0–10 câu vẫn là câu hỏi mở ở mục 10.3.
 
 ## **8. Quy tắc Thống kê & Thông báo (BR-DSH, BR-NTF)**
 
@@ -187,7 +231,21 @@ end\_at = min(start\_at + duration, deadline)
 
 **3. Khởi tạo dữ liệu demo (`NFR-DEP-01 \[MUST\]`):** Hệ thống phải có script tạo dữ liệu mẫu tối thiểu gồm: **1 giáo viên, 2 lớp, 15 học sinh và 3 đề thi** để chạy kiểm chứng trên môi trường mới.
 
-**4. Kiểm soát thay đổi & Chống phình phạm vi:** Mọi yêu cầu mới hoặc thay đổi so với baseline SRS phải đi qua issue nhãn change-request, đánh giá tác động trong 24 giờ bởi Product Owner; thêm một việc phải bớt một việc tương đương trong cùng sprint; sau mốc chốt tính năng (18/12/2026) chỉ sửa lỗi, không nhận tính năng mới.
+**4. Kiểm soát thay đổi & Chống phình phạm vi:** Mọi yêu cầu mới hoặc thay đổi so với baseline SRS phải đi qua issue nhãn change-request, đánh giá tác động trong 24 giờ bởi Product Owner; thêm một việc phải bớt một việc tương đương trong cùng sprint; sau mốc chốt tính năng (18/12/2026) chỉ sửa lỗi, không nhận tính năng mới. Mốc 18/12/2026 thuộc baseline MVP. Sprint 3 (mới) mở phạm vi theo CR-10 và có mốc chốt riêng, ghi trong `docs/planning/sprint-plan.md` sau khi PO chốt lịch.
+
+## **9A. Quy tắc File & Quyền riêng tư (BR-MED)**
+
+| **Mã BR** | **Quy tắc nghiệp vụ** | **Nguồn tham chiếu** |
+| --- | --- | --- |
+| **BR-MED-01** | **File riêng tư:** audio, hình và bản ghi không có đường dẫn công khai. Mỗi lần mở cần link có hạn do server cấp sau khi kiểm tra quyền. | NFR-SEC-05 |
+| **BR-MED-02** | **Ai được nghe bản ghi:** chỉ Student đã thu và Teacher sở hữu lớp. | NFR-SEC-05, FR-AUTH-03 |
+| **BR-MED-03** | **Thông báo và lưu trữ:** trước khi thu, Student đọc và xác nhận mục đích sử dụng cùng thời hạn lưu. Bản ghi được xóa 90 ngày sau khi công bố điểm. Điểm và nhận xét vẫn được giữ. | FR-TAKE-13, NFR-SEC-07 |
+
+**Nguồn cho các quy tắc IELTS của Sprint 3 (mới)**
+
+- IELTS.org: [Listening](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening), [Writing](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing), [Speaking](https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-speaking)
+- British Council: [thời gian kiểm tra Listening trên máy](https://takeielts.britishcouncil.org/what-is-ielts/how-it-works/test-format/listening), [thời lượng từng phần Speaking](https://takeielts.britishcouncil.org/prepare-test/understand-test-format/speaking-test)
+- IDP: [bảng band Listening](https://ielts.idp.com/vietnam/results/scores/listening/en-gb)
 
 ## **10. Tổng hợp Điểm Xung đột, Quy tắc Đề xuất & Câu hỏi Mở cần chốt**
 
@@ -211,6 +269,8 @@ end\_at = min(start\_at + duration, deadline)
 | 5 | Câu Điền từ tự động cắt khoảng trắng thừa hai đầu và tính sai nếu vượt giới hạn số từ | BR-GRD-01 |
 | 6 | Chặn công bố điểm Writing nếu còn tiêu chí trong 4 tiêu chí chưa được chấm | BR-GRD-05 |
 
+Các lựa chọn của nhóm cho Sprint 3 (mới) đã được PO duyệt ngày 27/12/2026 cùng CR-10: giới hạn file (BR-EXM-09), số câu Speaking (BR-EXM-10), thời lượng tối thiểu (BR-ASG-09), 45 và 60 giây mỗi câu cùng quy tắc không thu lại (BR-TAKE-12), chờ file 15 phút (BR-TAKE-14), giữ bản ghi 90 ngày (BR-MED-03).
+
 ### **10.3 Các câu hỏi nghiệp vụ còn mở**
 
 **1. Lớp đã Lưu trữ (`FR-CLS-01, 02`):** Đã chốt ngày 28/11/2026, xem BR-CLS-02.
@@ -224,3 +284,7 @@ end\_at = min(start\_at + duration, deadline)
 **5. Quy tắc làm tròn điểm Writing (`FR-GRD-04`):** Kiểm chứng quy tắc làm tròn .25 → .5 / .75 → +1.0 so với quy chuẩn chính thức của IDP/British Council cho từng kỹ năng đơn lẻ (Writing Task 2) trước khi khóa Unit Test.
 
 **6. Bổ sung Use Case cho các FR chưa được phủ (`UC-09`):** Bổ sung đặc tả cho FR-ASG-03 (trạng thái bài phía Student), FR-DSH-01..04 (Trang chủ & Dashboard/CSV/Biểu đồ) và luồng mở rộng FR-NTF-01..02 vào tài liệu Use Case.
+
+**7. Band Listening dưới 11 câu đúng và đề Listening không đủ 40 câu (`BR-GRD-07`):** Chưa chốt. IDP không công bố mức dưới 11 câu. Cho tới khi PO chốt bảng, chỉ giao được đề Listening 40 câu; band cho 0–10 câu đúng cần PO cung cấp trước khi làm T-063.
+
+**8. Đề giao cho nhiều lớp có deadline khác nhau (`BR-GRD-02`):** Đã chốt ngày 27/12/2026: giữ quy tắc theo deadline của từng Assignment. Rủi ro lộ đáp án giữa các lớp được chấp nhận; Teacher nên đặt cùng deadline.

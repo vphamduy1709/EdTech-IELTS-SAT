@@ -8,6 +8,8 @@
 
 Tài liệu này đặc tả yêu cầu phần mềm (SRS) cho bản MVP của nền tảng luyện thi IELTS, thực hiện trong 8 tuần cho học phần Software Engineering: 3 tuần khởi tạo và đặc tả (Tuần 9–11), sau đó 5 tuần phát triển từ 23/11 đến 25/12/2026. Đây là căn cứ chung để nhóm thiết kế, lập trình, kiểm thử và nghiệm thu; mọi tính năng ngoài tài liệu này được xem là ngoài phạm vi.
 
+**Mở rộng Sprint 3 (mới):** theo CR-10 (PO duyệt 27/12/2026), phạm vi thêm IELTS Listening, IELTS Speaking và Writing Task 1. Các mốc 8 tuần, 18/12/2026 và 25/12/2026 trong tài liệu này thuộc baseline MVP; lịch của Sprint 3 (mới) nằm trong `docs/planning/sprint-plan.md`.
+
 ### **1.2 Phạm vi sản phẩm**
 
 Hệ thống là ứng dụng web giúp giáo viên IELTS quản lý lớp, soạn đề Reading/Writing, giao bài có deadline và chấm Writing theo rubric; học sinh làm bài trên giao diện mô phỏng thi máy.
@@ -27,6 +29,8 @@ Các mức COULD và WON'T chỉ được liệt kê ở mục 7 để định h
 | FR / NFR | Functional / Non-functional Requirement – yêu cầu chức năng / phi chức năng |
 | MoSCoW | Phân loại ưu tiên Must – Should – Could – Won't |
 | TR, CC, LR, GRA | 4 tiêu chí chấm IELTS Writing: Task Response, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy |
+| TA | Task Achievement, tiêu chí của Writing Task 1 thay cho TR |
+| FC, P | Fluency & Coherence và Pronunciation, hai tiêu chí riêng của Speaking (cùng LR và GRA) |
 | TFNG | Dạng câu hỏi True / False / Not Given |
 | Dạng câu | Kiểu câu hỏi (Multiple Choice, TFNG, Điền từ); quyết định form nhập của giáo viên và cách trả lời của học sinh |
 | Attempt | Một lượt làm bài của học sinh cho một bài được giao |
@@ -82,7 +86,7 @@ Tài liệu này không quy định kiến trúc, công nghệ hay cách triển
 
 ## **3. Yêu cầu chức năng**
 
-Hệ thống có 8 module với 43 yêu cầu: 35 MUST và 8 SHOULD. Mỗi yêu cầu có mã FR-<MODULE>-<số> để truy vết sang thiết kế, issue trên GitHub và test case.
+Hệ thống có 8 module với 65 yêu cầu: 53 MUST và 12 SHOULD (baseline MVP 43, Sprint 3 (mới) thêm 22). Mỗi yêu cầu có mã FR-<MODULE>-<số> để truy vết sang thiết kế, issue trên GitHub và test case.
 
 ### **3.1 Xác thực và phân quyền (AUTH)**
 
@@ -114,6 +118,14 @@ Hệ thống có 8 module với 43 yêu cầu: 35 MUST và 8 SHOULD. Mỗi yêu 
 | FR-EXM-04 | Đề có 2 trạng thái Nháp / Đã xuất bản; đề được lưu nháp bất kỳ lúc nào. Chỉ xuất bản được khi mọi câu đủ trường bắt buộc và có đáp án; câu nào thiếu được đánh dấu cảnh báo. Đề đã được giao thì bị khóa toàn bộ nội dung ảnh hưởng tới hiển thị và chấm điểm (passage, nhóm câu, câu hỏi, thứ tự câu, đáp án, đề bài và số từ tối thiểu); chỉ tiêu đề còn sửa được. Muốn đổi nội dung thì tạo đề mới. | MUST |
 | FR-EXM-05 | Khi đề chưa được giao, Teacher thêm, xóa, đổi thứ tự câu và nhóm câu; số thứ tự câu tự đánh lại liên tục trong toàn đề. | MUST |
 | FR-EXM-06 | Hỗ trợ thêm dạng Matching Headings; thêm dạng mới không làm thay đổi các dạng đã có. | SHOULD |
+| FR-EXM-07 | Teacher tạo đề Listening gồm 1–4 part. Mỗi part có audio, transcript tùy chọn và các nhóm câu hỏi có hướng dẫn, dùng dạng Multiple Choice và Điền từ. | MUST |
+| FR-EXM-08 | Teacher tải audio lên, thấy tiến độ, thời lượng, nghe thử và thay file khi đề chưa giao. File sai loại hoặc quá dung lượng bị từ chối. | MUST |
+| FR-EXM-09 | Teacher tạo đề Speaking gồm câu hỏi Part 1, thẻ đề Part 2 và câu hỏi Part 3, có xem trước tổng thời gian. | MUST |
+| FR-EXM-10 | Hệ thống kiểm tra điều kiện xuất bản và khóa nội dung sau khi giao cho đề Listening và Speaking, như FR-EXM-04. | MUST |
+| FR-EXM-11 | Teacher tạo đề Writing gồm Task 1 có hình, Task 2 hoặc cả hai. | MUST |
+| FR-EXM-12 | Hỗ trợ dạng Matching Information và Matching Features. | SHOULD |
+| FR-EXM-13 | Hỗ trợ dạng Multiple Choice nhiều đáp án, kèm bảng band cho các đề có số câu khác 13 và 40. | SHOULD |
+| FR-EXM-14 | Hỗ trợ dạng gắn nhãn bản đồ, sơ đồ trên hình. | SHOULD |
 
 ### **3.4 Giao bài (ASG)**
 
@@ -123,6 +135,7 @@ Hệ thống có 8 module với 43 yêu cầu: 35 MUST và 8 SHOULD. Mỗi yêu 
 | FR-ASG-02 | Ngoài khoảng \[mở, deadline\], hệ thống không cho bắt đầu làm bài; cổng tự đóng khi quá deadline. | MUST |
 | FR-ASG-03 | Student thấy danh sách bài được giao với trạng thái: Chưa mở / Đang mở / Đã nộp / Đã chấm / Quá hạn. | MUST |
 | FR-ASG-04 | Teacher xem danh sách nộp bài của từng bài được giao: ai đã nộp, nộp lúc nào, điểm, ai chưa nộp. | MUST |
+| FR-ASG-05 | Teacher giao đề của cả 4 kỹ năng. Với Listening và Speaking, hệ thống điền sẵn thời lượng tối thiểu, chặn giá trị nhỏ hơn và hiện đúng 5 trạng thái cho Student. | MUST |
 
 ### **3.5 Làm bài thi (TAKE)**
 
@@ -138,6 +151,12 @@ Hệ thống có 8 module với 43 yêu cầu: 35 MUST và 8 SHOULD. Mỗi yêu 
 | FR-TAKE-08 | Student bấm Nộp bài, xác nhận qua hộp thoại hiển thị số câu chưa trả lời. | MUST |
 | FR-TAKE-09 | Khi hết giờ, bài được tự động nộp; nếu thiết bị của học sinh mất kết nối hoặc đã đóng, hệ thống vẫn tự đóng Attempt bằng bản lưu cuối cùng (chi tiết ở NFR-TIME-02). | MUST |
 | FR-TAKE-10 | Student đánh dấu "Xem lại" cho từng câu. | MUST |
+| FR-TAKE-11 | Phòng thi Listening có thử loa, tải trước audio, câu hỏi theo part, thanh điều hướng câu, đánh dấu xem lại và đồng hồ. | MUST |
+| FR-TAKE-12 | Audio phát đúng một lần, không tua, không phát lại. Tải lại trang thì nghe tiếp từ vị trí đã ghi nhận. | MUST |
+| FR-TAKE-13 | Trước bài Speaking, Student cấp quyền micro, thu thử, nghe lại và xác nhận thông báo về bản ghi. | MUST |
+| FR-TAKE-14 | Phòng thi Speaking hiện từng câu hỏi, đếm thời gian chuẩn bị và trả lời, tự thu và tự sang câu kế. | MUST |
+| FR-TAKE-15 | Bản ghi được lưu trên máy, tự gửi và gửi lại khi có mạng. Student thấy trạng thái từng bản ghi và số câu chưa có bản ghi khi nộp bài. | MUST |
+| FR-TAKE-16 | Phòng thi Writing cho chuyển qua lại giữa Task 1 và Task 2, mỗi task có bộ đếm từ riêng. | MUST |
 
 ### **3.6 Chấm bài và kết quả (GRD)**
 
@@ -148,8 +167,15 @@ Hệ thống có 8 module với 43 yêu cầu: 35 MUST và 8 SHOULD. Mỗi yêu 
 | FR-GRD-03 | Form chấm có 4 tiêu chí TR, CC, LR, GRA; mỗi tiêu chí nhận điểm 0–9 bước 0,5 và một ô nhận xét. | MUST |
 | FR-GRD-04 | Band tổng = trung bình 4 tiêu chí, làm tròn theo quy tắc IELTS (.25 lên .5; .75 lên số nguyên kế tiếp). | MUST |
 | FR-GRD-05 | Teacher lưu nháp hoặc công bố kết quả; Student chỉ thấy điểm Writing sau khi công bố. | MUST |
-| FR-GRD-06 | Sau deadline + 30 giây ân hạn (NFR-TIME-02), Student xem lại bài Reading với đáp án đúng/sai từng câu; trước mốc này chỉ thấy số điểm. | MUST |
+| FR-GRD-06 | Sau deadline + 30 giây ân hạn (NFR-TIME-02), Student xem lại bài Reading với đáp án đúng/sai từng câu; trước mốc này chỉ thấy số điểm. Với câu Multiple Choice, câu trả lời và đáp án hiện bằng nhãn A, B, C kèm nội dung lựa chọn. | MUST |
 | FR-GRD-07 | AI gợi ý chấm: Teacher bấm "Gợi ý AI"; hệ thống xử lý mà không chặn thao tác của Teacher, rồi hiển thị band dự kiến cho 4 tiêu chí và danh sách lỗi ngữ pháp/từ vựng kèm trích dẫn. Teacher chấp nhận hoặc sửa, AI không tự công bố điểm. | SHOULD |
+| FR-GRD-08 | Bài Listening được chấm tự động khi nộp và quy đổi band theo bảng Listening. | MUST |
+| FR-GRD-09 | Sau deadline + 30 giây, Student xem đáp án từng câu, transcript và nghe lại audio. | MUST |
+| FR-GRD-10 | Màn hình chấm Speaking chia đôi: câu hỏi và trình phát bên trái, form FC, LR, GRA, P bên phải. | MUST |
+| FR-GRD-11 | Teacher lưu nháp hoặc công bố điểm Speaking. Student chỉ thấy điểm, nhận xét và band sau khi công bố. | MUST |
+| FR-GRD-12 | Màn hình chấm Writing hiện đề bài và số từ tối thiểu cạnh bài làm. | MUST |
+| FR-GRD-13 | Teacher chấm riêng Task 1 và Task 2, hệ thống tính band chung có trọng số. | MUST |
+| FR-GRD-14 | Màn xem lại hiện passage hoặc transcript, câu hỏi, câu trả lời, đáp án và giải thích. | SHOULD |
 
 ### **3.7 Thống kê (DSH)**
 
@@ -181,7 +207,7 @@ Các yêu cầu dưới đây đều đo được; cột "Cách kiểm chứng" 
 | NFR-PERF-01 | Hiệu năng | Các thao tác chính (đăng nhập, mở đề, lưu bài, nộp bài) có thời gian phản hồi p95 dưới 500 ms với dữ liệu mẫu 50 học sinh × 20 bài được giao. | Kiểm thử tải | MUST |
 | NFR-PERF-02 | Hiệu năng | Gợi ý chấm AI không chặn giao diện: Teacher nhận xác nhận đã tiếp nhận yêu cầu trong vòng 300 ms và thấy trạng thái đang xử lý / thành công / thất bại; quá 90 giây tính từ lúc tiếp nhận (gồm cả các lần tự thử lại ở NFR-SEC-04) thì báo thất bại và cho thử lại. | Integration test với dịch vụ AI giả lập | SHOULD |
 | NFR-SEC-01 | Bảo mật | Mật khẩu không bao giờ được lưu hay ghi log ở dạng đọc được (chỉ lưu dạng băm một chiều có salt); phiên đăng nhập hết hạn sau 24 giờ kể từ lúc đăng nhập. Khi Student bấm Bắt đầu làm bài mà phiên còn ít hơn thời lượng làm bài + 30 giây, hệ thống yêu cầu đăng nhập lại trước để phiên không hết hạn giữa giờ thi. | Kiểm tra dữ liệu lưu trữ không chứa mật khẩu dạng rõ | MUST |
-| NFR-SEC-02 | Bảo mật | Dữ liệu đề gửi tới Student trong lúc làm bài không chứa đáp án. Đáp án và kết quả đúng/sai từng câu chỉ được gửi sau deadline + 30 giây ân hạn (FR-GRD-06, NFR-TIME-02). | Kiểm tra dữ liệu hệ thống trả về cho Student | MUST |
+| NFR-SEC-02 | Bảo mật | Dữ liệu đề gửi tới Student trong lúc làm bài không chứa đáp án. Đáp án, transcript Listening và kết quả đúng/sai từng câu chỉ được gửi sau deadline + 30 giây ân hạn (FR-GRD-06, FR-GRD-09, NFR-TIME-02). | Kiểm tra dữ liệu hệ thống trả về cho Student | MUST |
 | NFR-SEC-03 | Bảo mật | Thông tin bí mật (khóa dịch vụ AI, thông tin truy cập cơ sở dữ liệu, khóa ký phiên đăng nhập) không xuất hiện trong mã nguồn hay kho mã. | Công cụ quét bí mật chạy tự động trên kho mã | MUST |
 | NFR-SEC-04 | Bảo mật | Kết quả từ dịch vụ AI được kiểm tra đúng định dạng và miền giá trị (band 0–9, bước 0,5) trước khi hiển thị; kết quả không hợp lệ được tự thử lại tối đa 2 lần rồi báo lỗi. | Unit test với kết quả sai định dạng | SHOULD |
 | NFR-USA-01 | Khả dụng | Giao diện thi giống bố cục IELTS on Computer: thanh trên cùng có tên thí sinh và đồng hồ, thanh điều hướng câu ở dưới, font không chân. | Review UI so với ảnh chụp tham chiếu | MUST |
@@ -191,6 +217,14 @@ Các yêu cầu dưới đây đều đo được; cột "Cách kiểm chứng" 
 | NFR-PERF-03 | Hiệu năng | Trang làm bài tải xong dưới 2 giây trên mạng 4G. | Công cụ đo hiệu năng trang web | SHOULD |
 | NFR-PERF-04 | Hiệu năng | Các màn hình thống kê và dashboard hiển thị dữ liệu dưới 1 giây với dữ liệu mẫu 50 học sinh × 20 bài được giao. | Kiểm thử tải | SHOULD |
 | NFR-USA-02 | Khả dụng | Giao diện đạt chuẩn tương phản màu WCAG AA và mọi nút đều có nhãn cho trình đọc màn hình. | Công cụ kiểm tra accessibility | SHOULD |
+| NFR-REL-04 | Độ tin cậy | Bản ghi đang thu được lưu trên máy theo từng khúc tối đa 5 giây. Đóng tab hoặc tải lại trang làm mất nhiều nhất 5 giây cuối. | E2E: thu 20 giây, tải lại trang, bản khôi phục dài ít nhất 15 giây. | MUST |
+| NFR-REL-05 | Độ tin cậy | Sau khi audio đã tải xong, mất mạng không làm gián đoạn việc nghe và trả lời. | E2E: ngắt mạng giữa part, audio phát tới hết part. | MUST |
+| NFR-TIME-03 | Thời gian | Server nhận file bản ghi tối đa 15 phút sau giờ kết thúc, chỉ với bản ghi đã đăng ký trước giờ kết thúc + 30 giây. | Integration với đồng hồ giả lập: file tới phút 14 được nhận, phút 16 bị từ chối. | MUST |
+| NFR-SEC-05 | Bảo mật | Audio, hình và bản ghi không truy cập công khai được. Link có hạn tối đa 10 phút và chỉ cấp sau khi kiểm tra quyền. | Security test: người ngoài lớp bị từ chối; link hết hạn không mở được. | MUST |
+| NFR-SEC-06 | Bảo mật | Server kiểm tra loại và dung lượng thật của file: audio đề tối đa 50 MB, hình tối đa 5 MB, bản ghi tối đa 10 MB mỗi câu. | Integration: đổi đuôi file PDF thành MP3 vẫn bị từ chối. | MUST |
+| NFR-SEC-07 | Bảo mật | Bản ghi Speaking tự xóa sau 90 ngày kể từ khi công bố điểm. | Integration với đồng hồ giả lập. | SHOULD |
+| NFR-USA-03 | Khả dụng | Thu âm chạy trên Chrome, Edge và Firefox bản mới nhất. Trình duyệt không hỗ trợ được báo trước khi bắt đầu lượt làm. | Thử tay với micro thật trên 3 trình duyệt. | MUST |
+| NFR-PERF-05 | Hiệu năng | Audio của đề Listening 30 phút tải xong trong 20 giây với mạng 10 Mbps. | Đo với audio 64 kbps, khoảng 14 MB. | SHOULD |
 
 ## **5. Use case và tiêu chí nghiệm thu**
 
@@ -203,11 +237,11 @@ Hệ thống có 8 use case chính. Hai use case UC-04 và UC-06 được đặc
 | UC-01 | Đăng ký / đăng nhập | Guest | FR-AUTH-01..03 |
 | UC-02 | Quản lý lớp và buổi học | Teacher | FR-CLS-01, 02, 04, 05, 07 |
 | UC-03 | Tham gia lớp bằng mã | Student | FR-CLS-03, 06 |
-| UC-04 | Soạn đề Reading / Writing | Teacher | FR-EXM-01..06 |
-| UC-05 | Giao bài cho lớp | Teacher | FR-ASG-01, 02, 04 |
-| UC-06 | Làm bài thi | Student | FR-TAKE-01..10, NFR-REL, NFR-TIME |
-| UC-07 | Chấm Writing theo rubric | Teacher, Dịch vụ AI | FR-GRD-02..05, 07 |
-| UC-08 | Xem kết quả và đáp án | Student | FR-GRD-01, 06 |
+| UC-04 | Soạn đề 4 kỹ năng | Teacher | FR-EXM-01..14 |
+| UC-05 | Giao bài cho lớp | Teacher | FR-ASG-01, 02, 04, 05 |
+| UC-06 | Làm bài thi | Student | FR-TAKE-01..16, NFR-REL, NFR-TIME |
+| UC-07 | Chấm Writing và Speaking theo rubric | Teacher, Dịch vụ AI | FR-GRD-02..05, 07, 10..13 |
+| UC-08 | Xem kết quả và đáp án | Student | FR-GRD-01, 06, 08, 09, 14 |
 
 ### **5.2 UC-04 – Soạn đề Reading**
 
@@ -289,7 +323,7 @@ Scenario: Nhận bài trong 30 giây ân hạn
 
 ## **6. Mô hình dữ liệu khái niệm**
 
-Mô hình gồm 12 khái niệm nghiệp vụ mà hệ thống cần quản lý và quan hệ giữa chúng. Cách lưu trữ (bảng, kiểu dữ liệu, khóa, chỉ mục) thuộc tài liệu thiết kế.
+Mô hình gồm 14 khái niệm nghiệp vụ mà hệ thống cần quản lý và quan hệ giữa chúng. Cách lưu trữ (bảng, kiểu dữ liệu, khóa, chỉ mục) thuộc tài liệu thiết kế.
 
 | Khái niệm | Thông tin chính | Quan hệ / ràng buộc |
 | --- | --- | --- |
@@ -298,13 +332,15 @@ Mô hình gồm 12 khái niệm nghiệp vụ mà hệ thống cần quản lý 
 | Ghi danh (Enrollment) | Lớp, học sinh, thời điểm tham gia |  |
 | Buổi học (ClassSession) | Ngày, giờ bắt đầu, giờ kết thúc, link phòng học | Thuộc một lớp |
 | Nhận xét buổi học (SessionNote) | Buổi học, học sinh, nội dung | SHOULD (FR-CLS-07) |
-| Đề thi (Exam) | Tiêu đề, kỹ năng (Reading / Writing), trạng thái; với Writing: đề bài, số từ tối thiểu | Đề Reading gồm 1–3 passage |
+| Đề thi (Exam) | Tiêu đề, kỹ năng (Reading / Writing / Listening / Speaking), trạng thái; với Writing: đề bài và số từ tối thiểu của từng task | Reading gồm 1–3 passage; Listening 1–4 part; Speaking 1–3 part; Writing 1–2 task |
 | Passage | Thứ tự, tiêu đề, nội dung | Gồm nhiều nhóm câu |
 | Nhóm câu (QuestionGroup) | Thứ tự, đoạn hướng dẫn | Gồm nhiều câu hỏi |
 | Câu hỏi (Question) | Số thứ tự, dạng câu, nội dung và đáp án theo dạng câu | Thêm dạng câu mới không làm thay đổi các dạng đã có |
 | Bài được giao (Assignment) | Đề thi, lớp, thời điểm mở, deadline, thời lượng | Có nhiều Attempt |
 | Lượt làm bài (Attempt) | Thời điểm bắt đầu, kết thúc, nộp; trạng thái; câu trả lời và thời điểm cập nhật cuối; điểm thô, band | Mỗi học sinh có tối đa 1 Attempt cho mỗi bài được giao |
-| Kết quả chấm Writing (WritingGrade) | Điểm TR, CC, LR, GRA, band tổng, nhận xét, gợi ý AI (nếu có), trạng thái nháp / công bố, người chấm | Mỗi Attempt Writing có một kết quả chấm |
+| Kết quả chấm Writing (WritingGrade) | Điểm 4 tiêu chí của từng task (TA hoặc TR, CC, LR, GRA), band, nhận xét, gợi ý AI (nếu có), trạng thái nháp / công bố, người chấm | Mỗi task có một kết quả chấm; band chung tính theo trọng số 1 : 2 |
+| Kết quả chấm Speaking (SpeakingGrade) | Điểm FC, LR, GRA, P, band, nhận xét, trạng thái nháp / công bố, người chấm | Mỗi Attempt Speaking có một kết quả chấm |
+| File phương tiện (MediaFile) | Loại (audio đề, hình đề, bản ghi), chủ sở hữu, dung lượng, thời lượng, trạng thái | Thuộc một đề hoặc một câu trả lời Speaking; không công khai |
 
 Thông tin của câu hỏi theo từng dạng câu MUST:
 
@@ -320,20 +356,20 @@ Thông tin của câu hỏi theo từng dạng câu MUST:
 | --- | --- | --- | --- |
 | AUTH – Xác thực | 3 | 0 | S1 |
 | CLS – Lớp học | 6 | 1 | S1 |
-| EXM – Soạn đề | 5 | 1 | S1 |
-| ASG – Giao bài | 4 | 0 | S1 |
-| TAKE – Làm bài | 10 | 0 | S2 |
-| GRD – Chấm bài | 6 | 1 | S2 |
+| EXM – Soạn đề | 10 | 4 | S1, S3M |
+| ASG – Giao bài | 5 | 0 | S1, S3M |
+| TAKE – Làm bài | 16 | 0 | S2, S3M |
+| GRD – Chấm bài | 12 | 2 | S2, S3M |
 | DSH – Thống kê | 1 | 3 | S2 |
 | NTF – Thông báo | 0 | 2 | – |
-| Tổng | 35 | 8 |  |
+| Tổng | 53 | 12 |  |
 
 ### **7.2 Ngoài phạm vi**
 
-Các mục sau không làm trong 8 tuần và sẽ được trình bày ở slide "Hướng phát triển".
+Theo CR-10, IELTS Listening, IELTS Speaking, đề Writing Task 1 có hình và dạng câu Matching Information (SHOULD) đã được đưa vào phạm vi Sprint 3 (mới). Các mục sau vẫn ngoài phạm vi và sẽ được trình bày ở slide "Hướng phát triển".
 
-- **COULD:** AI Parser tách đề tự động từ văn bản thô, highlight và ghi chú trên passage, module học từ vựng (flashcard lặp lại ngắt quãng, quiz, sổ từ cá nhân), sửa hồ sơ và đổi mật khẩu, nhận xét inline kiểu Google Docs, đề Writing Task 1 có hình, dạng câu Matching Information.
-- **WON'T:** Digital SAT (Desmos, Reference Sheet, SPR), IELTS Listening và Speaking (ghi âm trên trình duyệt), vai trò Phụ huynh, multi-tenant đầy đủ, radar chart phân loại lỗi, thanh toán, email/Zalo notification, ứng dụng di động.
+- **COULD:** AI Parser tách đề tự động từ văn bản thô, highlight và ghi chú trên passage, module học từ vựng (flashcard lặp lại ngắt quãng, quiz, sổ từ cá nhân), sửa hồ sơ và đổi mật khẩu, nhận xét inline kiểu Google Docs, đề thi thử gộp 4 kỹ năng, AI chấm Speaking.
+- **WON'T:** Digital SAT (Desmos, Reference Sheet, SPR), nói trực tiếp với giám khảo, phòng thi trên điện thoại, vai trò Phụ huynh, multi-tenant đầy đủ, radar chart phân loại lỗi, thanh toán, email/Zalo notification, ứng dụng di động.
 
 ### **7.3 Kịch bản demo (khoảng 7 phút)**
 
