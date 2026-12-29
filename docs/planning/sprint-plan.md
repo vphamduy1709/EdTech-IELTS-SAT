@@ -27,7 +27,7 @@
 - **Mục tiêu:** Giáo viên soạn, giao và chấm được bài Reading, Writing (Task 1 và Task 2), Listening và Speaking; học sinh làm bài trên phòng thi thật và nhận kết quả của cả 4 kỹ năng, không mất bài khi mất mạng.
 - **Khối lượng:** 122 SP MUST (115 SP việc mới, 7 SP còn lại của T-028 và T-036) và 32 SP SHOULD trong hàng đợi. Người phụ trách mọi task: Vũ. Mỗi PR vẫn cần một thành viên khác review.
 - **Cách tính:** 15 SP trong 10 ngày làm việc (D-04, Pending), làm lần lượt từng task. Đã trừ 01/01, 07/01 và Tết 04/02–10/02; 16/04, 30/04 và 03/05 là ngày nghỉ dự kiến.
-- **Đặc tả:** [`specs/010`](../../specs/010-skill-media-foundation/spec.md) đến [`specs/014`](../../specs/014-question-types-review/spec.md).
+- **Đặc tả:** dự kiến 5 feature `010` đến `014`, liệt kê trong [`specs/README.md`](../../specs/README.md). Mỗi spec được viết bằng Spec Kit và PO duyệt khi chuẩn bị làm feature đó; spec `010` đi trước T-057.
 - `S3M` khác `S3`, là tuần phát hành 21–25/12/2026.
 
 **Trước buổi thuyết trình 07/01/2027**

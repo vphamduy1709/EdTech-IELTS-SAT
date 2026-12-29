@@ -20,19 +20,19 @@ Thư mục này chứa các đặc tả triển khai theo từng Feature theo qu
 | [`006-attempt-engine/`](006-attempt-engine/spec.md) | Attempt Engine, Server Timer & Answer Sync (`F05` — Sprint 2, Stream A) | `T-027`, `T-029` *(SHOULD: `T-039`)* | Quang |
 | [`008-grading-results/`](008-grading-results/spec.md) | Grading & Results (`F06`, Cluster C) — Draft for PO review | `T-030`, `T-031`, `T-033`, `T-034`, `T-037`, `T-040` (SHOULD) | Khánh (đề xuất T-026; baseline xem `sprint-plan.md`) |
 
-> Thư mục `007` (phòng thi thật, T-028) đang nằm trên nhánh `feat/T-028-autosave-ui`, chưa merge vào `main`; số `008` giữ nguyên để không phá nhánh `feat/008-grading-results`.
+> Phòng thi thật (T-028) nằm ở [`007-exam-room-live/`](007-exam-room-live/spec.md); số `008` giữ nguyên để không phá nhánh `feat/008-grading-results`.
 
 ## Sprint 3 (mới) Specifications
 
-Phạm vi đã duyệt theo CR-10 ngày 27/12/2026, mã sprint `S3M`, lịch nằm trong `docs/planning/sprint-plan.md`. Mọi task do Vũ phụ trách. `plan.md` và `tasks.md` được sinh khi bắt đầu từng spec.
+Phạm vi đã duyệt theo CR-10 ngày 27/12/2026, mã sprint `S3M`, lịch nằm trong `docs/planning/sprint-plan.md`. Mọi task do Vũ phụ trách. Các thư mục dưới đây **chưa được tạo**: khi chuẩn bị làm feature nào thì chạy `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` cho feature đó, và PO duyệt `spec.md` trước khi code (xem `docs/planning/development-process.md`, Bước 1).
 
-| Folder | Feature | Sprint Tasks | Ưu tiên |
+| Folder dự kiến | Feature | Sprint Tasks | Ưu tiên |
 | --- | --- | --- | --- |
-| [`010-skill-media-foundation/`](010-skill-media-foundation/spec.md) | Tách kỹ năng, lưu file riêng tư, sửa hiển thị đáp án | `T-057`, `T-058`, `T-059` | MUST |
-| [`011-listening/`](011-listening/spec.md) | Soạn, giao, làm, chấm, xem lại Listening | `T-061` đến `T-065` | MUST |
-| [`012-speaking/`](012-speaking/spec.md) | Soạn, giao, thu âm, chấm, công bố Speaking | `T-060`, `T-066` đến `T-072` | MUST |
-| [`013-writing-two-tasks/`](013-writing-two-tasks/spec.md) | Writing Task 1 có hình và đề hai task | `T-074`, `T-075` | MUST |
-| [`014-question-types-review/`](014-question-types-review/spec.md) | Dạng câu mới, bảng band, xem lại có giải thích | `T-052`, `T-076` đến `T-080` | SHOULD |
+| `010-skill-media-foundation/` | Tách kỹ năng, lưu file riêng tư, sửa hiển thị đáp án | `T-057`, `T-058`, `T-059` | MUST |
+| `011-listening/` | Soạn, giao, làm, chấm, xem lại Listening | `T-061` đến `T-065` | MUST |
+| `012-speaking/` | Soạn, giao, thu âm, chấm, công bố Speaking | `T-060`, `T-066` đến `T-072` | MUST |
+| `013-writing-two-tasks/` | Writing Task 1 có hình và đề hai task | `T-074`, `T-075` | MUST |
+| `014-question-types-review/` | Dạng câu mới, bảng band, xem lại có giải thích | `T-052`, `T-076` đến `T-080` | SHOULD |
 
 ## Quy ước làm việc
 
