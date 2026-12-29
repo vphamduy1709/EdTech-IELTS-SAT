@@ -19,9 +19,10 @@ export class ElapsedClock {
   }
 
   /** Gắn anchor mới nhận từ server. `null` nghĩa là không còn được sửa bài (hết giờ / bài đã đóng). */
-  setAnchor(anchorToken: string | null): void {
+  setAnchor(anchorToken: string | null, receivedAt: number = this.now()): void {
+    // `receivedAt` cho phép gắn anchor của API-28 đúng lúc phản hồi về, dù hook được dựng sau đó.
     this.anchorToken = anchorToken;
-    this.receivedAt = this.now();
+    this.receivedAt = receivedAt;
   }
 
   get hasAnchor(): boolean {

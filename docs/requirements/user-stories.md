@@ -4,9 +4,9 @@
 
 ## **1. Giới thiệu, Vai trò Người dùng & Quy ước**
 
-Tài liệu này chuyển hóa toàn bộ yêu cầu từ phân tích các bên liên quan (Stakeholder Analysis), quy tắc nghiệp vụ (Business Rules), đặc tả phần mềm (SRS bản 19/11/2026) và 8+1 Use Case thành danh sách User Story chuẩn Agile cho giai đoạn MVP của nền tảng luyện thi IELTS (kỹ năng Reading và Writing Task 2). Mỗi User Story gắn chặt với giá trị giải quyết điểm đau thực tế của giáo viên và học sinh khi thay thế quy trình rời rạc qua Zalo, Google Forms, Google Docs và Google Meet.
+Tài liệu này chuyển hóa toàn bộ yêu cầu từ phân tích các bên liên quan (Stakeholder Analysis), quy tắc nghiệp vụ (Business Rules), đặc tả phần mềm (SRS bản 19/11/2026) và 8+1 Use Case thành danh sách User Story chuẩn Agile cho giai đoạn MVP của nền tảng luyện thi IELTS (kỹ năng Reading và Writing Task 2), cùng phần mở rộng Listening, Speaking và Writing Task 1 của Sprint 3 (mới) theo CR-10. Mỗi User Story gắn chặt với giá trị giải quyết điểm đau thực tế của giáo viên và học sinh khi thay thế quy trình rời rạc qua Zalo, Google Forms, Google Docs và Google Meet.
 
-Toàn bộ 39 User Story (31 MUST + 8 SHOULD) dưới đây bao phủ 100% phạm vi baseline gồm 43 yêu cầu chức năng (35 MUST + 8 SHOULD) và các hành vi ràng buộc từ 18 yêu cầu phi chức năng (13 MUST + 5 SHOULD). Các câu chuyện được chia thành 8 Epic tương ứng với 8 module của SRS (AUTH, CLS, EXM, ASG, TAKE, GRD, DSH, NTF), đi kèm tiêu chí nghiệm thu Given–When–Then làm cơ sở viết Issue trên GitHub, lập kế hoạch Sprint và xây dựng test tự động.
+Tài liệu có 55 User Story (45 MUST + 10 SHOULD), bao phủ 65 yêu cầu chức năng (53 MUST + 12 SHOULD) và các hành vi ràng buộc từ 26 yêu cầu phi chức năng (19 MUST + 7 SHOULD). Trong đó baseline MVP có 39 story, 43 FR và 18 NFR; Sprint 3 (mới) thêm 16 story, 22 FR và 8 NFR theo CR-10. Các câu chuyện được chia thành 8 Epic tương ứng với 8 module của SRS (AUTH, CLS, EXM, ASG, TAKE, GRD, DSH, NTF), đi kèm tiêu chí nghiệm thu Given–When–Then làm cơ sở viết Issue trên GitHub, lập kế hoạch Sprint và xây dựng test tự động.
 
 ### **1.1 Vai trò người dùng (Personas)**
 
@@ -15,27 +15,27 @@ Dựa trên Stakeholder Analysis (SH-01, SH-02) và SRS mục 2.2, hệ thống 
 | **Vai trò** | **Định danh từ Stakeholder / SRS** | **Mục tiêu & Điểm đau cần giải quyết** |
 | --- | --- | --- |
 | Guest | Người dùng chưa đăng nhập (SRS 2.2) | Cần đăng ký đúng vai trò Teacher/Student hoặc đăng nhập nhanh, an toàn với phiên 24 giờ. |
-| Teacher | Giáo viên IELTS độc lập hoặc tại trung tâm nhỏ (SH-01) | Gom quản lý lớp, soạn đề không thiếu đáp án, giao bài có deadline và chấm Writing 4 tiêu chí về một nơi. |
-| Student | Học sinh luyện thi IELTS (SH-02) | Thi thử trên giao diện giống IELTS on Computer (≥ 1280×720), không mất bài khi mất mạng/reload, xem điểm và đáp án đúng lúc. |
+| Teacher | Giáo viên IELTS độc lập hoặc tại trung tâm nhỏ (SH-01) | Gom quản lý lớp, soạn đề không thiếu đáp án, giao bài có deadline và chấm Writing 4 tiêu chí về một nơi. Từ Sprint 3 (mới): soạn và giao đề cả 4 kỹ năng, nghe bản ghi và chấm Speaking theo 4 tiêu chí. |
+| Student | Học sinh luyện thi IELTS (SH-02) | Thi thử trên giao diện giống IELTS on Computer (≥ 1280×720), không mất bài khi mất mạng/reload, xem điểm và đáp án đúng lúc. Từ Sprint 3 (mới): nghe audio đúng một lần, thu âm bài nói và không mất bản ghi khi mất mạng. |
 | Dịch vụ AI (Ngoài) | LLM API gợi ý chấm Writing (SH-10, SHOULD) | Hỗ trợ gợi ý band & lỗi ngữ pháp/từ vựng bất đồng bộ; không bao giờ chặn luồng chấm tay hay tự công bố điểm. |
 
 ### **1.2 Quy ước đánh mã, MoSCoW và Tổng quan 8 Epic**
 
 - **Cấu trúc mã:** US-<MODULE>-<STT> (ví dụ US-TAKE-05). Mỗi story viết theo mẫu: "Là một \[Vai trò\], tôi muốn \[Hành động\], để \[Giá trị\]".
-- **Phân loại MoSCoW:** MUST (bắt buộc xong trước mốc chốt tính năng 18/12/2026); SHOULD (chỉ kéo vào Sprint 2 hoặc sau khi MUST của module liên quan đạt DoD và Sprint 1 đạt ≥ 100% kế hoạch; ưu tiên P1-1 Gợi ý AI và P1-2 Dashboard lớp).
+- **Phân loại MoSCoW:** MUST (story của MVP bắt buộc xong trước mốc chốt tính năng 18/12/2026; story của Sprint 3 (mới) theo mốc riêng trong `sprint-plan.md`); SHOULD (chỉ kéo vào Sprint 2 hoặc sau khi MUST của module liên quan đạt DoD và Sprint 1 đạt ≥ 100% kế hoạch; ưu tiên P1-1 Gợi ý AI và P1-2 Dashboard lớp).
 - **Quy tắc đề xuất \[Đề xuất\]:** Các điểm gắn nhãn \[Đề xuất\] được kế thừa từ Use Case Specification & Business Rules mục 10.2, cần nhóm xác nhận trước khi khóa bộ test tự động.
 
 | **Epic / Module** | **Use Case** | **Số US MUST** | **Số US SHOULD** | **FR bao phủ** | **Sprint chính** |
 | --- | --- | --- | --- | --- | --- |
 | F01 · AUTH – Xác thực & Phân quyền | UC-01 | 3 | 0 | FR-AUTH-01..03 (3 MUST) | Sprint 1 |
 | F02 · CLS – Lớp học & Buổi học | UC-02, UC-03 | 6 | 1 | FR-CLS-01..07 (6 MUST, 1 SHOULD) | Sprint 1 / Backlog |
-| F03 · EXM – Soạn đề Reading & Writing | UC-04 | 5 | 1 | FR-EXM-01..06 (5 MUST, 1 SHOULD) | Sprint 1 / Backlog |
-| F04 · ASG – Giao bài & Nộp bài | UC-05 | 4 | 0 | FR-ASG-01..04 (4 MUST) | Sprint 1 |
-| F05 · TAKE – Phòng thi IELTS on Computer | UC-06 | 8 | 0 | FR-TAKE-01..10 (10 MUST) | Sprint 2 |
-| F06 · GRD – Chấm bài & Kết quả | UC-07, UC-08 | 4 | 1 | FR-GRD-01..07 (6 MUST, 1 SHOULD) | Sprint 2 |
+| F03 · EXM – Soạn đề 4 kỹ năng | UC-04 | 8 | 2 | FR-EXM-01..14 (10 MUST, 4 SHOULD) | Sprint 1 / Sprint 3 (mới) |
+| F04 · ASG – Giao bài & Nộp bài | UC-05 | 5 | 0 | FR-ASG-01..05 (5 MUST) | Sprint 1 / Sprint 3 (mới) |
+| F05 · TAKE – Phòng thi IELTS on Computer | UC-06 | 13 | 0 | FR-TAKE-01..16 (16 MUST) | Sprint 2 / Sprint 3 (mới) |
+| F06 · GRD – Chấm bài & Kết quả | UC-07, UC-08 | 9 | 2 | FR-GRD-01..14 (12 MUST, 2 SHOULD) | Sprint 2 / Sprint 3 (mới) |
 | F07 · DSH – Trang chủ & Thống kê | UC-09 (đề xuất) | 1 | 3 | FR-DSH-01..04 (1 MUST, 3 SHOULD) | Sprint 2 / Backlog |
 | F08 · NTF – Thông báo trong ứng dụng | Mở rộng UC-05, 07 | 0 | 2 | FR-NTF-01..02 (2 SHOULD) | Backlog (P1-4) |
-| Tổng cộng (8 Epic) | UC-01..09 | 31 | 8 | 35 MUST + 8 SHOULD = 43 FR | S1: 18 FR | S2: 17 FR |
+| Tổng cộng (8 Epic) | UC-01..09 | 45 | 10 | 53 MUST + 12 SHOULD = 65 FR | S1: 18 FR; S2: 17 FR; Sprint 3 (mới): 18 FR MUST |
 
 ## **2. Epic F01: Xác thực & Phân quyền (AUTH)**
 
@@ -132,7 +132,7 @@ Epic CLS thay thế nhóm chat Zalo và lịch gửi tay rời rạc: giáo viê
 
 - **AC1 (Ghi và bảo mật nhận xét buổi học): Given** buổi học của lớp IELTS-7.0 đã kết thúc và có Student A, Student B; **When** Teacher viết nhận xét riêng cho Student A; **Then** Student A xem được nhận xét này nhưng Student B không thể xem (kể cả khi gọi API).
 
-## **4. Epic F03: Soạn đề Reading & Writing (EXM)**
+## **4. Epic F03: Soạn đề (EXM)**
 
 Epic EXM là một trong hai điểm nhấn kỹ thuật của buổi demo (UC-04). Giáo viên có thể lưu nháp đề bất kỳ lúc nào, soạn đề Reading 1–3 passage với form nhập tự biến đổi theo từng dạng câu hỏi (MCQ, TFNG/YNNG, Điền từ), tự đánh lại số câu liên tục toàn đề và bị hệ thống chặn xuất bản nếu còn bất kỳ câu nào thiếu dữ liệu hoặc đáp án.
 
@@ -186,6 +186,46 @@ Epic EXM là một trong hai điểm nhấn kỹ thuật của buổi demo (UC-0
 
 - **AC1 (Thêm dạng Matching Headings không phá vỡ dạng cũ): Given** đã có đề dùng MCQ, TFNG và Điền từ; **When** Teacher tạo nhóm câu dạng Matching Headings với danh sách tiêu đề và đáp án từng đoạn; **Then** đề mới lưu và xuất bản bình thường trong khi các đề cũ vẫn giữ nguyên hiển thị và chấm điểm đúng.
 
+### Bổ sung Sprint 3 (mới) – EXM, theo CR-10
+
+**US-EXM-07 – Soạn đề Listening có audio  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-04  •  FR-EXM-07, 08, 10
+
+**Là một Teacher**, tôi muốn tạo đề Listening gồm 1–4 part, mỗi part có một file audio và các nhóm câu hỏi, để *giao bài nghe cho lớp mà không phải gửi file qua Zalo*.
+
+**Ràng buộc & Truy vết:** BR-EXM-08, 09, 11, BR-MED-01 | NFR-SEC-05, 06
+
+- **AC1 (Tải audio hợp lệ): Given** Teacher đang soạn part 1; **When** tải lên file MP3 dài 7 phút, 4 MB; **Then** hệ thống lưu file, hiện thời lượng và cho nghe thử.
+- **AC2 (File không hợp lệ): Given** Teacher đang soạn part 1; **When** tải lên file PDF hoặc file lớn hơn 50 MB; **Then** hệ thống từ chối, báo lỗi tại ô audio và giữ nguyên nội dung đã nhập.
+- **AC3 (Thiếu audio): Given** đề có 2 part và part 2 chưa có audio; **When** Teacher bấm Xuất bản; **Then** đề vẫn ở Nháp và part 2 được đánh dấu lỗi.
+
+**US-EXM-08 – Soạn đề Speaking 3 part  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-04  •  FR-EXM-09, 10
+
+**Là một Teacher**, tôi muốn soạn câu hỏi Part 1, thẻ đề Part 2 và câu hỏi Part 3, để *học sinh luyện nói theo đúng cấu trúc bài thi*.
+
+**Ràng buộc & Truy vết:** BR-EXM-10, 11
+
+- **AC1 (Soạn đủ 3 part): Given** Teacher tạo đề Speaking; **When** nhập 8 câu Part 1, một thẻ đề có 4 gợi ý và 5 câu Part 3; **Then** hệ thống hiện tổng thời gian làm bài tối thiểu là 14 phút và cho xuất bản.
+- **AC2 (Thiếu nội dung): Given** thẻ đề Part 2 chưa có chủ đề; **When** Teacher bấm Xuất bản; **Then** đề vẫn ở Nháp và Part 2 được đánh dấu lỗi.
+
+**US-EXM-09 – Soạn đề Writing có Task 1 và Task 2  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-04, UC-06  •  FR-EXM-11, FR-TAKE-16
+
+**Là một Teacher**, tôi muốn soạn đề Writing có Task 1 kèm hình và Task 2, để *học sinh luyện trọn bài Writing 60 phút*.
+
+**Ràng buộc & Truy vết:** BR-EXM-12
+
+- **AC1: Given** đề có Task 1 kèm hình PNG và Task 2; **When** Student làm bài; **Then** Student chuyển qua lại giữa hai task, mỗi task có ô soạn thảo và bộ đếm từ riêng.
+- **AC2 (Thiếu hình): Given** Task 1 chưa có hình; **When** Teacher bấm Xuất bản; **Then** đề vẫn ở Nháp và Task 1 được đánh dấu lỗi.
+- **AC3 (Đề cũ): Given** đề chỉ có Task 2 đã giao trước đây; **When** bản mới được triển khai; **Then** Student làm và Teacher chấm như trước.
+
+**US-EXM-10 – Thêm dạng câu cho Reading và Listening  \[SHOULD\]**  •  Sprint: Hàng đợi Sprint 3 (mới)  •  UC-04  •  FR-EXM-06, 12, 13, 14
+
+**Là một Teacher**, tôi muốn dùng các dạng matching, chọn nhiều đáp án và gắn nhãn hình, để *đề luyện tập sát với đề thi thật*.
+
+**Ràng buộc & Truy vết:** BR-EXM-13
+
+- **AC1: Given** nhóm câu “Choose TWO letters” có 5 lựa chọn; **When** Student chọn đúng 1 trong 2 đáp án; **Then** Student được 1 điểm.
+- **AC2: Given** đề cũ chỉ có 3 dạng câu ban đầu; **When** dạng mới được bật; **Then** đề cũ hiển thị và chấm như trước.
+
 ## **5. Epic F04: Giao bài & Theo dõi Nộp bài (ASG)**
 
 Epic ASG kết nối đề đã xuất bản với lớp học qua khung thời gian \[thời điểm mở, deadline\] và thời lượng làm bài. Hệ thống kiểm soát chặt cổng vào làm bài phía server, cung cấp 5 trạng thái bài tập rõ ràng cho học sinh và bảng theo dõi tiến độ nộp bài cho giáo viên.
@@ -223,6 +263,17 @@ Epic ASG kết nối đề đã xuất bản với lớp học qua khung thời 
 **Ràng buộc & Truy vết:** BR: BR-ASG-08 | Chỉ Teacher sở hữu lớp mới xem được danh sách này
 
 - **AC1 (Bảng theo dõi nộp bài): Given** lớp có 15 học sinh, 10 em đã nộp bài Reading và 5 em chưa nộp; **When** Teacher mở chi tiết nộp bài của Assignment đó; **Then** hệ thống liệt kê đủ 15 học sinh với thời điểm nộp và band của 10 em đã nộp, cùng trạng thái chưa nộp của 5 em còn lại.
+
+### Bổ sung Sprint 3 (mới) – ASG, theo CR-10
+
+**US-ASG-05 – Giao bài cho cả 4 kỹ năng  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-05  •  FR-ASG-05
+
+**Là một Teacher**, tôi muốn giao đề Listening và Speaking giống như Reading và Writing, để *quản lý mọi bài tập ở một chỗ*.
+
+**Ràng buộc & Truy vết:** BR-ASG-09, 10
+
+- **AC1 (Gợi ý thời lượng): Given** đề Listening có tổng audio 30 phút; **When** Teacher mở form giao bài; **Then** thời lượng được điền sẵn 33 phút và không nhận giá trị nhỏ hơn 33.
+- **AC2 (Trạng thái): Given** Student đã nộp bài Listening và bài Speaking; **When** Student mở danh sách bài; **Then** bài Listening là Đã chấm, bài Speaking là Đã nộp cho tới khi Teacher công bố điểm.
 
 ## **6. Epic F05: Phòng thi Mô phỏng IELTS on Computer (TAKE)**
 
@@ -296,6 +347,53 @@ Epic TAKE là trái tim kỹ thuật của sản phẩm (UC-06), giải quyết 
 - **AC1 (Tự đóng khi đã đóng trình duyệt (Scenario UC-06)): Given** Attempt có thời điểm kết thúc 10:40 và bản đồng bộ cuối lúc 10:35; **When** Student đóng trình duyệt lúc 10:36 và không mở lại; **Then** tới 10:40:30 (sau 30 giây ân hạn), server tự động đóng Attempt bằng bản lưu lúc 10:35 và chấm điểm Reading từ bản đó.
 - **AC2 (Nộp trong 30 giây ân hạn): Given** Attempt có thời điểm kết thúc 10:40; **When** gói nộp bài tới server lúc 10:40:20 do trễ mạng; **Then** server chấp nhận nộp bài nhưng chỉ tính các câu trả lời có thời điểm cập nhật trước 10:40:00.
 
+### Bổ sung Sprint 3 (mới) – TAKE, theo CR-10
+
+**US-TAKE-09 – Thử loa và tải trước audio  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-06  •  FR-TAKE-11
+
+**Là một Student**, tôi muốn thử loa trước khi vào bài và nghe audio đã tải sẵn, để *bài nghe không bị ngắt khi mạng yếu*.
+
+**Ràng buộc & Truy vết:** BR-TAKE-08 | NFR-REL-05, NFR-PERF-05
+
+- **AC1: Given** Student ở màn chuẩn bị; **When** bấm Thử loa; **Then** một đoạn âm thanh mẫu được phát và lượt làm bài chưa bắt đầu.
+- **AC2: Given** audio đã tải xong; **When** mất mạng giữa part 2; **Then** audio vẫn phát tiếp và câu trả lời được lưu trên máy.
+
+**US-TAKE-10 – Nghe đúng một lần  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-06  •  FR-TAKE-12
+
+**Là một Student**, tôi muốn audio chạy như phòng thi thật, không tua và không nghe lại, để *quen với áp lực thời gian khi thi*.
+
+**Ràng buộc & Truy vết:** BR-TAKE-09, 10
+
+- **AC1: Given** part 1 đã phát xong; **When** Student quay lại part 1; **Then** Student sửa được câu trả lời nhưng không phát lại được audio.
+- **AC2: Given** part 2 đã phát đến phút thứ 3; **When** Student tải lại trang; **Then** audio tiếp tục từ khoảng phút thứ 3 (lệch tối đa 5 giây), không phát lại từ đầu.
+
+**US-TAKE-11 – Kiểm tra micro trước khi nói  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-06  •  FR-TAKE-13
+
+**Là một Student**, tôi muốn thử micro và nghe lại giọng mình trước khi bắt đầu, để *không nộp phải bản ghi im lặng*.
+
+**Ràng buộc & Truy vết:** BR-TAKE-11, BR-MED-03 | NFR-USA-03
+
+- **AC1 (Từ chối quyền micro): Given** Student từ chối quyền micro; **When** ở màn chuẩn bị; **Then** nút Bắt đầu bị khóa, màn hình hướng dẫn cách bật micro và lượt làm bài chưa được tạo.
+- **AC2 (Đồng ý lưu bản ghi): Given** micro hoạt động; **When** Student chưa đánh dấu đã đọc thông báo về bản ghi giọng nói; **Then** nút Bắt đầu vẫn bị khóa.
+
+**US-TAKE-12 – Thu âm bài nói theo từng phần  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-06  •  FR-TAKE-14
+
+**Là một Student**, tôi muốn thấy từng câu hỏi, có thời gian chuẩn bị và thu âm câu trả lời, để *luyện nói đúng nhịp của bài thi*.
+
+**Ràng buộc & Truy vết:** BR-TAKE-12
+
+- **AC1: Given** Student vào Part 2; **When** thẻ đề hiện ra; **Then** đồng hồ chuẩn bị đếm 60 giây, sau đó hệ thống thu âm tối đa 120 giây.
+- **AC2: Given** Student nói xong sớm; **When** bấm Xong câu này; **Then** bản ghi được lưu và hệ thống sang câu kế tiếp, không cho thu lại.
+
+**US-TAKE-13 – Không mất bản ghi khi mất mạng  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-06  •  FR-TAKE-15
+
+**Là một Student**, tôi muốn bản ghi được giữ trên máy và tự gửi khi có mạng, để *không phải nói lại từ đầu*.
+
+**Ràng buộc & Truy vết:** BR-TAKE-13, 14 | NFR-REL-04, NFR-TIME-03
+
+- **AC1: Given** Student đang offline và đã thu 3 câu; **When** có mạng trở lại; **Then** cả 3 bản ghi được gửi lên và màn hình hiện Đã gửi cho từng câu.
+- **AC2: Given** bài đã hết giờ và còn 1 bản ghi đang gửi; **When** file tới server trong 15 phút sau giờ kết thúc; **Then** bản ghi được tính vào bài nộp.
+
 ## **7. Epic F06: Chấm bài & Kết quả (GRD)**
 
 Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy trình chấm Writing Task 2 theo 4 tiêu chí IELTS (TR, CC, LR, GRA) với quy tắc làm tròn chuẩn. Đồng thời, hệ thống bảo vệ nghiêm ngặt đáp án Reading trước deadline + 30 giây ân hạn (NFR-SEC-02) và tách biệt gợi ý chấm AI (SHOULD) khỏi quyền quyết định điểm cuối cùng của giáo viên.
@@ -341,6 +439,55 @@ Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy
 
 - **AC1 (Gợi ý AI thành công và Teacher chỉnh sửa): Given** Teacher đang mở màn hình chấm Writing và dịch vụ AI hoạt động; **When** Teacher bấm "Gợi ý AI", đợi kết quả rồi sửa điểm GRA từ 6.0 lên 6.5 trước khi công bố; **Then** hệ thống xác nhận tiếp nhận trong ≤ 300 ms, không khóa form nhập tay, hiển thị band dự kiến + lỗi kèm trích dẫn đúng định dạng và chỉ công bố khi Teacher bấm Công bố.
 - **AC2 (AI lỗi hoặc quá 90 giây (Scenario UC-07)): Given** dịch vụ AI không phản hồi hoặc trả kết quả sai định dạng quá 2 lần thử lại; **When** Teacher bấm "Gợi ý AI" và nhập điểm tay trong lúc chờ; **Then** sau tối đa 90 giây hệ thống báo thất bại kèm nút Thử lại và toàn bộ điểm Teacher đã nhập tay vẫn còn nguyên.
+
+### Bổ sung Sprint 3 (mới) – GRD, theo CR-10
+
+**US-GRD-06 – Nhận kết quả Listening và xem lại  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-08  •  FR-GRD-08, 09
+
+**Là một Student**, tôi muốn biết band Listening ngay khi nộp và xem đáp án kèm transcript sau hạn, để *hiểu mình nghe sai ở đâu*.
+
+**Ràng buộc & Truy vết:** BR-GRD-07, 08 | NFR-SEC-02
+
+- **AC1: Given** đề 40 câu; **When** Student nộp với 30 câu đúng; **Then** Student thấy 30/40 và band 7.0.
+- **AC2: Given** chưa qua deadline + 30 giây; **When** Student mở kết quả; **Then** không có đáp án và transcript, kể cả trong dữ liệu trả về.
+
+**US-GRD-07 – Nghe và chấm Speaking  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-07  •  FR-GRD-10
+
+**Là một Teacher**, tôi muốn nghe từng câu trả lời cạnh câu hỏi và chấm FC, LR, GRA, P, để *chấm Speaking không cần hẹn gọi từng học sinh*.
+
+**Ràng buộc & Truy vết:** BR-GRD-09, 10, 11
+
+- **AC1: Given** Student đã nộp đủ 3 part; **When** Teacher mở bài; **Then** câu hỏi và trình phát nằm bên trái, form 4 tiêu chí nằm bên phải, và Teacher nghe lại được nhiều lần.
+- **AC2: Given** thiếu bản ghi câu 4; **When** Teacher mở bài; **Then** câu 4 hiện Không có bản ghi, các câu khác vẫn nghe và chấm được.
+
+**US-GRD-08 – Xem điểm Speaking sau khi công bố  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-07, UC-08  •  FR-GRD-11
+
+**Là một Student**, tôi muốn xem điểm, nhận xét và nghe lại bài nói của mình, để *biết cần sửa gì ở lần sau*.
+
+**Ràng buộc & Truy vết:** BR-GRD-10, 11
+
+- **AC1: Given** Teacher lưu nháp FC 6.5, LR 6.5, GRA 6, P 6; **When** Student mở bài; **Then** Student chỉ thấy Đã nộp.
+- **AC2: When** Teacher bấm Công bố; **Then** Student thấy 4 điểm, nhận xét, band 6.5 và nghe lại được bản ghi.
+
+**US-GRD-09 – Hiện đủ ngữ cảnh khi chấm và xem lại  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-07, UC-08  •  FR-GRD-06, 12
+
+**Là một Teacher / Student**, tôi muốn thấy đề bài cạnh bài làm và thấy đáp án bằng nhãn A, B, C, để *không phải mở lại đề để đối chiếu*.
+
+- **AC1: Given** Teacher mở bài Writing; **Then** đề bài và số từ tối thiểu hiện cùng bài làm.
+- **AC2: Given** đã qua mốc mở đáp án; **When** Student xem câu Multiple Choice; **Then** câu trả lời và đáp án hiện dạng “B. nội dung lựa chọn”, không hiện mã nội bộ.
+
+**US-GRD-10 – Chấm Writing hai task  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-07  •  FR-GRD-13
+
+**Là một Teacher**, tôi muốn chấm riêng Task 1 và Task 2 rồi để hệ thống tính band chung, để *không phải tự tính trọng số*.
+
+- **AC1: Given** Task 1 có trung bình 6.0 và Task 2 có trung bình 7.0; **When** Teacher công bố; **Then** band chung là 6.5.
+- **AC2 (Thiếu điểm một task): Given** Teacher mới chấm Task 2; **When** bấm Công bố; **Then** hệ thống chặn và chỉ rõ Task 1 còn thiếu tiêu chí.
+
+**US-GRD-11 – Xem lại bài kèm đề và giải thích  \[SHOULD\]**  •  Sprint: Hàng đợi Sprint 3 (mới)  •  UC-08  •  FR-GRD-14
+
+**Là một Student**, tôi muốn xem lại câu hỏi, đoạn văn và lời giải thích cạnh đáp án, để *tự học từ câu sai*.
+
+- **AC1: Given** đã qua deadline + 30 giây; **When** Student chọn câu 7; **Then** màn hình hiện passage hoặc transcript, câu hỏi, câu trả lời, đáp án và giải thích nếu Teacher đã nhập.
 
 ## **8. Epic F07: Trang chủ Học sinh & Thống kê (DSH)**
 
@@ -400,7 +547,7 @@ Epic NTF (SHOULD, P1-4) bổ sung biểu tượng chuông thông báo ngay trong
 
 ## **10. Ma trận Truy vết & Phạm vi ngoài MVP**
 
-Bảng dưới đây đối chiếu toàn bộ 39 User Story (31 MUST, 8 SHOULD) với 8 Use Case, 43 yêu cầu chức năng (FR) và các yêu cầu phi chức năng (NFR) trong SRS, đảm bảo không có yêu cầu nào bị bỏ sót trước khi bước vào kiểm thử và nghiệm thu.
+Bảng dưới đây đối chiếu toàn bộ 55 User Story (45 MUST, 10 SHOULD) với 8 Use Case, 65 yêu cầu chức năng (FR) và các yêu cầu phi chức năng (NFR) trong SRS, đảm bảo không có yêu cầu nào bị bỏ sót trước khi bước vào kiểm thử và nghiệm thu.
 
 | **Mã US** | **Epic** | **Ưu tiên** | **Sprint** | **Use Case** | **Mã FR liên kết** | **Mã NFR chính** |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -443,6 +590,24 @@ Bảng dưới đây đối chiếu toàn bộ 39 User Story (31 MUST, 8 SHOULD)
 | US-DSH-04 | F07 · DSH | SHOULD | Backlog | UC-09\* | FR-DSH-03 | NFR-PERF-04 |
 | US-NTF-01 | F08 · NTF | SHOULD | Backlog | UC-05/07\* | FR-NTF-01 | – |
 | US-NTF-02 | F08 · NTF | SHOULD | Backlog | UC-05\* | FR-NTF-02 | – |
+| US-EXM-07 | F03 · EXM | MUST | S3M | UC-04 | FR-EXM-07, 08, 10 | NFR-SEC-05, 06 |
+| US-EXM-08 | F03 · EXM | MUST | S3M | UC-04 | FR-EXM-09, 10 | – |
+| US-EXM-09 | F03 · EXM | MUST | S3M | UC-04, 06 | FR-EXM-11, FR-TAKE-16 | – |
+| US-EXM-10 | F03 · EXM | SHOULD | S3M (hàng đợi) | UC-04 | FR-EXM-06, 12, 13, 14 | – |
+| US-ASG-05 | F04 · ASG | MUST | S3M | UC-05 | FR-ASG-05 | – |
+| US-TAKE-09 | F05 · TAKE | MUST | S3M | UC-06 | FR-TAKE-11 | NFR-REL-05, NFR-PERF-05 |
+| US-TAKE-10 | F05 · TAKE | MUST | S3M | UC-06 | FR-TAKE-12 | – |
+| US-TAKE-11 | F05 · TAKE | MUST | S3M | UC-06 | FR-TAKE-13 | NFR-USA-03 |
+| US-TAKE-12 | F05 · TAKE | MUST | S3M | UC-06 | FR-TAKE-14 | – |
+| US-TAKE-13 | F05 · TAKE | MUST | S3M | UC-06 | FR-TAKE-15 | NFR-REL-04, NFR-TIME-03 |
+| US-GRD-06 | F06 · GRD | MUST | S3M | UC-08 | FR-GRD-08, 09 | NFR-SEC-02 |
+| US-GRD-07 | F06 · GRD | MUST | S3M | UC-07 | FR-GRD-10 | NFR-SEC-05 |
+| US-GRD-08 | F06 · GRD | MUST | S3M | UC-07, 08 | FR-GRD-11 | NFR-SEC-05 |
+| US-GRD-09 | F06 · GRD | MUST | S3M | UC-07, 08 | FR-GRD-06, 12 | – |
+| US-GRD-10 | F06 · GRD | MUST | S3M | UC-07 | FR-GRD-13 | – |
+| US-GRD-11 | F06 · GRD | SHOULD | S3M (hàng đợi) | UC-08 | FR-GRD-14 | NFR-SEC-02 |
+
+`S3M` là mã của Sprint 3 (mới), khác với `S3` là tuần phát hành 21–25/12/2026.
 
 ---
 

@@ -15,7 +15,8 @@ const CODE_TEST_EXT_RE = /\.(test|spec)\.(ts|tsx|js|jsx)$/;
 const TC_TAG_RE = /\[(TC-\d{3})\]/g;
 const AC_TAG_RE = /\[(AC-\d{3}-\d{2})\]/g;
 const SPEC_DIR_RE = /^(\d{3})-/;
-const SCENARIO_LINE_RE = /^\s*\d+\.\s+(?:\*\*\[(AC-\d{3}-\d{2})\]\*\*\s+)?\*\*Given\*\*/;
+// Dòng có mã AC, hoặc dòng "**Given**" chưa gắn mã (spec 007 có tiêu chí không viết theo Given/When/Then).
+const SCENARIO_LINE_RE = /^\s*\d+\.\s+(?:\*\*\[(AC-\d{3}-\d{2})\]\*\*\s|\*\*Given\*\*)/;
 const FORBIDDEN_SKIP_OR_ONLY_RE =
   /\b(it|test|describe)\.(skip|only|fixme)\s*\(|\b(xit|xtest|xdescribe|fit|fdescribe)\s*\(/;
 

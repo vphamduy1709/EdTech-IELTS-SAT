@@ -2,6 +2,7 @@ import { Monitor } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ExamRoomTopBar } from "./ExamRoomTopBar.tsx";
+import { useRemainingSeconds } from "./useRemainingSeconds.ts";
 import { OfflineBanner, ReconnectBanner } from "./OfflineBanner.tsx";
 import { SubmitConfirmModal, type SubmitDetails } from "./SubmitConfirmModal.tsx";
 import { useExamOffline } from "./useExamOffline.ts";
@@ -16,7 +17,19 @@ export interface ExamPersistence {
   offline: boolean;
   locked: boolean;
   saveIndicator: { label: string; tone: "ok" | "warning" };
+  /** Phòng thi mô phỏng: gọi sau khi học sinh xác nhận nộp. */
   onSubmitted?: () => void;
+  /**
+   * Phòng thi thật (T-028): nộp bài qua API-30. Resolve thì trang cha chuyển sang màn đã nộp;
+   * reject thì hộp thoại giữ nguyên và hiện lỗi để học sinh thử lại.
+   */
+  submit?: () => Promise<void>;
+  /** Mốc kết thúc theo `performance.now()`, suy từ `endsAt`/`serverNow` của server (NFR-TIME-01). */
+  endsAt?: number;
+  /** Đồng hồ về 0: trang cha khóa bài và tự nộp (FR-TAKE-09). */
+  onTimeUp?: () => void;
+  /** Thông báo thêm dưới thanh trên cùng (hết giờ, hết phiên đăng nhập…). */
+  notice?: ReactNode;
 }
 
 export function ExamRoom({
@@ -32,8 +45,30 @@ export function ExamRoom({
 }) {
   const [confirming, setConfirming] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const browserOffline = useExamOffline();
   const offline = persistence ? persistence.offline : browserOffline;
+  const live = persistence?.endsAt !== undefined;
+  const remaining = useRemainingSeconds(durationSeconds, persistence?.endsAt, persistence?.onTimeUp);
+
+  async function confirmSubmit() {
+    if (!persistence?.submit) {
+      setConfirming(false);
+      setSubmitted(true);
+      persistence?.onSubmitted?.();
+      return;
+    }
+    setSubmitting(true);
+    setSubmitError(null);
+    try {
+      await persistence.submit();
+    } catch (error) {
+      setSubmitError(error instanceof Error && error.message ? error.message : "Chưa nộp được bài. Hãy thử lại.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   if (submitted) {
     return (
@@ -53,6 +88,8 @@ export function ExamRoom({
         candidateName={candidateName}
         skill={details.skill}
         durationSeconds={durationSeconds}
+        remainingSeconds={remaining}
+        live={live}
         offline={offline}
         saveIndicator={persistence?.saveIndicator}
         onSubmit={() => setConfirming(true)}
@@ -63,8 +100,9 @@ export function ExamRoom({
         <p>Nên dùng máy tính có kích thước hiển thị từ 1280 × 720.</p>
         <Link className="exam-button" to="/student/classes">Về lớp của tôi</Link>
       </aside>
-      <OfflineBanner offline={offline} variant={persistence ? "device" : "session"} />
-      <ReconnectBanner show={Boolean(persistence?.locked)} />
+      <OfflineBanner offline={offline} variant={persistence ? "device" : "session"} nearDeadline={live && remaining <= 300} />
+      {persistence?.notice}
+      <ReconnectBanner show={Boolean(persistence?.locked) && !persistence?.notice && remaining > 0} />
       <div className="exam-partbar">
         <div>
           <p className="exam-part-title">{part.title}</p>
@@ -77,12 +115,11 @@ export function ExamRoom({
       {confirming && (
         <SubmitConfirmModal
           details={details}
-          onCancel={() => setConfirming(false)}
-          onConfirm={() => {
-            setConfirming(false);
-            setSubmitted(true);
-            persistence?.onSubmitted?.();
-          }}
+          live={Boolean(persistence?.submit)}
+          busy={submitting}
+          error={submitError}
+          onCancel={() => { setConfirming(false); setSubmitError(null); }}
+          onConfirm={() => void confirmSubmit()}
         />
       )}
     </main>

@@ -50,7 +50,7 @@ describe("localDraftStore (T-023 spike)", () => {
     reopened.close();
   });
 
-  it("keeps one latest full-row change per question with a strictly increasing clientSeq", async () => {
+  it("[FR-TAKE-06][NFR-REL-01] keeps one latest full-row change per question with a strictly increasing clientSeq", async () => {
     const store = await IndexedDbDraftStore.open({ factory: new IDBFactory() });
     await store.saveChange(scope, "q-1", reading("A"), stamp);
     await store.saveChange(scope, "q-1", reading("B", true), { anchorToken: "anchor-1", elapsedMs: 2500 });
@@ -62,7 +62,7 @@ describe("localDraftStore (T-023 spike)", () => {
     expect(rows.find((row) => row.questionId === "q-2")?.clientSeq).toBe(3);
   });
 
-  it("never hands out the same clientSeq to two tabs writing at the same time", async () => {
+  it("[FR-TAKE-06][NFR-REL-01] never hands out the same clientSeq to two tabs writing at the same time", async () => {
     const factory = new IDBFactory();
     const tabA = await IndexedDbDraftStore.open({ factory });
     const tabB = await IndexedDbDraftStore.open({ factory });
@@ -74,7 +74,7 @@ describe("localDraftStore (T-023 spike)", () => {
     expect(Math.max(...saved.map((row) => row.clientSeq))).toBe(10);
   });
 
-  it("isolates drafts by organisation, user and attempt", async () => {
+  it("[NFR-SEC-01] isolates drafts by organisation, user and attempt", async () => {
     const store = await IndexedDbDraftStore.open({ factory: new IDBFactory() });
     await store.saveChange(scope, "q-1", reading("mine"), stamp);
     await store.saveChange({ ...scope, userId: "student-2" }, "q-1", reading("other student"), stamp);
@@ -89,7 +89,7 @@ describe("localDraftStore (T-023 spike)", () => {
     expect(await store.loadAttempt({ ...scope, attemptId: "attempt-2" })).toHaveLength(1);
   });
 
-  it("marks a change synced only when the ACK matches the stored clientSeq", async () => {
+  it("[NFR-REL-01][NFR-REL-03] marks a change synced only when the ACK matches the stored clientSeq", async () => {
     const store = await IndexedDbDraftStore.open({ factory: new IDBFactory() });
     const first = await store.saveChange(scope, "q-1", reading("A"), stamp);
     const newer = await store.saveChange(scope, "q-1", reading("B"), stamp);
@@ -104,7 +104,7 @@ describe("localDraftStore (T-023 spike)", () => {
     expect(await store.listPending(scope)).toEqual([]);
   });
 
-  it("adopts the server canonical row on SUPERSEDED and flags REJECTED changes for the student", async () => {
+  it("[NFR-REL-03] adopts the server canonical row on SUPERSEDED and flags REJECTED changes for the student", async () => {
     const store = await IndexedDbDraftStore.open({ factory: new IDBFactory() });
     const q1 = await store.saveChange(scope, "q-1", reading("A"), stamp);
     const q2 = await store.saveChange(scope, "q-2", reading("C"), stamp);
@@ -120,7 +120,7 @@ describe("localDraftStore (T-023 spike)", () => {
     expect(await store.listPending(scope)).toEqual([]);
   });
 
-  it("maps a Writing canonical value back to the essay", () => {
+  it("[NFR-REL-03] maps a Writing canonical value back to the essay", () => {
     const record: LocalDraftRecord = {
       key: "k", attemptKey: "a", questionId: "essay", answer: { kind: "writing", essay: "draft" },
       clientId: "c", clientSeq: 1, anchorToken: "t", elapsedMs: 0, syncStatus: "pending", rejectCode: null, savedAt: 0,
@@ -130,7 +130,7 @@ describe("localDraftStore (T-023 spike)", () => {
     expect(reduceOutcome(undefined, outcome(record))).toBeNull();
   });
 
-  it("falls back to an in-memory store when IndexedDB cannot be opened", async () => {
+  it("[FR-TAKE-06] falls back to an in-memory store when IndexedDB cannot be opened", async () => {
     const broken = { open: () => { throw new DOMException("blocked", "SecurityError"); } } as unknown as IDBFactory;
     const store = await openDraftStore({ factory: broken });
     expect(store).toBeInstanceOf(MemoryDraftStore);
@@ -146,7 +146,7 @@ describe("localDraftStore (T-023 spike)", () => {
 });
 
 describe("ElapsedClock (T-023 spike)", () => {
-  it("stamps changes with monotonic elapsed time since the anchor and refuses to stamp without one", () => {
+  it("[NFR-TIME-01] stamps changes with monotonic elapsed time since the anchor and refuses to stamp without one", () => {
     let now = 10_000;
     const clock = new ElapsedClock(() => now);
     expect(clock.stamp()).toBeNull();
@@ -158,5 +158,31 @@ describe("ElapsedClock (T-023 spike)", () => {
     clock.setAnchor(null);
     expect(clock.hasAnchor).toBe(false);
     expect(clock.stamp()).toBeNull();
+  });
+});
+
+describe("localDraftStore per-user drafts (T-028 logout)", () => {
+  it("[NFR-SEC-01] lists and clears every attempt of one user without touching another user's drafts", async () => {
+    const factory = new IDBFactory();
+    const store = await IndexedDbDraftStore.open({ factory });
+    const owner = { orgId: scope.orgId, userId: scope.userId };
+    await store.saveChange(scope, "q-1", reading("A"), stamp);
+    await store.saveChange({ ...scope, attemptId: "attempt-2" }, "q-2", reading("B"), stamp);
+    // userId là tiền tố của userId khác: không được lẫn.
+    await store.saveChange({ ...scope, userId: "student-10" }, "q-3", reading("C"), stamp);
+    expect((await store.listUserDrafts(owner)).map((row) => row.questionId)).toEqual(["q-1", "q-2"]);
+    await store.clearUser(owner);
+    expect(await store.listUserDrafts(owner)).toEqual([]);
+    expect(await store.listUserDrafts({ ...owner, userId: "student-10" })).toHaveLength(1);
+    store.close();
+  });
+
+  it("[NFR-TIME-01] anchors at the time the server response arrived, not when the clock object was set up", () => {
+    let now = 5000;
+    const clock = new ElapsedClock(() => now);
+    clock.setAnchor("anchor-1", 4000);
+    expect(clock.stamp()).toEqual({ anchorToken: "anchor-1", elapsedMs: 1000 });
+    now = 5500;
+    expect(clock.stamp()?.elapsedMs).toBe(1500);
   });
 });

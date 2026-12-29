@@ -1,5 +1,5 @@
 import { AlarmClock, BookOpenCheck, CircleCheck, Clock, CloudOff, Send } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useRemainingSeconds } from "./useRemainingSeconds.ts";
 
 interface ExamRoomTopBarProps {
   candidateName: string;
@@ -9,23 +9,19 @@ interface ExamRoomTopBarProps {
   offline?: boolean;
   /** Trạng thái lưu thật (T-023). Không truyền thì giữ chữ mô phỏng của T-022. */
   saveIndicator?: { label: string; tone: "ok" | "warning" };
+  /** Số giây còn lại do phòng thi tính (T-028, theo giờ server). Không truyền thì tự đếm từ durationSeconds. */
+  remainingSeconds?: number;
+  /** Phòng thi thật: bỏ chữ "mô phỏng". */
+  live?: boolean;
 }
 
-function Countdown({ durationSeconds }: { durationSeconds: number }) {
-  const [remaining, setRemaining] = useState(durationSeconds);
+function SelfTimedCountdown({ durationSeconds }: { durationSeconds: number }) {
+  return <Countdown remaining={useRemainingSeconds(durationSeconds)} />;
+}
 
-  useEffect(() => {
-    const endsAt = performance.now() + durationSeconds * 1000;
-    const interval = window.setInterval(() => {
-      const seconds = Math.max(0, Math.ceil((endsAt - performance.now()) / 1000));
-      setRemaining(seconds);
-      if (seconds === 0) window.clearInterval(interval);
-    }, 250);
-    return () => window.clearInterval(interval);
-  }, [durationSeconds]);
-
+function Countdown({ remaining, live = false }: { remaining: number; live?: boolean }) {
   const warning = remaining <= 300;
-  const label = remaining === 0 ? "Hết giờ mô phỏng" : warning ? "Sắp hết giờ" : "Thời gian còn lại";
+  const label = remaining === 0 ? (live ? "Hết giờ" : "Hết giờ mô phỏng") : warning ? "Sắp hết giờ" : "Thời gian còn lại";
   const minutes = String(Math.floor(remaining / 60)).padStart(2, "0");
   const seconds = String(remaining % 60).padStart(2, "0");
 
@@ -41,7 +37,9 @@ function Countdown({ durationSeconds }: { durationSeconds: number }) {
   );
 }
 
-export function ExamRoomTopBar({ candidateName, skill, durationSeconds, onSubmit, offline = false, saveIndicator }: ExamRoomTopBarProps) {
+export function ExamRoomTopBar({
+  candidateName, skill, durationSeconds, onSubmit, offline = false, saveIndicator, remainingSeconds, live = false,
+}: ExamRoomTopBarProps) {
   const warning = saveIndicator ? saveIndicator.tone === "warning" : offline;
   const label = saveIndicator?.label ?? (offline ? "Lưu tạm trong phiên" : "Mô phỏng · Lưu tạm trong phiên");
   return (
@@ -54,7 +52,9 @@ export function ExamRoomTopBar({ candidateName, skill, durationSeconds, onSubmit
           <p>Thí sinh</p>
         </div>
       </div>
-      <Countdown durationSeconds={durationSeconds} />
+      {remainingSeconds === undefined
+        ? <SelfTimedCountdown durationSeconds={durationSeconds} />
+        : <Countdown remaining={remainingSeconds} live={live} />}
       <div className="exam-toolbar">
         <span className={warning ? "exam-save exam-save--offline" : "exam-save"}>
           {warning ? <CloudOff size={16} aria-hidden="true" /> : <CircleCheck size={16} aria-hidden="true" />}

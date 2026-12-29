@@ -1,5 +1,7 @@
 # **Class Diagram — Nền tảng luyện thi IELTS (MVP)**
 
+> **Sprint 3 (mới), CR-10, 27/12/2026:** các trang dưới đây là bản v1 theo SA-01 v1.2 và chưa vẽ lại. Lớp mới cần thêm: `MediaFile` (không còn là Phase 2) và `MediaService`, `StoragePort` thuộc `MediaManagement` (CMP-12); `AttemptPlayback`; `SpeakingResponse` (lớp con của Question); bộ xử lý theo kỹ năng; `ListeningPlayer`, `SpeakingRecorder` ở frontend. Các trang CD0, CD1, CD3, CD4, CD5, CD6c, CD6d, CD6e được cập nhật trong task backend của từng kỹ năng. Căn cứ hiện hành là [System Architecture v1.3](<Overall Design/system architecture/01-system-architecture-v1.3.md>).
+
 ## **1. Phạm vi và quy ước**
 
 - **Bố cục 12 trang:** CD0 (kiến trúc tổng thể theo SA-01 v1.2), CD1–CD5 (lớp miền theo 6 domain của ERD v1), CD6a–CD6f (lớp thiết kế theo module: frontend, controller, service, repository/port, job nền).
@@ -45,7 +47,7 @@
 
 ![Grading & Platform (CD5): Grade gồm 4 GradeItem (TR, CC, LR,](../assets/class-diagram-02-kix-98x8envxqs0p.png)
 
-- **Grading & Platform (CD5):** Grade gồm 4 GradeItem (TR, CC, LR, GRA); Band 0–9 bước 0,5 làm tròn .25 → .5, .75 → +1.0. BandScale thuộc GRD để quy đổi điểm Reading theo totalQuestions. AIJob (SHOULD) chỉ ghi aiBand/aiComment (tối đa 2 retry trong 90s). Notification (SHOULD) dùng UQ(user\_id, dedupe\_key); AuditLog chỉ INSERT; MediaFile dành cho Phase 2.
+- **Grading & Platform (CD5):** Grade gồm 4 GradeItem (TR, CC, LR, GRA); Band 0–9 bước 0,5 làm tròn .25 → .5, .75 → +1.0. BandScale thuộc GRD để quy đổi điểm Reading theo totalQuestions. AIJob (SHOULD) chỉ ghi aiBand/aiComment (tối đa 2 retry trong 90s). Notification (SHOULD) dùng UQ(user\_id, dedupe\_key); AuditLog chỉ INSERT; MediaFile dùng từ Sprint 3 (mới).
 
 ![CD6a–CD6f — Lớp thiết kế theo module & API Contract (AC-03 v](../assets/class-diagram-23-kix-rhh6p668gsfs.png)
 

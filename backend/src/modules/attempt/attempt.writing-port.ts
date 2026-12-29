@@ -27,8 +27,8 @@ export async function loadWritingSubmission(user: AuthUser, attemptId: string, t
   if (!view) throw errors.notFound();
   if (view.exam.skill !== "WRITING") throw new AppError(422, "WRONG_EXAM_SKILL", "Đề không phải Writing.");
   if (status !== "submitted") throw new AppError(409, "ATTEMPT_NOT_SUBMITTED", "Bài chưa nộp.");
-  const questionId = view.exam.essayQuestionId;
-  return { questionId, ...await readEssay(attemptId, questionId, tx) };
+  const { essayQuestionId: questionId, prompt, minWords } = view.exam;
+  return { questionId, prompt, minWords, ...await readEssay(attemptId, questionId, tx) };
 }
 
 async function readEssay(attemptId: string, questionId: string, db: Tx) {

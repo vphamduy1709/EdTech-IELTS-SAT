@@ -194,7 +194,8 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/assignment/__tests__/assignment.test.ts"
+        "backend/src/modules/assignment/__tests__/assignment.test.ts",
+        "e2e/tests/assignment.spec.ts"
       ]
     },
     {
@@ -234,8 +235,8 @@
       "feature": "F05",
       "testType": "E2E",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": ["e2e/tests/live-exam-uat.spec.ts"]
     },
     {
       "id": "TC-018",
@@ -247,7 +248,8 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "e2e/tests/exam-room.spec.ts"
+        "e2e/tests/exam-room.spec.ts",
+        "e2e/tests/assignment.spec.ts"
       ]
     },
     {
@@ -259,8 +261,8 @@
       "feature": "F05",
       "testType": "E2E",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": ["e2e/tests/live-exam-uat.spec.ts"]
     },
     {
       "id": "TC-020",
@@ -270,8 +272,8 @@
       "feature": "F05",
       "testType": "E2E",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": ["e2e/tests/live-exam-uat.spec.ts"]
     },
     {
       "id": "TC-021",
@@ -282,8 +284,8 @@
       "feature": "F05",
       "testType": "E2E",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": ["e2e/tests/live-exam-uat.spec.ts"]
     },
     {
       "id": "TC-022",
@@ -293,8 +295,8 @@
       "feature": "F05",
       "testType": "E2E",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": ["e2e/tests/live-exam-uat.spec.ts"]
     },
     {
       "id": "TC-023",
@@ -346,7 +348,8 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/grading/__tests__/result-security.integration.test.ts"
+        "backend/src/modules/grading/__tests__/result-security.integration.test.ts",
+        "e2e/tests/student-result.spec.ts"
       ]
     },
     {
@@ -386,7 +389,8 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/grading/__tests__/writing-publication.integration.test.ts"
+        "backend/src/modules/grading/__tests__/writing-publication.integration.test.ts",
+        "e2e/tests/assignment.spec.ts"
       ]
     },
     {
@@ -491,6 +495,339 @@
       "plannedSprint": "S2",
       "status": "pending",
       "tests": []
+    },
+    {
+      "id": "TC-038",
+      "requirements": [
+        "FR-ASG-05",
+        "FR-AUTH-03"
+      ],
+      "feature": "F04",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-039",
+      "requirements": [
+        "FR-EXM-07",
+        "FR-EXM-10"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-040",
+      "requirements": [
+        "FR-EXM-08",
+        "NFR-SEC-06"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-041",
+      "requirements": [
+        "NFR-SEC-05",
+        "FR-AUTH-03"
+      ],
+      "feature": "F05",
+      "testType": "Security",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-042",
+      "requirements": [
+        "FR-EXM-09",
+        "FR-EXM-10"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-043",
+      "requirements": [
+        "FR-ASG-05"
+      ],
+      "feature": "F04",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-044",
+      "requirements": [
+        "FR-TAKE-11",
+        "NFR-REL-05"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-045",
+      "requirements": [
+        "FR-TAKE-12"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-046",
+      "requirements": [
+        "FR-TAKE-12"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-047",
+      "requirements": [
+        "NFR-SEC-02"
+      ],
+      "feature": "F06",
+      "testType": "Security",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-048",
+      "requirements": [
+        "FR-GRD-08"
+      ],
+      "feature": "F06",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-049",
+      "requirements": [
+        "FR-GRD-09"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-050",
+      "requirements": [
+        "FR-TAKE-13",
+        "NFR-USA-03"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-051",
+      "requirements": [
+        "FR-TAKE-14"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-052",
+      "requirements": [
+        "FR-TAKE-15",
+        "NFR-REL-04"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-053",
+      "requirements": [
+        "FR-TAKE-15",
+        "NFR-TIME-03"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-054",
+      "requirements": [
+        "FR-GRD-10"
+      ],
+      "feature": "F06",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-055",
+      "requirements": [
+        "FR-GRD-11"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-056",
+      "requirements": [
+        "FR-GRD-06",
+        "FR-GRD-12"
+      ],
+      "feature": "F06",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": ["e2e/tests/grading-context.spec.ts"]
+    },
+    {
+      "id": "TC-057",
+      "requirements": [
+        "FR-EXM-07",
+        "FR-EXM-09",
+        "FR-ASG-05"
+      ],
+      "feature": "F03",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-058",
+      "requirements": [
+        "NFR-USA-03"
+      ],
+      "feature": "F05",
+      "testType": "Review",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-059",
+      "requirements": [
+        "NFR-PERF-05"
+      ],
+      "feature": "F05",
+      "testType": "Performance",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-060",
+      "requirements": [
+        "FR-EXM-11",
+        "FR-TAKE-16"
+      ],
+      "feature": "F03",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-061",
+      "requirements": [
+        "FR-GRD-13"
+      ],
+      "feature": "F06",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-062",
+      "requirements": [
+        "FR-EXM-06",
+        "FR-EXM-12"
+      ],
+      "feature": "F03",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-063",
+      "requirements": [
+        "FR-EXM-13"
+      ],
+      "feature": "F03",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-064",
+      "requirements": [
+        "FR-EXM-14"
+      ],
+      "feature": "F03",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-065",
+      "requirements": [
+        "FR-GRD-14"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-066",
+      "requirements": [
+        "NFR-SEC-07"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
     }
   ],
   "acStatus": [
@@ -503,6 +840,36 @@
       "id": "AC-006-18",
       "status": "pending",
       "reason": "Chưa có integration test cho race đồng thời giữa Student API-30 và autoclose job"
+    },
+    {
+      "id": "AC-007-02",
+      "status": "pending",
+      "reason": "Mới có test cho REAUTH_REQUIRED; thiếu test thông báo cho ASSIGNMENT_NOT_OPEN, ATTEMPT_CLOSED, ATTEMPT_EXPIRED và CLASS_ARCHIVED"
+    },
+    {
+      "id": "AC-007-03",
+      "status": "pending",
+      "reason": "Chưa có test màn \"Chưa kết nối được máy chủ\" và nút Thử lại dùng cùng operationKey"
+    },
+    {
+      "id": "AC-007-06",
+      "status": "pending",
+      "reason": "Mới có test ở tầng lưu trữ (localDraftStore); chưa có test áp bản canonical từ ACK SUPERSEDED vào giao diện phòng thi"
+    },
+    {
+      "id": "AC-007-10",
+      "status": "pending",
+      "reason": "Đã có test khóa sửa và gửi AUTO; thiếu test thử lại mỗi 2 giây trong ân hạn và màn \"Đã hết giờ\" khi quá ân hạn"
+    },
+    {
+      "id": "AC-007-14",
+      "status": "pending",
+      "reason": "Đã có test đồng bộ và xóa bản nháp (logoutDrafts); chưa có test hộp thoại xác nhận khi đăng xuất"
+    },
+    {
+      "id": "AC-007-15",
+      "status": "pending",
+      "reason": "Chưa có test cho navigator.storage.persist()"
     }
   ]
 }

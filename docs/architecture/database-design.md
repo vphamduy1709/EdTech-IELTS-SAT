@@ -1,5 +1,7 @@
 # **Database Design – ERD v1**
 
+> **Sprint 3 (mới), CR-10, PO duyệt ngày 27/12/2026:** các dòng ghi "S3M" dưới đây và [mục 12](#12-mở-rộng-sprint-3-mới) là thiết kế đã duyệt, **chưa có migration**. Tổng số bảng sau khi triển khai: 26 (24 bảng v1, `idempotency_keys`, `attempt_playbacks`). Các hình ERD vẫn là bản v1.
+
 ## **1. Tổng quan**
 
 **Nguyên tắc thiết kế**
@@ -123,8 +125,8 @@ enrollments nối lớp với học sinh, class\_sessions chứa lịch học; n
 
 | Bảng | Cột chính | Ràng buộc & index |
 | --- | --- | --- |
-| exams | id, org\_id, owner\_id, title, skill (reading / writing), status (draft / published), band\_scale\_id, published\_at, locked\_at, deleted\_at, created\_at, updated\_at | index(owner\_id, status) |
-| exam\_sections | id, exam\_id, kind (reading\_passage / writing\_task), position, title, body, settings jsonb | UNIQUE(exam\_id, position) DEFERRABLE |
+| exams | id, org\_id, owner\_id, title, skill (reading / writing; S3M: listening / speaking), status (draft / published), band\_scale\_id, published\_at, locked\_at, deleted\_at, created\_at, updated\_at | index(owner\_id, status) |
+| exam\_sections | id, exam\_id, kind (reading\_passage / writing\_task; S3M: listening\_part / speaking\_part), position, title, body, settings jsonb; S3M: media\_id, transcript | UNIQUE(exam\_id, position) DEFERRABLE |
 | question\_groups | id, section\_id, position, instructions, shared\_content jsonb | UNIQUE(section\_id, position) DEFERRABLE |
 | questions | id, exam\_id, group\_id, position, number, type, content jsonb, points, created\_at, updated\_at | UNIQUE(group\_id, position) DEFERRABLE; index(exam\_id, number) |
 | question\_keys | question\_id (PK, FK), answer jsonb, explanation, updated\_at | 1–1 với questions |
@@ -138,8 +140,8 @@ ERD domain Content · 6 bảng
 
 **Vì sao thiết kế như vậy**
 
-- **Writing Task 2 = 1 section + 1 câu essay.** exam\_sections.body chứa đề bài; câu essay giữ min\_words (mặc định 250). Nhờ đó mọi câu trả lời, kể cả bài luận, đều nằm trong attempt\_answers. Đề có Task 1 + Task 2 sau này chỉ là 2 section.
-- **exam\_sections là khái niệm chung:** passage Reading hôm nay; listening part, speaking part, SAT module ở Phase 2 (thêm giá trị kind).
+- **Writing Task 2 = 1 section + 1 câu essay.** exam\_sections.body chứa đề bài; câu essay giữ min\_words (mặc định 250). Nhờ đó mọi câu trả lời, kể cả bài luận, đều nằm trong attempt\_answers. Đề có Task 1 + Task 2 (S3M) là 2 section, mỗi section 1 câu essay.
+- **exam\_sections là khái niệm chung:** passage Reading hôm nay; listening part, speaking part ở S3M; SAT module ở Phase 2 (thêm giá trị kind).
 - **content JSONB theo type:** thêm dạng mới = thêm 1 giá trị type + 1 schema validate + 1 hàm chấm. Các dạng cũ không bị động tới (BR-EXM-04).
 - **Validate JSON ở app** bằng Zod/JSON Schema cho từng type, khi lưu nháp (lỏng) và khi xuất bản (chặt). DB chỉ CHECK type hợp lệ và content là object.
 - **question\_keys tách bảng để chống lộ đáp án (BR-TAKE-07):** API phía Student chỉ đọc questions. Không JOIN question\_keys thì không thể vô tình trả đáp án, kể cả khi ai đó viết SELECT \*.
@@ -154,7 +156,8 @@ ERD domain Content · 6 bảng
 | tfng | {"statement": "…", "variant": "TFNG"} (hoặc YNNG) | {"correct": "NOT\_GIVEN"} |
 | gap\_fill | {"text": "The \_\_\_ was built in 1890", "max\_words": 2} | {"accepted": \["bridge", "the bridge"\]} |
 | matching\_heading *(SHOULD)* | {"paragraph": "B"}; danh sách heading nằm ở question\_groups.shared\_content | {"correct": "iv"} |
-| essay | {"min\_words": 250} | (không có) |
+| essay | {"min\_words": 250}; S3M: Task 1 mặc định 150 | (không có) |
+| speaking\_response *(S3M)* | {"text": "…", "prep\_seconds": 0, "max\_answer\_seconds": 45}; Part 2 có thêm "cue\_card": {"topic": "…", "prompts": \["…"\]} | (không có) |
 
 **Xuất bản và khóa đề**
 
@@ -174,6 +177,7 @@ attempts là bảng trung tâm của hệ thống: mỗi học sinh tối đa 1 
 | assignments | id, org\_id, class\_id, exam\_id, assigned\_by, opens\_at, due\_at, duration\_minutes, status (active / cancelled), created\_at, updated\_at | CHECK(due\_at > opens\_at); CHECK(duration\_minutes > 0); index(class\_id, due\_at) |
 | attempts | id, org\_id, assignment\_id, student\_id, status (in\_progress / submitted), submit\_source (manual / client\_timeout / server\_close), started\_at, ends\_at, submitted\_at, last\_synced\_at, raw\_score, max\_score, band, result\_status (pending / graded), created\_at, updated\_at | UNIQUE(assignment\_id, student\_id); index(ends\_at) WHERE status = 'in\_progress'; index(student\_id, submitted\_at) |
 | attempt\_answers | attempt\_id, question\_id, response jsonb, flagged, client\_ts, client\_seq, server\_updated\_at, is\_correct, score | PK(attempt\_id, question\_id) |
+| attempt\_playbacks *(S3M)* | attempt\_id, section\_id, position\_ms, completed, updated\_at | PK(attempt\_id, section\_id); CHECK(position\_ms >= 0) |
 
 ![ERD domain Assignment & Attempt · 3 bảng](../assets/database-design-25-kix-4fw7pch48kaw.png)
 
@@ -183,7 +187,7 @@ ERD domain Assignment & Attempt · 3 bảng
 
 attempts (viền xanh) là bảng trung tâm: UNIQUE(assignment\_id, student\_id) chặn lượt thứ hai, còn khóa chính kép của attempt\_answers bảo đảm mỗi câu chỉ có 1 dòng trả lời.
 
-**response theo dạng câu:** {"choice": "B"}, {"choice": "NOT\_GIVEN"}, {"text": "bridge"}, {"text": "<bài luận>", "word\_count": 263}. flagged lưu đánh dấu "Xem lại" (FR-TAKE-10) để khôi phục cả trạng thái thanh điều hướng.
+**response theo dạng câu:** {"choice": "B"}, {"choice": "NOT\_GIVEN"}, {"text": "bridge"}, {"text": "<bài luận>", "word\_count": 263}; S3M: {"media\_id": "<uuid>"} cho câu Speaking. flagged lưu đánh dấu "Xem lại" (FR-TAKE-10) để khôi phục cả trạng thái thanh điều hướng.
 
 **Luồng thời gian và tự lưu**
 
@@ -213,12 +217,12 @@ Lưu trạng thái hiển thị vào DB sẽ cần job cập nhật theo giờ v
 
 ## **8. Domain Grading**
 
-Mỗi bài luận có 1 grades (nháp hoặc công bố) và các tiêu chí lưu dạng dòng trong grade\_items. Speaking và Writing Task 1 sau này dùng lại nguyên cấu trúc.
+Mỗi bài luận có 1 grades (nháp hoặc công bố) và các tiêu chí lưu dạng dòng trong grade\_items. Speaking và Writing Task 1 (S3M) dùng lại cấu trúc này.
 
 | Bảng | Cột chính | Ràng buộc & index |
 | --- | --- | --- |
-| grades | id, attempt\_id, question\_id, grader\_id, status (draft / published), overall\_band, general\_comment, ai\_job\_id, version, published\_at, created\_at, updated\_at | UNIQUE(attempt\_id, question\_id) |
-| grade\_items | grade\_id, criterion (TR / CC / LR / GRA; sau: TA, FC, P), band, comment, ai\_band, ai\_comment | PK(grade\_id, criterion); CHECK band 0–9 bước 0,5 |
+| grades | id, attempt\_id, question\_id, grader\_id, status (draft / published), overall\_band, general\_comment, ai\_job\_id, version, published\_at, created\_at, updated\_at | UNIQUE(attempt\_id, question\_id); S3M: question\_id cho phép NULL với Speaking, UNIQUE(attempt\_id) WHERE question\_id IS NULL |
+| grade\_items | grade\_id, criterion (TR / CC / LR / GRA; S3M: TA, FC, P), band, comment, ai\_band, ai\_comment | PK(grade\_id, criterion); CHECK band 0–9 bước 0,5 |
 | grade\_annotations *(SHOULD)* | id, grade\_id, start\_offset, end\_offset, quoted\_text, comment, category, source (teacher / ai), created\_by, created\_at | CHECK(end\_offset > start\_offset); index(grade\_id) |
 
 ![ERD domain Grading · 3 bảng](../assets/database-design-35-kix-vrnhhi8twypf.png)
@@ -229,9 +233,10 @@ ERD domain Grading · 3 bảng
 
 Mỗi grades có 4 dòng grade\_items (mỗi tiêu chí 1 dòng) và có thể có nhiều grade\_annotations; gợi ý AI nằm cạnh điểm thật trong cùng dòng nhưng ở cột riêng.
 
-- **Tiêu chí lưu dạng dòng thay vì 4 cột cố định:** Task 1 dùng TA thay TR, Speaking dùng FC/LR/GRA/P, không cần migration. Radar chart là GROUP BY criterion.
+- **Tiêu chí lưu dạng dòng thay vì 4 cột cố định:** Task 1 dùng TA thay TR, Speaking dùng FC/LR/GRA/P, chỉ cần nới CHECK của criterion. Radar chart là GROUP BY criterion.
 - **grades gắn với (attempt, câu essay)**, không chỉ attempt: MVP là 1–1, đề có Task 1 + Task 2 có 2 bản chấm.
 - **Band tổng tính ở app** theo BR-GRD-04 (đã có 4 ví dụ kiểm thử chuẩn) rồi lưu vào overall\_band. Khi công bố, sao sang attempts.band để dashboard chỉ đọc 1 bảng.
+- **Đề Writing hai task (S3M):** band chung tính từ điểm từng tiêu chí của hai bản chấm theo BR-GRD-12, làm tròn một lần, rồi ghi vào attempts.band. Không tính từ overall\_band đã làm tròn.
 - **Công bố trong 1 transaction:** kiểm tra đủ 4 tiêu chí có band (BR-GRD-05), set status = published, attempts.result\_status = graded, tạo thông báo cho Student.
 - **Sửa điểm sau công bố** (câu hỏi mở 10.3 \#4): đã chốt theo API contract v1.1 — không hỗ trợ trong MVP (API-33/34 trả 409 GRADE\_ALREADY\_PUBLISHED). Cột version giữ cho Phase 2.
 - **AI chỉ ghi vào ai\_band / ai\_comment**, không bao giờ ghi band hay status (BR-AUTH-08). Teacher bấm "Chấp nhận" thì app mới sao sang band.
@@ -247,7 +252,7 @@ Postgres kiêm luôn hàng đợi job nền cho MVP; không cần Redis hay mess
 | notifications *(SHOULD)* | id, org\_id, user\_id, type, payload jsonb, dedupe\_key, read\_at, created\_at | UNIQUE(user\_id, dedupe\_key); index(user\_id, created\_at DESC) |
 | audit\_logs | id, org\_id, actor\_id, action, entity\_type, entity\_id, diff jsonb, created\_at | index(entity\_type, entity\_id) |
 | idempotency\_keys *(bổ sung 01/12/2026)* | id, org\_id, user\_id, operation (API-ID), resource, key varchar(128), request\_hash, status\_code, response jsonb, created\_at | UNIQUE(org\_id, user\_id, operation, resource, key) |
-| media\_files *(Phase 2)* | id, org\_id, owner\_id, kind, storage\_key, mime\_type, size\_bytes, duration\_ms, checksum, status, created\_at | UNIQUE(storage\_key) |
+| media\_files *(S3M)* | id, org\_id, owner\_id, kind, exam\_id, attempt\_id, client\_recording\_id, storage\_key, mime\_type, size\_bytes, duration\_ms, checksum, status, created\_at, ready\_at | UNIQUE(storage\_key); UNIQUE(attempt\_id, client\_recording\_id); index(status, created\_at) |
 
 ![ERD domain Platform · 4 bảng](../assets/database-design-09-kix-fjxzz2iaupsi.png)
 
@@ -263,7 +268,7 @@ Bốn bảng này không có khóa ngoại với nhau. ai\_jobs và audit\_logs 
 - **dedupe\_key** ví dụ due24h:<assignment\_id>: job nhắc hạn chạy nhiều lần cũng không gửi trùng (BR-NTF-01).
 - **idempotency\_keys** (bổ sung ngoài 24 bảng v1 theo quyết định nhóm 01/12/2026): ghi trong cùng transaction với mutation; cùng key + cùng payload trả lại response đã lưu, cùng key + khác payload trả 409 IDEMPOTENCY\_CONFLICT (API contract v1.1.1 §2). Chính sách dọn dẹp chưa chốt. Journal sequence/receipt từng change của API-29/30 vẫn chưa có bảng.
 - **audit\_logs** ghi các thao tác nhạy cảm: công bố điểm, xóa học sinh, tạo lại mã lớp. MVP không gia hạn deadline, không hủy bài đã giao và không sửa điểm Writing sau khi công bố (FRD §10.2 \#3, \#4).
-- **media\_files chỉ lưu metadata;** file nằm trên object storage. Phase 2 dùng cho audio Speaking/Listening, hình biểu đồ Writing Task 1 và file .docx nhập đề.
+- **media\_files chỉ lưu metadata;** file nằm trên object storage. S3M dùng cho audio Listening, bản ghi Speaking và hình Writing Task 1, do MediaManagement sở hữu; file .docx nhập đề để Phase 2.
 
 ## **10. Đường mở rộng Phase 2**
 
@@ -273,7 +278,7 @@ Mọi tính năng Phase 2 đều là **thêm bảng hoặc thêm giá trị enum
 | --- | --- | --- |
 | Multi-tenant thật | Bật RLS; thêm class\_teachers(class\_id, user\_id, role), org\_invitations(org\_id, email, role, token\_hash, expires\_at) | Đã có org\_id ở bảng gốc |
 | AI Smart Parser (BYOC) | exam\_imports(id, org\_id, owner\_id, source, raw\_text, media\_id, ai\_job\_id, status, parsed\_draft jsonb, exam\_id) | LLM chỉ sinh bản nháp; Teacher duyệt rồi app mới ghi exams / questions. Không bao giờ ghi thẳng đề đã xuất bản |
-| IELTS Listening / Speaking | exam\_sections.kind thêm listening\_part, speaking\_part + media\_id; questions.type thêm speaking\_response | attempt\_answers.response chứa media\_id của file ghi âm |
+| IELTS Listening / Speaking | Đã chuyển vào Sprint 3 (mới), xem mục 12 | |
 | Đề nhiều phần tính giờ riêng, SAT module | attempt\_sections(attempt\_id, section\_id, started\_at, ends\_at, submitted\_at, route) | SAT adaptive: module 2 dễ/khó chọn theo kết quả module 1 |
 | Dạng câu Digital SAT | questions.type thêm sat\_mcq, sat\_spr; SPR: answer = {"accepted": \["3/4", ".75", "0.75"\]} | Desmos và Reference Sheet là UI, không cần bảng |
 | Công cụ phòng thi | attempt\_answers.ui\_state jsonb (đáp án bị gạch loại); attempt\_annotations(attempt\_id, section\_id, range, color, note) | Highlight / note trên passage, khôi phục được khi tải lại trang |
@@ -301,4 +306,42 @@ Tải mẫu của SRS (50 học sinh × 20 bài = 1.000 attempt, khoảng 40.000
 - **Phi chuẩn hóa có chủ đích:** attempts.raw\_score / band (không tính lại từ câu trả lời), questions.exam\_id, attempts.org\_id.
 - **Tải autosave:** 50 học sinh × 1 request / 10 giây ≈ 5 request/giây, mỗi request 1 upsert batch. Dùng connection pool (PgBouncer hoặc driver serverless của nhà cung cấp).
 - **Khi lớn (nhiều trung tâm):** bảng tổng hợp cập nhật lúc chấm; partition attempt\_answers theo thời gian khi vượt vài chục triệu dòng. Chưa làm ở v1.
-- **Dọn dẹp định kỳ:** xóa auth\_sessions hết hạn, notifications đã đọc quá 90 ngày. Bài làm, điểm và audit\_logs giữ vĩnh viễn trong MVP.
+- **Dọn dẹp định kỳ:** xóa auth\_sessions hết hạn, notifications đã đọc quá 90 ngày. Bài làm, điểm và audit\_logs giữ vĩnh viễn trong MVP. S3M: file chưa xác nhận xóa sau 24 giờ; bản ghi Speaking xóa 90 ngày sau khi công bố điểm, điểm và nhận xét vẫn giữ.
+
+## 12. Mở rộng Sprint 3 (mới)
+
+Nguồn: CR-10, ADR-11 đến ADR-15 trong [System Architecture v1.3](<Overall Design/system architecture/01-system-architecture-v1.3.md>), [API contract v1.2](<Overall Design/API contract/03-api-contract-v1.2.md>).
+
+### 12.1. Thay đổi schema
+
+| Bảng | Thay đổi | Task |
+| --- | --- | --- |
+| `media_files` | Tạo bảng theo mục 9. So với bản dành cho Phase 2 có thêm `exam_id`, `attempt_id`, `client_recording_id`, `ready_at` để kiểm tra quyền, chống gửi trùng và dọn file | T-059 |
+| `exam_sections` | Thêm `media_id` (FK, có thể trống) và `transcript`. Task 1 dùng `media_id` cho hình | T-061, T-074 |
+| `attempt_playbacks` | Bảng mới: vị trí xa nhất đã nghe của từng part | T-062 |
+| `exams.skill` | CHECK thêm `listening`, `speaking` | T-061, T-066 |
+| `exam_sections.kind` | CHECK thêm `listening_part`, `speaking_part` | T-061, T-066 |
+| `questions.type` | CHECK thêm `speaking_response` | T-066 |
+| `grade_items.criterion` | CHECK thêm `TA`, `FC`, `P` | T-074, T-071 |
+| `grades` | `question_id` cho phép trống; thêm unique một dòng trống cho mỗi lượt làm | T-071 |
+| `band_scales` | Thêm dữ liệu bảng Listening 40 câu, không đổi cấu trúc | T-063 |
+
+Migration không sửa dữ liệu cũ. Bốn ràng buộc CHECK được thay bằng bản rộng hơn, nên đề, bài làm và điểm Reading, Writing đang có vẫn hợp lệ.
+
+### 12.2. Giá trị của media_files
+
+| Cột | Giá trị |
+| --- | --- |
+| `kind` | `exam_audio`, `exam_image`, `recording` |
+| `status` | `pending_upload`, `ready`, `rejected`, `deleted` |
+| `exam_id` / `attempt_id` | Đúng một trong hai cột có giá trị, có CHECK |
+| `client_recording_id` | Chỉ có với bản ghi |
+
+### 12.3. Quy tắc dữ liệu
+
+- **Vị trí nghe chỉ tiến:** `ON CONFLICT DO UPDATE SET position_ms = greatest(attempt_playbacks.position_ms, excluded.position_ms)`.
+- **Transcript:** câu truy vấn đề cho Student không đọc cột `transcript`, giống `question_keys`. Chỉ API-36 đọc sau deadline + 30 giây.
+- **Bản ghi:** đăng ký tạo `media_files` và `attempt_answers` trong một transaction, khi `now() <= ends_at + 30s`. Xác nhận file bị từ chối khi `now() > ends_at + 15 phút`.
+- **Trạng thái Không có bản ghi được tính, không lưu:** câu chưa có `attempt_answers`, hoặc file chưa `ready` khi đã quá 15 phút.
+- **Xóa bản ghi:** đổi `status` thành `deleted` và xóa file trong kho; dòng `attempt_answers` và điểm giữ nguyên.
+- **Bảng band Listening:** mapping hiện thiếu khoảng 0–10 câu đúng (BR-GRD-07). Seed của T-063 phải chờ PO chốt khoảng này.

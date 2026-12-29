@@ -3,7 +3,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, expect, it, vi } from "vitest";
 import { TeacherGradingPage } from "../TeacherGradingPage.tsx";
 
-const work = { attemptId: "a", essay: "", wordCount: 0, criteria: [], gradeStatus: null, overallBand: null };
+const work = { attemptId: "a", prompt: "Discuss both views.", minWords: 250, essay: "", wordCount: 0, criteria: [], gradeStatus: null, overallBand: null };
 const response = (data: unknown) => Response.json({ data });
 const button = (name: string) => screen.getByRole("button", { name });
 function open(initial = response(work)) {
@@ -25,6 +25,14 @@ it.each([403, 404])("reports inaccessible submissions (%i) and retries", async s
   expect(await screen.findByRole("alert")).toHaveTextContent("không có quyền");
   fireEvent.click(button("Thử lại"));
   expect(await screen.findByText("Học sinh nộp bài trống.")).toBeVisible();
+});
+
+it("[FR-GRD-02] shows the prompt and minimum words beside the essay", async () => {
+  open(response({ ...work, essay: "One two three", wordCount: 3 }));
+  const left = await screen.findByRole("region", { name: "Bài làm" });
+  for (const text of ["Discuss both views.", "Tối thiểu 250 từ", "One two three", "3 từ"]) {
+    expect(left).toHaveTextContent(text);
+  }
 });
 
 it("[AC-008-08][AC-008-10] keeps partial feedback on failure and retries the full draft", async () => {

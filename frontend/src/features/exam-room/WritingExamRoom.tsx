@@ -1,17 +1,34 @@
-import { useState } from "react";
-import { ExamRoom } from "./ExamRoom.tsx";
+import { useEffect, useState } from "react";
+import { ExamRoom, type ExamPersistence } from "./ExamRoom.tsx";
+import { mockWritingModel, type WritingExamModel } from "./examModel.ts";
 import { SplitPane } from "./SplitPane.tsx";
-import { WRITING_QUESTION_ID, writingExam } from "./mockData.ts";
+import { writingExam } from "./mockData.ts";
 import { saveIndicatorOf, type AutosaveController } from "./storage/useAutosave.ts";
 
-export function WritingExamRoom({ candidateName, autosave }: { candidateName: string; autosave?: AutosaveController }) {
+export function WritingExamRoom({ candidateName, autosave, exam = mockWritingModel, durationSeconds = writingExam.durationSeconds, live }: {
+  candidateName: string;
+  autosave?: AutosaveController;
+  /** Đề hiển thị; mặc định là đề giả của T-022. */
+  exam?: WritingExamModel;
+  durationSeconds?: number;
+  /** Phòng thi thật (T-028): nộp bài, đồng hồ theo server, thông báo. */
+  live?: Pick<ExamPersistence, "submit" | "endsAt" | "onTimeUp" | "notice">;
+}) {
+  const { essayQuestionId, minWords, prompt } = exam;
   const [essay, setEssay] = useState(() => {
-    const draft = autosave?.restored.get(WRITING_QUESTION_ID);
+    const draft = autosave?.restored.get(essayQuestionId);
     return draft?.kind === "writing" ? draft.essay : "";
   });
   const words = essay.match(/\S+/gu)?.length ?? 0;
-  const { durationSeconds, minWords, prompt, task, instructions } = writingExam;
   const wordsRemaining = Math.max(0, minWords - words);
+  const minutes = Math.round(durationSeconds / 60);
+
+  // Bản canonical mới hơn từ server (ví dụ học sinh viết tiếp ở máy khác): áp vào giao diện.
+  const remote = autosave?.remote;
+  useEffect(() => {
+    const draft = remote?.version ? remote.answers.get(essayQuestionId) : undefined;
+    if (draft?.kind === "writing") setEssay(draft.essay);
+  }, [remote, essayQuestionId]);
 
   return (
     <ExamRoom
@@ -23,8 +40,9 @@ export function WritingExamRoom({ candidateName, autosave }: { candidateName: st
         locked: autosave.locked,
         saveIndicator: saveIndicatorOf(autosave),
         onSubmitted: () => void autosave.clear(),
+        ...live,
       }}
-      part={{ title: "Part 2", instruction: `You should spend about ${durationSeconds / 60} minutes on this task. Write at least ${minWords} words.` }}
+      part={{ title: "Part 2", instruction: `You should spend about ${minutes} minutes on this task. Write at least ${minWords} words.` }}
       footer={<footer className="exam-footer exam-footer--writing"><strong>Part 2</strong><span className="exam-task-badge">Task 2</span></footer>}
     >
       <SplitPane
@@ -34,9 +52,7 @@ export function WritingExamRoom({ candidateName, autosave }: { candidateName: st
           <article className="exam-passage">
             <p className="exam-section-label">Writing Task 2</p>
             <div className="exam-writing-prompt" lang="en">
-              <p>{prompt}</p>
-              <p><strong>{task}</strong></p>
-              <p>{instructions}</p>
+              {prompt.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
             </div>
             <p className="exam-writing-minimum">Viết ít nhất <strong>{minWords} từ</strong>.</p>
           </article>
@@ -52,7 +68,7 @@ export function WritingExamRoom({ candidateName, autosave }: { candidateName: st
               readOnly={Boolean(autosave?.locked)}
               onChange={(event) => {
                 setEssay(event.target.value);
-                autosave?.save(WRITING_QUESTION_ID, { kind: "writing", essay: event.target.value });
+                autosave?.save(essayQuestionId, { kind: "writing", essay: event.target.value });
               }}
               aria-describedby="exam-word-count"
               placeholder="Bắt đầu viết bài ở đây"

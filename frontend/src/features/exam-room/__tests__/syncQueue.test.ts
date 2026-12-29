@@ -125,7 +125,7 @@ describe("SyncQueue (T-023 spike)", () => {
     expect(new Set(keys).size).toBe(1);
   });
 
-  it("sends a change made while a request is in flight in the next request instead of dropping it", async () => {
+  it("[NFR-REL-01] sends a change made while a request is in flight in the next request instead of dropping it", async () => {
     const env = await setup();
     let release!: () => void;
     const gate = new Promise<void>((resolve) => { release = resolve; });
@@ -152,7 +152,7 @@ describe("SyncQueue (T-023 spike)", () => {
     expect(env.transport.requests.map((request) => request.input.changes.map((change) => change.clientSeq))).toEqual([[1], [2]]);
   });
 
-  it("stops and keeps the draft when the session expires or the attempt is closed", async () => {
+  it("[FR-TAKE-07][NFR-SEC-01] stops and keeps the draft when the session expires or the attempt is closed", async () => {
     const env = await setup();
     env.transport.failNext({ status: 401, code: "UNAUTHENTICATED" });
     await env.answer("q-1", "A");
@@ -167,7 +167,7 @@ describe("SyncQueue (T-023 spike)", () => {
     expect(env.transport.requests).toHaveLength(1);
   });
 
-  it("retries server errors with backoff and moves on after the remaining batches", async () => {
+  it("[NFR-REL-02] retries server errors with backoff and moves on after the remaining batches", async () => {
     const env = await setup({ maxBatchSize: 2 });
     env.transport.failNext({ status: 503, code: "SERVICE_UNAVAILABLE" });
     for (const n of [1, 2, 3]) await env.answer(`q-${n}`, String(n));
@@ -178,7 +178,7 @@ describe("SyncQueue (T-023 spike)", () => {
     expect(env.transport.requests.map((request) => request.input.changes.length)).toEqual([2, 2, 1]);
   });
 
-  it("resumes unsynced answers left by a previous page load", async () => {
+  it("[FR-TAKE-07][NFR-REL-03] resumes unsynced answers left by a previous page load", async () => {
     const env = await setup();
     await env.store.saveChange(scope, "q-1", reading("from last session"), env.clock.stamp()!);
     await env.queue.resume();
@@ -205,7 +205,7 @@ describe("SyncQueue (T-023 spike)", () => {
     expect(await env.store.listPending(scope)).toMatchObject([{ questionId: "essay" }]);
   });
 
-  it("reacts to browser online/offline events", async () => {
+  it("[NFR-REL-02] reacts to browser online/offline events", async () => {
     const env = await setup();
     const detach = env.queue.attach(window);
     env.setOnline(false);
@@ -251,7 +251,7 @@ describe("MockSyncTransport (API-29 protocol stand-in)", () => {
     transport.sync(scope.attemptId, { operationKey, changes });
   const status = (ack: SyncAck) => ack.outcomes.map(({ status: s, code }) => [s, code]);
 
-  it("applies strict last-write-wins per question by server-derived clientTs", async () => {
+  it("[NFR-REL-03] applies strict last-write-wins per question by server-derived clientTs", async () => {
     let now = SERVER_EPOCH;
     const transport = new MockSyncTransport({ now: () => now });
     await transport.resume(scope.attemptId);
@@ -268,7 +268,7 @@ describe("MockSyncTransport (API-29 protocol stand-in)", () => {
     expect(status(await send(transport, [change({ elapsedMs: 5000, value: "different payload" })]))).toEqual([["REJECTED", "SEQUENCE_CONFLICT"]]);
   });
 
-  it("rejects invalid anchors, future timestamps and edits after endsAt, and closes after the 30s grace", async () => {
+  it("[NFR-TIME-01][NFR-TIME-02] rejects invalid anchors, future timestamps and edits after endsAt, and closes after the 30s grace", async () => {
     let now = SERVER_EPOCH;
     const transport = new MockSyncTransport({ now: () => now, durationMs: 60_000 });
     await transport.resume(scope.attemptId);
@@ -291,7 +291,7 @@ describe("MockSyncTransport (API-29 protocol stand-in)", () => {
     await expect(send(transport, [change({ clientSeq: 5 })])).rejects.toMatchObject({ kind: "closed", code: "GRACE_EXPIRED" });
   });
 
-  it("replays the recorded ACK for a retried operationKey and refuses a different payload under the same key", async () => {
+  it("[NFR-REL-02] replays the recorded ACK for a retried operationKey and refuses a different payload under the same key", async () => {
     let now = SERVER_EPOCH;
     const transport = new MockSyncTransport({ now: () => now });
     await transport.resume(scope.attemptId);
@@ -301,7 +301,7 @@ describe("MockSyncTransport (API-29 protocol stand-in)", () => {
     await expect(send(transport, [change({ value: "B" })], "op-1")).rejects.toMatchObject({ code: "IDEMPOTENCY_CONFLICT" });
   });
 
-  it("classifies transport failures for the retry policy", () => {
+  it("[NFR-REL-02] classifies transport failures for the retry policy", () => {
     expect(classifyHttpFailure(401, "UNAUTHENTICATED")).toBe("auth");
     expect(classifyHttpFailure(409, "GRACE_EXPIRED")).toBe("closed");
     expect(classifyHttpFailure(409, "ATTEMPT_CLOSED")).toBe("closed");

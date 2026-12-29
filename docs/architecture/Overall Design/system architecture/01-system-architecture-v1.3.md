@@ -3,14 +3,15 @@
 | Thuộc tính | Giá trị |
 |---|---|
 | Document ID | SA-01 |
-| Version | 1.2 — Draft for review |
-| Trạng thái | Chờ phê duyệt; chưa phải baseline thiết kế |
+| Version | 1.3 |
+| Trạng thái | Phần Sprint 3 (mới) đã được PO duyệt ngày 27/12/2026 (CR-10), chưa triển khai. Phần MVP giữ như v1.2 |
 | Ngày | 26/11/2026 |
 | Nguồn yêu cầu duy nhất | `EdTech Ielts & SAT final cuoi cung .docx` (97 trang) |
 | Tài liệu kế tiếp | API Contract → Sequence Diagram (sau khi duyệt từng tài liệu); Class Diagram do thành viên khác phụ trách |
 | Revision 1.1 | Làm rõ diagram tổng: frontend subcomponents, API groups và mapping đến backend; không đổi 11 component chính hoặc quy tắc nghiệp vụ. |
 | Revision 1.2 | Thay đổi theo FR-TAKE-07, NFR-REL-03 và ERD v1; giữ 11 component và tên nhóm giao tiếp. Baseline v1.1 được giữ riêng; chưa sửa API/Sequence/Class Diagram. |
 | Cập nhật 02/12/2026 | Đồng bộ stack và hosting đã chốt (AGENTS.md, constitution): Vite + React + TypeScript trên Vercel; Node.js + Express + TypeScript trên Railway; PostgreSQL qua Supabase (local: Docker Compose) + Prisma. Sửa ADR-02, diagram §4, §9, ASM-19, RSK-03 và review gate; không đổi component, quy tắc nghiệp vụ hay luồng. |
+| Revision 1.3 (27/12/2026) | Theo CR-10: thêm Listening, Speaking và Writing Task 1. Thêm ADR-11 đến ADR-16, component `MediaManagement` (CMP-12), nhóm `MediaApi`, hai frontend subcomponent, kho file riêng tư và ba luồng ở §7.8. Không đổi luồng Reading và Writing Task 2 đang có. Nội dung của v1.2 xem trong lịch sử Git. |
 
 ## 1. Mục đích, phạm vi và căn cứ
 
@@ -34,9 +35,11 @@ Khi xác định yêu cầu bắt buộc, ưu tiên mã và nội dung SRS/FRD/N
 
 ### 1.1. Phạm vi thiết kế
 
-Ứng dụng web cho giáo viên IELTS độc lập/lớp nhỏ: quản lý lớp, soạn đề Reading và Writing Task 2, giao bài, làm bài mô phỏng IELTS on Computer, tự chấm Reading, chấm Writing theo rubric. Thiết kế bao phủ 35 FR MUST + 8 FR SHOULD và 13 NFR MUST + 5 NFR SHOULD. SHOULD được thiết kế dưới dạng mở rộng có điều kiện, ưu tiên GRD-07 và DSH-02; không cam kết triển khai cả tám SHOULD. Khi tắt các phần SHOULD, các chức năng MUST vẫn hoạt động.
+Ứng dụng web cho giáo viên IELTS độc lập/lớp nhỏ: quản lý lớp, soạn đề Reading và Writing Task 2, giao bài, làm bài mô phỏng IELTS on Computer, tự chấm Reading, chấm Writing theo rubric. Baseline MVP bao phủ 35 FR MUST + 8 FR SHOULD và 13 NFR MUST + 5 NFR SHOULD. SHOULD được thiết kế dưới dạng mở rộng có điều kiện, ưu tiên GRD-07 và DSH-02; không cam kết triển khai cả tám SHOULD. Khi tắt các phần SHOULD, các chức năng MUST vẫn hoạt động.
 
-Ngoài phạm vi: SAT, Listening, Speaking, Writing Task 1, AI Smart Parser, highlight/ghi chú passage, flashcard/quiz từ vựng, sửa hồ sơ/đổi mật khẩu, nhận xét inline, Matching Information, phụ huynh, thanh toán, thông báo email/Zalo, ứng dụng di động, multi-tenant đầy đủ. Matching Headings vẫn thuộc SHOULD (FR-EXM-06).
+**Sprint 3 (mới), CR-10:** thêm soạn, giao, làm, chấm và xem lại Listening và Speaking; thêm Writing Task 1 có hình và đề Writing hai task. Phần này có 18 FR MUST, 4 FR SHOULD, 6 NFR MUST và 2 NFR SHOULD, đưa tổng số lên 65 FR (53 MUST, 12 SHOULD) và 26 NFR (19 MUST, 7 SHOULD). Matching Information, Matching Features, chọn nhiều đáp án và gắn nhãn hình là SHOULD.
+
+Ngoài phạm vi: SAT, AI chấm Speaking, đề thi thử gộp 4 kỹ năng, nói trực tiếp với giám khảo, AI Smart Parser, highlight/ghi chú passage, flashcard/quiz từ vựng, sửa hồ sơ/đổi mật khẩu, nhận xét inline, phụ huynh, thanh toán, thông báo email/Zalo, ứng dụng di động, multi-tenant đầy đủ. Matching Headings vẫn thuộc SHOULD (FR-EXM-06).
 
 ### 1.2. Drivers kiến trúc
 
@@ -50,6 +53,8 @@ Ngoài phạm vi: SAT, Listening, Speaking, Writing Task 1, AI Smart Parser, hig
 | AI không chặn nghiệp vụ chính | Xử lý bất đồng bộ, timeout, validate, retry hữu hạn, manual fallback | FR-GRD-07, NFR-PERF-02, NFR-SEC-04 |
 | p95 < 500 ms ở dữ liệu 50 học sinh × 20 bài | Truy vấn có chỉ mục, transaction ngắn, không gọi AI trong request chính | NFR-PERF-01 |
 | API có tài liệu, dễ kiểm thử/triển khai | REST, contract versioning, CI, seed demo | NFR-MNT-01..02, NFR-DEP-01 |
+| Audio, hình và bản ghi giọng nói phải riêng tư, lớn hơn giới hạn yêu cầu của backend | Kho file riêng tư; trình duyệt tải lên và mở trực tiếp bằng link có hạn, server kiểm tra quyền và file thật | FR-EXM-08, NFR-SEC-05..06 |
+| Không mất bài nghe, bài nói khi mạng yếu | Tải xong audio trước khi phát; ghi âm theo khúc xuống máy rồi mới gửi; đăng ký bản ghi trước, file đến sau | FR-TAKE-11..15, NFR-REL-04..05, NFR-TIME-03 |
 
 ## 2. Architecture decisions
 
@@ -67,6 +72,12 @@ Các quyết định sau là đề xuất kỹ thuật, không phải công ngh�
 | ADR-08 | Vitest (unit/integration), Playwright (E2E); CI quét secret, kiểm tra contract và coverage | Đáp ứng yêu cầu bảo trì, nghiệm thu và kiểm thử luồng thi. |
 | ADR-09 | UTC/timestamptz; DB `now()` là nguồn giờ có thẩm quyền; hiển thị theo `organizations.timezone` (Asia/Ho_Chi_Minh mặc định) | Theo ERD §1, §7, §12; không tin giờ tường client. |
 | ADR-10 | Một organization mặc định trong MVP; `users` toàn cục, `org_members` lưu vai trò, org_id tại bảng gốc | Theo ERD §2/4; scope org + ownership/enrollment bắt buộc; không cung cấp chọn tenant, admin hay RLS đầy đủ trong MVP. |
+| ADR-11 | Lưu file ở Supabase Storage, chế độ riêng tư. Code chỉ gọi qua cổng `StoragePort` | Đã dùng Supabase nên không thêm nhà cung cấp. Máy cá nhân và CI dùng kho giả vì Docker Compose chỉ có PostgreSQL. |
+| ADR-12 | Trình duyệt tải lên và mở file trực tiếp bằng link có hạn | Backend giới hạn mỗi yêu cầu 4 MB, audio tới 50 MB. Đổi lại, trình duyệt làm việc thêm với một địa chỉ ngoài Vercel. |
+| ADR-13 | Mỗi kỹ năng có một bộ xử lý riêng; kỹ năng lạ thì báo lỗi | Thêm kỹ năng không đụng luồng Reading và Writing. |
+| ADR-14 | Thêm module `MediaManagement` (CMP-12), sở hữu bảng `media_files` | v1.2 dành bảng này cho ExamManagement, nhưng nay lượt làm bài cũng có file. |
+| ADR-15 | Bản ghi đăng ký trước khi đóng bài, file được đến sau tối đa 15 phút. Không mở lại bài đã nộp | Giữ đúng giờ thi mà không mất bài vì mạng chậm. |
+| ADR-16 | Listening và Speaking có cờ bật tắt riêng (`FEATURE_LISTENING`, `FEATURE_SPEAKING`), mặc định tắt | Kỹ năng chưa đạt không chặn phát hành. |
 
 ## 3. System context
 
@@ -77,7 +88,7 @@ Tên kỹ thuật dưới đây được giữ xuyên suốt các tài liệu sa
 | Actor | Trách nhiệm | Use case / yêu cầu |
 |---|---|---|
 | `Guest` | Đăng ký, đăng nhập | UC-01, FR-AUTH-01..02 |
-| `Teacher` | Quản lý lớp, soạn đề, giao bài, theo dõi nộp, chấm Writing, thống kê | UC-02, UC-04, UC-05, UC-07; FR-DSH-02..04 (SHOULD) |
+| `Teacher` | Quản lý lớp, soạn đề, giao bài, theo dõi nộp, chấm Writing và Speaking, thống kê | UC-02, UC-04, UC-05, UC-07; FR-DSH-02..04 (SHOULD) |
 | `Student` | Tham gia lớp, xem lịch/bài, làm bài, xem điểm | UC-03, UC-06, UC-08; FR-DSH-01 |
 | `AIService` | Dịch vụ LLM bên ngoài, trả gợi ý Writing; không ghi hoặc công bố điểm | UC-07 extension, FR-GRD-07 (SHOULD) |
 
@@ -101,7 +112,7 @@ Student --> System : Join / take / view results
 System ..> AI : Writing suggestion (optional)
 Student ..> Meeting : Open saved URL in browser
 note bottom of System
-  Reading and Writing Task 2 only
+  Reading, Listening, Writing Task 1 and 2, Speaking
   No direct meeting API integration
 end note
 @enduml
@@ -130,12 +141,14 @@ actor Student
 package "WebFrontend (CMP-01)\nVite + React + TypeScript / Browser" as FE {
   component "AuthUI\nRegister / login / logout" as F_AUTH
   component "ClassUI\nClasses / enrollment / sessions" as F_CLS
-  component "ExamEditorUI\nReading / Writing authoring" as F_EXM
+  component "ExamEditorUI\nAuthoring for 4 skills / media upload" as F_EXM
   component "AssignmentUI\nAssign / list / submissions" as F_ASG
-  component "ExamRoomUI\nReading / Writing room\nTimer / navigation / word count" as F_TAKE
+  component "ExamRoomUI\nReading / Writing / Listening / Speaking room\nTimer / navigation / word count" as F_TAKE
+  component "ListeningPlayer\nPreload / play once / position" as F_LIS #E3F2E6
+  component "SpeakingRecorder\nRecord / local chunks / resend" as F_SPK #E3F2E6
   component "AttemptSyncClient\nAutosave / flush / restore / merge" as F_SYNC
-  component "GradingUI\nWriting rubric / draft / publish\nAI suggestion (SHOULD)" as F_GRD
-  component "ResultUI\nReading / Writing results" as F_RESULT
+  component "GradingUI\nWriting and Speaking rubric / draft / publish\nAI suggestion (SHOULD)" as F_GRD
+  component "ResultUI\nResults for 4 skills" as F_RESULT
   component "DashboardUI\nStudent home / optional statistics" as F_DSH
   component "NotificationUI\nBell / read status\n<<SHOULD>>" as F_NTF #FFF3DC
   database "BrowserStorage\nIndexedDB / scoped safe snapshot" as Local
@@ -143,6 +156,9 @@ package "WebFrontend (CMP-01)\nVite + React + TypeScript / Browser" as FE {
   F_TAKE --> Cache : offline shell
   F_TAKE --> F_SYNC : draft changes / flush
   F_SYNC --> Local : persist / restore draft
+  F_TAKE --> F_LIS
+  F_TAKE --> F_SPK
+  F_SPK --> Local : audio chunks
 }
 
 package "Backend — Modular Monolith" as BE {
@@ -153,6 +169,7 @@ package "Backend — Modular Monolith" as BE {
     component "AssignmentApi" as A_ASG
     component "AttemptApi" as A_TAKE
     component "GradingApi" as A_GRD
+    component "MediaApi" as A_MED #E3F2E6
     component "DashboardApi" as A_DSH
     component "NotificationApi\n<<SHOULD>>" as A_NTF #FFF3DC
   }
@@ -163,13 +180,15 @@ package "Backend — Modular Monolith" as BE {
     component "AssignmentManagement" as ASG
     component "AttemptManagement" as TAKE
     component "GradingManagement" as GRD
+    component "MediaManagement" as MED #E3F2E6
     component "DashboardManagement" as DSH
     component "NotificationManagement\n<<SHOULD>>" as NTF #FFF3DC
   }
   component "BackgroundJobs\nDurable scheduler / worker" as JOB
 }
 
-database "PostgreSQL\nERD v1 / 24 tables / DB clock" as DB
+database "PostgreSQL\n26 tables / DB clock" as DB
+database "Private file storage\n(Supabase Storage)" as STO #E3F2E6
 cloud "AIService\n<<external, SHOULD>>" as AI
 cloud "Google Meet / Zoom\n<<external link only>>" as Meeting
 
@@ -187,6 +206,16 @@ F_ASG --> A_EXM : select published exam
 F_TAKE --> A_TAKE : start / resume / submit
 F_SYNC --> A_TAKE : autosave / restore sync / status
 F_GRD --> A_GRD : rubric / draft / publish / AI
+F_EXM --> A_MED : upload audio / image
+F_LIS --> A_TAKE : playback position
+F_SPK --> A_TAKE : register recording
+F_LIS --> A_MED : signed audio link
+F_SPK --> A_MED : confirm upload
+F_GRD --> A_MED : signed recording link
+F_RESULT --> A_MED : signed audio / recording link
+F_EXM ..> STO : direct upload
+F_SPK ..> STO : direct upload
+F_LIS ..> STO : direct download
 F_RESULT --> A_GRD : score / answer review
 F_DSH --> A_DSH : home / statistics / CSV
 F_NTF ..> A_NTF : list / mark read
@@ -197,6 +226,7 @@ A_EXM --> EXM
 A_ASG --> ASG
 A_TAKE --> TAKE
 A_GRD --> GRD
+A_MED --> MED
 A_DSH --> DSH
 A_NTF ..> NTF
 
@@ -206,9 +236,12 @@ EXM --> DB
 ASG --> DB
 TAKE --> DB
 GRD --> DB
+MED --> DB
+MED --> STO : sign / verify / delete
 NTF ..> DB
 JOB --> DB : due attempts / job state
 JOB --> TAKE : finalize due attempts
+JOB --> MED : clean up files
 JOB ..> GRD : AI jobs
 JOB ..> NTF : reminders / events
 GRD ..> AI : async suggestion
@@ -220,7 +253,9 @@ note bottom of DSH
 end note
 legend bottom
   Solid arrow: core logical call or data access
-  Dashed arrow: optional feature or external hyperlink
+  Dashed arrow: optional feature, external hyperlink
+  or direct file transfer with a signed link
+  Green: added for Sprint 3 (new), CR-10
   UI/API links are logical REST request/response channels.
   All protected requests use shared WebApi middleware.
   Backend module-to-module calls: see section 5.
@@ -236,13 +271,16 @@ endlegend
 |---|---|---|---|---|---|
 | `AuthUI` | Guest; Teacher, Student (logout) | `AuthApi` | `AuthManagement` | Đăng ký, đăng nhập, đăng xuất | FR-AUTH-01..03 |
 | `ClassUI` | Teacher, Student | `ClassApi` | `ClassManagement` | Teacher quản lý lớp, mã, học sinh, buổi học; Student xem trước/xác nhận tham gia, xem lịch; SessionNote (SHOULD) | FR-CLS-01..07 |
-| `ExamEditorUI` | Teacher | `ExamApi` | `ExamManagement` | Tạo/sửa/lưu nháp/xuất bản đề, nhóm câu và đánh số; Matching Headings (SHOULD) | FR-EXM-01..06 |
+| `ExamEditorUI` | Teacher | `ExamApi` | `ExamManagement` | Tạo/sửa/lưu nháp/xuất bản đề, nhóm câu và đánh số; đề Listening, Speaking và Writing hai task; các dạng câu mới (SHOULD) | FR-EXM-01..14 |
 | `AssignmentUI` | Teacher, Student | `AssignmentApi` | `AssignmentManagement` | Giao bài, Teacher xem danh sách nộp; Student xem bài được giao và trạng thái | FR-ASG-01..04 |
 | `AssignmentUI` | Teacher | `ClassApi`, `ExamApi` | `ClassManagement`, `ExamManagement` | Đọc danh sách lớp sở hữu đang active và đề published của Teacher để chọn khi giao bài | FR-CLS-01, FR-EXM-04, FR-ASG-01, FR-AUTH-03 |
 | `ExamRoomUI` | Student | `AttemptApi` | `AttemptManagement` | Start/resume, lấy đề an toàn + answers/startedAt/serverNow/endsAt, xác nhận/nộp tay hoặc client tự nộp; kết quả Reading trả theo nghiệp vụ submit | FR-TAKE-01..05, FR-TAKE-07..10, FR-GRD-01, NFR-TIME-01..02 |
 | `AttemptSyncClient` | Student (qua ExamRoomUI) | `AttemptApi` | `AttemptManagement` | Autosave, flush trước rời trang/nộp, restore, merge theo clientTs và retry theo clientSeq | FR-TAKE-06..07, FR-TAKE-09, NFR-REL-01..03, NFR-TIME-02 |
-| `GradingUI` | Teacher | `GradingApi` | `GradingManagement` | Mở bài Writing đã nộp, lưu nháp rubric, công bố, gửi yêu cầu/xem trạng thái AI (SHOULD) | FR-GRD-02..05, FR-GRD-07, NFR-PERF-02, NFR-SEC-04 |
-| `ResultUI` | Student | `GradingApi` | `GradingManagement` | Đọc điểm Reading; đáp án sau deadline + 30 giây ân hạn; Writing chỉ hiện điểm công bố | FR-GRD-01, FR-GRD-05..06, NFR-SEC-02 |
+| `ListeningPlayer` | Student (qua ExamRoomUI) | `AttemptApi`, `MediaApi` | `AttemptManagement`, `MediaManagement` | Thử loa, tải trước audio, phát một lần, ghi và khôi phục vị trí nghe | FR-TAKE-11..12, NFR-REL-05, NFR-PERF-05 |
+| `SpeakingRecorder` | Student (qua ExamRoomUI) | `AttemptApi`, `MediaApi` | `AttemptManagement`, `MediaManagement` | Thử micro, thu theo từng câu, lưu khúc xuống máy, đăng ký và gửi lại bản ghi | FR-TAKE-13..15, NFR-REL-04, NFR-TIME-03, NFR-USA-03 |
+| `ExamEditorUI`, `GradingUI`, `ResultUI` | Teacher, Student | `MediaApi` | `MediaManagement` | Tải audio, hình cho đề; mở audio, hình và bản ghi bằng link có hạn | FR-EXM-08, FR-GRD-09..11, NFR-SEC-05..06 |
+| `GradingUI` | Teacher | `GradingApi` | `GradingManagement` | Mở bài Writing hoặc Speaking đã nộp, lưu nháp rubric, công bố, gửi yêu cầu/xem trạng thái AI (SHOULD) | FR-GRD-02..05, FR-GRD-07, FR-GRD-10..13, NFR-PERF-02, NFR-SEC-04 |
+| `ResultUI` | Student | `GradingApi` | `GradingManagement` | Đọc điểm Reading; đáp án sau deadline + 30 giây ân hạn; Listening như Reading, kèm transcript; Writing và Speaking chỉ hiện điểm công bố | FR-GRD-01, FR-GRD-05..06, FR-GRD-08..09, FR-GRD-11, FR-GRD-14, NFR-SEC-02 |
 | `DashboardUI` | Student; Teacher (SHOULD) | `DashboardApi` | `DashboardManagement` | Student home (bài sắp đến hạn, lịch sắp tới); thống kê lớp, tiến bộ, CSV (SHOULD; tiến bộ cho cả Student) | FR-DSH-01..04, NFR-PERF-04 |
 | `NotificationUI` | Student | `NotificationApi` | `NotificationManagement` | Chuông thông báo, danh sách, đánh dấu đã đọc (SHOULD) | FR-NTF-01..02, ASM-15 |
 
@@ -278,6 +316,7 @@ node "Backend deployment\n(Modular Monolith)" {
     component "AssignmentManagement" as ASG
     component "AttemptManagement" as TAKE
     component "GradingManagement" as GRD
+    component "MediaManagement" as MED
     component "DashboardManagement" as DSH
     component "NotificationManagement\n<<SHOULD>>" as NTF
   }
@@ -288,13 +327,16 @@ node "Backend deployment\n(Modular Monolith)" {
   API --> ASG
   API --> TAKE
   API --> GRD
+  API --> MED
   API --> DSH
   API ..> NTF
   JOB --> TAKE : finalize due
+  JOB --> MED : clean up files
   JOB ..> GRD : AI jobs (SHOULD)
   JOB ..> NTF : reminders (SHOULD)
 }
 database "PostgreSQL\n(module-owned data)" as DB
+database "Private file storage" as STO
 rectangle "AIService\n<<external, SHOULD>>" as AI
 FE --> API : HTTPS / REST JSON
 AUTH --> DB
@@ -303,6 +345,9 @@ EXM --> DB
 ASG --> DB
 TAKE --> DB
 GRD --> DB
+MED --> DB
+MED --> STO : sign / verify / delete
+FE ..> STO : direct transfer, signed link
 JOB --> DB : due attempts / job state
 NTF ..> DB
 GRD ..> AI : asynchronous requests
@@ -323,19 +368,20 @@ Hình trên mô tả ranh giới component và truy cập hạ tầng. Quan hệ
 | CMP-02 | `WebApi` | HTTP routing/controllers, session/CSRF middleware, validation, DTO/projection, phối hợp các service, mapping lỗi, audit writer nội bộ | MUST |
 | CMP-03 | `AuthManagement` (AUTH) | Register, login/logout, session, tra cứu User, kiểm tra danh tính/role | MUST |
 | CMP-04 | `ClassManagement` (CLS) | Class, mã tham gia, Enrollment, ClassSession, quyền owner/member, SessionNote tùy chọn | MUST + SHOULD |
-| CMP-05 | `ExamManagement` (EXM) | Exam authoring, Passage, QuestionGroup, Question, validation/publish/lock; exam snapshot an toàn cho Student | MUST + SHOULD |
+| CMP-05 | `ExamManagement` (EXM) | Exam authoring cho 4 kỹ năng, Passage, part, task, QuestionGroup, Question, validation/publish/lock; exam snapshot an toàn cho Student | MUST + SHOULD |
 | CMP-06 | `AssignmentManagement` (ASG) | Giao đề, khung thời gian, eligibility, trạng thái bài được giao và danh sách nộp qua dữ liệu tổng hợp | MUST |
-| CMP-07 | `AttemptManagement` (TAKE) | Start/resume, sync, latest valid update wins, cutoff, manual/auto submission, lưu câu trả lời và điểm Reading | MUST |
-| CMP-08 | `GradingManagement` (GRD) | Tính điểm Reading, WritingGrade, rubric, publish, result visibility, AI suggestion job state/adapter | MUST + SHOULD |
+| CMP-07 | `AttemptManagement` (TAKE) | Start/resume, sync, latest valid update wins, cutoff, manual/auto submission, lưu câu trả lời, vị trí nghe, đăng ký bản ghi và điểm Reading, Listening | MUST |
+| CMP-08 | `GradingManagement` (GRD) | Tính điểm Reading và Listening, WritingGrade (từng task, band có trọng số), SpeakingGrade, rubric, publish, result visibility, AI suggestion job state/adapter | MUST + SHOULD |
 | CMP-09 | `DashboardManagement` (DSH) | Trang chủ Student; dashboard lớp, progress, CSV qua read ports | MUST + SHOULD |
 | CMP-10 | `NotificationManagement` (NTF) | In-app notification, nhắc hạn, chống trùng, quyền người nhận | SHOULD |
-| CMP-11 | `BackgroundJobs` | Lịch đóng Attempt, worker, lease/retry/recovery; thực thi AI và reminder jobs nếu bật | MUST + SHOULD |
+| CMP-11 | `BackgroundJobs` | Lịch đóng Attempt, worker, lease/retry/recovery; dọn file chưa xác nhận; thực thi AI, reminder và xóa bản ghi quá hạn nếu bật | MUST + SHOULD |
+| CMP-12 | `MediaManagement` (MED) | Cấp link tải lên và link mở có hạn, kiểm tra file thật, quản lý vòng đời file. Hỏi quyền qua ExamManagement hoặc AttemptManagement; gọi kho file qua `StoragePort` | MUST + SHOULD |
 
 ### 4.3. Layers và ownership của class
 
 - **Presentation:** WebFrontend sở hữu class/module UI, browser storage adapter, timer/sync client. Không chứa answer key, điểm Writing nháp hoặc logic phân quyền có tính thẩm quyền.
 - **HTTP adapter:** WebApi sở hữu controller, request/response DTO, HTTP middleware, error mapper và phối hợp use case liên module khi cần. Không truy cập bảng nghiệp vụ trực tiếp; audit writer nội bộ là adapter dùng chung, chỉ ghi audit_logs qua port trong transaction nghiệp vụ.
-- **Application/domain:** tám business component sở hữu service, entity, value object, enum, policy và repository interface/implementation của miền mình. Controller gọi service, không gọi repository. Domain không phụ thuộc HTTP hoặc UI.
+- **Application/domain:** chín business component sở hữu service, entity, value object, enum, policy và repository interface/implementation của miền mình. Controller gọi service, không gọi repository. Domain không phụ thuộc HTTP hoặc UI.
 - **Infrastructure:** Prisma/SQL adapter của từng miền nằm trong component sở hữu repository; BackgroundJobs sở hữu scheduler, job runner và job-store adapter. DB là hạ tầng dùng chung, không cấp quyền truy cập dữ liệu xuyên module tùy ý.
 
 Class Diagram sẽ ghi đúng một `ownerComponent` cho mọi class được mô hình hóa, bao gồm controller, DTO, port, adapter và enum. Class kỹ thuật dùng chung HTTP thuộc WebApi; class dùng chung job thuộc BackgroundJobs. Thư viện ngoài không được coi là class nội bộ. Các tên class chi tiết chưa chốt ở tài liệu này. Tên frontend subcomponent và API group ở §4.0 là phân rã logic chuẩn để phân nhóm class, không thay thế ownerComponent CMP-01/CMP-02.
@@ -353,16 +399,22 @@ Class Diagram sẽ ghi đúng một `ownerComponent` cho mọi class được m�
 | WebApi | AssignmentManagement | Tạo assignment, danh sách, status và submissions projection |
 | WebApi | AttemptManagement | Start/resume, autosave, status, submit; bản làm theo quyền |
 | WebApi | GradingManagement | Writing grade draft/publish; result projection; AI request/status |
+| WebApi | MediaManagement | Xin link tải lên, xác nhận file, xin link mở |
 | WebApi | DashboardManagement | Student home; class statistics/progress/CSV nếu bật |
 | WebApi | NotificationManagement | Danh sách thông báo của chính user, đánh dấu đã đọc (SHOULD, ASM-15) |
 | ClassManagement | AssignmentManagement, AttemptManagement | Read ports kiểm tra điều kiện archive/remove; serialize với thao tác start/assign để không cắt Attempt đang mở |
 | AssignmentManagement | ClassManagement, ExamManagement | Kiểm tra owner, lớp active, đề published/owner; khóa đề khi giao lần đầu |
 | AssignmentManagement | AttemptManagement, GradingManagement | Read ports cho danh sách/trạng thái và điểm; không gọi use case submit/grade |
 | AttemptManagement | AssignmentManagement, ClassManagement, ExamManagement | Read ports kiểm tra eligibility, access, window, đề đã khóa; lấy nội dung thi và answer key nội bộ khi chấm |
-| AttemptManagement | GradingManagement | Tính điểm Reading bằng pure scoring operation; ghi raw score/band cùng transaction đóng Attempt |
+| AttemptManagement | GradingManagement | Tính điểm Reading và Listening bằng pure scoring operation; ghi raw score/band cùng transaction đóng Attempt |
+| ExamManagement | MediaManagement | Kiểm tra file `READY`, đúng loại, đúng đề trước khi gắn vào part hoặc Task 1; đọc thời lượng audio |
+| AttemptManagement | MediaManagement | Tạo bản ghi file khi đăng ký câu trả lời Speaking, trong cùng transaction |
+| MediaManagement | ExamManagement, AttemptManagement, AssignmentManagement, ClassManagement | Read ports hỏi người gọi có quyền với file không; MediaManagement không tự suy ra quyền |
+| MediaManagement | Kho file (`StoragePort`) | Ký link, đọc thông tin file thật, xóa file. Khóa truy cập chỉ có ở backend |
 | GradingManagement | AttemptManagement, AssignmentManagement, ClassManagement, ExamManagement | Read ports lấy bản nộp bất biến, assignment/deadline, quyền teacher/student, answer key nội bộ phục vụ review; gọi operation cập nhật result_status/band của Attempt trong cùng transaction publish; draft không đổi result_status |
 | DashboardManagement | ClassManagement, AssignmentManagement, AttemptManagement, GradingManagement | Read ports tổng hợp lịch, bài, điểm đã được phép hiển thị |
 | BackgroundJobs | AttemptManagement | Gọi cùng nghiệp vụ finalize, kiểm tra status và cutoff trước khi đóng |
+| BackgroundJobs | MediaManagement | Dọn file chưa xác nhận sau 24 giờ; xóa bản ghi 90 ngày sau công bố (SHOULD) |
 | BackgroundJobs | GradingManagement | Claim AI job, gọi adapter, validate, ghi outcome (SHOULD) |
 | BackgroundJobs | NotificationManagement | Quét assignment gần hạn và tạo reminder idempotent (SHOULD) |
 | NotificationManagement | ClassManagement, AssignmentManagement, AttemptManagement | Read ports xác định người nhận đủ điều kiện và chưa nộp |
@@ -376,23 +428,24 @@ Khi bật NTF, `AssignmentCreated` và `WritingGradePublished` là logical event
 
 ### 6.1. Logical ownership và ERD v1 mapping
 
-ERD v1 §1–9, sơ đồ tổng/domain trang 94–97, là căn cứ vật lý: 24 bảng, 6 domain. Giữ tên 12 khái niệm SRS ở API/domain; tên bảng snake_case không bắt buộc trùng tên class/DTO. Mỗi bảng có một component sở hữu ghi chính; đọc/ghi xuyên module qua port và transaction có kiểm soát. Không tạo thêm component triển khai.
+ERD v1 §1–9, sơ đồ tổng/domain trang 94–97, là căn cứ vật lý: 24 bảng, 6 domain. Hiện có thêm `idempotency_keys` và, theo CR-10, `attempt_playbacks`, tổng cộng 26 bảng (Database Design mục 12). Giữ tên 12 khái niệm SRS ở API/domain; tên bảng snake_case không bắt buộc trùng tên class/DTO. Mỗi bảng có một component sở hữu ghi chính; đọc/ghi xuyên module qua port và transaction có kiểm soát. Không tạo thêm component triển khai.
 
-| ERD domain | Bảng (đủ 24) | Owner | Trách nhiệm / mapping |
+| ERD domain | Bảng (đủ 26) | Owner | Trách nhiệm / mapping |
 |---|---|---|---|
 | Identity & Tenancy | `organizations`, `users`, `org_members`, `auth_sessions` | AuthManagement | User + membership; role theo org; email unique lower(email); token_hash/expiry/revocation; seed 1 org |
 | Classroom | `classes`, `enrollments`, `class_sessions`, `session_notes` | ClassManagement | Class, Enrollment, ClassSession, SessionNote (SHOULD); soft remove/archive; join code unique |
-| Content | `exams`, `exam_sections`, `question_groups`, `questions`, `question_keys` | ExamManagement | Exam/Passage/QuestionGroup/Question; Reading section kind reading_passage; Writing section kind writing_task + 1 essay question; key tách riêng |
+| Content | `exams`, `exam_sections`, `question_groups`, `questions`, `question_keys` | ExamManagement | Exam/Passage/QuestionGroup/Question; Reading section kind reading_passage; Writing section kind writing_task + 1 essay question, mỗi task một section; Listening kind listening_part có `media_id` và `transcript`; Speaking kind speaking_part; key tách riêng |
 | Content | `band_scales` | GradingManagement | Mapping band theo skill và total_questions; ExamManagement tham chiếu band_scale_id qua port |
 | Assignment & Attempt | `assignments` | AssignmentManagement | Assignment; opens_at, due_at, duration_minutes; status active trong MVP |
-| Assignment & Attempt | `attempts`, `attempt_answers` | AttemptManagement | Attempt, 1 answer/question, essay cùng bảng; status, thời gian, submit_source, client_ts/client_seq, flagged, raw_score/band |
-| Grading | `grades`, `grade_items`, `grade_annotations` | GradingManagement | WritingGrade theo (attempt_id, question_id), 4 tiêu chí TR/CC/LR/GRA; grade_annotations chỉ phục vụ trích dẫn AI nếu bật, không mở rộng nhận xét inline Teacher trong MVP |
+| Assignment & Attempt | `attempts`, `attempt_answers`, `attempt_playbacks` | AttemptManagement | Attempt, 1 answer/question, essay cùng bảng; status, thời gian, submit_source, client_ts/client_seq, flagged, raw_score/band; câu trả lời Speaking chứa `media_id`; attempt_playbacks giữ vị trí xa nhất đã nghe của từng part |
+| Grading | `grades`, `grade_items`, `grade_annotations` | GradingManagement | WritingGrade theo (attempt_id, question_id), 4 tiêu chí TR/CC/LR/GRA (Task 1 dùng TA thay TR). Speaking một dòng cho cả lượt làm, question_id trống, FC/LR/GRA/P; grade_annotations chỉ phục vụ trích dẫn AI nếu bật, không mở rộng nhận xét inline Teacher trong MVP |
 | Platform | `ai_jobs` | GradingManagement | SHOULD; job state, input_hash, retry, model, cost; BackgroundJobs claim qua port |
 | Platform | `notifications` | NotificationManagement | SHOULD; user_id, dedupe_key, read_at |
 | Platform | `audit_logs` | WebApi (hạ tầng audit dùng chung) | Design ownership: audit writer dùng trong transaction nghiệp vụ, không public endpoint; actor/org/action/entity/diff tối thiểu, không ghi secret |
-| Platform | `media_files` | ExamManagement (reserved, Phase 2) | Chỉ mapping ownership dự kiến; không triển khai upload/object storage trong MVP |
+| Platform | `media_files` | MediaManagement | Thông tin của audio, hình và bản ghi; file nằm ở kho riêng tư. Không lưu link |
+| Platform | `idempotency_keys` | WebApi | Lưu Idempotency-Key và operationKey (API contract v1.1.1) |
 
-DashboardManagement chỉ đọc qua read ports; BackgroundJobs điều phối lịch/claim, không sở hữu trạng thái nghiệp vụ; WebFrontend sở hữu BrowserStorage/IndexedDB và cache shell an toàn. WebApi sở hữu HTTP context/projection và audit writer dùng chung, không truy cập trực tiếp bảng của module khác. Job/receipt/idempotency/outbox là cơ chế kỹ thuật, **không phải bảng thứ 25+ đã được ERD phê duyệt**; tận dụng unique constraints, status và khóa hàng, bổ sung bảng/cột chỉ qua change control (§12).
+DashboardManagement chỉ đọc qua read ports; BackgroundJobs điều phối lịch/claim, không sở hữu trạng thái nghiệp vụ; WebFrontend sở hữu BrowserStorage/IndexedDB và cache shell an toàn. WebApi sở hữu HTTP context/projection và audit writer dùng chung, không truy cập trực tiếp bảng của module khác. Job/receipt/idempotency/outbox là cơ chế kỹ thuật, **không phải bảng đã được ERD phê duyệt** (trừ `idempotency_keys`); tận dụng unique constraints, status và khóa hàng, bổ sung bảng/cột chỉ qua change control (§12).
 
 ### 6.2. Integrity, transaction và concurrency
 
@@ -405,7 +458,7 @@ DashboardManagement chỉ đọc qua read ports; BackgroundJobs điều phối l
 
 ### 6.3. Kiểu dữ liệu, bảo mật và retention
 
-DB `timestamptz` UTC; giao diện timezone của organization; DB now() là nguồn giờ. UUID; text + CHECK cho enum; band numeric(2,1) với CHECK 0–9 bước 0,5; trường điểm nháp có thể null. Answer JSONB: choice, text, word_count (server tính lại khi nộp); flagged không chấm điểm. Dọn session hết hạn và notification đã đọc quá 90 ngày theo ERD §11; bài làm/điểm/audit giữ trong MVP. Cache/IndexedDB chỉ chứa đề an toàn + draft, scope org/user/attempt; xóa sau xác nhận nộp hoặc hết quyền theo §7.3. Không cache key, điểm nháp, cookie/token; không ghi dữ liệu nhạy cảm vào log.
+DB `timestamptz` UTC; giao diện timezone của organization; DB now() là nguồn giờ. UUID; text + CHECK cho enum; band numeric(2,1) với CHECK 0–9 bước 0,5; trường điểm nháp có thể null. Answer JSONB: choice, text, word_count (server tính lại khi nộp); flagged không chấm điểm. Dọn session hết hạn và notification đã đọc quá 90 ngày theo ERD §11; bài làm/điểm/audit giữ trong MVP. Bản ghi giọng nói là ngoại lệ: xóa 90 ngày sau khi công bố điểm, điểm và nhận xét vẫn giữ (BR-MED-03, NFR-SEC-07). Cache/IndexedDB chỉ chứa đề an toàn + draft + khúc âm thanh chưa được server xác nhận, scope org/user/attempt; xóa sau xác nhận nộp hoặc hết quyền theo §7.3. Không cache key, điểm nháp, cookie/token; không ghi dữ liệu nhạy cảm vào log.
 
 ### 6.4. ERD domain overview (PlantUML)
 
@@ -426,13 +479,14 @@ package "Content" {
 }
 package "Assignment & Attempt" {
   database "assignments" as ASG
-  database "attempts / attempt_answers" as TAKE
+  database "attempts / attempt_answers / attempt_playbacks" as TAKE
 }
 package "Grading" {
   database "grades / grade_items / grade_annotations" as GRD
 }
 package "Platform" {
-  database "ai_jobs / notifications / audit_logs / media_files (Phase 2)" as PLAT
+  database "ai_jobs / notifications / audit_logs / idempotency_keys" as PLAT
+  database "media_files" as MED
 }
 ID --> CLS : org / owner / member
 ID --> EXM : org / owner
@@ -442,7 +496,9 @@ ASG --> TAKE : assignment
 EXM --> TAKE : question
 EXM --> KEY : restricted key
 BAND --> EXM : band_scale_id
-TAKE --> GRD : submitted essay
+TAKE --> GRD : submitted work
+EXM --> MED : audio / image
+TAKE --> MED : recording
 GRD ..> PLAT : optional AI / notification / audit
 @enduml
 ```
@@ -543,17 +599,18 @@ hide empty description
 [*] --> IN_PROGRESS : first start
 IN_PROGRESS --> IN_PROGRESS : resume / sync\n[same ID, original endsAt]
 IN_PROGRESS --> SUBMITTED : manual / client_timeout / server_close
-SUBMITTED --> GRADED : Reading auto-score\nOR Writing publish
+SUBMITTED --> GRADED : Reading / Listening auto-score\nOR Writing / Speaking publish
 note right of IN_PROGRESS
   Editing ends at endsAt.
   Grace is not editing time.
 end note
 note right of SUBMITTED
-  Writing draft stays pending.
+  Writing and Speaking draft stay pending.
   No Student grade until publication.
 end note
 note right of GRADED
-  Reading scored or Writing published.
+  Reading or Listening scored,
+  Writing or Speaking published.
   DB status remains submitted.
 end note
 @enduml
@@ -563,7 +620,7 @@ SRS trang 16 biểu diễn 5 trạng thái, bao gồm tự động và công b�
 
 | Assignment display code | Nhãn nguồn | Điều kiện (ưu tiên từ trên xuống) |
 |---|---|---|
-| GRADED | Đã chấm | Reading result_status graded hoặc Writing grade published/result_status graded |
+| GRADED | Đã chấm | Reading, Listening result_status graded hoặc Writing, Speaking grade published/result_status graded |
 | SUBMITTED | Đã nộp | Attempt submitted và result_status pending |
 | OPEN | Đang mở | Attempt in_progress (kể cả đang grace, hiển thị đang hoàn tất nếu hết giờ); hoặc chưa có Attempt và opensAt ≤ now ≤ deadline |
 | NOT_OPEN | Chưa mở | Chưa có Attempt, now < opensAt |
@@ -585,6 +642,38 @@ DashboardManagement tổng hợp dữ liệu qua read ports: Student home gồm 
 
 NotificationManagement (SHOULD) nhận event AssignmentCreated/WritingGradePublished qua port trong cùng transaction; chỉ thông báo người nhận hợp lệ, kiểm tra quyền khi đọc. BackgroundJobs quét assignment chưa hết hạn, còn dưới 24h, chưa nộp; một reminder cho mỗi Student/Assignment, dedup persisted. Notification in-app, không email/Zalo. Chấm nháp/AI không tạo thông báo điểm. Nếu tắt NTF, nghiệp vụ MUST không phụ thuộc notification.
 
+### 7.8. Luồng file, Listening, Speaking và Writing hai task (Sprint 3 (mới))
+
+**Tải file cho đề (API-45, 46, 47)**
+
+1. Teacher xin link; server kiểm tra quyền sở hữu đề, đề chưa khóa, loại và dung lượng khai báo.
+2. Trình duyệt tải thẳng lên kho file riêng tư.
+3. Teacher xác nhận; server đọc lại loại, dung lượng và thời lượng thật rồi mới cho gắn vào đề.
+4. File không được xác nhận trong 24 giờ bị dọn.
+
+**Nghe Listening (API-28, 47, 48)**
+
+1. Student thử loa rồi bắt đầu. Server chỉ cấp link audio cho lượt làm đang mở.
+2. Trình duyệt tải xong toàn bộ audio vào bộ nhớ rồi mới phát, nên mất mạng giữa chừng không làm ngắt audio.
+3. Vị trí nghe được gửi khoảng 5 giây một lần; server chỉ nhận vị trí tiến tới, không nhận lùi.
+4. Khi tải lại trang, audio tiếp tục từ vị trí đã ghi nhận, lệch tối đa 5 giây. Đồng hồ vẫn chạy theo server.
+5. Nộp bài hoặc hết giờ thì chấm ngay trong transaction đóng bài, dùng bộ so đáp án của Reading và bảng band Listening.
+
+**Thu và nộp Speaking (API-28, 46, 49, 50 đến 52)**
+
+1. Student thử micro và xác nhận thông báo về bản ghi trước khi lượt làm được tạo.
+2. Trình duyệt ghi từng khúc tối đa 5 giây xuống máy trong lúc thu.
+3. Thu xong một câu, trình duyệt đăng ký bản ghi với server và tải file lên. Bản trên máy chỉ xóa khi server xác nhận.
+4. Đăng ký phải tới trước giờ kết thúc + 30 giây. File được chờ tới giờ kết thúc + 15 phút.
+5. Bài đóng đúng giờ như §7.4. Bản ghi chưa tới hiện là đang chờ, quá 15 phút thì thành Không có bản ghi.
+6. Teacher chỉ công bố được khi đủ 4 tiêu chí và không còn bản ghi đang chờ.
+
+**Chấm Writing hai task (API-32 đến 35)**
+
+Mỗi task có một dòng `grades`. Band chung = (trung bình Task 1 + 2 × trung bình Task 2) / 3, tính từ điểm từng tiêu chí trong `grade_items` và làm tròn một lần. Không tính từ `overall_band` đã làm tròn vì có thể lệch 0,5. Hai dòng được công bố trong cùng transaction. Gợi ý AI chỉ lấy bài Task 2.
+
+**Kỹ năng lạ:** mọi chỗ rẽ nhánh theo kỹ năng đi qua một bảng đăng ký bộ xử lý. Kỹ năng không có trong bảng thì báo lỗi, không rơi vào Reading hoặc Writing (ADR-13).
+
 ## 8. Security architecture
 
 | Boundary / concern | Control | Trace |
@@ -592,8 +681,11 @@ NotificationManagement (SHOULD) nhận event AssignmentCreated/WritingGradePubli
 | Browser → WebApi | HTTPS, session cookie HttpOnly/Secure/SameSite, CSRF token hoặc kiểm tra origin chặt cho mutation, body size limit; kiểm tra input server | FR-AUTH-03, NFR-SEC-01 |
 | Authentication | Salted Argon2id hash, session opaque lưu hash token phía server, expiry 24h tuyệt đối, revoke logout; rate-limit login/join code; lỗi login chung | FR-AUTH-01..02, NFR-SEC-01 |
 | Authorization | Active org_members + role + resource ownership/membership; ID do client gửi không phải bằng chứng quyền; filter theo Student chính mình, Teacher sở hữu lớp/đề | FR-AUTH-03, FR-CLS-04, FR-ASG-04 |
-| Exam confidentiality | Separate question_keys storage + teacher/student DTO, không serialize ORM entity trực tiếp; server gate review sau deadline + 30 giây ân hạn; không answer key trong IndexedDB, frontend bundle hoặc log | NFR-SEC-02, FR-GRD-06 |
+| Exam confidentiality | Separate question_keys storage + teacher/student DTO, không serialize ORM entity trực tiếp; server gate review sau deadline + 30 giây ân hạn; áp dụng cho cả transcript Listening; không answer key trong IndexedDB, frontend bundle hoặc log | NFR-SEC-02, FR-GRD-06 |
 | Writing confidentiality | Student không đọc draft/AI suggestion; chỉ bản PUBLISHED, session notes chỉ đúng recipient; dashboard/progress không bypass quyền | FR-GRD-05, FR-CLS-07, FR-DSH-03 |
+| Private files | Kho file riêng tư, link mở có hạn tối đa 10 phút và chỉ cấp sau khi kiểm tra quyền; người không có quyền nhận 404. Khóa kho có toàn quyền nên chỉ đặt trên Railway, không gửi xuống trình duyệt | NFR-SEC-05, FR-AUTH-03 |
+| Uploaded content | Kiểm tra loại và dung lượng thật ở bước xác nhận; kho đặt giới hạn loại, dung lượng và không cho ghi đè. Mốc 15 phút của bản ghi kiểm tra ở bước xác nhận vì link tải lên của Supabase có hạn cố định 2 giờ | NFR-SEC-06, NFR-TIME-03 |
+| Voice recordings | Student xác nhận mục đích và thời hạn lưu trước khi thu; chỉ Student đã thu và Teacher sở hữu lớp nghe được; xóa sau 90 ngày kể từ khi công bố | BR-MED-02..03, NFR-SEC-07 |
 | Time and concurrency | DB clock, client_ts/client_seq, transaction, idempotency, cutoff/grace validation; không tin wall clock client | NFR-TIME-01..02, FR-TAKE-07..09 |
 | DB and secrets | DB chỉ backend/worker truy cập, least privilege; secrets injected từ môi trường, không commit, không log; scan mọi PR | NFR-SEC-03 |
 | External AI | Minimal payload, secret chỉ server, treat output untrusted, validate schema/range/step, render text an toàn, retry/timeout | NFR-SEC-04, NFR-PERF-02 |
@@ -622,15 +714,19 @@ node "Railway" {
 }
 database "PostgreSQL (Supabase)\nPersistent DB" as DB
 cloud "AIService\n<<SHOULD>>" as AI
+database "Supabase Storage\nPrivate bucket" as STO
 FE --> HTTPS : HTTPS / JSON
 HTTPS --> API : same-origin /api/* rewrite
 API --> DB : Prisma / SQL
 Worker --> DB : due attempts / job state / domain operations
 Worker ..> AI : via GradingManagement / AIProvider
+API --> STO : sign links / verify files
+Worker --> STO : delete expired files
+FE ..> STO : upload / download with signed link
 @enduml
 ```
 
-**Deployment baseline:** frontend static build triển khai trên Vercel; Vercel rewrite `/api/*` sang backend trên Railway nên trình duyệt chỉ làm việc với một origin, giảm CORS/cookie complexity. Một backend codebase chạy WebApi và BackgroundJobs; worker có thể là executor trong cùng process hoặc process riêng cùng build nếu hosting cho phép, không phải microservice. PostgreSQL trên Supabase có persistent storage (`DATABASE_URL` qua pooler, `DIRECT_URL` cho migration), không dùng file tạm làm nguồn dữ liệu. Local development chạy tương đương bằng PostgreSQL qua Docker Compose và Node process. URL công khai qua HTTPS; AI secret chỉ trong backend.
+**Deployment baseline:** frontend static build triển khai trên Vercel; Vercel rewrite `/api/*` sang backend trên Railway nên trình duyệt chỉ làm việc với một origin, giảm CORS/cookie complexity. Một backend codebase chạy WebApi và BackgroundJobs; worker có thể là executor trong cùng process hoặc process riêng cùng build nếu hosting cho phép, không phải microservice. PostgreSQL trên Supabase có persistent storage (`DATABASE_URL` qua pooler, `DIRECT_URL` cho migration), không dùng file tạm làm nguồn dữ liệu. Local development chạy tương đương bằng PostgreSQL qua Docker Compose và Node process. URL công khai qua HTTPS; AI secret chỉ trong backend. Kho file là một bucket riêng tư trên Supabase Storage; máy cá nhân và CI dùng kho giả sau `StoragePort`. Bucket phải cho phép origin của staging và production gọi trực tiếp. Micro cần HTTPS, hai môi trường này đã có. Gói Supabase Free có 1 GB lưu trữ và 5 GB băng thông mỗi tháng, đủ chạy thử một hoặc hai lớp. Backend luôn được đưa lên trước giao diện.
 
 Nhà cung cấp đã được nhóm chốt: Vercel (frontend), Railway (backend WebApi + BackgroundJobs), Supabase (PostgreSQL). Điều kiện vẫn phải kiểm chứng trên môi trường này: runtime/worker hoạt động ngay cả khi không có HTTP traffic, DB bền vững, và đo được p95/timeout. Nếu nền tảng ngủ hoặc chỉ hỗ trợ cron theo phút, không được coi là đạt NFR-TIME-02. Nếu không tìm được phương án miễn phí phù hợp, đây là blocker triển khai cần nhóm xử lý, không tự đổi NFR.
 
@@ -652,7 +748,7 @@ src/
   backend/
     web-api/
     modules/
-      auth/ classes/ exams/ assignments/ attempts/ grading/ dashboard/ notifications/
+      auth/ classes/ exams/ assignments/ attempts/ grading/ media/ dashboard/ notifications/
     background-jobs/
   shared-contracts/    # schema HTTP thuộc WebApi; frontend dùng bản public/generated
 specs/                # spec/plan/data-model/contracts/quickstart/tasks theo WF
@@ -685,9 +781,9 @@ Các tên component/actor và state semantics trong tài liệu này là baselin
 
 ## 11. Requirements traceability
 
-### 11.1. Functional requirement matrix (43/43)
+### 11.1. Functional requirement matrix (65/65)
 
-Mỗi dòng là một FR gốc. Việc có dòng trong ma trận là **coverage thiết kế**, không chứng nhận đã triển khai hoặc test pass. Abbreviation FE=WebFrontend, API=WebApi, AUTH=AuthManagement, CLS=ClassManagement, EXM=ExamManagement, ASG=AssignmentManagement, TAKE=AttemptManagement, GRD=GradingManagement, DSH=DashboardManagement, NTF=NotificationManagement, JOB=BackgroundJobs. Các alias này chỉ dùng để rút gọn bảng, không thay canonical component name.
+Mỗi dòng là một FR gốc. Việc có dòng trong ma trận là **coverage thiết kế**, không chứng nhận đã triển khai hoặc test pass. Abbreviation FE=WebFrontend, API=WebApi, AUTH=AuthManagement, CLS=ClassManagement, EXM=ExamManagement, ASG=AssignmentManagement, TAKE=AttemptManagement, GRD=GradingManagement, DSH=DashboardManagement, NTF=NotificationManagement, JOB=BackgroundJobs, MED=MediaManagement. Các alias này chỉ dùng để rút gọn bảng, không thay canonical component name.
 
 | FR ID | Priority | Primary owner | Supporting components | Architecture behavior / reference |
 |---|---|---|---|---|
@@ -707,10 +803,19 @@ Mỗi dòng là một FR gốc. Việc có dòng trong ma trận là **coverage 
 | FR-EXM-04 | MUST | EXM | API, FE, ASG | Draft/publish gate, lock content on assignment; §6.2, ASM-04 |
 | FR-EXM-05 | MUST | EXM | API, FE | Add/delete/reorder, contiguous numbering; §7.1 |
 | FR-EXM-06 | SHOULD | EXM | FE, GRD, TAKE | Extensible Matching Headings type and scoring; ASM-16 |
+| FR-EXM-07 | MUST | EXM | MED, FE, API | Listening part, audio, transcript, question groups; §7.8 |
+| FR-EXM-08 | MUST | MED | EXM, FE, API | Direct upload, server verification; §7.8, ADR-11..12 |
+| FR-EXM-09 | MUST | EXM | FE, API | Speaking parts, cue card, total time; §7.8 |
+| FR-EXM-10 | MUST | EXM | MED, ASG, API, FE | Publish rules and content lock per skill; ADR-13 |
+| FR-EXM-11 | MUST | EXM | MED, FE, API | Writing tasks, Task 1 image; §7.8 |
+| FR-EXM-12 | SHOULD | EXM | GRD, TAKE, FE | Matching Information and Features |
+| FR-EXM-13 | SHOULD | EXM | GRD, TAKE, FE | Multiple answers, extra band scales |
+| FR-EXM-14 | SHOULD | EXM | MED, GRD, TAKE, FE | Map and diagram labelling |
 | FR-ASG-01 | MUST | ASG | CLS, EXM, API, FE | Published exam, own class, time window/duration; §7.1 |
 | FR-ASG-02 | MUST | ASG | TAKE, API, FE | Server-enforced start gate; §7.2 |
 | FR-ASG-03 | MUST | ASG | TAKE, GRD, API, FE | Five display states; §7.5 |
 | FR-ASG-04 | MUST | ASG | CLS, TAKE, GRD, API, FE | Submission projection with historical data; §7.1, §7.5 |
+| FR-ASG-05 | MUST | ASG | EXM, GRD, TAKE, API, FE | Minimum duration, band scale gate, five states for 4 skills; ADR-13 |
 | FR-TAKE-01 | MUST | TAKE | ASG, EXM, CLS, JOB, API, FE | Unique Attempt, server start/end; §7.2 |
 | FR-TAKE-02 | MUST | FE | TAKE, EXM | Resizable split Reading layout, independent scroll; §13.1 |
 | FR-TAKE-03 | MUST | FE | TAKE | Question navigation, answered/unanswered/review; §13.1 |
@@ -721,6 +826,12 @@ Mỗi dòng là một FR gốc. Việc có dòng trong ma trận là **coverage 
 | FR-TAKE-08 | MUST | FE | TAKE, API | Submit confirmation and finalization; §7.4 |
 | FR-TAKE-09 | MUST | TAKE | JOB, FE, GRD, API | Auto-submit, grace, durable worker finalization; §7.4, §9.2 |
 | FR-TAKE-10 | MUST | FE | TAKE | Mark for review; saved draft metadata; §7.3 |
+| FR-TAKE-11 | MUST | FE | MED, TAKE, EXM | ListeningPlayer: sound check, preload, navigation; §7.8 |
+| FR-TAKE-12 | MUST | TAKE | FE, API | Play once, forward-only position; §7.8 |
+| FR-TAKE-13 | MUST | FE | TAKE | SpeakingRecorder: microphone check and consent before the attempt starts; §7.8 |
+| FR-TAKE-14 | MUST | FE | TAKE, EXM | Preparation and answer timing per question; §7.8 |
+| FR-TAKE-15 | MUST | TAKE | FE, MED, API, JOB | Local chunks, registration before file, late files; ADR-15, §7.8 |
+| FR-TAKE-16 | MUST | FE | TAKE, EXM | Switch between tasks, separate word counts; §13.1 |
 | FR-GRD-01 | MUST | GRD | TAKE, EXM, FE, API | Automatic Reading score and band; §7.6 |
 | FR-GRD-02 | MUST | FE | GRD, TAKE, API | Split Writing grading UI, essay and word count; §13.1 |
 | FR-GRD-03 | MUST | GRD | FE, API | 4 rubric scores/comments and validation; §7.6 |
@@ -728,6 +839,13 @@ Mỗi dòng là một FR gốc. Việc có dòng trong ma trận là **coverage 
 | FR-GRD-05 | MUST | GRD | TAKE, FE, API | Save draft/publish, student visibility; §7.5–7.6 |
 | FR-GRD-06 | MUST | GRD | EXM, ASG, TAKE, FE, API | Reading review gated at deadline + 30s grace; §7.6 |
 | FR-GRD-07 | SHOULD | GRD | JOB, FE, API | Async AI suggestion, human publish; §7.6 |
+| FR-GRD-08 | MUST | GRD | TAKE, EXM, API, FE | Automatic Listening score and band; §7.8 |
+| FR-GRD-09 | MUST | GRD | EXM, MED, ASG, FE, API | Answers, transcript and audio after deadline + 30s; §7.6, §7.8 |
+| FR-GRD-10 | MUST | GRD | MED, TAKE, FE, API | Speaking grading view; §13.1 |
+| FR-GRD-11 | MUST | GRD | TAKE, FE, API | Speaking draft and publish; §7.8 |
+| FR-GRD-12 | MUST | GRD | EXM, FE, API | Prompt and minimum words next to the essay; §13.1 |
+| FR-GRD-13 | MUST | GRD | TAKE, FE, API | Per-task scores, weighted band; §7.8 |
+| FR-GRD-14 | SHOULD | GRD | EXM, FE, API | Review with source text and explanation |
 | FR-DSH-01 | MUST | DSH | CLS, ASG, TAKE, GRD, API, FE | Student home due assignments/upcoming sessions; §7.7 |
 | FR-DSH-02 | SHOULD | DSH | CLS, ASG, TAKE, GRD, FE, API | Class submission rate and mean band; §7.7 |
 | FR-DSH-03 | SHOULD | DSH | CLS, ASG, TAKE, GRD, FE, API | Student progress, scoped access; §7.7 |
@@ -735,7 +853,7 @@ Mỗi dòng là một FR gốc. Việc có dòng trong ma trận là **coverage 
 | FR-NTF-01 | SHOULD | NTF | ASG, GRD, JOB, CLS, FE, API | Durable events on assignment/publish; §5, §7.7 |
 | FR-NTF-02 | SHOULD | NTF | JOB, ASG, TAKE, CLS, FE, API | Reminder below 24h, dedup; §7.7 |
 
-### 11.2. Non-functional requirement matrix (18/18)
+### 11.2. Non-functional requirement matrix (26/26)
 
 | NFR ID | Priority | Owner / scope | Design response | Verification target |
 |---|---|---|---|---|
@@ -757,6 +875,14 @@ Mỗi dòng là một FR gốc. Việc có dòng trong ma trận là **coverage 
 | NFR-MNT-01 | MUST | All components / CI | Automated tests, review, coverage | Business coverage ≥60%, ≥1 reviewer, CI history |
 | NFR-MNT-02 | MUST | API / contract owners | OpenAPI versioned and route/schema checks | Contract diff/check against deployed API |
 | NFR-DEP-01 | MUST | API, FE, JOB / deployment | Public URL, persistent DB, demo seed | Run seed on fresh env: 1 Teacher, 2 classes, 15 students, 3 exams; public URL works |
+| NFR-REL-04 | MUST | FE | Chunks of at most 5s in IndexedDB | E2E: record 20s, reload, at least 15s recovered |
+| NFR-REL-05 | MUST | FE | Whole audio in memory before playback | E2E: cut the network mid-part, playback continues |
+| NFR-TIME-03 | MUST | TAKE, MED | Registration deadline and separate file deadline | Fake clock: minute 14 accepted, minute 16 rejected |
+| NFR-SEC-05 | MUST | MED, API | Private bucket, authorised links of at most 10 minutes | Security test: outsider rejected, expired link fails |
+| NFR-SEC-06 | MUST | MED | Real type and size checked on confirmation | Renamed PDF rejected |
+| NFR-SEC-07 | SHOULD | MED, JOB | Daily deletion of recordings past 90 days | Fake clock: day 89 kept, day 91 deleted |
+| NFR-USA-03 | MUST | FE | Capability check before start, format set by T-060 | Manual test with a real microphone on 3 browsers |
+| NFR-PERF-05 | SHOULD | FE, MED | Direct download from storage | 14 MB in 20s at 10 Mbps |
 
 ### 11.3. Use case mapping
 
@@ -765,11 +891,11 @@ Mỗi dòng là một FR gốc. Việc có dòng trong ma trận là **coverage 
 | UC-01 | WebApi, AuthManagement | Register/login/logout, role routing, reauth/resume |
 | UC-02 | ClassManagement | Manage class/session, remove, optional notes |
 | UC-03 | ClassManagement | Preview/confirm join, upcoming sessions |
-| UC-04 | ExamManagement | Reading/Writing authoring, validation |
+| UC-04 | ExamManagement, MediaManagement | Authoring for 4 skills, validation, upload |
 | UC-05 | AssignmentManagement | Assign, submissions, FR-ASG-03 list/status explicitly included |
 | UC-06 | AttemptManagement, WebFrontend, BackgroundJobs | Start/resume, restore, offline sync, submit, timeout; NFR-REL-03 |
-| UC-07 | GradingManagement | Writing rubric/publish and optional AIService |
-| UC-08 | GradingManagement, AttemptManagement | Reading result/review and published Writing |
+| UC-07 | GradingManagement | Writing and Speaking rubric/publish and optional AIService |
+| UC-08 | GradingManagement, AttemptManagement | Reading and Listening result/review, published Writing and Speaking |
 | UC-09 (design extension only) | DashboardManagement | FR-DSH-01..04; source proposed new UC, not a change to source |
 | UC-05/UC-07 extensions + scheduler | NotificationManagement, BackgroundJobs | FR-NTF-01..02 optional; no new source UC ID assigned |
 
@@ -803,8 +929,10 @@ User delegated handling of missing details provided the design stays close to de
 | ASM-22 | Offline cold reload in PD/SRS demo; browser cannot obtain DB time while disconnected | Service Worker shell + scoped safe snapshot/draft; persist server anchor and last observed remaining time. Use provisional countdown only if elapsed continuity can be established, otherwise preserve answers and lock edits until re-anchor. No time extension; exact ≤2s offline after lost anchor not guaranteed. Spike with real browsers; PO review trade-off. |
 | ASM-23 | ERD §12 proposes allowing active removed Student to submit, typo edit, deadline extension and post-publish edit | Keep prior approved conservative rules ASM-03/04/05/07: block remove/archive during active attempt, no extension/cancel or post-publish grade correction, immutable exam content. ERD capability does not imply MVP feature; PO can change separately. |
 | ASM-24 | ERD v1 no dedicated durable receipt/idempotency/outbox or client identity fields | Use existing unique keys, strict timestamp upsert, DB locks and existing job state first. Durable admission, per-client operation identity, server anchor storage and historical enrollment snapshot may require schema extension; agree with ERD owner before migrations; no extra table treated as approved. Cập nhật 04/12/2026: bảng `idempotency_keys` đã được bổ sung vào ERD và Prisma ngày 01/12/2026 (database-design §1, §9). |
-| ASM-25 | ERD §9 includes audit/media, admin role, grade_annotations; SRS excludes admin/multi-tenant UI/inline comments/media | Audit internal only, reserved media Phase 2, admin not exposed, annotations limited to optional AI quotes; no extra public features. |
+| ASM-25 | ERD §9 includes audit/media, admin role, grade_annotations; SRS excludes admin/multi-tenant UI/inline comments | Audit internal only, media do MediaManagement quản lý từ v1.3 (CR-10), admin not exposed, annotations limited to optional AI quotes; no extra public features. |
 | ASM-26 | ERD §7 still mentions old FRD reset conflict, and UC-05 header/UC-06 trace in final description have inconsistent IDs | Prioritize final SRS FR-TAKE-07/NFR-REL-03, BR-TAKE-04 and actual UC-06 flow; UC-05 remains Teacher ASG, correct trace in this design only. Cập nhật 04/12/2026: ERD §7 đã đồng bộ theo CR-08 (khôi phục Attempt), không còn xung đột reset cũ. |
+| ASM-27 | IDP không công bố band Listening dưới 11 câu đúng; đề ngắn chưa có bảng | Chỉ giao đề Listening 40 câu. Band cho 0–10 câu đúng còn mở (BR-GRD-07), PO cần cung cấp trước T-063. |
+| ASM-28 | Phòng thi thật (T-028) chưa ở trên `main` | Phòng thi Listening, Speaking và Writing hai task dựng trên nhánh `feat/T-028-autosave-ui` sau khi nhánh này được merge. |
 
 ## 13. Frontend and verification details
 
@@ -817,13 +945,16 @@ Các nhóm màn hình dưới đây triển khai trong các frontend subcomponen
 | Guest — `AuthUI` | Register/login forms, field error, generic invalid credentials, redirect by role | AUTH-01..03 |
 | Teacher class — `ClassUI` | Class management, code, sessions, student list/remove confirm, optional notes | CLS-01..05, CLS-07 |
 | Student class/home — `ClassUI`, `DashboardUI`, `AssignmentUI` | Join preview/confirm, class schedule, due assignments and statuses | CLS-03, CLS-06, ASG-03, DSH-01 |
-| Teacher exam editor — `ExamEditorUI` | Dynamic form by question type, reorder/add/delete, warn before changing type, mark invalid question and scroll to first, publish gate; Writing prompt/minWords | EXM-01..06 |
+| Teacher exam editor — `ExamEditorUI` | Dynamic form by question type, reorder/add/delete, warn before changing type, mark invalid question and scroll to first, publish gate; Writing prompt/minWords; Listening part với audio và transcript; Speaking part với thẻ đề; Writing Task 1 với hình | EXM-01..14 |
 | Teacher assignments — `AssignmentUI` | Published exam selector, class/time window form, submission list | ASG-01..04 |
 | Reading exam — `ExamRoomUI` | Passage left/questions right, resizable split and independent scroll, top candidate name/timer/warning at 5m, bottom nav answered/unanswered/marked, click jump, review flag | TAKE-02..04, TAKE-10 |
 | Writing exam — `ExamRoomUI` | Prompt left, plain text editor right, real-time word count, top candidate name/timer, no question nav | TAKE-04..05 |
+| Writing two tasks — `ExamRoomUI` | Chuyển qua lại giữa Task 1 và Task 2, hình ở khung đề, mỗi task có ô viết và bộ đếm từ riêng | TAKE-16 |
+| Listening exam — `ExamRoomUI`, `ListeningPlayer` | Thử loa, thanh trạng thái audio ở trên, câu hỏi theo part ở giữa, điều hướng câu ở dưới, chỉnh âm lượng; không có nút dừng, tua, phát lại | TAKE-11..12 |
+| Speaking exam — `ExamRoomUI`, `SpeakingRecorder` | Thử micro và xác nhận thông báo; mỗi lần một câu hỏi hoặc thẻ đề, đếm giờ chuẩn bị và trả lời, sóng âm, trạng thái gửi từng bản ghi, nút Xong câu này | TAKE-13..15 |
 | Exam shared — `ExamRoomUI`, `AttemptSyncClient` | Sans-serif, desktop 1280×720, autosave/offline banner, restore local/server, best-effort flush, confirm submit, no answer key; pending/closed status | TAKE-06..09, NFR-USA-01 |
-| Teacher grading — `GradingUI` | Essay/word count left, four rubric fields/comments right, live band calculation preview (server authoritative), draft/publish, optional AI job states and explicit apply | GRD-02..05, GRD-07 |
-| Student result — `ResultUI` | Reading raw score/band, review after deadline + 30s grace; Writing published rubric/comments only | GRD-01, GRD-05..06 |
+| Teacher grading — `GradingUI` | Essay/word count left, four rubric fields/comments right, live band calculation preview (server authoritative), draft/publish, optional AI job states and explicit apply; đề bài và số từ tối thiểu cạnh bài làm; điểm theo từng task; Speaking có câu hỏi và trình phát bên trái, FC/LR/GRA/P bên phải | GRD-02..05, GRD-07, GRD-10..13 |
+| Student result — `ResultUI` | Reading raw score/band, review after deadline + 30s grace; Writing published rubric/comments only; Listening kèm transcript và audio sau mốc mở đáp án; Speaking kèm bản ghi sau công bố; đáp án trắc nghiệm hiện nhãn và nội dung | GRD-01, GRD-05..06, GRD-08..09, GRD-11, GRD-14 |
 | Optional — `DashboardUI`, `NotificationUI` | Dashboard, progress chart, CSV action, notification bell/read status | DSH-02..04, NTF-01..02 |
 
 UI Vietnamese; exam content English. Latest Chrome/Edge/Firefox supported, Safari best effort. No mobile exam guarantee; show unsupported viewport message rather than promise faithful layout. FE local validation supports usability but server remains authoritative.
@@ -847,8 +978,14 @@ UI Vietnamese; exam content English. Latest Chrome/Edge/Firefox supported, Safar
 | AT-13 Dashboard/notification | Student home scoped; optional denominator/mean correct; publish/assignment event idempotent, one reminder | FR-DSH-01..04, FR-NTF-01..02 |
 | AT-14 Deploy/load | Public URL/seed, p95 <500ms, worker runs without traffic, coverage/review/contract checks | NFR-PERF-01, NFR-MNT-01..02, NFR-DEP-01, NFR-TIME-02 |
 | AT-15 Device switch / reauth | Different device gets server answers, original timer; reauth same user restores local pending; foreign account cannot access | FR-TAKE-07, NFR-REL-03, FR-AUTH-03 |
-| AT-16 ERD / org security | All 24 tables mapped; default org registration atomic; unauthorized org/class rejected; answer key never in safe DTO | FR-AUTH-01..03, NFR-SEC-02, ERD §2–7 |
+| AT-16 ERD / org security | All 26 tables mapped; default org registration atomic; unauthorized org/class rejected; answer key never in safe DTO | FR-AUTH-01..03, NFR-SEC-02, ERD §2–7 |
 | AT-17 Conflict / grace | Newer valid client_ts wins independent of arrival; equal timestamp canonical; stale old packet after cutoff rejected; accepted-before-grace request not lost to worker | NFR-REL-03, NFR-TIME-02 |
+| AT-18 Skill dispatch | Tắt cờ thì bị từ chối rõ ràng; Reading và Writing không đổi (TC-038) | FR-ASG-05, ADR-13 |
+| AT-19 Private files | File giả loại bị từ chối; người ngoài không xin được link; link quá hạn không mở được (TC-040, TC-041) | NFR-SEC-05..06 |
+| AT-20 Listening | Mất mạng vẫn phát hết part; tải lại nghe tiếp trong 5 giây; không lộ transcript trước mốc (TC-044 đến TC-047, TC-049) | FR-TAKE-11..12, FR-GRD-09 |
+| AT-21 Speaking | Thu offline rồi gửi đủ; đăng ký và file đến muộn theo đúng mốc; bài vẫn đóng đúng giờ (TC-050 đến TC-053) | FR-TAKE-13..15, NFR-TIME-03 |
+| AT-22 Speaking grading | Nháp ẩn, thiếu tiêu chí bị chặn, band đúng (TC-054, TC-055) | FR-GRD-10..11 |
+| AT-23 Writing two tasks | Giữ riêng nội dung từng task; band 6.0 và 7.0 cho 6.5 (TC-060, TC-061) | FR-TAKE-16, FR-GRD-13 |
 
 Tests here are planned, not executed. Source example dataset is not a specified concurrency level; load test profile (number of concurrent users, request mix, warm-up) must be documented during verification instead of claiming p95 solely from data volume.
 
@@ -866,8 +1003,22 @@ Tests here are planned, not executed. Source example dataset is not a specified 
 | RSK-08 | Data retention/backups and expected job jitter not fully specified | Keep history per source, define retention only when approved; measure job lateness on deployed host; record failures. |
 | RSK-09 | ERD schema extensions for admission, dedupe and client anchor not yet approved | Coordinate with ERD owner before migration; verify concurrent cutoff and durable recovery. |
 | RSK-10 | Offline reload loses monotonic context or browser cache; no server connection to validate time | Spike Service Worker/IndexedDB/anchor persistence; preserve answers, lock if uncertain, resync; cannot guarantee ≤2s during disconnected reload. |
+| RSK-11 | Trình duyệt này không phát được bản ghi của trình duyệt kia | T-060 thử trên 3 trình duyệt và chốt định dạng trước T-068, T-069. |
+| RSK-12 | Tách kỹ năng làm hỏng Reading hoặc Writing | Chạy lại toàn bộ test hiện có ở T-057, trước khi thêm kỹ năng. |
+| RSK-13 | Máy yếu hoặc mạng chậm khi tải hết audio trước | Đo bằng file 50 MB ở T-065; giảm mức tối đa nếu cần. |
+| RSK-14 | Trình duyệt bị đóng trước khi gửi bản ghi | Bản ghi nằm trên máy cũ; chỉ gửi được nếu mở lại trong thời gian chờ. |
+| RSK-15 | Tải lại trang khi mất mạng hoàn toàn | Giữ giới hạn hiện tại: Service Worker mới có trong thiết kế, code chưa có và Sprint 3 (mới) không thêm. |
+| RSK-16 | Lưu trữ miễn phí hết dung lượng hoặc băng thông | Theo dõi mỗi tuần; nâng gói trả phí cần PO duyệt. |
 
-### Review gate for SA-01
+### Review gate for v1.3
+
+- [x] PO duyệt phạm vi và ADR-11 đến ADR-16 (CR-10, 27/12/2026).
+- [x] API contract v1.2 và Database Design mục 12 khớp với tài liệu này.
+- [ ] T-057: toàn bộ test Reading và Writing hiện có vẫn đạt sau khi tách kỹ năng.
+- [ ] T-060: chốt định dạng bản ghi.
+- [ ] Sequence Diagram v1.2 (SEQ-21 đến 24) và sơ đồ lớp của từng kỹ năng, vẽ trong task backend của kỹ năng đó.
+
+### Review gate for SA-01 (v1.2)
 
 - [x] Sole requirement source is the 97-page final description; v1.1 used only as design baseline.
 - [x] 43 FR and 18 NFR enumerated, priority preserved; 8 source UC mapped and missing coverage addressed as design extensions; 24 ERD tables mapped to owners.
@@ -882,10 +1033,12 @@ Tests here are planned, not executed. Source example dataset is not a specified 
 
 If a later design requires changing SA-01 or another approved document, submit change request with old/new text, reason, impacted FR/NFR/UC/component/class/endpoint/sequence, and wait for approval before modifying it. User-approved version becomes design baseline only for subsequent documents; description remains sole requirement source.
 
-## 15. Handoff / change request for API and Sequence (not yet applied)
+## 15. Handoff / change request for API and Sequence (v1.2, historical)
+
+Mục này ghi lại bàn giao của v1.2. Bàn giao của v1.3 nằm trong [API contract v1.2](<../API contract/03-api-contract-v1.2.md>).
 
 - Keep 11 component IDs, 10 frontend subcomponents, 8 API groups and all existing actor names. Propose API-28 `startOrResume` (same path, 201 create/200 resume); API-29 merge clientTs/clientSeq, API-30 same merge and idempotent finalize, API-31 status/anchor; API-25/26/39 `canStartOrResume`. API-01/02 org membership and reauth; no new endpoint required at architecture level. Exact fields/status/error codes await API review.
 - SEQ-11 replace start/reset, SEQ-12 restore/sync, SEQ-13/14 cutoff/finalize, SEQ-00/01 auth/recovery, SEQ-10/18 status; add separate recovery diagram if needed. Preserve coverage of 44 existing endpoints, recheck after contract revision. Class Diagram owner: remove reset behavior, align Attempt state/projection, org member role, Answer metadata and persistence mapping; no class file edited.
 - Previous API, Sequence and Class Diagram files **remain old baseline** pending respective revision/coordination. This review is SA-01 only; no claim of new cross-document consistency or runtime test.
 
-**End of SA-01 v1.2 — awaiting review.**
+**End of SA-01 v1.3.**

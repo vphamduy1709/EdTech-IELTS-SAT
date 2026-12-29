@@ -28,7 +28,7 @@ Học sinh xem điểm Reading ngay sau nộp, rồi xem đáp án từng câu k
 **Acceptance Scenarios**:
 
 1. **[AC-008-04]** **Given** Reading đã nộp và giờ server chưa vượt `assignment.deadline + 30s`, **When** học sinh xem kết quả hoặc cố mở review, **Then** chỉ có điểm tổng; không có answer key, `isCorrect`, đúng/sai từng câu hay trường tương đương trong bất kỳ phản hồi nào.
-2. **[AC-008-05]** **Given** giờ server đã vượt mốc đó, **When** chính học sinh mở review, **Then** thấy câu trả lời, đáp án đúng và đúng/sai từng câu.
+2. **[AC-008-05]** **Given** giờ server đã vượt mốc đó, **When** chính học sinh mở review, **Then** thấy câu trả lời, đáp án đúng và đúng/sai từng câu trên giao diện `hs-ket-qua` khớp wireframe T-013 (dùng `studentAnswerLabel`/`correctAnswerLabels` để không hiện UUID nội bộ, có bộ lọc `Tất cả` / `Sai` và badge `Đúng` / `Sai`).
 3. **[AC-008-06]** **Given** Writing chỉ có bản chấm nháp, **When** học sinh mở kết quả, **Then** chỉ thấy trạng thái chờ chấm; không thấy điểm, nhận xét hoặc gợi ý AI.
 
 ### User Story 3 - Giáo viên chấm Writing (Priority: P1, MUST)
@@ -115,3 +115,4 @@ Giáo viên có thể yêu cầu và xem trạng thái gợi ý AI trên màn ch
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-07 | Khánh | Khởi tạo đặc tả `008-grading-results` cho Sprint 2 Cluster C (`T-030`, `T-031`, `T-033`, `T-034`, `T-037`, `T-040`). |
 | 1.1 | 2026-12-29 | Vũ | Bổ sung mã truy vết `AC-008-01..12` cho 12 kịch bản nghiệm thu và thêm mục History. |
+| 1.2 | 2026-12-29 | Vũ | Gộp thay đổi của PR #53: `AC-008-05` nêu rõ giao diện `hs-ket-qua`, nhãn đáp án thay UUID, bộ lọc và badge (`T-031`). |

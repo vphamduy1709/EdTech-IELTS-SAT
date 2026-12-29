@@ -2,7 +2,7 @@
 
 ## **1. Tác nhân và danh sách use case**
 
-MVP có 8 use case, phục vụ 3 tác nhân người dùng và 1 hệ thống ngoài. Tài liệu này mở rộng mục 5 của SRS (bản 19/11/2026): UC-04 và UC-06 giữ nguyên đặc tả của SRS; 6 use case còn lại được viết đầy đủ từ các FR liên quan.
+MVP có 8 use case, phục vụ 3 tác nhân người dùng và 1 hệ thống ngoài. Tài liệu này mở rộng mục 5 của SRS (bản 19/11/2026): UC-04 và UC-06 giữ nguyên đặc tả của SRS; 6 use case còn lại được viết đầy đủ từ các FR liên quan. Sprint 3 (mới) mở rộng UC-04 đến UC-08 theo CR-10, không thêm use case mới.
 
 **Tác nhân**
 
@@ -20,11 +20,11 @@ MVP có 8 use case, phục vụ 3 tác nhân người dùng và 1 hệ thống n
 | UC-01 | Đăng ký / đăng nhập | Guest | FR-AUTH-01..03, NFR-SEC-01 |
 | UC-02 | Quản lý lớp và buổi học | Teacher | FR-CLS-01, 02, 04, 05, 07 |
 | UC-03 | Tham gia lớp bằng mã | Student | FR-CLS-03, 06 |
-| UC-04 | Soạn đề Reading / Writing | Teacher | FR-EXM-01..06 |
-| UC-05 | Giao bài cho lớp | Teacher | FR-ASG-01, 02, 04 |
-| UC-06 | Làm bài thi | Student | FR-TAKE-01..10, NFR-REL, NFR-TIME |
-| UC-07 | Chấm Writing theo rubric | Teacher, Dịch vụ AI | FR-GRD-02..05, 07 |
-| UC-08 | Xem kết quả và đáp án | Student | FR-GRD-01, 06 |
+| UC-04 | Soạn đề 4 kỹ năng | Teacher | FR-EXM-01..14 |
+| UC-05 | Giao bài cho lớp | Teacher | FR-ASG-01, 02, 04, 05 |
+| UC-06 | Làm bài thi | Student | FR-TAKE-01..16, NFR-REL, NFR-TIME |
+| UC-07 | Chấm Writing và Speaking theo rubric | Teacher, Dịch vụ AI | FR-GRD-02..05, 07, 10..13 |
+| UC-08 | Xem kết quả và đáp án | Student | FR-GRD-01, 06, 08, 09, 14 |
 
 Mọi use case trừ UC-01 đều có tiền điều kiện chung: người dùng đã đăng nhập, và server kiểm tra vai trò cùng quyền sở hữu trên mọi yêu cầu (FR-AUTH-03).
 
@@ -152,7 +152,7 @@ Scenario: Tham gia lớp và thấy lịch học
   Then lớp IELTS-7.0 hiện trong danh sách lớp của Student
   And buổi 19:00 ngày mai hiện trong lịch sắp tới, kèm link phòng học
 
-## **6. UC-04 – Soạn đề Reading / Writing**
+## **6. UC-04 – Soạn đề 4 kỹ năng**
 
 UC-04 là một trong hai điểm nhấn kỹ thuật của bài thuyết trình: form nhập đổi theo dạng câu, và đề thiếu đáp án không thể xuất bản.
 
@@ -162,7 +162,7 @@ UC-04 là một trong hai điểm nhấn kỹ thuật của bài thuyết trình
 | Mục tiêu | Có một đề Đã xuất bản, đủ đáp án, sẵn sàng giao cho lớp |
 | Tiền điều kiện | Teacher đã đăng nhập |
 | Hậu điều kiện | Đề ở trạng thái Đã xuất bản; mọi câu đủ trường bắt buộc và có đáp án; số thứ tự câu liên tục toàn đề |
-| Yêu cầu | FR-EXM-01..05; mở rộng FR-EXM-06 (SHOULD) |
+| Yêu cầu | FR-EXM-01..05, 07..11; mở rộng FR-EXM-06, 12, 13, 14 (SHOULD) |
 
 **Luồng chính – Đề Reading**
 
@@ -212,6 +212,31 @@ Scenario: Không xuất bản được đề thiếu đáp án
   Then hệ thống từ chối và đánh dấu cảnh báo câu 9
   And đề vẫn ở trạng thái Nháp
 
+**Mở rộng Sprint 3 (mới)**
+
+*Đề Listening (FR-EXM-07, 08, 10)*
+
+1. Teacher chọn "Tạo đề Listening", nhập tiêu đề và thêm 1–4 part.
+1. Với mỗi part, Teacher tải audio lên; hệ thống kiểm tra file, hiện thời lượng và cho nghe thử. Teacher có thể nhập transcript.
+1. Teacher thêm nhóm câu Multiple Choice hoặc Điền từ như đề Reading.
+1. Teacher bấm Xuất bản; hệ thống kiểm tra mọi part có audio và mọi câu có đáp án.
+
+*Đề Speaking (FR-EXM-09, 10)*
+
+1. Teacher nhập câu hỏi Part 1, thẻ đề Part 2 (chủ đề và tối đa 4 gợi ý) và câu hỏi Part 3.
+1. Hệ thống hiện tổng thời gian làm bài tối thiểu.
+1. Teacher bấm Xuất bản; hệ thống kiểm tra mọi part có câu hỏi và Part 2 có chủ đề.
+
+*Đề Writing hai task (FR-EXM-11)*
+
+1. Teacher thêm Task 1 (đề bài, một hình PNG hoặc JPG), Task 2 hoặc cả hai.
+1. Hệ thống chỉ cho xuất bản khi mọi task có đề bài và Task 1 có hình.
+
+*Ngoại lệ*
+
+- **L2a. File sai loại hoặc quá dung lượng:** từ chối, báo lỗi tại ô file và giữ nội dung đã nhập.
+- **Thiếu audio, chủ đề hoặc hình khi xuất bản:** đề vẫn ở Nháp, phần thiếu được đánh dấu lỗi.
+
 ## **7. UC-05 – Giao bài cho lớp**
 
 | Mục | Nội dung |
@@ -220,7 +245,7 @@ Scenario: Không xuất bản được đề thiếu đáp án
 | Mục tiêu | Học sinh trong lớp có một bài phải làm trong khung giờ xác định; Teacher theo dõi được ai đã nộp |
 | Tiền điều kiện | Teacher sở hữu lớp và có ít nhất một đề Đã xuất bản (UC-04) |
 | Hậu điều kiện | Có một Assignment gắn đề với lớp; bài hiện trong danh sách của mọi học sinh trong lớp |
-| Yêu cầu | FR-ASG-01..04 |
+| Yêu cầu | FR-ASG-01..05 |
 
 **Luồng chính**
 
@@ -243,8 +268,8 @@ Scenario: Không xuất bản được đề thiếu đáp án
 | --- | --- |
 | Chưa mở | Trước thời điểm mở |
 | Đang mở | Trong khoảng \[mở, deadline\] và chưa nộp |
-| Đã nộp | Đã nộp, chưa có điểm công bố (bài Writing chờ chấm) |
-| Đã chấm | Reading đã tự chấm, hoặc Writing đã được công bố |
+| Đã nộp | Đã nộp, chưa có điểm công bố (bài Writing hoặc Speaking chờ chấm) |
+| Đã chấm | Reading hoặc Listening đã tự chấm, hoặc Writing, Speaking đã được công bố |
 | Quá hạn | Qua deadline mà chưa bắt đầu làm |
 
 **Luồng thay thế và ngoại lệ**
@@ -270,6 +295,12 @@ Scenario: Thời gian làm bài bị chặn bởi deadline
   When Student bắt đầu lúc 21:30
   Then đồng hồ hiển thị 30 phút còn lại
 
+**Mở rộng Sprint 3 (mới) (FR-ASG-05)**
+
+- Form giao bài điền sẵn thời lượng tối thiểu cho Listening và Speaking và không nhận số nhỏ hơn (BR-ASG-09).
+- Đề Listening chưa có bảng band cho đúng số câu thì không giao được.
+- Nếu Student bắt đầu khi thời gian còn lại ngắn hơn thời lượng tối thiểu, hệ thống cảnh báo bài sẽ bị cắt và chỉ tạo lượt làm khi Student xác nhận (BR-ASG-11).
+
 ## **8. UC-06 – Làm bài thi**
 
 UC-06 là điểm nhấn kỹ thuật chính: học sinh không mất bài khi mất mạng, và không gian lận được thời gian bằng cách đổi giờ máy.
@@ -280,7 +311,7 @@ UC-06 là điểm nhấn kỹ thuật chính: học sinh không mất bài khi m
 | Mục tiêu | Hoàn thành và nộp bài đúng giờ, không mất câu trả lời khi mất mạng |
 | Tiền điều kiện | Student thuộc lớp được giao; thời điểm hiện tại nằm trong khoảng \[mở, deadline\]; chưa có Attempt đã nộp |
 | Hậu điều kiện | Attempt đã đóng với bản trả lời cuối cùng trước thời điểm kết thúc; bài Reading đã có điểm, bài Writing chờ chấm (UC-07) |
-| Yêu cầu | FR-TAKE-01..10; NFR-REL-01..03, NFR-TIME-01..02, NFR-SEC-02, NFR-USA-01; NFR-PERF-03 (SHOULD) |
+| Yêu cầu | FR-TAKE-01..16; NFR-REL-01..05, NFR-TIME-01..03, NFR-SEC-02, 05, 06, NFR-USA-01, 03; NFR-PERF-03, 05 (SHOULD) |
 
 **Luồng chính**
 
@@ -352,7 +383,34 @@ Scenario: Tự đóng bài khi học sinh đã đóng trình duyệt
   Then lúc 10:40:30 hệ thống đóng Attempt bằng bản lúc 10:35
   And bài Reading có điểm tính từ bản đó
 
-## **9. UC-07 – Chấm Writing theo rubric**
+**Mở rộng Sprint 3 (mới)**
+
+*Bài Listening (FR-TAKE-11, 12)*
+
+1. Student thử loa ở màn chuẩn bị rồi bấm Bắt đầu.
+1. Trình duyệt tải xong toàn bộ audio rồi mới phát lần lượt từng part.
+1. Student trả lời trong khi nghe, sửa được câu của part đã nghe nhưng không phát lại được audio.
+1. Student nộp bài; hệ thống chấm tự động (UC-08).
+
+*Bài Speaking (FR-TAKE-13, 14, 15)*
+
+1. Student cấp quyền micro, thu thử, nghe lại và xác nhận thông báo về bản ghi; lúc đó nút Bắt đầu mới mở.
+1. Hệ thống hiện từng câu hỏi, đếm thời gian chuẩn bị (Part 2) và thu âm.
+1. Hết giờ hoặc khi Student bấm Xong câu này, bản ghi được lưu trên máy, gửi lên server và hệ thống sang câu kế.
+1. Student nộp bài; bài chờ Teacher chấm (UC-07).
+
+*Bài Writing hai task (FR-TAKE-16)*
+
+- Student chuyển qua lại giữa Task 1 và Task 2; mỗi task có ô soạn thảo và bộ đếm từ riêng.
+
+*Ngoại lệ*
+
+- **Tải lại trang khi đang nghe:** audio tiếp tục từ vị trí đã ghi nhận, lệch tối đa 5 giây.
+- **Từ chối micro:** nút Bắt đầu bị khóa, không tạo Attempt.
+- **Mất mạng khi đang thu âm:** bản ghi giữ trên máy và tự gửi khi có mạng.
+- **Bản ghi đến muộn:** thông tin bản ghi phải tới server trước giờ kết thúc + 30 giây; file được chờ thêm tối đa 15 phút sau giờ kết thúc. Quá mốc này câu đó hiện Không có bản ghi.
+
+## **9. UC-07 – Chấm Writing và Speaking theo rubric**
 
 | Mục | Nội dung |
 | --- | --- |
@@ -360,7 +418,7 @@ Scenario: Tự đóng bài khi học sinh đã đóng trình duyệt
 | Mục tiêu | Bài Writing có điểm 4 tiêu chí, band tổng và nhận xét, được công bố cho học sinh |
 | Tiền điều kiện | Teacher sở hữu lớp; có ít nhất một Attempt Writing đã nộp (UC-06) |
 | Hậu điều kiện | Có kết quả chấm (WritingGrade) ở trạng thái Nháp hoặc Đã công bố, ghi người chấm |
-| Yêu cầu | FR-GRD-02..05; mở rộng FR-GRD-07, NFR-PERF-02, NFR-SEC-04 (SHOULD) |
+| Yêu cầu | FR-GRD-02..05, 10..13, NFR-SEC-05; mở rộng FR-GRD-07, NFR-PERF-02, NFR-SEC-04 (SHOULD) |
 
 **Luồng chính**
 
@@ -412,6 +470,19 @@ Scenario: AI lỗi không chặn việc chấm
   Then sau 90 giây hệ thống báo thất bại kèm nút Thử lại
   And các điểm Teacher đã nhập vẫn còn nguyên
 
+**Mở rộng Sprint 3 (mới)**
+
+*Chấm Speaking (FR-GRD-10, 11)*
+
+1. Teacher mở bài Speaking; câu hỏi và trình phát ở bên trái, form FC, LR, GRA, P ở bên phải.
+1. Teacher nghe bản ghi, nhập điểm và nhận xét, lưu nháp hoặc công bố.
+1. Hệ thống không cho công bố khi thiếu tiêu chí hoặc khi còn bản ghi đang trong 15 phút chờ.
+
+*Chấm Writing (FR-GRD-12, 13)*
+
+- Đề bài và số từ tối thiểu hiện cạnh bài làm.
+- Đề hai task được chấm riêng từng task (Task 1 dùng TA thay TR). Band chung = (trung bình Task 1 + 2 × trung bình Task 2) / 3, làm tròn một lần. Thiếu điểm một task thì không công bố được.
+
 ## **10. UC-08 – Xem kết quả và đáp án**
 
 | Mục | Nội dung |
@@ -420,7 +491,7 @@ Scenario: AI lỗi không chặn việc chấm
 | Mục tiêu | Biết điểm của mình và học từ câu sai |
 | Tiền điều kiện | Student đã nộp bài (UC-06) |
 | Hậu điều kiện | Không đổi dữ liệu; chỉ đọc |
-| Yêu cầu | FR-GRD-01, 06; NFR-SEC-02 |
+| Yêu cầu | FR-GRD-01, 06, 08, 09; NFR-SEC-02, 05; mở rộng FR-GRD-14 (SHOULD) |
 
 **Luồng chính – Bài Reading**
 
@@ -453,20 +524,27 @@ Scenario: Đáp án chỉ hiện sau deadline
   When Student D mở lại bài lúc 22:05
   Then Student D thấy từng câu đúng/sai kèm đáp án đúng
 
+**Mở rộng Sprint 3 (mới)**
+
+- **Listening (FR-GRD-08, 09):** Student thấy số câu đúng và band ngay khi nộp. Sau deadline + 30 giây, Student xem đáp án, transcript và nghe lại audio.
+- **Speaking (FR-GRD-11):** sau khi Teacher công bố, Student thấy 4 điểm, nhận xét, band và nghe lại bản ghi của mình.
+- **Câu Multiple Choice (FR-GRD-06):** câu trả lời và đáp án hiện bằng nhãn A, B, C kèm nội dung lựa chọn.
+- **Mở rộng (SHOULD, FR-GRD-14):** màn xem lại hiện passage hoặc transcript, câu hỏi và lời giải thích.
+
 ## **11. Ma trận truy vết**
 
-8 use case phủ 33/35 FR MUST; 2 FR MUST và 5 FR SHOULD chưa thuộc use case nào (xem dưới bảng).
+8 use case phủ 51/53 FR MUST; 2 FR MUST và 5 FR SHOULD chưa thuộc use case nào (xem dưới bảng).
 
 | Use case | FR MUST | FR SHOULD | NFR chính | Bước demo |
 | --- | --- | --- | --- | --- |
 | UC-01 Đăng ký / đăng nhập | AUTH-01, 02, 03 | – | SEC-01 | – |
 | UC-02 Quản lý lớp và buổi học | CLS-01, 02, 04, 05 | CLS-07 | – | – |
 | UC-03 Tham gia lớp bằng mã | CLS-03, 06 | – | – | – |
-| UC-04 Soạn đề | EXM-01..05 | EXM-06 | – | 1 |
-| UC-05 Giao bài | ASG-01, 02, 04 | – | – | 2, 6 |
-| UC-06 Làm bài thi | TAKE-01..10 | – | REL-01..03, TIME-01..02, SEC-02, USA-01, PERF-03 | 3 |
-| UC-07 Chấm Writing | GRD-02..05 | GRD-07 | PERF-02, SEC-04 | 5 |
-| UC-08 Xem kết quả | GRD-01, 06 | – | SEC-02 | 4 |
+| UC-04 Soạn đề | EXM-01..05, 07..11 | EXM-06, 12, 13, 14 | SEC-05, 06 | 1 |
+| UC-05 Giao bài | ASG-01, 02, 04, 05 | – | – | 2, 6 |
+| UC-06 Làm bài thi | TAKE-01..16 | – | REL-01..05, TIME-01..03, SEC-02, 05, 06, USA-01, 03, PERF-03, 05 | 3 |
+| UC-07 Chấm Writing và Speaking | GRD-02..05, 10..13 | GRD-07 | PERF-02, SEC-04, 05 | 5 |
+| UC-08 Xem kết quả | GRD-01, 06, 08, 09 | GRD-14 | SEC-02, 05 | 4 |
 
 Bước demo theo SRS mục 7.3; bước 7 (mở GitHub) không thuộc use case nào.
 

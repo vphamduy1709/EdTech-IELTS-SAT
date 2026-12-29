@@ -53,7 +53,17 @@ function localInput(date: Date) {
   return local.toISOString().slice(0, 16);
 }
 
-test("[FR-ASG-01][FR-ASG-04][AC-004-01][AC-004-05] giáo viên giao đề đã xuất bản và xem học sinh chưa nộp", async ({ browser, baseURL }) => {
+async function submitWriting(context: BrowserContext, origin: string, id: string) {
+  const { attemptId } = await mutate(context, origin, `/assignments/${id}/attempts`, { operationKey: randomUUID() }, 201);
+  await mutate(context, origin, `/attempts/${attemptId}/submit`, {
+    operationKey: randomUUID(), changes: [], submissionType: "MANUAL",
+  }, 200);
+  return attemptId as string;
+}
+
+const rubric = (score: number) => ["TR", "CC", "LR", "GRA"].map(criterion => ({ criterion, score, comment: "" }));
+
+test("[FR-ASG-01][FR-ASG-04][TC-014][AC-004-01][AC-004-05] giáo viên giao đề đã xuất bản và xem học sinh chưa nộp", async ({ browser, baseURL }) => {
   const origin = new URL(baseURL!).origin;
   const teacher = await signIn(browser, origin, "TEACHER");
   const student = await signIn(browser, origin, "STUDENT");
@@ -128,14 +138,9 @@ test("[FR-ASG-01][FR-ASG-04][AC-004-01][AC-004-05] giáo viên giao đề đã x
     await teacher.page.getByRole("link", { name: "Writing Task 2 đã xuất bản" }).click();
     const studentRow = teacher.page.getByRole("row").filter({ hasText: student.fullName });
     await expect(studentRow).toContainText("Chưa nộp");
-    await teacher.page.route(/\/api\/v1\/assignments\/[^/]+\/submissions\?/, async (route) => {
-      const upstream = await route.fetch();
-      const envelope = await upstream.json();
-      Object.assign(envelope.data[0], {
-        status: "SUBMITTED", submittedAt: new Date().toISOString(), band: 6.5, gradeStatus: "DRAFT",
-      });
-      await route.fulfill({ response: upstream, json: envelope });
-    });
+    const assignmentId = new URL(teacher.page.url()).pathname.split("/").at(-2)!;
+    const attemptId = await submitWriting(student.context, origin, assignmentId);
+    await mutate(teacher.context, origin, `/attempts/${attemptId}/writing-grade/draft`, { scores: rubric(6.5) }, 200, "PUT");
     await teacher.page.getByRole("button", { name: "Tải lại danh sách nộp" }).click();
     await expect(studentRow).toContainText("Đã nộp");
     await expect(studentRow).toContainText("6.5 (nháp)");
@@ -155,8 +160,8 @@ test("[FR-ASG-03][TC-013][AC-004-03] học sinh thấy đủ năm trạng thái 
     const states = [
       { title: "Bài sắp mở", status: "NOT_OPEN", label: "Chưa mở", start: 3_600_000, end: 7_200_000 },
       { title: "Bài đang mở", status: "OPEN", label: "Đang mở", start: -60_000, end: 3_600_000 },
-      { title: "Bài đã nộp", status: "SUBMITTED", label: "Đã nộp", start: -7_200_000, end: -3_600_000 },
-      { title: "Bài đã chấm", status: "GRADED", label: "Đã chấm", start: -7_200_000, end: -3_600_000 },
+      { title: "Bài đã nộp", status: "SUBMITTED", label: "Đã nộp", start: -60_000, end: 3_600_000 },
+      { title: "Bài đã chấm", status: "GRADED", label: "Đã chấm", start: -60_000, end: 3_600_000 },
       { title: "Bài quá hạn", status: "OVERDUE", label: "Quá hạn", start: -7_200_000, end: -3_600_000 },
     ];
     const assigned: Array<(typeof states)[number] & { id: string }> = [];
@@ -173,31 +178,22 @@ test("[FR-ASG-03][TC-013][AC-004-03] học sinh thấy đủ năm trạng thái 
     }
     // Ghi danh sau khi bài đã được giao, vẫn thấy bài theo BR-ASG-07.
     await mutate(student.context, origin, "/classes/join", { code: cls.joinCode }, 200);
+    const results = new Map<string, string>();
+    for (const row of assigned.filter(({ status }) => status === "SUBMITTED" || status === "GRADED")) {
+      const attemptId = await submitWriting(student.context, origin, row.id);
+      results.set(row.id, attemptId);
+      if (row.status === "GRADED") {
+        await mutate(teacher.context, origin, `/attempts/${attemptId}/writing-grade/publish`, { scores: rubric(6.5) }, 200);
+      }
+    }
     await student.page.getByRole("navigation", { name: "Điều hướng chính" })
       .getByRole("link", { name: "Bài được giao" }).click();
     const card = (title: string) => student.page.getByRole("row", { name: title, exact: true });
-    for (const entry of assigned.filter(({ status }) => !["SUBMITTED", "GRADED"].includes(status))) {
-      await expect(card(entry.title)).toContainText(entry.label);
-    }
-    // T-027 chưa ghi Attempt thật. Chỉ bổ sung hai projection này vào response API thật.
-    await student.page.route(/\/api\/v1\/assignments\?/, async (route) => {
-      const upstream = await route.fetch();
-      expect(upstream.ok()).toBe(true);
-      const envelope = await upstream.json();
-      const results = assigned.filter(({ status }) => status === "SUBMITTED" || status === "GRADED");
-      for (const result of results) {
-        const row = envelope.data.find((candidate: { id: string }) => candidate.id === result.id);
-        expect(row.status).toBe("OVERDUE");
-        Object.assign(row, { status: result.status, attemptId: randomUUID(), canStartOrResume: false });
-      }
-      await route.fulfill({ response: upstream, json: envelope });
-    });
-    await student.page.getByRole("button", { name: "Tải lại bài được giao" }).click();
     for (const entry of assigned) {
       await expect(card(entry.title).getByText(entry.label, { exact: true })).toBeVisible();
       if (entry.status === "SUBMITTED" || entry.status === "GRADED") {
         await expect(card(entry.title).getByRole("link", { name: "Xem kết quả" }))
-          .toHaveAttribute("href", /\/student\/attempts\/[^/]+\/result$/);
+          .toHaveAttribute("href", `/student/attempts/${results.get(entry.id)}/result`);
         await expect(card(entry.title).getByRole("button", { name: "Bắt đầu", exact: true })).toHaveCount(0);
       } else {
         const start = card(entry.title).getByRole("button", { name: "Bắt đầu", exact: true });
@@ -205,19 +201,25 @@ test("[FR-ASG-03][TC-013][AC-004-03] học sinh thấy đủ năm trạng thái 
         else await expect(start).toBeDisabled();
       }
     }
+    const overdue = assigned.find(row => row.status === "OVERDUE")!;
+    const closed = await student.context.request.post(`/api/v1/assignments/${overdue.id}/attempts`, {
+      headers: { Origin: origin }, data: { operationKey: randomUUID() },
+    });
+    expect(closed.status()).toBe(409);
+    expect((await closed.json()).error.code).toBe("ASSIGNMENT_NOT_OPEN");
     const filter = student.page.getByRole("group", { name: "Lọc theo trạng thái" });
     await filter.getByRole("button", { name: "Đang mở", exact: true }).click();
     await expect(card("Bài quá hạn")).toHaveCount(0);
     await card("Bài đang mở").getByRole("button", { name: "Bắt đầu", exact: true }).click();
     await expect(student.page.getByRole("heading", { name: "Bài đang mở", exact: true })).toBeVisible();
-    await expect(student.page.getByText("Phòng làm bài chưa khả dụng.")).toBeVisible();
+    await expect(student.page.getByRole("button", { name: "Bắt đầu làm bài", exact: true })).toBeEnabled();
   } finally {
     await teacher.context.close();
     await student.context.close();
   }
 });
 
-test("[FR-GRD-02][TC-027] [FR-GRD-03][TC-027][AC-008-07][AC-008-08][AC-008-09] chấm Writing từ danh sách nộp đến công bố", async ({ browser, baseURL }, testInfo) => {
+test("[FR-TAKE-05][TC-018][FR-GRD-02][FR-GRD-03][TC-027][FR-GRD-05][TC-029][AC-008-07][AC-008-08][AC-008-09][AC-007-09] làm Writing, chấm từ danh sách nộp đến công bố", async ({ browser, baseURL }, testInfo) => {
   const origin = new URL(baseURL!).origin;
   const teacher = await signIn(browser, origin, "TEACHER");
   const student = await signIn(browser, origin, "STUDENT");
@@ -230,16 +232,27 @@ test("[FR-GRD-02][TC-027] [FR-GRD-03][TC-027][AC-008-07][AC-008-08][AC-008-09] c
       opensAt: new Date(Date.now() - 60_000).toISOString(),
       deadline: new Date(Date.now() + 3600_000).toISOString(), durationMinutes: 45,
     }, 201);
-    const start = await mutate(student.context, origin, `/assignments/${assignment.id}/attempts`, {
-      operationKey: randomUUID(),
-    }, 201);
+    await student.page.goto(`/student/assignments/${assignment.id}`);
+    const startResponse = student.page.waitForResponse(r => r.url().endsWith(`/assignments/${assignment.id}/attempts`));
+    await student.page.getByRole("button", { name: "Bắt đầu làm bài", exact: true }).click();
+    const started = await startResponse;
+    expect(started.status()).toBe(201);
+    const start = (await started.json()).data;
     const essay = "Some students prefer practical courses.";
     const path = `/attempts/${start.attemptId}`;
-    await mutate(student.context, origin, path + "/submit", {
-      operationKey: randomUUID(), submissionType: "MANUAL",
-      changes: [{ clientId: randomUUID(), clientSeq: 1, anchorToken: start.anchorToken,
-        elapsedMs: 0, questionId: start.exam.essayQuestionId, essay }],
-    }, 200);
+    await expect(student.page.getByText("Discuss both views.")).toBeVisible();
+    const editor = student.page.getByRole("textbox", { name: "Bài luận của bạn" });
+    await editor.fill(essay);
+    await expect(student.page.getByLabel("Số từ", { exact: true })).toContainText("5 / 250 từ tối thiểu");
+    await student.page.getByRole("button", { name: "Nộp bài", exact: true }).click();
+    const confirm = student.page.getByRole("dialog");
+    await expect(confirm).toContainText("5 / 250 từ");
+    await expect(confirm).toContainText("Bài viết chưa đạt số từ tối thiểu");
+    const submitted = student.page.waitForResponse(r => r.url().endsWith(path + "/submit"));
+    await confirm.getByRole("button", { name: "Nộp bài", exact: true }).click();
+    expect((await submitted).status()).toBe(200);
+    await student.page.getByRole("link", { name: "Xem kết quả", exact: true }).click();
+    await expect(student.page.getByRole("heading", { name: "Bài Writing đang chờ chấm" })).toBeVisible();
     await page.goto(`/teacher/assignments/${assignment.id}/submissions`);
     await page.getByRole("link", { name: "Chấm bài" }).click();
     const left = page.getByRole("region", { name: "Bài làm" });
@@ -271,6 +284,9 @@ test("[FR-GRD-02][TC-027] [FR-GRD-03][TC-027][AC-008-07][AC-008-08][AC-008-09] c
       await expect(page.getByLabel("Nhận xét " + key)).toHaveValue("Feedback " + key);
     }
     await page.screenshot({ path: testInfo.outputPath("grading.png") });
+    await student.page.goto(`/student/attempts/${start.attemptId}/result`);
+    await expect(student.page.getByRole("heading", { name: "Bài Writing đang chờ chấm" })).toBeVisible();
+    await expect(student.page.getByText("Feedback TR")).toHaveCount(0);
     await publish.click();
     const response = page.waitForResponse(r => r.url().endsWith(path + "/writing-grade/publish"));
     await page.getByRole("button", { name: "Xác nhận công bố" }).click();
@@ -283,6 +299,13 @@ test("[FR-GRD-02][TC-027] [FR-GRD-03][TC-027][AC-008-07][AC-008-08][AC-008-09] c
     await page.getByRole("link", { name: /Danh sách nộp bài/ }).click();
     await expect(page.getByRole("link", { name: "Xem bài" })).toBeVisible();
     expect((await student.context.request.get("/api/v1" + path + "/writing-work")).status()).toBe(403);
+    await student.page.getByRole("button", { name: "Tải lại kết quả" }).click();
+    await expect(student.page.getByRole("heading", { name: "Band Writing" })).toBeVisible();
+    for (const [index, key] of criteria.entries()) {
+      const criterion = student.page.getByRole("article").filter({ hasText: `Feedback ${key}` });
+      await expect(criterion).toContainText(bands[index]);
+    }
+    await expect(student.page.locator(".student-result-band")).toHaveText("6.5");
   } finally {
     await teacher.context.close();
     await student.context.close();

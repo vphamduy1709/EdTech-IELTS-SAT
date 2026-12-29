@@ -28,6 +28,8 @@ function Submission({ id }: { id: string }) {
   if (!data) return <p role="alert">{error} <button onClick={() => refresh(revision + 1)}>Thử lại</button></p>;
   return <SplitPane leftLabel="Bài làm" rightLabel="Phiếu chấm"
     left={<>
+      <h2>Đề bài <span>Tối thiểu {data.minWords} từ</span></h2>
+      <p className="essay">{data.prompt}</p>
       <h2>Bài làm <span>{data.wordCount} từ</span></h2>
       <p className="essay">{data.essay || "Học sinh nộp bài trống."}</p>
     </>}

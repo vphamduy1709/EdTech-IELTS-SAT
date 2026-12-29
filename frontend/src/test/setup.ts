@@ -1,6 +1,10 @@
 import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { afterEach } from "vitest";
+
+// Mặc định findBy*/waitFor chỉ chờ 1000 ms. Các luồng phòng thi chạm IndexedDB và timer thật (banner kết nối lại
+// hiện sau 800 ms), nên máy chậm hoặc khi bật coverage có thể vượt ngưỡng đó và làm test fail ngẫu nhiên.
+configure({ asyncUtilTimeout: 5000 });
 
 // vitest không bật globals nên RTL không tự dọn DOM giữa các test.
 afterEach(() => {

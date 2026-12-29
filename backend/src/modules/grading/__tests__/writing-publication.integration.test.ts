@@ -31,7 +31,7 @@ describe("[FR-GRD-05][TC-029] Writing publication", () => {
   it("[AC-008-07][AC-008-08] reads the frozen essay and replaces even complete drafts without exposing scores", async () => {
     const { s, attemptId, work, draft } = await fixture();
     expect((await work().expect(200)).body.data).toEqual({
-      attemptId, essay: "One two three", wordCount: 3, gradeStatus: null, overallBand: null, criteria: [],
+      attemptId, prompt: "Discuss both views.", minWords: 250, essay: "One two three", wordCount: 3, gradeStatus: null, overallBand: null, criteria: [],
     });
     expect((await draft().send({ scores }).expect(200)).body.data).toMatchObject({
       overallBand: 6.5, status: "DRAFT", publishedAt: null, graderId: s.teacher.id,
