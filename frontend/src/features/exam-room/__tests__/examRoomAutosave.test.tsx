@@ -85,11 +85,11 @@ describe("exam room with local autosave (T-023 spike)", { timeout: 15_000 }, () 
 
     transport.online = true;
     act(() => { window.dispatchEvent(new Event("online")); });
-    await waitFor(() => expect(transport.committed(scope.attemptId)).toMatchObject([{ value: "Not Given" }]));
+    await waitFor(() => expect(transport.committed(scope.attemptId)).toMatchObject([{ value: "NOT_GIVEN" }]));
     expect(screen.queryByText("Đang offline – bài vẫn được lưu trên máy")).not.toBeInTheDocument();
   });
 
-  it("restores the draft but locks editing after an offline reload until the server re-anchors the timer", async () => {
+  it("[FR-TAKE-07][NFR-REL-03] restores the draft but locks editing after an offline reload until the server re-anchors the timer", async () => {
     const transport = new MockSyncTransport();
     const first = renderRoom("writing", transport);
     const editor = await screen.findByRole("textbox", { name: "Bài luận của bạn" });
@@ -130,7 +130,7 @@ describe("exam room with local autosave (T-023 spike)", { timeout: 15_000 }, () 
     await waitFor(async () => expect((await pendingRows())[0]?.answer).toEqual({ kind: "writing", essay: text }));
   });
 
-  it("clears the local draft after the mock submission", async () => {
+  it("[FR-TAKE-08] clears the local draft after the mock submission", async () => {
     const transport = new MockSyncTransport();
     renderRoom("writing", transport);
     const editor = await screen.findByRole("textbox", { name: "Bài luận của bạn" });
@@ -143,7 +143,7 @@ describe("exam room with local autosave (T-023 spike)", { timeout: 15_000 }, () 
     await waitFor(async () => expect(await pendingRows()).toEqual([]));
   });
 
-  it("cancels a pending throttled Writing save when the student submits immediately", async () => {
+  it("[FR-TAKE-08] cancels a pending throttled Writing save when the student submits immediately", async () => {
     const transport = new MockSyncTransport();
     renderRoom("writing", transport);
     const editor = await screen.findByRole("textbox", { name: "Bài luận của bạn" });
@@ -157,7 +157,7 @@ describe("exam room with local autosave (T-023 spike)", { timeout: 15_000 }, () 
     expect(await pendingRows()).toEqual([]);
   });
 
-  it("warns in the top bar when writing to IndexedDB fails and recovers on the next save", async () => {
+  it("[FR-TAKE-06][NFR-REL-01] warns in the top bar when writing to IndexedDB fails and recovers on the next save", async () => {
     const transport = new MockSyncTransport();
     renderRoom("reading", transport);
     await waitUntilEditable();
@@ -172,7 +172,7 @@ describe("exam room with local autosave (T-023 spike)", { timeout: 15_000 }, () 
     await waitFor(() => expect(screen.getByText("Đã lưu")).toBeInTheDocument(), { timeout: 3000 });
   });
 
-  it("shows the spike measurement panel on the mock exam room page with ?debug=autosave", async () => {
+  it("[NFR-REL-01][NFR-REL-02] shows the spike measurement panel on the mock exam room page with ?debug=autosave", async () => {
     const user = { id: "student-1", fullName: "Thảo", email: "t@example.com", role: "STUDENT" as const, organizationId: "org-1", timezone: "Asia/Saigon" };
     render(
       <AuthContext.Provider value={{ user, setSession: () => {}, signOut: async () => {} }}>

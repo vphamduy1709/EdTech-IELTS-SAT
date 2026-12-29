@@ -85,7 +85,7 @@ test("[FR-TAKE-05][TC-018] update the Writing word count as the essay changes", 
   expect(await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight])).toEqual([1280, 720]);
 });
 
-test("confirm or cancel a mock submission through the native dialog", async ({ page, context }) => {
+test("[FR-TAKE-08][NFR-REL-02] confirm or cancel a mock submission through the native dialog", async ({ page, context }) => {
   await page.goto("/student/exam-room/writing");
   const editor = page.getByRole("textbox", { name: "Bài luận của bạn" });
   await editor.fill("Public transport matters.");

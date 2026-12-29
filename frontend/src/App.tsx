@@ -15,6 +15,7 @@ import { TeacherAssignmentsPage } from "./features/assignment/TeacherAssignments
 import { AssignmentSubmissionsPage } from "./features/assignment/AssignmentSubmissionsPage.tsx";
 import { StudentAssignmentDetailPage, StudentAssignmentsPage } from "./features/assignment/StudentAssignmentsPage.tsx";
 import { MockExamRoomPage } from "./features/exam-room/MockExamRoomPage.tsx";
+import { LiveExamRoomPage } from "./features/exam-room/live/LiveExamRoomPage.tsx";
 import { StudentHomePage } from "./features/dashboard/StudentHomePage.tsx";
 import { StudentResultRoute } from "./features/grading/StudentResultPage.tsx";
 
@@ -88,6 +89,7 @@ export function App() {
           >
             <Route path="/student/exam-room/reading" element={<MockExamRoomPage skill="reading" />} />
             <Route path="/student/exam-room/writing" element={<MockExamRoomPage skill="writing" />} />
+            <Route path="/student/assignments/:assignmentId/exam" element={<LiveExamRoomPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

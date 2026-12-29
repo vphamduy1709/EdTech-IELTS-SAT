@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../features/auth/useAuth.ts";
 import { roleHome } from "../features/auth/roleHome.ts";
+import { clearUserDrafts, flushUserDrafts } from "../features/exam-room/live/logoutDrafts.ts";
 import "./app-layout.css";
 
 interface AppLayoutProps {
@@ -30,6 +31,15 @@ export function AppLayout({ title, children }: AppLayoutProps) {
   }, [menuOpen]);
 
   const onLogout = async () => {
+    if (user?.role === "STUDENT") {
+      // Bài làm còn lưu trên máy: đồng bộ trước, cảnh báo nếu vẫn còn thay đổi chưa lên được, rồi xóa khỏi máy.
+      const owner = { orgId: user.organizationId, userId: user.id };
+      const unsynced = await flushUserDrafts(owner).catch(() => 0);
+      if (unsynced > 0 && !window.confirm(
+        `Còn ${unsynced} câu trả lời chưa đồng bộ lên hệ thống (có thể do mất mạng). Nếu đăng xuất, các thay đổi này sẽ bị xóa khỏi máy. Vẫn đăng xuất?`,
+      )) return;
+      await clearUserDrafts(owner).catch(() => undefined);
+    }
     await signOut();
     navigate("/login", { replace: true });
   };
