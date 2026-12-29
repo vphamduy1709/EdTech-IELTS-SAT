@@ -380,7 +380,7 @@ Cần header `Idempotency-Key`.
 | API-30 | Chấm Listening ngay. Speaking thành `SUBMITTED`; bản ghi đã đăng ký nhưng chưa tới không chặn nộp. |
 | API-32 | Thêm `prompt`, `minWords` và `tasks`. |
 | API-33, 34 | Đề chỉ có Task 2 gửi `scores` như cũ. Đề có Task 1 gửi `tasks`; Task 1 dùng TA thay TR. Band chung có trọng số, làm tròn một lần (BR-GRD-12). |
-| API-35 | Thêm kết quả Listening, Speaking và điểm từng task Writing. |
+| API-35 | Thêm kết quả Listening, Speaking, điểm từng task Writing và metadata hiển thị tùy chọn cho màn `hs-ket-qua` (`examTitle`, `className`, `targetBand`, `submittedAt`, `elapsedMinutes`, `reviewAvailableAt`). |
 | API-36 | Dùng cho cả Listening, giữ tên `reading-review`. Thêm `studentAnswerLabel`, `correctAnswerLabels` và `listeningParts` (transcript, audio). |
 | API-37 | Luôn lấy bài Task 2. Đề chỉ có Task 1: `422 WRONG_EXAM_SKILL`. |
 
