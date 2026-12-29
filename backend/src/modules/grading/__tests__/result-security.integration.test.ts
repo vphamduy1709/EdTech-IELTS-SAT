@@ -40,12 +40,26 @@ function containsSensitiveFields(value: unknown): boolean {
 describe("[FR-GRD-06][TC-026] Student result and review release", () => {
   it("[AC-008-04][AC-008-05] returns Reading aggregate at before/equal cutoff; releases answers only after DB time is strictly greater", async () => {
     const { s, t0, attemptId } = await submittedReading();
+    const expectedReadingResult = {
+      attemptId,
+      skill: "READING",
+      status: "GRADED",
+      rawCorrect: 1,
+      totalQuestions: 3,
+      band: 0.5,
+      examTitle: "Reading practice",
+      className: "IELTS 6.5",
+      targetBand: null,
+      submittedAt: at(t0, 5).toISOString(),
+      elapsedMinutes: 5,
+      reviewAvailableAt: at(t0, 120, 30).toISOString(),
+    };
     for (const instant of [at(t0, 120, 29, 999), at(t0, 120, 30)]) {
       s.time.set(instant);
       const result = await get(s, resultPath(attemptId));
       expect(result.status).toBe(200);
       expect(result.headers["cache-control"]).toBe("no-store");
-      expect(result.body.data).toEqual({ attemptId, skill: "READING", status: "GRADED", rawCorrect: 1, totalQuestions: 3, band: 0.5 });
+      expect(result.body.data).toEqual(expectedReadingResult);
       expect(containsSensitiveFields(result.body)).toBe(false);
       const review = await get(s, reviewPath(attemptId));
       expect(review.status).toBe(409);
@@ -68,7 +82,7 @@ describe("[FR-GRD-06][TC-026] Student result and review release", () => {
     ] });
     const aggregate = await get(s, resultPath(attemptId));
     expect(aggregate.status).toBe(200);
-    expect(aggregate.body.data).toEqual({ attemptId, skill: "READING", status: "GRADED", rawCorrect: 1, totalQuestions: 3, band: 0.5 });
+    expect(aggregate.body.data).toEqual(expectedReadingResult);
     expect(containsSensitiveFields(aggregate.body)).toBe(false);
     expect(containsSensitiveFields((await status(s, attemptId)).body)).toBe(false);
   });
@@ -136,11 +150,22 @@ describe("[FR-GRD-06][TC-026] Student result and review release", () => {
     await prisma.attempt.update({ where: { id: attemptId }, data: { resultStatus: "graded", band: 6.5 } });
     const published = await get(s, resultPath(attemptId));
     expect(published.status).toBe(200);
-    expect(published.body.data).toEqual({ attemptId, skill: "WRITING", status: "GRADED", band: 6.5, publishedCriteria: [
-      { criterion: "TR", score: 7, comment: "TR note" },
-      { criterion: "CC", score: 6.5, comment: "CC note" },
-      { criterion: "LR", score: 6.5, comment: "LR note" },
-      { criterion: "GRA", score: 6, comment: "GRA note" },
-    ] });
+    expect(published.body.data).toEqual({
+      attemptId,
+      skill: "WRITING",
+      status: "GRADED",
+      band: 6.5,
+      examTitle: "Writing Task 2",
+      className: "IELTS 6.5",
+      targetBand: null,
+      submittedAt: at(t0, 5).toISOString(),
+      elapsedMinutes: 5,
+      publishedCriteria: [
+        { criterion: "TR", score: 7, comment: "TR note" },
+        { criterion: "CC", score: 6.5, comment: "CC note" },
+        { criterion: "LR", score: 6.5, comment: "LR note" },
+        { criterion: "GRA", score: 6, comment: "GRA note" },
+      ],
+    });
   });
 });

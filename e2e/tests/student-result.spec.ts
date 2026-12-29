@@ -21,8 +21,10 @@ test("[FR-GRD-01][FR-GRD-06][NFR-SEC-02][TC-026][AC-008-04][AC-008-05] Reading c
     }, 200);
     const url = `/student/attempts/${opened.attemptId}/result`;
     await student.page.goto(url);
-    await expect(student.page.getByRole("heading", { name: "Kết quả bài làm" })).toBeVisible();
+    await expect(student.page.getByRole("heading", { level: 1, name: "Reading E2E" })).toBeVisible();
+    await expect(student.page.getByText(/Lớp Reading E2E/)).toBeVisible();
     await expect(student.page.getByRole("region", { name: "Điểm Reading" })).toContainText("1 / 13");
+    await expect(student.page.getByRole("region", { name: "Điểm Reading" })).toContainText("8%");
     await expect(student.page.getByRole("region", { name: "Xem đáp án Reading" })).toContainText("Đáp án hiện sau deadline");
     await expect(student.page.getByRole("table")).toHaveCount(0);
     const review = await student.context.request.get(`/api/v1/attempts/${opened.attemptId}/reading-review`);
@@ -37,7 +39,7 @@ test("[FR-GRD-01][FR-GRD-06][NFR-SEC-02][TC-026][AC-008-04][AC-008-05] Reading c
     await expect(answers.getByRole("row")).toHaveCount(14);
     const first = answers.getByRole("row", { name: /^Câu 1\b/ });
     await expect(first.getByRole("cell")).toHaveText(["bridge", "bridge", "Đúng"]);
-    await student.page.getByRole("button", { name: "Chỉ câu sai" }).click();
+    await student.page.getByRole("button", { name: /^Sai\s+12$/ }).click();
     await expect(answers.getByRole("row")).toHaveCount(13);
   } finally {
     await teacher.context.close();
