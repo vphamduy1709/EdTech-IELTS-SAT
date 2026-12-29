@@ -18,8 +18,8 @@ Là một Teacher, tôi muốn giao một đề thi đã xuất bản cho lớp 
 
 **Acceptance Scenarios**:
 
-1. **Given** Teacher chọn một lớp mình sở hữu và một đề ở trạng thái `published` (đề Reading phải có `band_scales` khớp tổng số câu), **When** nhập `opens_at`, `due_at > opens_at`, `duration_minutes > 0` và bấm Giao bài, **Then** server tạo `assignments`, set `exams.locked_at = now()` nếu chưa khóa (`BR-ASG-01`, `BR-ASG-02`).
-2. **Given** đề đang ở trạng thái `draft`, `due_at <= opens_at`, hoặc `duration_minutes <= 0`, **When** Teacher gửi yêu cầu giao bài, **Then** server từ chối (`409 EXAM_NOT_PUBLISHED` cho đề Nháp; `422 INVALID_ASSIGNMENT_WINDOW` cho thời gian sai; `503 READING_CONFIG_UNAVAILABLE` khi đề Reading chưa có bảng quy đổi) và báo lỗi rõ ràng.
+1. **[AC-004-01]** **Given** Teacher chọn một lớp mình sở hữu và một đề ở trạng thái `published` (đề Reading phải có `band_scales` khớp tổng số câu), **When** nhập `opens_at`, `due_at > opens_at`, `duration_minutes > 0` và bấm Giao bài, **Then** server tạo `assignments`, set `exams.locked_at = now()` nếu chưa khóa (`BR-ASG-01`, `BR-ASG-02`).
+2. **[AC-004-02]** **Given** đề đang ở trạng thái `draft`, `due_at <= opens_at`, hoặc `duration_minutes <= 0`, **When** Teacher gửi yêu cầu giao bài, **Then** server từ chối (`409 EXAM_NOT_PUBLISHED` cho đề Nháp; `422 INVALID_ASSIGNMENT_WINDOW` cho thời gian sai; `503 READING_CONFIG_UNAVAILABLE` khi đề Reading chưa có bảng quy đổi) và báo lỗi rõ ràng.
 
 ---
 
@@ -33,13 +33,13 @@ Là một Student, tôi muốn xem danh sách bài được giao ở các lớp 
 
 **Acceptance Scenarios**:
 
-1. **Given** Student mở danh sách bài được giao, **When** server tính trạng thái theo `now()` và bảng `attempts`, **Then** trả chính xác 1 trong 5 trạng thái (`BR-ASG-06`):
+1. **[AC-004-03]** **Given** Student mở danh sách bài được giao, **When** server tính trạng thái theo `now()` và bảng `attempts`, **Then** trả chính xác 1 trong 5 trạng thái (`BR-ASG-06`):
    - `Chưa mở`: `now() < opens_at`
    - `Đang mở`: `opens_at <= now() <= due_at` và chưa có attempt hoặc attempt `in_progress`
    - `Đã nộp`: attempt `submitted` và `result_status = 'pending'`
    - `Đã chấm`: `result_status = 'graded'`
    - `Quá hạn`: `now() > due_at` và không có attempt
-2. **Given** Student mới gia nhập lớp sau khi Teacher đã giao bài, **When** mở danh sách bài của lớp đó trong khoảng `[opens_at, due_at]`, **Then** vẫn nhìn thấy và làm được bài (`BR-ASG-07`).
+2. **[AC-004-04]** **Given** Student mới gia nhập lớp sau khi Teacher đã giao bài, **When** mở danh sách bài của lớp đó trong khoảng `[opens_at, due_at]`, **Then** vẫn nhìn thấy và làm được bài (`BR-ASG-07`).
 
 ---
 
@@ -53,7 +53,7 @@ Là một Teacher, tôi muốn xem danh sách nộp bài của từng Assignment
 
 **Acceptance Scenarios**:
 
-1. **Given** lớp có học sinh đã nộp và học sinh chưa nộp, **When** Teacher gọi `GET /api/v1/assignments/{assignmentId}/submissions`, **Then** danh sách gồm học sinh đang ghi danh và cả học sinh đã nộp rồi bị xóa khỏi lớp (BR-CLS-06), mỗi dòng có `attemptId`, thời điểm nộp, điểm hoặc trạng thái chưa nộp (`BR-ASG-08`, SubmissionRow trong API contract v1.1).
+1. **[AC-004-05]** **Given** lớp có học sinh đã nộp và học sinh chưa nộp, **When** Teacher gọi `GET /api/v1/assignments/{assignmentId}/submissions`, **Then** danh sách gồm học sinh đang ghi danh và cả học sinh đã nộp rồi bị xóa khỏi lớp (BR-CLS-06), mỗi dòng có `attemptId`, thời điểm nộp, điểm hoặc trạng thái chưa nộp (`BR-ASG-08`, SubmissionRow trong API contract v1.1).
 
 ---
 
@@ -84,3 +84,10 @@ Là một Teacher, tôi muốn xem danh sách nộp bài của từng Assignment
 - **SC-001**: `TC-012`, `TC-013`, `TC-014` trong `docs/planning/testing-and-quality.md` đều `Pass`.
 - **SC-002**: Đề sau khi tạo Assignment đầu tiên bị khóa sửa nội dung/đáp án (`exams.locked_at IS NOT NULL`).
 - **SC-003**: Độ phủ test module `assignment` đạt `>= 60%`.
+
+## History
+
+| Version | Date | Author | Summary |
+| --- | --- | --- | --- |
+| 1.0 | 2026-11-29 | Team (Spec Kit) | Khởi tạo và phê duyệt đặc tả `004-assignment` cho Sprint 1 (`FR-ASG-01..04`, `UC-05`). |
+| 1.1 | 2026-12-29 | Vũ | Bổ sung mã truy vết `AC-004-01..05` cho 5 kịch bản nghiệm thu và thêm mục History. |

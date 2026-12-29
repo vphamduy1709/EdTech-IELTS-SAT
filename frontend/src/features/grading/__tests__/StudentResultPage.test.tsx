@@ -22,7 +22,7 @@ describe("[FR-GRD-01] Student result summary", () => {
     expect(await screen.findByText("Bài Writing đang chờ chấm")).toBeInTheDocument();
   });
 
-  it("shows Reading score and hides answers while API-36 is locked", async () => {
+  it("[AC-008-04] shows Reading score and hides answers while API-36 is locked", async () => {
     result.mockResolvedValue({ attemptId: "a", skill: "READING", status: "GRADED", rawCorrect: 19, totalQuestions: 26, band: 6.5 });
     review.mockRejectedValue(new ApiError(409, "REVIEW_NOT_AVAILABLE", "Locked", {}));
     render(<StudentResultPage attemptId="a" />);
@@ -45,7 +45,7 @@ describe("[FR-GRD-06] Student review rendering", () => {
     expect(await screen.findByText("Đáp án đúng")).toBeInTheDocument();
   });
 
-  it("shows per-question answers only after API-36 returns them", async () => {
+  it("[AC-008-05] shows per-question answers only after API-36 returns them", async () => {
     result.mockResolvedValue({ attemptId: "a", skill: "READING", status: "GRADED", rawCorrect: 1, totalQuestions: 2, band: 4 });
     review.mockResolvedValue({ attemptId: "a", questions: [
       { questionId: "q1", number: 1, studentAnswer: "A", correctAnswers: ["A"], correct: true },
@@ -71,7 +71,7 @@ describe("[FR-GRD-06] Student review rendering", () => {
 });
 
 describe("[FR-GRD-05] Writing visibility", () => {
-  it("shows pending without grades and published with four criteria", async () => {
+  it("[AC-008-06] shows pending without grades and published with four criteria", async () => {
     result.mockResolvedValueOnce({ attemptId: "a", skill: "WRITING", status: "SUBMITTED" });
     const view = render(<StudentResultPage attemptId="a" />);
     expect(await screen.findByText("Bài Writing đang chờ chấm")).toBeInTheDocument();

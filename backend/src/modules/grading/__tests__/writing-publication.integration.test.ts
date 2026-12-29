@@ -28,7 +28,7 @@ async function fixture(skill: "reading" | "writing" = "writing", submitted = tru
 
 // specs/008-grading-results/data-model.md: Grade.status/published_at, Attempt.result_status.
 describe("[FR-GRD-05][TC-029] Writing publication", () => {
-  it("reads the frozen essay and replaces even complete drafts without exposing scores", async () => {
+  it("[AC-008-07][AC-008-08] reads the frozen essay and replaces even complete drafts without exposing scores", async () => {
     const { s, attemptId, work, draft } = await fixture();
     expect((await work().expect(200)).body.data).toEqual({
       attemptId, essay: "One two three", wordCount: 3, gradeStatus: null, overallBand: null, criteria: [],
@@ -64,7 +64,7 @@ describe("[FR-GRD-05][TC-029] Writing publication", () => {
     expect((await (await fixture("writing", false)).work().expect(409)).body.error.code).toBe("ATTEMPT_NOT_SUBMITTED");
   });
 
-  it("checks Origin, key and four distinct valid scores", async () => {
+  it("[AC-008-10] checks Origin, key and four distinct valid scores", async () => {
     const { publish, draft } = await fixture();
     await draft().unset("Origin").send({ scores }).expect(403);
     await publish().set("Origin", "null").send({ scores }).expect(403);
@@ -76,7 +76,7 @@ describe("[FR-GRD-05][TC-029] Writing publication", () => {
     expect(await prisma.grade.count()).toBe(0);
   });
 
-  it("publishes once under concurrent retries and freezes the rubric", async () => {
+  it("[AC-008-09] publishes once under concurrent retries and freezes the rubric", async () => {
     const { publish, draft, attemptId, work } = await fixture();
     await draft().send({ scores: [] }).expect(200);
     const [a, b] = await Promise.all([publish().send({ scores }).expect(200), publish().send({ scores }).expect(200)]);

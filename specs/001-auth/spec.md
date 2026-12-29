@@ -18,8 +18,8 @@ Là một Guest (Teacher hoặc Student), tôi muốn đăng ký tài khoản b�
 
 **Acceptance Scenarios**:
 
-1. **Given** Guest đang ở trang `/register`, **When** nhập đầy đủ họ tên, email chưa tồn tại, mật khẩu `>= 8` ký tự, chọn `Teacher`, bấm Đăng ký, **Then** hệ thống tạo `users` + `org_members(role='teacher')` + `auth_sessions`, set cookie `HttpOnly` 24h và chuyển hướng sang `/teacher`.
-2. **Given** Guest đang ở trang `/register`, **When** nhập email đã tồn tại (không phân biệt hoa/thường) hoặc mật khẩu `< 8` ký tự, **Then** server từ chối (`409` cho email trùng, `422` cho validation), giao diện báo lỗi ngay tại ô tương ứng và giữ lại họ tên, email, vai trò (chỉ xóa/giữ an toàn ô mật khẩu).
+1. **[AC-001-01]** **Given** Guest đang ở trang `/register`, **When** nhập đầy đủ họ tên, email chưa tồn tại, mật khẩu `>= 8` ký tự, chọn `Teacher`, bấm Đăng ký, **Then** hệ thống tạo `users` + `org_members(role='teacher')` + `auth_sessions`, set cookie `HttpOnly` 24h và chuyển hướng sang `/teacher`.
+2. **[AC-001-02]** **Given** Guest đang ở trang `/register`, **When** nhập email đã tồn tại (không phân biệt hoa/thường) hoặc mật khẩu `< 8` ký tự, **Then** server từ chối (`409` cho email trùng, `422` cho validation), giao diện báo lỗi ngay tại ô tương ứng và giữ lại họ tên, email, vai trò (chỉ xóa/giữ an toàn ô mật khẩu).
 
 ---
 
@@ -33,9 +33,9 @@ Là một Teacher hoặc Student đã có tài khoản, tôi muốn đăng nhậ
 
 **Acceptance Scenarios**:
 
-1. **Given** người dùng nhập đúng email và mật khẩu trên `/login`, **When** gửi form, **Then** server tạo bản ghi `auth_sessions` với `expires_at = created_at + 24h`, set cookie `HttpOnly` và điều hướng về `/teacher` hoặc `/student` theo `org_members.role`.
-2. **Given** người dùng nhập sai email hoặc sai mật khẩu, **When** gửi form, **Then** server trả `401` với thông báo lỗi chung (không tiết lộ sai email hay sai mật khẩu để tránh dò tài khoản, `BR-AUTH-06`).
-3. **Given** người dùng đã đăng nhập, **When** bấm Đăng xuất (`POST /api/v1/auth/logout`), **Then** server đánh dấu `revoked_at = now()`, xóa cookie phiên, frontend xóa trạng thái phiên và điều hướng về `/login`; các trang bảo vệ không còn truy cập được (`TC-002`).
+1. **[AC-001-03]** **Given** người dùng nhập đúng email và mật khẩu trên `/login`, **When** gửi form, **Then** server tạo bản ghi `auth_sessions` với `expires_at = created_at + 24h`, set cookie `HttpOnly` và điều hướng về `/teacher` hoặc `/student` theo `org_members.role`.
+2. **[AC-001-04]** **Given** người dùng nhập sai email hoặc sai mật khẩu, **When** gửi form, **Then** server trả `401` với thông báo lỗi chung (không tiết lộ sai email hay sai mật khẩu để tránh dò tài khoản, `BR-AUTH-06`).
+3. **[AC-001-05]** **Given** người dùng đã đăng nhập, **When** bấm Đăng xuất (`POST /api/v1/auth/logout`), **Then** server đánh dấu `revoked_at = now()`, xóa cookie phiên, frontend xóa trạng thái phiên và điều hướng về `/login`; các trang bảo vệ không còn truy cập được (`TC-002`).
 
 ---
 
@@ -49,9 +49,9 @@ Là hệ thống, mọi API nghiệp vụ phải kiểm tra xác thực, vai tr�
 
 **Acceptance Scenarios**:
 
-1. **Given** Request không có session hoặc session đã hết hạn/revoked, **When** gọi API yêu cầu đăng nhập, **Then** server trả `401 Unauthorized`.
-2. **Given** tài khoản `Student`, **When** gọi API dành riêng cho `Teacher` (ví dụ `POST /api/v1/classes`), **Then** server trả `403 Forbidden`.
-3. **Given** tài khoản `Student` thuộc lớp A, **When** gọi API truy cập tài nguyên của lớp B mà mình không ghi danh, **Then** server từ chối (`403`/`404`) và không trả bất kỳ dữ liệu nào của lớp B.
+1. **[AC-001-06]** **Given** Request không có session hoặc session đã hết hạn/revoked, **When** gọi API yêu cầu đăng nhập, **Then** server trả `401 Unauthorized`.
+2. **[AC-001-07]** **Given** tài khoản `Student`, **When** gọi API dành riêng cho `Teacher` (ví dụ `POST /api/v1/classes`), **Then** server trả `403 Forbidden`.
+3. **[AC-001-08]** **Given** tài khoản `Student` thuộc lớp A, **When** gọi API truy cập tài nguyên của lớp B mà mình không ghi danh, **Then** server từ chối (`403`/`404`) và không trả bất kỳ dữ liệu nào của lớp B.
 
 ---
 
@@ -86,3 +86,10 @@ Là hệ thống, mọi API nghiệp vụ phải kiểm tra xác thực, vai tr�
 - **SC-002**: Kiểm tra DB `users` không có mật khẩu dạng rõ; log server không chứa `password`; `expires_at - created_at = 24 giờ`.
 - **SC-003**: Toàn bộ form đăng ký/đăng nhập hiển thị lỗi đúng ô trên Chrome/Edge/Firefox ở độ phân giải tối thiểu `1280×720`.
 - **SC-004**: Độ phủ test phần nghiệp vụ `auth` đạt `>= 60%`.
+
+## History
+
+| Version | Date | Author | Summary |
+| --- | --- | --- | --- |
+| 1.0 | 2026-11-29 | Team (Spec Kit) | Khởi tạo và phê duyệt đặc tả `001-auth` cho Sprint 1 (`FR-AUTH-01..03`, `UC-01`). |
+| 1.1 | 2026-12-28 | Vũ | Bổ sung mã truy vết `AC-001-01..08` cho 8 kịch bản nghiệm thu và thêm mục History. |

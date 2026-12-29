@@ -27,7 +27,7 @@ it.each([403, 404])("reports inaccessible submissions (%i) and retries", async s
   expect(await screen.findByText("Học sinh nộp bài trống.")).toBeVisible();
 });
 
-it("keeps partial feedback on failure and retries the full draft", async () => {
+it("[AC-008-08][AC-008-10] keeps partial feedback on failure and retries the full draft", async () => {
   const request = open();
   request.mockRejectedValueOnce(new Error())
     .mockResolvedValueOnce(response({ status: "DRAFT", overallBand: null,
@@ -54,7 +54,7 @@ it("keeps partial feedback on failure and retries the full draft", async () => {
   ]);
 });
 
-it("requires confirmation, blocks repeated requests and locks only after server confirmation", async () => {
+it("[AC-008-09] requires confirmation, blocks repeated requests and locks only after server confirmation", async () => {
   const criteria = ["TR", "CC", "LR", "GRA"].map(criterion => ({ criterion, score: 9, comment: "" }));
   const pending = Promise.withResolvers<Response>();
   const request = open(response({ ...work, criteria })).mockReturnValueOnce(pending.promise);

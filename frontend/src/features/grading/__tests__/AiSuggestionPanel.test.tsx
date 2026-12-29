@@ -33,13 +33,13 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-it("[FR-GRD-07] hides AI and sends only the work request when disabled", async () => {
+it("[FR-GRD-07][AC-008-12] hides AI and sends only the work request when disabled", async () => {
   const fetch = await open("false");
   expect(screen.queryByText("Gợi ý AI")).toBeNull();
   expect(fetch).toHaveBeenCalledTimes(1);
 });
 
-it("[FR-GRD-07] polls serially, saves manual work and applies only selected empty fields", async () => {
+it("[FR-GRD-07][AC-008-11] polls serially, saves manual work and applies only selected empty fields", async () => {
   const fetch = await open();
   fetch.mockResolvedValueOnce(response(ack, 202))
     .mockResolvedValueOnce(response({ status: "DRAFT", criteria: [{ ...scores[0], score: 5, comment: "" }] }))
@@ -106,7 +106,7 @@ it("[FR-GRD-07] discards a late cached result after navigation", async () => {
   expect(fetch).toHaveBeenCalledTimes(4);
 });
 
-it("[FR-GRD-07] accepts manual publication while pending and cancels polling", async () => {
+it("[FR-GRD-07][AC-008-11] accepts manual publication while pending and cancels polling", async () => {
   const fetch = await open();
   fetch.mockResolvedValueOnce(response(ack, 202))
     .mockResolvedValueOnce(response({ status: "PUBLISHED", criteria: scores, overallBand: 7 }));

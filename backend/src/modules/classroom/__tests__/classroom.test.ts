@@ -74,7 +74,7 @@ beforeEach(async () => {
 });
 
 describe("[FR-CLS-02] join code generation", () => {
-  it("generates 6-character codes only from the unambiguous alphabet", () => {
+  it("[AC-002-01] generates 6-character codes only from the unambiguous alphabet", () => {
     for (let i = 0; i < 1000; i += 1) {
       const code = generateJoinCode();
       expect(code).toHaveLength(6);
@@ -117,7 +117,7 @@ describe("[FR-CLS-01][FR-CLS-05] input validation follows ClassInput/SessionInpu
 });
 
 describe("[FR-CLS-01][FR-CLS-04][TC-005] teacher manages classes and roster", () => {
-  it("creates a class returning TeacherClass with a 6-character join code", async () => {
+  it("[AC-002-01] creates a class returning TeacherClass with a 6-character join code", async () => {
     const res = await post("/api/v1/classes", teacherCookie)
       .set("Idempotency-Key", randomUUID())
       .send({ name: "IELTS 7.0", description: "", targetBand: 7 });
@@ -176,7 +176,7 @@ describe("[FR-CLS-01][FR-CLS-04][TC-005] teacher manages classes and roster", ()
     expect(blocked.body.error.code).toBe("CLASS_ARCHIVED");
   });
 
-  it("archives with 204, hides the class from students, invalidates the code and stays readable", async () => {
+  it("[AC-002-03] archives with 204, hides the class from students, invalidates the code and stays readable", async () => {
     const cls = await createClassAs("IELTS 7.0");
     await joinAs(studentCookie, cls.joinCode);
 
@@ -197,7 +197,7 @@ describe("[FR-CLS-01][FR-CLS-04][TC-005] teacher manages classes and roster", ()
     expect(teacherView.body.data.archivedAt).not.toBeNull();
   });
 
-  it("returns 409 CLASS_BUSY when archive is blocked by open work", async () => {
+  it("[AC-002-03] returns 409 CLASS_BUSY when archive is blocked by open work", async () => {
     const cls = await createClassAs("IELTS 7.0");
     const res = await request(appWithPorts({ hasOpenWork: async () => true, hasOpenAttempt: async () => false }))
       .post(`/api/v1/classes/${cls.id}/archive`)
@@ -207,7 +207,7 @@ describe("[FR-CLS-01][FR-CLS-04][TC-005] teacher manages classes and roster", ()
     expect(res.body.error.code).toBe("CLASS_BUSY");
   });
 
-  it("regenerates the code ({ joinCode }), keeps students and writes an audit log", async () => {
+  it("[AC-002-02] regenerates the code ({ joinCode }), keeps students and writes an audit log", async () => {
     const cls = await createClassAs("IELTS 7.0");
     await joinAs(studentCookie, cls.joinCode);
 
@@ -224,7 +224,7 @@ describe("[FR-CLS-01][FR-CLS-04][TC-005] teacher manages classes and roster", ()
     expect(await prisma.auditLog.count({ where: { action: "class.join_code.regenerate", entityId: cls.id } })).toBe(1);
   });
 
-  it("removes a student by soft delete (204, repeat 204), hides email in the roster and audits", async () => {
+  it("[AC-002-08] removes a student by soft delete (204, repeat 204), hides email in the roster and audits", async () => {
     const cls = await createClassAs("IELTS 7.0");
     await joinAs(studentCookie, cls.joinCode);
 
@@ -244,7 +244,7 @@ describe("[FR-CLS-01][FR-CLS-04][TC-005] teacher manages classes and roster", ()
     expect(after.body.data).toHaveLength(0);
   });
 
-  it("hides the class from a removed student", async () => {
+  it("[AC-002-08] hides the class from a removed student", async () => {
     const cls = await createClassAs("IELTS 7.0");
     await joinAs(studentCookie, cls.joinCode);
     await request(app).delete(`/api/v1/classes/${cls.id}/students/${studentId}`).set("Origin", ORIGIN).set("Cookie", teacherCookie);
@@ -253,7 +253,7 @@ describe("[FR-CLS-01][FR-CLS-04][TC-005] teacher manages classes and roster", ()
     expect(get.status).toBe(404);
   });
 
-  it("returns 409 ACTIVE_ATTEMPT_EXISTS when the student still has an open attempt", async () => {
+  it("[AC-002-09] returns 409 ACTIVE_ATTEMPT_EXISTS when the student still has an open attempt", async () => {
     const cls = await createClassAs("IELTS 7.0");
     await joinAs(studentCookie, cls.joinCode);
     const res = await request(appWithPorts({ hasOpenWork: async () => false, hasOpenAttempt: async () => true }))
@@ -266,7 +266,7 @@ describe("[FR-CLS-01][FR-CLS-04][TC-005] teacher manages classes and roster", ()
 });
 
 describe("[FR-CLS-02][FR-CLS-03] student joins by code", () => {
-  it("previews only class name and teacher name, ignoring code case", async () => {
+  it("[AC-002-04] previews only class name and teacher name, ignoring code case", async () => {
     const cls = await createClassAs("IELTS 7.0");
     const res = await post("/api/v1/classes/join-preview", studentCookie).send({ code: cls.joinCode.toLowerCase() });
 
@@ -274,7 +274,7 @@ describe("[FR-CLS-02][FR-CLS-03] student joins by code", () => {
     expect(res.body.data).toEqual({ className: "IELTS 7.0", teacherName: "Cô Lan" });
   });
 
-  it("returns 200 JoinResult; the second join reports alreadyJoined with one row", async () => {
+  it("[AC-002-07] returns 200 JoinResult; the second join reports alreadyJoined with one row", async () => {
     const cls = await createClassAs("IELTS 7.0");
     const first = await joinAs(studentCookie, cls.joinCode);
     expect(first.status).toBe(200);
@@ -295,7 +295,7 @@ describe("[FR-CLS-02][FR-CLS-03] student joins by code", () => {
     expect(await prisma.enrollment.count({ where: { studentId } })).toBe(1);
   });
 
-  it("lets a student join several classes without seeing join codes", async () => {
+  it("[AC-002-05] lets a student join several classes without seeing join codes", async () => {
     const a = await createClassAs("Lớp A");
     const b = await createClassAs("Lớp B");
     await joinAs(studentCookie, a.joinCode);
@@ -307,7 +307,7 @@ describe("[FR-CLS-02][FR-CLS-03] student joins by code", () => {
     expect(list.body.data[0]).not.toHaveProperty("joinCode");
   });
 
-  it("reactivates the old enrollment row after removal instead of creating a second one", async () => {
+  it("[AC-002-05] reactivates the old enrollment row after removal instead of creating a second one", async () => {
     const cls = await createClassAs("IELTS 7.0");
     const first = await joinAs(studentCookie, cls.joinCode);
     await request(app).delete(`/api/v1/classes/${cls.id}/students/${studentId}`).set("Origin", ORIGIN).set("Cookie", teacherCookie);
@@ -320,7 +320,7 @@ describe("[FR-CLS-02][FR-CLS-03] student joins by code", () => {
     expect(row.removedAt).toBeNull();
   });
 
-  it("returns 404 INVALID_JOIN_CODE for unknown codes and 422 for the old joinCode field", async () => {
+  it("[AC-002-06] returns 404 INVALID_JOIN_CODE for unknown codes and 422 for the old joinCode field", async () => {
     const res = await joinAs(studentCookie, "ZZZZZZ");
     expect(res.status).toBe(404);
     expect(res.body.error.code).toBe("INVALID_JOIN_CODE");
@@ -332,7 +332,7 @@ describe("[FR-CLS-02][FR-CLS-03] student joins by code", () => {
 });
 
 describe("[FR-CLS-05][FR-CLS-06] sessions and schedules", () => {
-  it("rejects endsAt not after startsAt with 422 INVALID_SESSION_TIME and bad links with INVALID_MEETING_URL", async () => {
+  it("[AC-002-10] rejects endsAt not after startsAt with 422 INVALID_SESSION_TIME and bad links with INVALID_MEETING_URL", async () => {
     const cls = await createClassAs("IELTS 7.0");
     const time = await createSessionAs(cls.id, { startsAt: hoursFromNow(5), endsAt: hoursFromNow(4), meetingUrl: MEET });
     expect(time.status).toBe(422);
@@ -363,7 +363,7 @@ describe("[FR-CLS-05][FR-CLS-06] sessions and schedules", () => {
     expect(await prisma.classSession.count()).toBe(1);
   });
 
-  it("lists all sessions of the class for its teacher in API-06 (US-CLS-05 AC1)", async () => {
+  it("[AC-002-12] lists all sessions of the class for its teacher in API-06 (US-CLS-05 AC1)", async () => {
     const cls = await createClassAs("IELTS 7.0");
     const later = { startsAt: hoursFromNow(48), endsAt: hoursFromNow(49), meetingUrl: MEET };
     const sooner = { startsAt: hoursFromNow(2), endsAt: hoursFromNow(3), meetingUrl: MEET };
@@ -380,7 +380,7 @@ describe("[FR-CLS-05][FR-CLS-06] sessions and schedules", () => {
     expect(studentView.body.data).not.toHaveProperty("joinCode");
   });
 
-  it("returns unfinished sessions (including in-progress) of enrolled classes, ordered and paginated", async () => {
+  it("[AC-002-11] returns unfinished sessions (including in-progress) of enrolled classes, ordered and paginated", async () => {
     const a = await createClassAs("Lớp A");
     const b = await createClassAs("Lớp B");
     await joinAs(studentCookie, a.joinCode);
@@ -405,7 +405,7 @@ describe("[FR-CLS-05][FR-CLS-06] sessions and schedules", () => {
 });
 
 describe("[FR-AUTH-03][TC-003] ownership and role checks", () => {
-  it("returns 403 when a student calls teacher-only endpoints", async () => {
+  it("[AC-001-07] returns 403 when a student calls teacher-only endpoints", async () => {
     const cls = await createClassAs("IELTS 7.0");
     const create = await post("/api/v1/classes", studentCookie)
       .set("Idempotency-Key", randomUUID())
@@ -423,7 +423,7 @@ describe("[FR-AUTH-03][TC-003] ownership and role checks", () => {
     expect(roster.status).toBe(403);
   });
 
-  it("returns 404 with no class data when a student reads a class they have not joined", async () => {
+  it("[AC-001-08] returns 404 with no class data when a student reads a class they have not joined", async () => {
     const cls = await createClassAs("IELTS 7.0");
     const res = await request(app).get(`/api/v1/classes/${cls.id}`).set("Cookie", studentCookie);
 
@@ -448,7 +448,7 @@ describe("[FR-AUTH-03][TC-003] ownership and role checks", () => {
     expect(regen.status).toBe(404);
   });
 
-  it("returns 401 without a session cookie", async () => {
+  it("[AC-001-06] returns 401 without a session cookie", async () => {
     const res = await request(app).get("/api/v1/classes");
     expect(res.status).toBe(401);
   });

@@ -492,5 +492,17 @@
       "status": "pending",
       "tests": []
     }
+  ],
+  "acStatus": [
+    {
+      "id": "AC-005-01",
+      "status": "manual",
+      "reason": "Review thiết kế wireframe/mockup phòng thi (TC-024, docs/design/design-1/exam-room/wireframe.html)"
+    },
+    {
+      "id": "AC-006-18",
+      "status": "pending",
+      "reason": "Chưa có integration test cho race đồng thời giữa Student API-30 và autoclose job"
+    }
   ]
 }

@@ -29,7 +29,7 @@ async function mutate(context: BrowserContext, origin: string, path: string, dat
   return (await response.json()).data;
 }
 
-test("[FR-GRD-01][FR-GRD-06] submitted Reading shows a real result and keeps review locked before the server deadline", async ({ browser, baseURL }) => {
+test("[FR-GRD-01][FR-GRD-06][AC-008-04] submitted Reading shows a real result and keeps review locked before the server deadline", async ({ browser, baseURL }) => {
   const origin = new URL(baseURL!).origin;
   const teacher = await signIn(browser, origin, "TEACHER");
   const student = await signIn(browser, origin, "STUDENT");

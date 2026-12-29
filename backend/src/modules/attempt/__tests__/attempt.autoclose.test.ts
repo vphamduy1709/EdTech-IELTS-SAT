@@ -29,7 +29,7 @@ async function syncAt(s: Setup, attemptId: string, anchor: string, when: Date, e
  * Attempt vẫn mở và packet đến đúng closeAt vẫn được nhận; ngay sau 10:40:30 job đóng bài.
  */
 describe("[FR-TAKE-09][TC-023] Auto-close after the 30s grace with the last saved answer", () => {
-  it("closes at 10:40:30+ with the 10:35 save, source SERVER_CLOSE, exactly once", async () => {
+  it("[AC-006-17] closes at 10:40:30+ with the 10:35 save, source SERVER_CLOSE, exactly once", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0, durationMinutes: 40 });
     const deps = withDefaults({ clock: s.time.clock });
@@ -64,7 +64,7 @@ describe("[FR-TAKE-09][TC-023] Auto-close after the 30s grace with the last save
     expect(late.body.error.code).toBe("ATTEMPT_CLOSED");
   });
 
-  it("a packet admitted exactly at closeAt still counts; after closeAt the client gets GRACE_EXPIRED", async () => {
+  it("[AC-006-14] a packet admitted exactly at closeAt still counts; after closeAt the client gets GRACE_EXPIRED", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     const session = (await start(s)).body.data;
@@ -101,7 +101,7 @@ describe("[FR-TAKE-09][TC-023] Auto-close after the 30s grace with the last save
       .toMatchObject({ status: "submitted", submitSource: "server_close", resultStatus: "graded" });
   });
 
-  it("concurrent job runs finalize the attempt exactly once", async () => {
+  it("[AC-006-19] concurrent job runs finalize the attempt exactly once", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     await start(s);

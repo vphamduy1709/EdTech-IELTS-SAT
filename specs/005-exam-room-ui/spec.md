@@ -20,7 +20,7 @@ Là đội ngũ phát triển (`Vũ`, `Quân`, `Khánh`, `Quang`), chúng tôi c
 
 **Acceptance Scenarios**:
 
-1. **Given** bộ mockup phòng thi Reading & Writing Task 2 đã chốt tại [`docs/design/design-1/exam-room/wireframe.html`](../../docs/design/design-1/exam-room/wireframe.html), **When** đối chiếu với `NFR-USA-01`, **Then** màn hình thiết kế cho desktop `>= 1280×720`, dùng font không chân, thể hiện rõ 4 trạng thái (bình thường, cảnh báo ≤ 5 phút, banner offline, modal xác nhận nộp bài).
+1. **[AC-005-01]** **Given** bộ mockup phòng thi Reading & Writing Task 2 đã chốt tại [`docs/design/design-1/exam-room/wireframe.html`](../../docs/design/design-1/exam-room/wireframe.html), **When** đối chiếu với `NFR-USA-01`, **Then** màn hình thiết kế cho desktop `>= 1280×720`, dùng font không chân, thể hiện rõ 4 trạng thái (bình thường, cảnh báo ≤ 5 phút, banner offline, modal xác nhận nộp bài).
 
 ---
 
@@ -42,11 +42,11 @@ Là một Student, tôi muốn làm bài thi Reading (chia đôi màn hình, ké
 
 **Acceptance Scenarios**:
 
-1. **Given** phòng thi Reading với mock data 1–3 passages và 3 dạng câu (`mcq_single`, `tfng`, `gap_fill`), **When** kéo thanh chia giữa 2 pane và cuộn từng bên, **Then** độ rộng thay đổi mượt mà và 2 bên cuộn độc lập (`FR-TAKE-02`).
-2. **Given** thanh điều hướng câu ở chân trang Reading, **When** học sinh trả lời câu 1, gắn cờ "Xem lại" câu 2, bỏ trống câu 3, **Then** chân trang hiển thị rõ 3 trạng thái (đã trả lời / xem lại / chưa trả lời) và bấm vào nhảy tới đúng câu (`FR-TAKE-03`, `FR-TAKE-10`, `TC-016`).
-3. **Given** đồng hồ đếm ngược trên thanh trên cùng, **When** thời gian còn `<= 5 phút`, **Then** đồng hồ đổi sang màu cảnh báo (`FR-TAKE-04`).
-4. **Given** phòng thi Writing Task 2, **When** học sinh gõ hoặc xóa nội dung trong ô soạn thảo, **Then** bộ đếm số từ cập nhật theo thời gian thực (`FR-TAKE-05`, `TC-018`) và hộp thoại xác nhận nộp bài hiển thị số từ hiện tại so với số từ tối thiểu (`BR-TAKE-05`).
-5. **Given** Reading có câu chưa trả lời, **When** bấm Nộp bài, **Then** hộp thoại xác nhận nêu rõ số câu chưa trả lời (`FR-TAKE-08`).
+1. **[AC-005-02]** **Given** phòng thi Reading với mock data 1–3 passages và 3 dạng câu (`mcq_single`, `tfng`, `gap_fill`), **When** kéo thanh chia giữa 2 pane và cuộn từng bên, **Then** độ rộng thay đổi mượt mà và 2 bên cuộn độc lập (`FR-TAKE-02`).
+2. **[AC-005-03]** **Given** thanh điều hướng câu ở chân trang Reading, **When** học sinh trả lời câu 1, gắn cờ "Xem lại" câu 2, bỏ trống câu 3, **Then** chân trang hiển thị rõ 3 trạng thái (đã trả lời / xem lại / chưa trả lời) và bấm vào nhảy tới đúng câu (`FR-TAKE-03`, `FR-TAKE-10`, `TC-016`).
+3. **[AC-005-04]** **Given** đồng hồ đếm ngược trên thanh trên cùng, **When** thời gian còn `<= 5 phút`, **Then** đồng hồ đổi sang màu cảnh báo (`FR-TAKE-04`).
+4. **[AC-005-05]** **Given** phòng thi Writing Task 2, **When** học sinh gõ hoặc xóa nội dung trong ô soạn thảo, **Then** bộ đếm số từ cập nhật theo thời gian thực (`FR-TAKE-05`, `TC-018`) và hộp thoại xác nhận nộp bài hiển thị số từ hiện tại so với số từ tối thiểu (`BR-TAKE-05`).
+5. **[AC-005-06]** **Given** Reading có câu chưa trả lời, **When** bấm Nộp bài, **Then** hộp thoại xác nhận nêu rõ số câu chưa trả lời (`FR-TAKE-08`).
 
 ---
 
@@ -60,8 +60,8 @@ Là một Technical Lead (`Vũ`), tôi cần một bản thử nghiệm (spike) 
 
 **Acceptance Scenarios**:
 
-1. **Given** người dùng thay đổi câu trả lời trong bản thử spike, **When** đo thời gian ghi xuống IndexedDB, **Then** bản ghi cục bộ hoàn tất trong `<= 1 giây` (`NFR-REL-01`).
-2. **Given** trình duyệt mất mạng (`navigator.onLine === false` hoặc request fail), **When** tiếp tục trả lời câu hỏi, **Then** dữ liệu vẫn lưu cục bộ vào queue và hiển thị thanh `"Đang offline – bài vẫn được lưu trên máy"`; khi có mạng lại thì tự động đồng bộ trong `<= 10 giây` (`NFR-REL-02`).
+1. **[AC-005-07]** **Given** người dùng thay đổi câu trả lời trong bản thử spike, **When** đo thời gian ghi xuống IndexedDB, **Then** bản ghi cục bộ hoàn tất trong `<= 1 giây` (`NFR-REL-01`).
+2. **[AC-005-08]** **Given** trình duyệt mất mạng (`navigator.onLine === false` hoặc request fail), **When** tiếp tục trả lời câu hỏi, **Then** dữ liệu vẫn lưu cục bộ vào queue và hiển thị thanh `"Đang offline – bài vẫn được lưu trên máy"`; khi có mạng lại thì tự động đồng bộ trong `<= 10 giây` (`NFR-REL-02`).
 
 ---
 
@@ -96,3 +96,11 @@ Là một Technical Lead (`Vũ`), tôi cần một bản thử nghiệm (spike) 
 - **SC-001**: Bộ wireframe & mockup (`T-013`) được cả nhóm duyệt và khớp ảnh tham chiếu IELTS on Computer (`TC-024`).
 - **SC-002**: `TC-016` và `TC-018` chạy Pass trên Chrome, Edge, Firefox ở độ phân giải `1280×720`.
 - **SC-003**: Spike `T-023` có mã thử nghiệm chạy được + tài liệu quyết định kỹ thuật (`ADR` hoặc `research.md`) ghi rõ cách dùng IndexedDB, `performance.now()` monotonic clock và cơ chế retry sync cho Sprint 2.
+
+## History
+
+| Version | Date | Author | Summary |
+| --- | --- | --- | --- |
+| 1.0 | 2026-11-29 | Team (Spec Kit) | Khởi tạo và phê duyệt đặc tả `005-exam-room-ui` cho Sprint 1 (`T-013`, `T-022`, `T-023`). |
+| 1.1 | 2026-12-04 | Team | Ghi nhận thiết kế `design-1` đã chốt (PR #19) và bổ sung trạng thái `rejected` cho `LocalDraftRecord` từ Spike `T-023`. |
+| 1.2 | 2026-12-29 | Vũ | Bổ sung mã truy vết `AC-005-01..08` cho 8 kịch bản nghiệm thu và thêm mục History. |

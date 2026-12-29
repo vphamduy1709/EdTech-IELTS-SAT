@@ -14,7 +14,7 @@ import { at, baseTime, essayChange, MIN, OPTION_A, readingChange, setupAssignmen
  * Giờ máy client không bao giờ được gửi: clientTs = iat của anchor do server ký + elapsedMs (NFR-TIME-01).
  */
 describe("[FR-TAKE-01][TC-015] Server-authoritative end time and cutoff", () => {
-  it("ends at 10:40 by server time: 10:39 change kept, changes from 10:40 rejected, 10:41 is past grace, device clock ignored", async () => {
+  it("[AC-006-07][AC-006-14] ends at 10:40 by server time: 10:39 change kept, changes from 10:40 rejected, 10:41 is past grace, device clock ignored", async () => {
     const t0 = baseTime(); // "10:00"
     const s = await setupAssignment({ skill: "writing", t0, durationMinutes: 40 });
     const session = (await start(s)).body.data;
@@ -85,7 +85,7 @@ describe("[FR-TAKE-01][TC-015] Server-authoritative end time and cutoff", () => 
 });
 
 describe("[FR-TAKE-08][FR-TAKE-06] API-30 submit", () => {
-  it("manual submit before endsAt stores the answer once and replays the same result for the same key", async () => {
+  it("[AC-006-06][AC-006-13][AC-006-15][AC-006-16] manual submit before endsAt stores the answer once and replays the same result for the same key", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     const session = (await start(s)).body.data;
@@ -116,7 +116,7 @@ describe("[FR-TAKE-08][FR-TAKE-06] API-30 submit", () => {
     });
   });
 
-  it("rejects AUTO before endsAt with 422 and keeps the attempt open", async () => {
+  it("[AC-006-14] rejects AUTO before endsAt with 422 and keeps the attempt open", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ t0 });
     const session = (await start(s)).body.data;
@@ -126,7 +126,7 @@ describe("[FR-TAKE-08][FR-TAKE-06] API-30 submit", () => {
     expect((await prisma.attempt.findUniqueOrThrow({ where: { id: session.attemptId } })).status).toBe("in_progress");
   });
 
-  it("applies LWW per question and rejects invalid answers individually", async () => {
+  it("[AC-006-13] applies LWW per question and rejects invalid answers individually", async () => {
     const t0 = baseTime();
     const graded = { rawCorrect: 1, totalQuestions: 3, band: 5.5 };
     const s = await setupAssignment({
@@ -200,7 +200,7 @@ describe("[FR-TAKE-08][FR-TAKE-06] API-30 submit", () => {
     }
   });
 
-  it("[T024] the default app grades Reading with the H2 scorer on submit and on auto-close", async () => {
+  it("[T024][AC-006-13] the default app grades Reading with the H2 scorer on submit and on auto-close", async () => {
     const t0 = baseTime();
     const prepare = async () => {
       const s = await setupAssignment({ skill: "reading", t0 });

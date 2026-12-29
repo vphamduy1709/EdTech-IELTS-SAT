@@ -15,9 +15,9 @@ Học sinh nộp Reading và nhận tổng số câu đúng cùng band từ bả
 
 **Acceptance Scenarios**:
 
-1. **Given** bài Reading đã nộp và bảng quy đổi hợp lệ cho đúng tổng số câu, **When** chấm, **Then** lưu một kết quả ổn định gồm số đúng, tổng câu và band.
-2. **Given** câu Multiple Choice, TFNG/YNNG, điền từ và câu bỏ trống, **When** chấm, **Then** đối chiếu từng dạng theo BR-GRD-01; câu bỏ trống sai.
-3. **Given** cùng bài được yêu cầu nộp lại hoặc tự đóng đồng thời, **When** kết quả đã có, **Then** không chấm hai lần hoặc thay đổi kết quả đã lưu.
+1. **[AC-008-01]** **Given** bài Reading đã nộp và bảng quy đổi hợp lệ cho đúng tổng số câu, **When** chấm, **Then** lưu một kết quả ổn định gồm số đúng, tổng câu và band.
+2. **[AC-008-02]** **Given** câu Multiple Choice, TFNG/YNNG, điền từ và câu bỏ trống, **When** chấm, **Then** đối chiếu từng dạng theo BR-GRD-01; câu bỏ trống sai.
+3. **[AC-008-03]** **Given** cùng bài được yêu cầu nộp lại hoặc tự đóng đồng thời, **When** kết quả đã có, **Then** không chấm hai lần hoặc thay đổi kết quả đã lưu.
 
 ### User Story 2 - Xem kết quả và đáp án an toàn (Priority: P1, MUST)
 
@@ -27,9 +27,9 @@ Học sinh xem điểm Reading ngay sau nộp, rồi xem đáp án từng câu k
 
 **Acceptance Scenarios**:
 
-1. **Given** Reading đã nộp và giờ server chưa vượt `assignment.deadline + 30s`, **When** học sinh xem kết quả hoặc cố mở review, **Then** chỉ có điểm tổng; không có answer key, `isCorrect`, đúng/sai từng câu hay trường tương đương trong bất kỳ phản hồi nào.
-2. **Given** giờ server đã vượt mốc đó, **When** chính học sinh mở review, **Then** thấy câu trả lời, đáp án đúng và đúng/sai từng câu.
-3. **Given** Writing chỉ có bản chấm nháp, **When** học sinh mở kết quả, **Then** chỉ thấy trạng thái chờ chấm; không thấy điểm, nhận xét hoặc gợi ý AI.
+1. **[AC-008-04]** **Given** Reading đã nộp và giờ server chưa vượt `assignment.deadline + 30s`, **When** học sinh xem kết quả hoặc cố mở review, **Then** chỉ có điểm tổng; không có answer key, `isCorrect`, đúng/sai từng câu hay trường tương đương trong bất kỳ phản hồi nào.
+2. **[AC-008-05]** **Given** giờ server đã vượt mốc đó, **When** chính học sinh mở review, **Then** thấy câu trả lời, đáp án đúng và đúng/sai từng câu.
+3. **[AC-008-06]** **Given** Writing chỉ có bản chấm nháp, **When** học sinh mở kết quả, **Then** chỉ thấy trạng thái chờ chấm; không thấy điểm, nhận xét hoặc gợi ý AI.
 
 ### User Story 3 - Giáo viên chấm Writing (Priority: P1, MUST)
 
@@ -39,10 +39,10 @@ Giáo viên sở hữu lớp mở bài Writing đã nộp, đọc bài và số 
 
 **Acceptance Scenarios**:
 
-1. **Given** bài Writing đã nộp, **When** giáo viên sở hữu lớp mở màn chấm, **Then** thấy bài bất biến, số từ và bốn tiêu chí TR, CC, LR, GRA.
-2. **Given** điểm thuộc 0–9 bước 0,5 và nhận xét theo tiêu chí, **When** lưu nháp, **Then** bản chấm ghi người chấm nhưng học sinh vẫn chỉ thấy trạng thái đã nộp.
-3. **Given** đủ bốn điểm hợp lệ, **When** giáo viên công bố, **Then** band tổng và điểm/nhận xét của bốn tiêu chí cùng hiện cho học sinh; bản công bố không sửa được trong MVP.
-4. **Given** thiếu điểm hoặc điểm ngoài miền, **When** công bố, **Then** từ chối và chỉ rõ tiêu chí lỗi; không lộ bản chấm nháp.
+1. **[AC-008-07]** **Given** bài Writing đã nộp, **When** giáo viên sở hữu lớp mở màn chấm, **Then** thấy bài bất biến, số từ và bốn tiêu chí TR, CC, LR, GRA.
+2. **[AC-008-08]** **Given** điểm thuộc 0–9 bước 0,5 và nhận xét theo tiêu chí, **When** lưu nháp, **Then** bản chấm ghi người chấm nhưng học sinh vẫn chỉ thấy trạng thái đã nộp.
+3. **[AC-008-09]** **Given** đủ bốn điểm hợp lệ, **When** giáo viên công bố, **Then** band tổng và điểm/nhận xét của bốn tiêu chí cùng hiện cho học sinh; bản công bố không sửa được trong MVP.
+4. **[AC-008-10]** **Given** thiếu điểm hoặc điểm ngoài miền, **When** công bố, **Then** từ chối và chỉ rõ tiêu chí lỗi; không lộ bản chấm nháp.
 
 ### User Story 4 - Gợi ý AI cho giáo viên (Priority: P2, SHOULD)
 
@@ -52,8 +52,8 @@ Giáo viên có thể yêu cầu và xem trạng thái gợi ý AI trên màn ch
 
 **Acceptance Scenarios**:
 
-1. **Given** AI được bật, **When** giáo viên yêu cầu gợi ý, **Then** giao diện tiếp tục cho nhập điểm và hiển thị trạng thái từ dịch vụ.
-2. **Given** AI lỗi hoặc bị tắt, **When** giáo viên chấm tay, **Then** lưu nháp/công bố MUST vẫn hoạt động.
+1. **[AC-008-11]** **Given** AI được bật, **When** giáo viên yêu cầu gợi ý, **Then** giao diện tiếp tục cho nhập điểm và hiển thị trạng thái từ dịch vụ.
+2. **[AC-008-12]** **Given** AI lỗi hoặc bị tắt, **When** giáo viên chấm tay, **Then** lưu nháp/công bố MUST vẫn hoạt động.
 
 ### Edge Cases
 
@@ -108,3 +108,10 @@ Giáo viên có thể yêu cầu và xem trạng thái gợi ý AI trên màn ch
 - H5: Khánh bàn giao API-32..34; H6: bàn giao `hs-ket-qua` và `gv-cham` cho Cluster B/D tích hợp, theo mốc bản nháp T-026.
 - T-035 của Vũ tổng hợp coverage/traceability; unit và integration cho logic Cluster C thuộc PR Cluster C. TC-027 E2E do Quân theo bản nháp; TC-025/028/029 và TC-026/004 có owner trong baseline khác nhau, cần cập nhật sau planning.
 - Chỉ bắt đầu T-040 nếu PO kéo SHOULD, T-034 MUST hoàn tất, T-039 của Quang có API-37/38; mặc định tắt. Các điều kiện cắt SHOULD trong T-026 là **đề xuất**.
+
+## History
+
+| Version | Date | Author | Summary |
+| --- | --- | --- | --- |
+| 1.0 | 2026-12-07 | Khánh | Khởi tạo đặc tả `008-grading-results` cho Sprint 2 Cluster C (`T-030`, `T-031`, `T-033`, `T-034`, `T-037`, `T-040`). |
+| 1.1 | 2026-12-29 | Vũ | Bổ sung mã truy vết `AC-008-01..12` cho 12 kịch bản nghiệm thu và thêm mục History. |

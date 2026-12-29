@@ -53,7 +53,7 @@ async function join(page: Page, code: string, name: string) {
   await expect(page.getByRole("region", { name: "Danh sách lớp" }).getByRole("link", { name, exact: true })).toBeVisible();
 }
 
-test("[FR-CLS-02][FR-CLS-03][TC-006] preview, confirm, regenerate code, join several classes and keep existing membership", async ({ browser, baseURL }) => {
+test("[FR-CLS-02][FR-CLS-03][TC-006][AC-002-02][AC-002-04][AC-002-05] preview, confirm, regenerate code, join several classes and keep existing membership", async ({ browser, baseURL }) => {
   const teacher = await actor(browser, baseURL!, "TEACHER");
   const student = await actor(browser, baseURL!, "STUDENT");
   try {
@@ -93,7 +93,7 @@ test("[FR-CLS-02][FR-CLS-03][TC-006] preview, confirm, regenerate code, join sev
   } finally { await teacher.context.close(); await student.context.close(); }
 });
 
-test("[FR-CLS-05][FR-CLS-06][TC-007] validate session, show schedule of all enrolled classes and open meeting link", async ({ browser, baseURL }, testInfo) => {
+test("[FR-CLS-05][FR-CLS-06][TC-007][AC-002-10][AC-002-11] validate session, show schedule of all enrolled classes and open meeting link", async ({ browser, baseURL }, testInfo) => {
   const teacher = await actor(browser, baseURL!, "TEACHER");
   const student = await actor(browser, baseURL!, "STUDENT");
   try {

@@ -33,7 +33,7 @@ function assertNoAnswerKeys(value: unknown, path = "$"): void {
 }
 
 describe("[FR-TAKE-06][NFR-REL-03] API-29 sync with per-question last-writer-wins", () => {
-  it("applies a batch, returns the SyncAck after commit with a fresh anchor and persists the review flag", async () => {
+  it("[AC-006-11] applies a batch, returns the SyncAck after commit with a fresh anchor and persists the review flag", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "reading", t0 });
     const session = (await start(s)).body.data;
@@ -82,7 +82,7 @@ describe("[FR-TAKE-06][NFR-REL-03] API-29 sync with per-question last-writer-win
       .toMatchObject({ value: "NOT_GIVEN", markedForReview: true });
   });
 
-  it("two devices: an older packet arriving later is SUPERSEDED and the newest row survives", async () => {
+  it("[AC-006-08] two devices: an older packet arriving later is SUPERSEDED and the newest row survives", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     const first = (await start(s)).body.data;
@@ -108,7 +108,7 @@ describe("[FR-TAKE-06][NFR-REL-03] API-29 sync with per-question last-writer-win
     expect(rows[0].response).toEqual({ text: "device two at 10:11", word_count: 4 });
   });
 
-  it("rejects invalid changes individually while valid changes in the same batch are written", async () => {
+  it("[AC-006-09] rejects invalid changes individually while valid changes in the same batch are written", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "reading", t0 });
     const session = (await start(s)).body.data;
@@ -141,7 +141,7 @@ describe("[FR-TAKE-06][NFR-REL-03] API-29 sync with per-question last-writer-win
     expect(attempt.lastSyncedAt).toBeNull();
   });
 
-  it("retry with the same operationKey does not write again and returns the stored outcomes with the latest canonical", async () => {
+  it("[AC-006-12] retry with the same operationKey does not write again and returns the stored outcomes with the latest canonical", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "reading", t0 });
     const session = (await start(s)).body.data;
@@ -188,7 +188,7 @@ describe("[FR-TAKE-06][NFR-REL-03] API-29 sync with per-question last-writer-win
 });
 
 describe("[NFR-TIME-02][BR-TAKE-06] API-29 grace window", () => {
-  it("accepts a packet received exactly at closeAt (only changes before endsAt), rejects after closeAt", async () => {
+  it("[AC-006-10] accepts a packet received exactly at closeAt (only changes before endsAt), rejects after closeAt", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0, durationMinutes: 40 });
     const session = (await start(s)).body.data;
@@ -212,7 +212,7 @@ describe("[NFR-TIME-02][BR-TAKE-06] API-29 grace window", () => {
     expect(row.response).toMatchObject({ text: "at 10:39:50" });
   });
 
-  it("ATTEMPT_CLOSED takes precedence over GRACE_EXPIRED for a submitted attempt", async () => {
+  it("[AC-006-10] ATTEMPT_CLOSED takes precedence over GRACE_EXPIRED for a submitted attempt", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     const session = (await start(s)).body.data;

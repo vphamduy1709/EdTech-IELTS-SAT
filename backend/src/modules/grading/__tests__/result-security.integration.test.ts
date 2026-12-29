@@ -37,7 +37,7 @@ function containsSensitiveFields(value: unknown): boolean {
 }
 
 describe("[FR-GRD-06][TC-026] Student result and review release", () => {
-  it("returns Reading aggregate at before/equal cutoff; releases answers only after DB time is strictly greater", async () => {
+  it("[AC-008-04][AC-008-05] returns Reading aggregate at before/equal cutoff; releases answers only after DB time is strictly greater", async () => {
     const { s, t0, attemptId } = await submittedReading();
     for (const instant of [at(t0, 120, 29, 999), at(t0, 120, 30)]) {
       s.time.set(instant);
@@ -96,7 +96,7 @@ describe("[FR-GRD-06][TC-026] Student result and review release", () => {
     expect((await get(s, reviewPath(attemptId))).body.error.code).toBe("WRONG_EXAM_SKILL");
   });
 
-  it("shows Writing pending without draft values and published rubric only after publication", async () => {
+  it("[AC-008-06] shows Writing pending without draft values and published rubric only after publication", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     const opened = await start(s);
