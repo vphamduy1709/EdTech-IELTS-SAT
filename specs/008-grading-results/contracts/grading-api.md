@@ -7,8 +7,8 @@ Canonical: `docs/architecture/Overall Design/API contract/03-api-contract-v1.1.m
 | 32 | GET `/api/v1/attempts/{attemptId}/writing-work` | Teacher owner | Submitted Writing essay, word count, rubric; no AI job |
 | 33 | PUT `/api/v1/attempts/{attemptId}/writing-grade/draft` | Teacher owner | Full replacement of 0–4 unique scores, Origin; overall null if incomplete; no Student visibility |
 | 34 | POST `/api/v1/attempts/{attemptId}/writing-grade/publish` | Teacher owner | Four valid scores, Origin and `Idempotency-Key`; atomic publish, band projection, audit; retry same key same outcome |
-| 35 | GET `/api/v1/attempts/{attemptId}/result` | Student owner | Reading summary only; Writing pending status only or published rubric |
-| 36 | GET `/api/v1/attempts/{attemptId}/reading-review` | Student owner | Submitted Reading, DB now strictly > Assignment deadline + 30s; only then question keys/correctness |
+| 35 | GET `/api/v1/attempts/{attemptId}/result` | Student owner | Reading summary (plus `hs-ket-qua` display metadata: `examTitle`, `className`, `targetBand`, `submittedAt`, `elapsedMinutes`, `reviewAvailableAt`); Writing pending status only or published rubric (with display metadata) |
+| 36 | GET `/api/v1/attempts/{attemptId}/reading-review` | Student owner | Submitted Reading, DB now strictly > Assignment deadline + 30s; only then question keys/correctness, plus v1.2 `studentAnswerLabel` / `correctAnswerLabels` so UI displays option labels and text instead of internal UUIDs |
 | 37 (SHOULD) | POST `/api/v1/attempts/{attemptId}/ai-suggestions` | Teacher owner | T-040 frontend call only, backend T-039 |
 | 38 (SHOULD) | GET `/api/v1/ai-suggestions/{jobId}` | Teacher owner | T-040 polling only, backend T-039 |
 

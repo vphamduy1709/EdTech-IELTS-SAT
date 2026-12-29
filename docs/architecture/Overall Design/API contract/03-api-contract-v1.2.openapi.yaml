@@ -15391,6 +15391,29 @@ components:
           minimum: 0
           maximum: 9
           multipleOf: 0.5
+        examTitle:
+          type: string
+        className:
+          type: string
+        targetBand:
+          anyOf:
+          - type: number
+            minimum: 0
+            maximum: 9
+          - type: 'null'
+        submittedAt:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+        elapsedMinutes:
+          anyOf:
+          - type: integer
+            minimum: 1
+          - type: 'null'
+        reviewAvailableAt:
+          type: string
+          format: date-time
       required:
       - attemptId
       - skill
@@ -15449,6 +15472,26 @@ components:
             $ref: '#/components/schemas/WritingTaskResult'
           minItems: 1
           maxItems: 2
+        examTitle:
+          type: string
+        className:
+          type: string
+        targetBand:
+          anyOf:
+          - type: number
+            minimum: 0
+            maximum: 9
+          - type: 'null'
+        submittedAt:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+        elapsedMinutes:
+          anyOf:
+          - type: integer
+            minimum: 1
+          - type: 'null'
       required:
       - attemptId
       - skill
@@ -16876,6 +16919,29 @@ components:
           minimum: 0
           maximum: 9
           multipleOf: 0.5
+        examTitle:
+          type: string
+        className:
+          type: string
+        targetBand:
+          anyOf:
+          - type: number
+            minimum: 0
+            maximum: 9
+          - type: 'null'
+        submittedAt:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+        elapsedMinutes:
+          anyOf:
+          - type: integer
+            minimum: 1
+          - type: 'null'
+        reviewAvailableAt:
+          type: string
+          format: date-time
       required:
       - attemptId
       - skill

@@ -28,7 +28,7 @@ Học sinh xem điểm Reading ngay sau nộp, rồi xem đáp án từng câu k
 **Acceptance Scenarios**:
 
 1. **Given** Reading đã nộp và giờ server chưa vượt `assignment.deadline + 30s`, **When** học sinh xem kết quả hoặc cố mở review, **Then** chỉ có điểm tổng; không có answer key, `isCorrect`, đúng/sai từng câu hay trường tương đương trong bất kỳ phản hồi nào.
-2. **Given** giờ server đã vượt mốc đó, **When** chính học sinh mở review, **Then** thấy câu trả lời, đáp án đúng và đúng/sai từng câu.
+2. **Given** giờ server đã vượt mốc đó, **When** chính học sinh mở review, **Then** thấy câu trả lời, đáp án đúng và đúng/sai từng câu trên giao diện `hs-ket-qua` khớp wireframe T-013 (dùng `studentAnswerLabel`/`correctAnswerLabels` để không hiện UUID nội bộ, có bộ lọc `Tất cả` / `Sai` và badge `Đúng` / `Sai`).
 3. **Given** Writing chỉ có bản chấm nháp, **When** học sinh mở kết quả, **Then** chỉ thấy trạng thái chờ chấm; không thấy điểm, nhận xét hoặc gợi ý AI.
 
 ### User Story 3 - Giáo viên chấm Writing (Priority: P1, MUST)
