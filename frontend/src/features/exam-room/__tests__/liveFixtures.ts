@@ -1,6 +1,6 @@
 // Server giả cho test phòng thi thật (T-028): trả lời API-28..31 đúng hình dạng của API contract v1.1.1
 // qua `fetch` giả. Chỉ dùng trong test.
-import type { AttemptSession, SafeExamDto, SubmitInput } from "../live/attempt.api.ts";
+import type { AttemptSession, SafeExamDto, StudentResult, SubmitInput } from "../live/attempt.api.ts";
 import type { AnswerChange, AnswerSnapshot, SyncInput } from "../storage/syncTypes.ts";
 
 export const ASSIGNMENT_ID = "a0000000-0000-4000-8000-000000000001";
@@ -52,6 +52,8 @@ export const writingExamDto: SafeExamDto = {
   minWords: 250,
   essayQuestionId: ESSAY_ID,
 };
+
+const readingResult: StudentResult = { attemptId: ATTEMPT_ID, skill: "READING", status: "GRADED", rawCorrect: 1, totalQuestions: 3, band: 2.5 };
 
 interface StoredAnswer {
   value: string | null;
@@ -168,7 +170,7 @@ export class FakeAttemptServer {
           submittedAt: new Date(this.now).toISOString(),
           submissionType: input.submissionType,
           submitSource: input.submissionType === "AUTO" ? "CLIENT_TIMEOUT" : "MANUAL",
-          result: { attemptId: ATTEMPT_ID, skill: "READING", status: "GRADED", rawCorrect: 1, totalQuestions: 3, band: 2.5 },
+          result: readingResult,
           outcomes,
         },
       });
@@ -178,12 +180,13 @@ export class FakeAttemptServer {
       data: {
         ...this.timing(),
         status: this.status,
-        resultStatus: "PENDING",
+        resultStatus: open ? "PENDING" : "GRADED",
         submittedAt: open ? null : new Date(this.now).toISOString(),
         submissionType: open ? null : "MANUAL",
         submitSource: open ? null : "MANUAL",
         canEdit: open && this.now < this.endsAt,
         answers: open ? this.snapshots() : [],
+        ...(open ? {} : { result: readingResult }),
       },
     });
   };

@@ -33,7 +33,7 @@ export async function mutate<T = unknown>(
   return (await response.json()).data;
 }
 
-export async function assignReading(teacher: BrowserContext, student: BrowserContext, origin: string) {
+export async function assignReading(teacher: BrowserContext, student: BrowserContext, origin: string, deadlineMs = 600_000) {
   const cls = await mutate<{ id: string; joinCode: string }>(teacher, origin, "/classes", {
     name: "Lớp Reading E2E", description: "", targetBand: 6.5,
   }, 201);
@@ -51,7 +51,7 @@ export async function assignReading(teacher: BrowserContext, student: BrowserCon
   }, 200, "PUT");
   await mutate(teacher, origin, `/exams/${exam.examId}/publish`, undefined, 200);
   const now = Date.now();
-  const deadline = new Date(now + 600_000).toISOString();
+  const deadline = new Date(now + deadlineMs).toISOString();
   const assignment = await mutate<{ id: string }>(teacher, origin, "/assignments", {
     classId: cls.id, examId: exam.examId, opensAt: new Date(now - 60_000).toISOString(),
     deadline, durationMinutes: 15,

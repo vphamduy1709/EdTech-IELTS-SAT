@@ -11,7 +11,7 @@ import { ReadingExamRoom } from "../ReadingExamRoom.tsx";
 import { WritingExamRoom } from "../WritingExamRoom.tsx";
 import { failureKindOf, SyncTransportError } from "../storage/syncTransport.ts";
 import { useAutosave } from "../storage/useAutosave.ts";
-import { startAttempt, submitAttempt, type AttemptSession, type SubmitResult } from "./attempt.api.ts";
+import { getAttemptStatus, startAttempt, submitAttempt, type AttemptSession, type StudentResult, type SubmitResult } from "./attempt.api.ts";
 import { HttpSyncTransport } from "./httpSyncTransport.ts";
 import { draftsFromSnapshots, localDeadlineOf, submitSignatureOf } from "./liveSession.ts";
 import "../exam-room.css";
@@ -22,7 +22,7 @@ export const AUTO_SUBMIT_RETRY_MS = 2000;
 
 type Finished =
   | { kind: "submitted"; result: SubmitResult }
-  | { kind: "closed" }
+  | { kind: "closed"; attemptId: string }
   | { kind: "grace-expired" };
 
 type PageState =
@@ -163,7 +163,7 @@ function LiveExamSession({ session, receivedAt, user, onFinished }: {
         if (kind !== "network" && kind !== "retryable") submitKey.current = null;
         if (kind === "closed") {
           // 409 ATTEMPT_CLOSED (đã nộp ở thiết bị khác / job đã đóng) hoặc GRACE_EXPIRED (job sẽ đóng).
-          await finishOnce(error instanceof SyncTransportError && error.code === "GRACE_EXPIRED" ? { kind: "grace-expired" } : { kind: "closed" });
+          await finishOnce(error instanceof SyncTransportError && error.code === "GRACE_EXPIRED" ? { kind: "grace-expired" } : { kind: "closed", attemptId });
           return;
         }
         if (kind === "network" || kind === "retryable") {
@@ -206,8 +206,8 @@ function LiveExamSession({ session, receivedAt, user, onFinished }: {
 
   // Server báo bài đã đóng (ví dụ đã nộp ở thiết bị khác): dừng phòng thi.
   useEffect(() => {
-    if (autosave.blocked === "closed") void finishOnce({ kind: "closed" });
-  }, [autosave.blocked, finishOnce]);
+    if (autosave.blocked === "closed") void finishOnce({ kind: "closed", attemptId });
+  }, [attemptId, autosave.blocked, finishOnce]);
 
   const controller = useMemo(() => (timeUp ? { ...autosave, locked: true } : autosave), [autosave, timeUp]);
   const onTimeUp = useCallback(() => setTimeUp(true), []);
@@ -253,6 +253,23 @@ function LiveExamSession({ session, receivedAt, user, onFinished }: {
 const timeFormat = new Intl.DateTimeFormat("vi-VN", { hour: "2-digit", minute: "2-digit" });
 
 function LiveExamFinished({ finished, skill, detailPath }: { finished: Finished; skill: "Reading" | "Writing"; detailPath: string }) {
+  const closedAttemptId = finished.kind === "closed" ? finished.attemptId : null;
+  const [closedResult, setClosedResult] = useState<StudentResult | null>(null);
+
+  // Bài đã đóng mà máy này không có phản hồi nộp (rớt mạng lúc nộp, nộp ở thiết bị khác): hỏi API-31 để lấy điểm.
+  // Bài chưa được server đóng (quá ân hạn, job chưa chạy) thì chưa có kết quả; lỗi thì giữ màn hình không điểm.
+  useEffect(() => {
+    if (closedAttemptId === null) return;
+    let cancelled = false;
+    getAttemptStatus(closedAttemptId).then((view) => {
+      if (!cancelled && view.status === "SUBMITTED" && view.result) setClosedResult(view.result);
+    }).catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [closedAttemptId]);
+
+  const result = finished.kind === "submitted" ? finished.result.result : closedResult;
   let title = "Đã nộp bài";
   let body = `Bài ${skill} đã được ghi nhận.`;
   if (finished.kind === "submitted") {
@@ -272,8 +289,14 @@ function LiveExamFinished({ finished, skill, detailPath }: { finished: Finished;
       <section className="exam-completion-card">
         <h1>{title}</h1>
         <p>{body}</p>
+        {result?.skill === "READING" && (
+          <p>Band Reading <strong>{result.band.toFixed(1)}</strong> · Câu đúng {result.rawCorrect} / {result.totalQuestions}</p>
+        )}
         <div className="exam-completion-actions">
-          <Link className="exam-button exam-button--primary" to={detailPath}>Xem bài được giao</Link>
+          {result && (
+            <Link className="exam-button exam-button--primary" to={`/student/attempts/${result.attemptId}/result`}>Xem kết quả</Link>
+          )}
+          <Link className={`exam-button${result ? "" : " exam-button--primary"}`} to={detailPath}>Xem bài được giao</Link>
           <Link className="exam-button" to="/student">Về trang chủ</Link>
         </div>
       </section>
