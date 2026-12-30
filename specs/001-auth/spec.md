@@ -18,8 +18,12 @@ Là một Guest (Teacher hoặc Student), tôi muốn đăng ký tài khoản b�
 
 **Acceptance Scenarios**:
 
-1. **[AC-001-01]** **Given** Guest đang ở trang `/register`, **When** nhập đầy đủ họ tên, email chưa tồn tại, mật khẩu `>= 8` ký tự, chọn `Teacher`, bấm Đăng ký, **Then** hệ thống tạo `users` + `org_members(role='teacher')` + `auth_sessions`, set cookie `HttpOnly` 24h và chuyển hướng sang `/teacher`.
+1. **[AC-001-01]** **Given** Guest đang ở trang `/register`, **When** nhập đầy đủ họ tên, email chưa tồn tại, mật khẩu `>= 8` ký tự, chọn `Teacher`, bấm Tạo tài khoản, **Then** hệ thống tạo `users` + `org_members(role='teacher')` + `auth_sessions`, set cookie `HttpOnly` 24h và chuyển hướng sang `/teacher`.
 2. **[AC-001-02]** **Given** Guest đang ở trang `/register`, **When** nhập email đã tồn tại (không phân biệt hoa/thường) hoặc mật khẩu `< 8` ký tự, **Then** server từ chối (`409` cho email trùng, `422` cho validation), giao diện báo lỗi ngay tại ô tương ứng và giữ lại họ tên, email, vai trò (chỉ xóa/giữ an toàn ô mật khẩu).
+
+**History (US1):**
+- v1 (2026-11-29, Team): Khởi tạo.
+- v2 (2026-12-31, PO Vũ): `CR-12` / `D-19` — `AC-001-01` đổi tên nút "Đăng ký" thành "Tạo tài khoản"; hành vi giữ nguyên.
 
 ---
 
@@ -93,3 +97,4 @@ Là hệ thống, mọi API nghiệp vụ phải kiểm tra xác thực, vai tr�
 | --- | --- | --- | --- |
 | 1.0 | 2026-11-29 | Team (Spec Kit) | Khởi tạo và phê duyệt đặc tả `001-auth` cho Sprint 1 (`FR-AUTH-01..03`, `UC-01`). |
 | 1.1 | 2026-12-28 | Vũ | Bổ sung mã truy vết `AC-001-01..08` cho 8 kịch bản nghiệm thu và thêm mục History. |
+| 1.2 | 2026-12-31 | Vũ | Áp dụng `CR-12` / `D-19`: `AC-001-01` đổi tên nút thành "Tạo tài khoản"; trang giới thiệu và cách mở form đặc tả ở `specs/015-landing-login`. |

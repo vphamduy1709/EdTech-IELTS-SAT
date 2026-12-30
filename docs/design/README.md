@@ -14,9 +14,10 @@ Dựa trên **Design 1**, nhóm đã chốt phương án chính thức cho toàn
 | Thư mục | Nội dung | Mở |
 | --- | --- | --- |
 | `design-1/app/` | 17 màn Giáo viên, Học sinh, Đăng nhập, Đăng ký (mặc định mở đúng cấu hình đã chốt: Phương án B · Inset · Vivid · Xanh biển) | [`design-1/app/wireframe.html`](design-1/app/wireframe.html) |
+| `design-2/landing/` | Trang giới thiệu, Đăng nhập, Đăng ký (CR-12) | [`design-2/landing/index.html`](design-2/landing/index.html) |
 | `design-1/exam-room/` | Phòng thi Reading và Writing Task 2 (mặc định mở đúng cấu hình đã chốt: Phương án B · Luyện tập (Ấm) · Xanh biển) | [`design-1/exam-room/wireframe.html`](design-1/exam-room/wireframe.html) |
 
-Hai file mở thẳng bằng trình duyệt, không cần mạng (nhờ thư mục `vendor/`). Nút "Bắt đầu làm bài" ở màn Trước khi thi dẫn thẳng sang phòng thi theo đúng cấu hình đã chốt.
+Các file mở thẳng bằng trình duyệt, không cần mạng (nhờ thư mục `vendor/`). Nút "Bắt đầu làm bài" ở màn Trước khi thi dẫn thẳng sang phòng thi theo đúng cấu hình đã chốt.
 
 **Trạng thái duyệt:** Đã chốt (dựa trên Design 1: Phương án B, Inset Vivid, Xanh biển; Phòng thi Phương án B, Luyện tập (Ấm), Xanh biển).
 
@@ -34,3 +35,17 @@ Các màn Teacher soạn đề trong `design-1/app/wireframe.html` có một s�
 | F | Header trình soạn đề | Nút "Xem thử"; khung "Học sinh sẽ thấy" ở màn Writing | Giữ khung xem trước Writing (chỉ client); chưa làm "Xem thử" cho Reading |
 
 Quyết định ghi tại [`change-decision-log.md`](../planning/change-decision-log.md) (CR-09 / D-08).
+
+## Trang giới thiệu, Đăng nhập, Đăng ký (CR-12, 31/12/2026)
+
+Ba màn này theo [`design-2/landing/index.html`](design-2/landing/index.html), thay cho hai màn Đăng nhập, Đăng ký trong `design-1/app/wireframe.html` (giữ nguyên để đối chiếu). Các màn khác giữ theo Design 1 đã chốt ở T-013. Phần theo dõi học sinh trong [`design-2/app/`](design-2/app/wireframe.html) là đề xuất, **chưa được duyệt để làm**.
+
+Bản cài đặt T-082 khác bản mẫu ở ba điểm:
+
+| # | Chỗ | Bản mẫu | Bản cài đặt |
+| --- | --- | --- | --- |
+| A | Ảnh đầu trang (Tổng quan của giáo viên, lời nhắc trên điện thoại học sinh) | Không có nhãn | Có nhãn "Sắp có", vì hai màn này chưa có trong app |
+| B | Tab Chấm Writing; mục hỏi đáp "AI có tự chấm Writing không?" | Có nhắc gợi ý AI | Bỏ cả hai cho tới khi bật tính năng gợi ý AI |
+| C | Tên sản phẩm trong app | Trang mẫu ghi IELTS Prep, menu app đang ghi "IELTS & SAT" | Dùng IELTS Prep ở mọi chỗ |
+
+Quyết định ghi tại [`change-decision-log.md`](../planning/change-decision-log.md) (CR-12 / D-19). Đặc tả: [`specs/015-landing-login`](../../specs/015-landing-login/spec.md).

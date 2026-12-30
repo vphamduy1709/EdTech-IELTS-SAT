@@ -6,7 +6,7 @@
 
 Tài liệu này chuyển hóa toàn bộ yêu cầu từ phân tích các bên liên quan (Stakeholder Analysis), quy tắc nghiệp vụ (Business Rules), đặc tả phần mềm (SRS bản 19/11/2026) và 8+1 Use Case thành danh sách User Story chuẩn Agile cho giai đoạn MVP của nền tảng luyện thi IELTS (kỹ năng Reading và Writing Task 2), cùng phần mở rộng Listening, Speaking và Writing Task 1 của Sprint 3 (mới) theo CR-10. Mỗi User Story gắn chặt với giá trị giải quyết điểm đau thực tế của giáo viên và học sinh khi thay thế quy trình rời rạc qua Zalo, Google Forms, Google Docs và Google Meet.
 
-Tài liệu có 55 User Story (45 MUST + 10 SHOULD), bao phủ 65 yêu cầu chức năng (53 MUST + 12 SHOULD) và các hành vi ràng buộc từ 26 yêu cầu phi chức năng (19 MUST + 7 SHOULD). Trong đó baseline MVP có 39 story, 43 FR và 18 NFR; Sprint 3 (mới) thêm 16 story, 22 FR và 8 NFR theo CR-10. Các câu chuyện được chia thành 8 Epic tương ứng với 8 module của SRS (AUTH, CLS, EXM, ASG, TAKE, GRD, DSH, NTF), đi kèm tiêu chí nghiệm thu Given–When–Then làm cơ sở viết Issue trên GitHub, lập kế hoạch Sprint và xây dựng test tự động.
+Tài liệu có 56 User Story (45 MUST + 11 SHOULD), bao phủ 66 yêu cầu chức năng (53 MUST + 13 SHOULD) và các hành vi ràng buộc từ 26 yêu cầu phi chức năng (19 MUST + 7 SHOULD). Trong đó baseline MVP có 39 story, 43 FR và 18 NFR; Sprint 3 (mới) thêm 17 story, 23 FR và 8 NFR theo CR-10 và CR-12. Các câu chuyện được chia thành 8 Epic tương ứng với 8 module của SRS (AUTH, CLS, EXM, ASG, TAKE, GRD, DSH, NTF), đi kèm tiêu chí nghiệm thu Given–When–Then làm cơ sở viết Issue trên GitHub, lập kế hoạch Sprint và xây dựng test tự động.
 
 ### **1.1 Vai trò người dùng (Personas)**
 
@@ -27,7 +27,7 @@ Dựa trên Stakeholder Analysis (SH-01, SH-02) và SRS mục 2.2, hệ thống 
 
 | **Epic / Module** | **Use Case** | **Số US MUST** | **Số US SHOULD** | **FR bao phủ** | **Sprint chính** |
 | --- | --- | --- | --- | --- | --- |
-| F01 · AUTH – Xác thực & Phân quyền | UC-01 | 3 | 0 | FR-AUTH-01..03 (3 MUST) | Sprint 1 |
+| F01 · AUTH – Xác thực & Phân quyền | UC-01 | 3 | 1 | FR-AUTH-01..04 (3 MUST, 1 SHOULD) | Sprint 1 / Sprint 3 (mới) |
 | F02 · CLS – Lớp học & Buổi học | UC-02, UC-03 | 6 | 1 | FR-CLS-01..07 (6 MUST, 1 SHOULD) | Sprint 1 / Backlog |
 | F03 · EXM – Soạn đề 4 kỹ năng | UC-04 | 8 | 2 | FR-EXM-01..14 (10 MUST, 4 SHOULD) | Sprint 1 / Sprint 3 (mới) |
 | F04 · ASG – Giao bài & Nộp bài | UC-05 | 5 | 0 | FR-ASG-01..05 (5 MUST) | Sprint 1 / Sprint 3 (mới) |
@@ -35,7 +35,7 @@ Dựa trên Stakeholder Analysis (SH-01, SH-02) và SRS mục 2.2, hệ thống 
 | F06 · GRD – Chấm bài & Kết quả | UC-07, UC-08 | 9 | 2 | FR-GRD-01..14 (12 MUST, 2 SHOULD) | Sprint 2 / Sprint 3 (mới) |
 | F07 · DSH – Trang chủ & Thống kê | UC-09 (đề xuất) | 1 | 3 | FR-DSH-01..04 (1 MUST, 3 SHOULD) | Sprint 2 / Backlog |
 | F08 · NTF – Thông báo trong ứng dụng | Mở rộng UC-05, 07 | 0 | 2 | FR-NTF-01..02 (2 SHOULD) | Backlog (P1-4) |
-| Tổng cộng (8 Epic) | UC-01..09 | 45 | 10 | 53 MUST + 12 SHOULD = 65 FR | S1: 18 FR; S2: 17 FR; Sprint 3 (mới): 18 FR MUST |
+| Tổng cộng (8 Epic) | UC-01..09 | 45 | 11 | 53 MUST + 13 SHOULD = 66 FR | S1: 18 FR; S2: 17 FR; Sprint 3 (mới): 18 FR MUST |
 
 ## **2. Epic F01: Xác thực & Phân quyền (AUTH)**
 
@@ -47,8 +47,9 @@ Epic AUTH thiết lập cổng vào an toàn cho Guest trở thành Teacher ho�
 
 **Ràng buộc & Truy vết:** BR: BR-AUTH-01..04 | NFR: NFR-SEC-01 | Mật khẩu chỉ lưu dạng băm một chiều có salt, không ghi log plaintext
 
-- **AC1 (Đăng ký hợp lệ): Given** Guest ở trang Đăng ký với email chua@example.com chưa tồn tại; **When** Guest nhập đủ họ tên, email, mật khẩu ≥ 8 ký tự, chọn vai trò Teacher hoặc Student và bấm Đăng ký; **Then** hệ thống tạo tài khoản (lưu mật khẩu dạng băm có salt), tự động đăng nhập tạo phiên 24 giờ và chuyển tới trang chủ tương ứng vai trò.
+- **AC1 (Đăng ký hợp lệ): Given** Guest ở trang Đăng ký với email chua@example.com chưa tồn tại; **When** Guest nhập đủ họ tên, email, mật khẩu ≥ 8 ký tự, chọn vai trò Teacher hoặc Student và bấm Tạo tài khoản; **Then** hệ thống tạo tài khoản (lưu mật khẩu dạng băm có salt), tự động đăng nhập tạo phiên 24 giờ và chuyển tới trang chủ tương ứng vai trò.
 - **AC2 (Email trùng hoặc mật khẩu ngắn): Given** đã có tài khoản email lan@example.com; **When** Guest đăng ký bằng email lan@example.com hoặc mật khẩu 7 ký tự; **Then** hệ thống từ chối tạo tài khoản, báo lỗi tại ô tương ứng và giữ nguyên các giá trị đã nhập trừ mật khẩu.
+- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, PO Vũ): `CR-12` / `D-19` — AC1 đổi tên nút "Đăng ký" thành "Tạo tài khoản".
 
 **US-AUTH-02 – Đăng nhập, đăng xuất và hết hạn phiên 24 giờ  \[MUST\]**  •  Sprint: Sprint 1  •  UC-01  •  FR-AUTH-02
 
@@ -68,6 +69,19 @@ Epic AUTH thiết lập cổng vào an toàn cho Guest trở thành Teacher ho�
 
 - **AC1 (Student gọi API trái phép): Given** Student A không thuộc lớp IELTS-7.0; **When** Student A gọi trực tiếp API lấy danh sách học sinh hoặc bài tập của lớp IELTS-7.0, hoặc gọi API tạo lớp của Teacher; **Then** server trả lỗi không có quyền (403) và không trả dữ liệu.
 - **AC2 (Teacher truy cập lớp của Teacher khác): Given** Teacher A sở hữu lớp A, Teacher B sở hữu lớp B; **When** Teacher A gửi yêu cầu sửa hoặc xem bài nộp của lớp B; **Then** server từ chối truy cập vì không phải chủ sở hữu lớp B.
+
+**US-AUTH-04 – Xem trang giới thiệu rồi đăng ký hoặc đăng nhập  \[SHOULD\]**  •  Sprint: Sprint 3 (mới)  •  UC-01  •  FR-AUTH-04
+
+**Là một Guest**, tôi muốn xem sản phẩm làm được gì trước khi tạo tài khoản, để *biết nó có hợp với việc dạy hoặc học IELTS của mình không*.
+
+**Ràng buộc & Truy vết:** `CR-12`, `D-19` | Trang giới thiệu không hiển thị dữ liệu thật, lời chứng thực hoặc số liệu chưa kiểm chứng
+
+- **AC1 (Mở form): Given** Guest ở trang giới thiệu; **When** bấm Đăng nhập hoặc Tạo tài khoản; **Then** form tương ứng mở ngay trên trang và con trỏ nằm ở ô đầu tiên của form.
+- **AC2 (Đóng form): Given** form đang mở; **When** Guest bấm nút đóng hoặc phím Esc; **Then** form đóng và Guest vẫn ở trang giới thiệu.
+- **AC3 (Chọn sẵn vai trò): Given** Guest bấm "Tạo tài khoản giáo viên"; **When** form đăng ký mở; **Then** vai trò Teacher được chọn sẵn.
+- **AC4 (Giữ đường về phòng thi): Given** Student hết phiên khi đang thi và được đưa về form đăng nhập; **When** chuyển qua lại giữa hai form hoặc đóng rồi mở lại; **Then** sau khi đăng nhập vẫn quay về đúng bài thi.
+- **AC5 (Tính năng chưa có): Given** trang nói tới hoặc có ảnh của một tính năng chưa có trong app; **When** Guest xem phần đó; **Then** thấy nhãn "Sắp có" ở chính phần đó.
+- **History:** v1 (2026-12-31, PO Vũ): `CR-12` / `D-19` — khởi tạo.
 
 ## **3. Epic F02: Quản lý Lớp học & Buổi học (CLS)**
 
@@ -548,13 +562,14 @@ Epic NTF (SHOULD, P1-4) bổ sung biểu tượng chuông thông báo ngay trong
 
 ## **10. Ma trận Truy vết & Phạm vi ngoài MVP**
 
-Bảng dưới đây đối chiếu toàn bộ 55 User Story (45 MUST, 10 SHOULD) với 8 Use Case, 65 yêu cầu chức năng (FR) và các yêu cầu phi chức năng (NFR) trong SRS, đảm bảo không có yêu cầu nào bị bỏ sót trước khi bước vào kiểm thử và nghiệm thu.
+Bảng dưới đây đối chiếu toàn bộ 56 User Story (45 MUST, 11 SHOULD) với 8 Use Case, 66 yêu cầu chức năng (FR) và các yêu cầu phi chức năng (NFR) trong SRS, đảm bảo không có yêu cầu nào bị bỏ sót trước khi bước vào kiểm thử và nghiệm thu.
 
 | **Mã US** | **Epic** | **Ưu tiên** | **Sprint** | **Use Case** | **Mã FR liên kết** | **Mã NFR chính** |
 | --- | --- | --- | --- | --- | --- | --- |
 | US-AUTH-01 | F01 · AUTH | MUST | S1 | UC-01 | FR-AUTH-01 | NFR-SEC-01 |
 | US-AUTH-02 | F01 · AUTH | MUST | S1 | UC-01 | FR-AUTH-02 | NFR-SEC-01 |
 | US-AUTH-03 | F01 · AUTH | MUST | S1 | UC-01 | FR-AUTH-03 | NFR-SEC-02 |
+| US-AUTH-04 | F01 · AUTH | SHOULD | S3M (hàng đợi) | UC-01 | FR-AUTH-04 | – |
 | US-CLS-01 | F02 · CLS | MUST | S1 | UC-02 | FR-CLS-01 | – |
 | US-CLS-02 | F02 · CLS | MUST | S1 | UC-02 | FR-CLS-02 | – |
 | US-CLS-03 | F02 · CLS | MUST | S1 | UC-03 | FR-CLS-03 | – |
@@ -617,6 +632,7 @@ Bảng dưới đây đối chiếu toàn bộ 55 User Story (45 MUST, 10 SHOULD
 | 1.0 | 2026-11-28 | Team | Khởi tạo đặc tả User Stories baseline MVP (`US-AUTH`, `US-CLS`, `US-EXM`, `US-ASG`, `US-TAKE`, `US-GRD`, `US-DSH`, `US-NTF`). |
 | 1.1 | 2026-12-27 | PO (Vũ) | Áp dụng `CR-10` (Sprint 3 mới): bổ sung User Stories cho Listening, Speaking, Writing Task 1 và hiển thị đáp án nâng cao. |
 | 1.2 | 2026-12-30 | PO (Vũ) | Áp dụng `CR-11` / `D-18`: cập nhật `US-GRD-02` mở đáp án từng câu Reading ngay sau khi nộp & chấm (`submitted` + `graded`), giữ chặn khi `in_progress`; bổ sung 2 tầng History theo quy ước mới. |
+| 1.3 | 2026-12-31 | PO (Vũ) | Áp dụng `CR-12` / `D-19`: thêm `US-AUTH-04` (trang giới thiệu, form mở ngay trên trang); `US-AUTH-01` đổi tên nút trong AC1 thành "Tạo tài khoản". |
 
 ---
 

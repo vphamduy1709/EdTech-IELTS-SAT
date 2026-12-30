@@ -61,7 +61,7 @@ Tài liệu này không quy định kiến trúc, công nghệ hay cách triển
 | --- | --- | --- |
 | Teacher | Giáo viên sở hữu lớp và nội dung | Quản lý lớp, soạn đề, giao bài, chấm bài, xem thống kê |
 | Student | Học sinh tham gia lớp bằng mã lớp | Làm bài được giao, xem kết quả |
-| Guest | Người chưa đăng nhập | Chỉ xem trang đăng ký / đăng nhập |
+| Guest | Người chưa đăng nhập | Chỉ xem trang giới thiệu và form đăng ký / đăng nhập |
 
 ### **2.3 Môi trường vận hành**
 
@@ -86,7 +86,7 @@ Tài liệu này không quy định kiến trúc, công nghệ hay cách triển
 
 ## **3. Yêu cầu chức năng**
 
-Hệ thống có 8 module với 65 yêu cầu: 53 MUST và 12 SHOULD (baseline MVP 43, Sprint 3 (mới) thêm 22). Mỗi yêu cầu có mã FR-<MODULE>-<số> để truy vết sang thiết kế, issue trên GitHub và test case.
+Hệ thống có 8 module với 66 yêu cầu: 53 MUST và 13 SHOULD (baseline MVP 43, Sprint 3 (mới) thêm 23). Mỗi yêu cầu có mã FR-<MODULE>-<số> để truy vết sang thiết kế, issue trên GitHub và test case.
 
 ### **3.1 Xác thực và phân quyền (AUTH)**
 
@@ -95,6 +95,7 @@ Hệ thống có 8 module với 65 yêu cầu: 53 MUST và 12 SHOULD (baseline M
 | FR-AUTH-01 | Người dùng đăng ký bằng họ tên, email, mật khẩu (tối thiểu 8 ký tự) và chọn vai trò Teacher hoặc Student. Email là duy nhất. | MUST |
 | FR-AUTH-02 | Người dùng đăng nhập bằng email + mật khẩu; đăng xuất thì phiên đăng nhập kết thúc và các trang cần đăng nhập không truy cập được nữa. | MUST |
 | FR-AUTH-03 | Hệ thống kiểm tra vai trò và quyền sở hữu với mọi yêu cầu truy cập dữ liệu, không chỉ ẩn chức năng trên giao diện; ví dụ học sinh chỉ xem được lớp mình đã tham gia. | MUST |
+| FR-AUTH-04 | Người chưa đăng nhập xem được trang giới thiệu sản phẩm và mở form đăng ký, đăng nhập ngay trên trang đó. Tính năng chưa có trong app phải ghi nhãn "Sắp có". | SHOULD |
 
 ### **3.2 Quản lý lớp học (CLS)**
 
@@ -234,7 +235,7 @@ Hệ thống có 8 use case chính. Hai use case UC-04 và UC-06 được đặc
 
 | Mã | Use case | Tác nhân | Yêu cầu liên quan |
 | --- | --- | --- | --- |
-| UC-01 | Đăng ký / đăng nhập | Guest | FR-AUTH-01..03 |
+| UC-01 | Đăng ký / đăng nhập | Guest | FR-AUTH-01..04 |
 | UC-02 | Quản lý lớp và buổi học | Teacher | FR-CLS-01, 02, 04, 05, 07 |
 | UC-03 | Tham gia lớp bằng mã | Student | FR-CLS-03, 06 |
 | UC-04 | Soạn đề 4 kỹ năng | Teacher | FR-EXM-01..14 |

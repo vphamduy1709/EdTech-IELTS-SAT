@@ -23,13 +23,13 @@ This file is the entry point for AI coding agents working on this repository. Re
 | Non-functional requirements (`NFR-*`) | [`docs/requirements/non-functional-requirements.md`](docs/requirements/non-functional-requirements.md) |
 | Business rules (`BR-*`) | [`docs/requirements/business-rules.md`](docs/requirements/business-rules.md) |
 | Use cases (`UC-01`..`UC-08`; UC-09 mới là đề xuất) | [`docs/requirements/use-case-specification.md`](docs/requirements/use-case-specification.md) |
-| UI design (T-013 locked wireframes, design tokens) | [`docs/design/README.md`](docs/design/README.md) (`design-1/app/wireframe.html`, `design-1/exam-room/wireframe.html`) |
+| UI design (T-013 locked wireframes, design tokens; landing + auth screens per CR-12) | [`docs/design/README.md`](docs/design/README.md) (`design-1/app/wireframe.html`, `design-1/exam-room/wireframe.html`, `design-2/landing/index.html`) |
 | Overall architecture & sequences | [`docs/architecture/overall-design.md`](docs/architecture/overall-design.md) |
 | API contract of the deployed API (v1.1.1, 44 endpoints, OpenAPI) | [`03-api-contract-v1.1.md`](<docs/architecture/Overall Design/API contract/03-api-contract-v1.1.md>), [`03-api-contract-v1.1.openapi.yaml`](<docs/architecture/Overall Design/API contract/03-api-contract-v1.1.openapi.yaml>) |
 | Target API contract for Sprint 3 (new) (v1.2, 52 endpoints, OpenAPI; CR-10) | [`03-api-contract-v1.2.md`](<docs/architecture/Overall Design/API contract/03-api-contract-v1.2.md>), [`03-api-contract-v1.2.openapi.yaml`](<docs/architecture/Overall Design/API contract/03-api-contract-v1.2.openapi.yaml>) |
 | System architecture v1.3 (components, ADRs, flows) | [`01-system-architecture-v1.3.md`](<docs/architecture/Overall Design/system architecture/01-system-architecture-v1.3.md>) |
 | Database design (ERD v1: 24 tables + `idempotency_keys` added 2026-12-01; §12 is the Sprint 3 (new) extension, 26 tables) | [`docs/architecture/database-design.md`](docs/architecture/database-design.md) |
-| Sprint plan & task list (`T-001`..`T-081`) | [`docs/planning/sprint-plan.md`](docs/planning/sprint-plan.md) |
+| Sprint plan & task list (`T-001`..`T-082`) | [`docs/planning/sprint-plan.md`](docs/planning/sprint-plan.md) |
 | Development process & testing guide | [`docs/planning/development-process.md`](docs/planning/development-process.md), [`docs/planning/testing-guide.md`](docs/planning/testing-guide.md) |
 | QA test cases & traceability | [`docs/planning/testing-and-quality.md`](docs/planning/testing-and-quality.md), [`docs/planning/traceability-matrix.md`](docs/planning/traceability-matrix.md), [`docs/planning/traceability.json`](docs/planning/traceability.json) |
 | Backend modules | [`backend/README.md`](backend/README.md) |

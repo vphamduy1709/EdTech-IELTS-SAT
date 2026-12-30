@@ -2,7 +2,7 @@
 
 ## **1. Giới thiệu**
 
-FRD này đặc tả 65 FR (53 MUST, 12 SHOULD) trong 8 module: 43 FR của baseline MVP (35 MUST, 8 SHOULD) và 22 FR của Sprint 3 (mới) theo CR-10 (18 MUST, 4 SHOULD). Quy tắc nghiệp vụ, luồng ngoại lệ và tiêu chí nghiệm thu lấy từ Use Case Specification; mọi tính năng ngoài tài liệu này là ngoài phạm vi.
+FRD này đặc tả 66 FR (53 MUST, 13 SHOULD) trong 8 module: 43 FR của baseline MVP (35 MUST, 8 SHOULD) và 23 FR của Sprint 3 (mới) theo CR-10 và CR-12 (18 MUST, 5 SHOULD). Quy tắc nghiệp vụ, luồng ngoại lệ và tiêu chí nghiệm thu lấy từ Use Case Specification; mọi tính năng ngoài tài liệu này là ngoài phạm vi.
 
 ### **1.1 Phạm vi**
 
@@ -44,7 +44,7 @@ MVP có 3 vai trò người dùng (Guest, Teacher, Student) và 1 hệ thống n
 
 | Tác nhân | Loại | Mô tả | Quyền chính |
 | --- | --- | --- | --- |
-| Guest | Người dùng | Người chưa đăng nhập | Chỉ xem trang đăng ký / đăng nhập |
+| Guest | Người dùng | Người chưa đăng nhập | Chỉ xem trang giới thiệu và form đăng ký / đăng nhập |
 | Teacher | Người dùng | Giáo viên sở hữu lớp và đề thi | Quản lý lớp, soạn đề, giao bài, chấm bài, xem thống kê |
 | Student | Người dùng | Học sinh tham gia lớp bằng mã | Làm bài được giao, xem kết quả |
 | Dịch vụ AI | Hệ thống ngoài | LLM trả gợi ý chấm Writing (SHOULD) | Không tự ghi hay công bố điểm |
@@ -73,6 +73,7 @@ MVP có 3 vai trò người dùng (Guest, Teacher, Student) và 1 hệ thống n
 | FR-AUTH-01 | Người dùng đăng ký bằng họ tên, email, mật khẩu (tối thiểu 8 ký tự) và chọn vai trò Teacher hoặc Student. Email là duy nhất. | MUST |
 | FR-AUTH-02 | Người dùng đăng nhập bằng email + mật khẩu; đăng xuất thì phiên đăng nhập kết thúc và các trang cần đăng nhập không truy cập được nữa. | MUST |
 | FR-AUTH-03 | Hệ thống kiểm tra vai trò và quyền sở hữu với mọi yêu cầu truy cập dữ liệu, không chỉ ẩn chức năng trên giao diện; ví dụ học sinh chỉ xem được lớp mình đã tham gia. | MUST |
+| FR-AUTH-04 | Người chưa đăng nhập xem được trang giới thiệu sản phẩm và mở form đăng ký, đăng nhập ngay trên trang đó. Tính năng chưa có trong app phải ghi nhãn "Sắp có". | SHOULD |
 
 Quy tắc và ngoại lệ (UC-01):
 
@@ -81,6 +82,8 @@ Quy tắc và ngoại lệ (UC-01):
 - Sai email hoặc mật khẩu: hiện một thông báo chung, không nói rõ sai ô nào (đề xuất).
 - Phiên hết hạn sau 24 giờ (NFR-SEC-01): yêu cầu tiếp theo bị từ chối và người dùng về trang Đăng nhập; nếu đang thi, bài làm vẫn được lưu cục bộ trên máy và khôi phục lại cùng thời gian còn lại theo server sau khi đăng nhập lại (FR-TAKE-07); phần chưa đồng bộ chỉ được tính nếu đăng nhập lại và đồng bộ trước thời điểm kết thúc + 30 giây. Khi Student bấm Bắt đầu làm bài mà phiên còn ít hơn thời lượng làm bài + 30 giây, hệ thống yêu cầu đăng nhập lại trước để phiên không hết hạn giữa giờ thi.
 - Student gọi trực tiếp API của Teacher hoặc của lớp không tham gia: server trả lỗi không có quyền và không trả dữ liệu.
+- Trang giới thiệu (FR-AUTH-04, `CR-12`) nằm ở `/`; `/login` và `/register` mở sẵn form tương ứng trên cùng trang. Người đã đăng nhập mở `/` thì được chuyển tới trang chủ theo vai trò.
+- Trang giới thiệu không hiển thị dữ liệu thật của lớp hoặc học sinh, và không đưa lời chứng thực hay số liệu chưa kiểm chứng.
 
 ## **3. Quản lý lớp học (CLS) và giao bài (ASG)**
 
@@ -360,7 +363,7 @@ Thông báo qua email hoặc Zalo nằm ngoài phạm vi MVP (SRS 7.2).
 
 | Use case | Tác nhân | FR MUST | FR SHOULD | NFR chính | Bước demo |
 | --- | --- | --- | --- | --- | --- |
-| UC-01 Đăng ký / đăng nhập | Guest | AUTH-01, 02, 03 | – | SEC-01 | – |
+| UC-01 Đăng ký / đăng nhập | Guest | AUTH-01, 02, 03 | AUTH-04 | SEC-01 | – |
 | UC-02 Quản lý lớp và buổi học | Teacher | CLS-01, 02, 04, 05 | CLS-07 | – | – |
 | UC-03 Tham gia lớp bằng mã | Student | CLS-03, 06 | – | – | – |
 | UC-04 Soạn đề 4 kỹ năng | Teacher | EXM-01..05, 07..11 | EXM-06, 12, 13, 14 | SEC-05, 06 | 1 |
@@ -409,13 +412,13 @@ NFR đầy đủ (26 yêu cầu) nằm trong SRS mục 4; bảng dưới chỉ n
 
 ## **10. Tổng hợp phạm vi và câu hỏi mở**
 
-Baseline MVP có 43 FR: 35 MUST nằm trọn trong 2 sprint (18 FR ở S1, 17 FR ở S2) và 8 SHOULD chỉ làm khi còn dư năng lực, mục tiêu tối thiểu 2/8. Sprint 3 (mới) thêm 18 MUST và 4 SHOULD theo CR-10.
+Baseline MVP có 43 FR: 35 MUST nằm trọn trong 2 sprint (18 FR ở S1, 17 FR ở S2) và 8 SHOULD chỉ làm khi còn dư năng lực, mục tiêu tối thiểu 2/8. Sprint 3 (mới) thêm 18 MUST và 5 SHOULD theo CR-10 và CR-12.
 
 ### **10.1 Số yêu cầu theo module**
 
 | Module | MUST | SHOULD | Sprint |
 | --- | --- | --- | --- |
-| AUTH – Xác thực | 3 | 0 | S1 |
+| AUTH – Xác thực | 3 | 1 | S1, S3M |
 | CLS – Lớp học | 6 | 1 | S1 |
 | EXM – Soạn đề | 10 | 4 | S1, S3M |
 | ASG – Giao bài | 5 | 0 | S1, S3M |
@@ -423,7 +426,7 @@ Baseline MVP có 43 FR: 35 MUST nằm trọn trong 2 sprint (18 FR ở S1, 17 FR
 | GRD – Chấm bài | 12 | 2 | S2, S3M |
 | DSH – Thống kê | 1 | 3 | S2 |
 | NTF – Thông báo | 0 | 2 | – |
-| **Tổng** | **53** | **12** |  |
+| **Tổng** | **53** | **13** |  |
 
 Thứ tự làm SHOULD khi còn dư năng lực (Product Description mục 1.3):
 
