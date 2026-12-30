@@ -34,6 +34,12 @@ Phạm vi đã duyệt theo CR-10 ngày 27/12/2026, mã sprint `S3M`, lịch n�
 | `013-writing-two-tasks/` | Writing Task 1 có hình và đề hai task | `T-074`, `T-075` | MUST |
 | `014-question-types-review/` | Dạng câu mới, bảng band, xem lại có giải thích | `T-052`, `T-076` đến `T-080` | SHOULD |
 
+Ngoài danh sách trên, CR-12 (31/12/2026) thêm một feature đã có đặc tả:
+
+| Folder | Feature | Sprint Tasks | Owner |
+| --- | --- | --- | --- |
+| [`015-landing-login/`](015-landing-login/spec.md) | Trang giới thiệu và đăng nhập (`F01`) | `T-082` (SHOULD) | Vũ |
+
 ## Quy ước làm việc
 
 - Mỗi feature có 3 file cốt lõi: `spec.md`, `plan.md`, `tasks.md`.
