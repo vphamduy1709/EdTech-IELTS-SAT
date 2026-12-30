@@ -828,6 +828,39 @@
       "plannedSprint": "S3M",
       "status": "pending",
       "tests": []
+    },
+    {
+      "id": "TC-067",
+      "requirements": [
+        "FR-AUTH-04"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-068",
+      "requirements": [
+        "FR-AUTH-04"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
+    },
+    {
+      "id": "TC-069",
+      "requirements": [
+        "FR-AUTH-04"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": []
     }
   ],
   "acStatus": [
@@ -870,6 +903,61 @@
       "id": "AC-007-15",
       "status": "pending",
       "reason": "Chưa có test cho navigator.storage.persist()"
+    },
+    {
+      "id": "AC-015-01",
+      "status": "pending",
+      "reason": "Mới có đặc tả (CR-12); test viết trong PR code của T-082, thuộc TC-067"
+    },
+    {
+      "id": "AC-015-02",
+      "status": "pending",
+      "reason": "Mới có đặc tả (CR-12); test viết trong PR code của T-082, thuộc TC-067"
+    },
+    {
+      "id": "AC-015-03",
+      "status": "pending",
+      "reason": "Mới có đặc tả (CR-12); test viết trong PR code của T-082, thuộc TC-067"
+    },
+    {
+      "id": "AC-015-04",
+      "status": "pending",
+      "reason": "Mới có đặc tả (CR-12); test viết trong PR code của T-082, thuộc TC-067"
+    },
+    {
+      "id": "AC-015-05",
+      "status": "pending",
+      "reason": "Mới có đặc tả (CR-12); test viết trong PR code của T-082, thuộc TC-067"
+    },
+    {
+      "id": "AC-015-06",
+      "status": "pending",
+      "reason": "Mới có đặc tả (CR-12); test viết trong PR code của T-082, thuộc TC-068"
+    },
+    {
+      "id": "AC-015-07",
+      "status": "pending",
+      "reason": "Mới có đặc tả (CR-12); test viết trong PR code của T-082, thuộc TC-068"
+    },
+    {
+      "id": "AC-015-08",
+      "status": "pending",
+      "reason": "Mới có đặc tả (CR-12); test viết trong PR code của T-082, thuộc TC-069"
+    },
+    {
+      "id": "AC-015-09",
+      "status": "pending",
+      "reason": "Mới có đặc tả (CR-12); test viết trong PR code của T-082, thuộc TC-069"
+    },
+    {
+      "id": "AC-015-10",
+      "status": "pending",
+      "reason": "Mới có đặc tả (CR-12); test viết trong PR code của T-082, thuộc TC-069"
+    },
+    {
+      "id": "AC-015-11",
+      "status": "pending",
+      "reason": "Mới có đặc tả (CR-12); test Playwright ở 375 px viết trong PR code của T-082"
     }
   ]
 }

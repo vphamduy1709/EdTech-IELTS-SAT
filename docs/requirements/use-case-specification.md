@@ -8,7 +8,7 @@ MVP có 8 use case, phục vụ 3 tác nhân người dùng và 1 hệ thống n
 
 | Tác nhân | Loại | Mô tả |
 | --- | --- | --- |
-| Guest | Người dùng | Người chưa đăng nhập; chỉ xem được trang đăng ký / đăng nhập |
+| Guest | Người dùng | Người chưa đăng nhập; chỉ xem được trang giới thiệu và form đăng ký / đăng nhập |
 | Teacher | Người dùng | Giáo viên sở hữu lớp và đề thi; quản lý lớp, soạn đề, giao bài, chấm bài |
 | Student | Người dùng | Học sinh tham gia lớp bằng mã; làm bài được giao, xem kết quả |
 | Dịch vụ AI | Hệ thống ngoài | Mô hình ngôn ngữ lớn trả gợi ý chấm Writing (SHOULD); mọi use case vẫn chạy khi dịch vụ này tắt |
@@ -17,7 +17,7 @@ MVP có 8 use case, phục vụ 3 tác nhân người dùng và 1 hệ thống n
 
 | Mã | Use case | Tác nhân chính | Yêu cầu liên quan |
 | --- | --- | --- | --- |
-| UC-01 | Đăng ký / đăng nhập | Guest | FR-AUTH-01..03, NFR-SEC-01 |
+| UC-01 | Đăng ký / đăng nhập | Guest | FR-AUTH-01..04, NFR-SEC-01 |
 | UC-02 | Quản lý lớp và buổi học | Teacher | FR-CLS-01, 02, 04, 05, 07 |
 | UC-03 | Tham gia lớp bằng mã | Student | FR-CLS-03, 06 |
 | UC-04 | Soạn đề 4 kỹ năng | Teacher | FR-EXM-01..14 |
@@ -42,11 +42,11 @@ sơ đồ use case · 4 tác nhân, 8 use case
 | Mục tiêu | Có tài khoản đúng vai trò và vào được trang chủ của vai trò đó |
 | Tiền điều kiện | Người dùng chưa đăng nhập |
 | Hậu điều kiện | Có phiên đăng nhập hợp lệ trong 24 giờ; mật khẩu chỉ được lưu dạng băm có salt |
-| Yêu cầu | FR-AUTH-01, 02, 03; NFR-SEC-01 |
+| Yêu cầu | FR-AUTH-01, 02, 03, 04 (SHOULD); NFR-SEC-01 |
 
 **Luồng chính A – Đăng ký**
 
-1. Guest mở trang Đăng ký.
+1. Guest mở trang giới thiệu và bấm Tạo tài khoản; form đăng ký mở ngay trên trang đó.
 1. Guest nhập họ tên, email, mật khẩu và chọn vai trò Teacher hoặc Student.
 1. Hệ thống kiểm tra email chưa tồn tại và mật khẩu đủ 8 ký tự.
 1. Hệ thống tạo tài khoản, lưu mật khẩu dạng băm và đăng nhập luôn cho người dùng.
@@ -54,12 +54,15 @@ sơ đồ use case · 4 tác nhân, 8 use case
 
 **Luồng chính B – Đăng nhập và đăng xuất**
 
-1. Người dùng nhập email và mật khẩu.
+1. Người dùng bấm Đăng nhập trên trang giới thiệu, rồi nhập email và mật khẩu.
 1. Hệ thống xác thực, tạo phiên đăng nhập có hạn 24 giờ và chuyển tới trang chủ theo vai trò.
 1. Người dùng bấm Đăng xuất; phiên kết thúc và các trang cần đăng nhập không truy cập được nữa.
 
 **Luồng thay thế và ngoại lệ**
 
+- **A1a. Mở thẳng đường dẫn:** Guest mở `/login` hoặc `/register`; form tương ứng hiện sẵn trên trang giới thiệu.
+- **A1b. Đóng form:** Guest đóng form thì quay về trang giới thiệu (`/`).
+- **A1c. Đã đăng nhập:** người dùng mở `/` thì được chuyển tới trang chủ theo vai trò.
 - **A3a. Email đã được dùng:** không tạo tài khoản, báo lỗi tại ô email, giữ các ô đã nhập trừ mật khẩu.
 - **A3b. Mật khẩu dưới 8 ký tự:** không tạo tài khoản, báo lỗi tại ô mật khẩu.
 - **B2a. Sai email hoặc mật khẩu:** không tạo phiên, hiện một thông báo chung (đề xuất: không nói rõ sai email hay sai mật khẩu).
@@ -78,6 +81,17 @@ Scenario: Phân quyền kiểm tra ở server
   Given Student A không thuộc lớp IELTS-7.0
   When Student A gọi trực tiếp API lấy danh sách học sinh của lớp IELTS-7.0
   Then server trả lỗi không có quyền và không trả dữ liệu lớp
+
+Scenario: Đăng nhập từ trang giới thiệu (CR-12)
+  Given Guest đang xem trang giới thiệu
+  When Guest bấm Đăng nhập
+  Then form đăng nhập mở ngay trên trang đó
+  And khi đóng form, Guest vẫn ở trang giới thiệu
+
+**History**
+
+- v1 (2026-11-28, Team): Khởi tạo `UC-01` cho baseline MVP.
+- v2 (2026-12-31, PO Vũ): `CR-12` / `D-19` — bước 1 của hai luồng chính bắt đầu từ trang giới thiệu; thêm luồng `A1a`, `A1b`, `A1c`, một kịch bản nghiệm thu và `FR-AUTH-04`. Các bước xác thực giữ nguyên.
 
 ## **4. UC-02 – Quản lý lớp và buổi học**
 
@@ -544,7 +558,7 @@ Scenario: Xem đáp án Reading ngay sau nộp và bảo vệ khi đang làm bà
 
 | Use case | FR MUST | FR SHOULD | NFR chính | Bước demo |
 | --- | --- | --- | --- | --- |
-| UC-01 Đăng ký / đăng nhập | AUTH-01, 02, 03 | – | SEC-01 | – |
+| UC-01 Đăng ký / đăng nhập | AUTH-01, 02, 03 | AUTH-04 | SEC-01 | – |
 | UC-02 Quản lý lớp và buổi học | CLS-01, 02, 04, 05 | CLS-07 | – | – |
 | UC-03 Tham gia lớp bằng mã | CLS-03, 06 | – | – | – |
 | UC-04 Soạn đề | EXM-01..05, 07..11 | EXM-06, 12, 13, 14 | SEC-05, 06 | 1 |
@@ -573,3 +587,4 @@ Bước 6 của demo (dashboard lớp) dùng FR-DSH-02, nên UC-09 cần có tr�
 | 1.0 | 2026-11-28 | Team | Khởi tạo đặc tả `UC-01`–`UC-08` cho baseline MVP; `UC-08` khóa đáp án Reading trước `deadline + 30s`. |
 | 1.1 | 2026-12-27 | PO (Vũ) | Áp dụng `CR-10` (Sprint 3 mới): bổ sung luồng mở rộng Listening, Speaking và Writing hai task cho `UC-04`–`UC-08`. |
 | 1.2 | 2026-12-30 | PO (Vũ) | Áp dụng `CR-11` / `D-18` cho `UC-08`: mở đáp án từng câu Reading ngay sau khi nộp và chấm (`submitted` + `graded`), giữ chặn khi `in_progress` và kiểm tra chủ bài; Listening giữ nguyên sau `deadline + 30s`. |
+| 1.3 | 2026-12-31 | PO (Vũ) | Áp dụng `CR-12` / `D-19` cho `UC-01`: Guest vào từ trang giới thiệu, form đăng ký và đăng nhập mở ngay trên trang; thêm luồng `A1a`–`A1c` và `FR-AUTH-04`. Cập nhật mô tả tác nhân Guest. |

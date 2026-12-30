@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Prep: trang đăng nhập kiểu landing page</title>
+<meta name="claude:search" content="Bản thiết kế trang đăng nhập kiểu landing page của IELTS Prep, nền tảng giao đề, thi thử và chấm IELTS cho giáo viên. Đầu trang có ảnh màn Tổng quan của giáo viên chồng điện thoại của học sinh trong khung tối, form đăng nhập mở dạng cửa sổ, khối tính năng nền xanh đêm với 5 tab gồm phòng thi Reading bấm thử được, vòng cung 5 bước chạy theo thao tác cuộn, bảng so sánh và câu hỏi thường gặp.">
+<style>
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-display: swap; font-weight: 400; src: url(fonts/be-vietnam-pro-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-121, U+126-12B, U+12E-130, U+139-13A, U+13D-13E, U+141-144, U+147-148, U+14C-14D, U+150-151, U+154-155, U+158-15B, U+15E-16B, U+16E-17E, U+1A0-1A1, U+1AF-1B0, U+1E6-1E7, U+2C7, U+300-301, U+303-304, U+308-309, U+323, U+1E20-1E21, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20AB; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-display: swap; font-weight: 400; src: url(fonts/be-vietnam-pro-vietnamese-400-normal.woff2) format('woff2'); unicode-range: U+D, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-display: swap; font-weight: 400; src: url(fonts/be-vietnam-pro-latin-400-normal.woff2) format('woff2'); unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-display: swap; font-weight: 500; src: url(fonts/be-vietnam-pro-latin-ext-500-normal.woff2) format('woff2'); unicode-range: U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-121, U+126-12B, U+12E-130, U+139-13A, U+13D-13E, U+141-144, U+147-148, U+14C-14D, U+150-151, U+154-155, U+158-15B, U+15E-16B, U+16E-17E, U+1A0-1A1, U+1AF-1B0, U+1E6-1E7, U+2C7, U+300-301, U+303-304, U+308-309, U+323, U+1E20-1E21, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20AB; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-display: swap; font-weight: 500; src: url(fonts/be-vietnam-pro-vietnamese-500-normal.woff2) format('woff2'); unicode-range: U+D, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-display: swap; font-weight: 500; src: url(fonts/be-vietnam-pro-latin-500-normal.woff2) format('woff2'); unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-display: swap; font-weight: 600; src: url(fonts/be-vietnam-pro-latin-ext-600-normal.woff2) format('woff2'); unicode-range: U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-121, U+126-12B, U+12E-130, U+139-13A, U+13D-13E, U+141-144, U+147-148, U+14C-14D, U+150-151, U+154-155, U+158-15B, U+15E-16B, U+16E-17E, U+1A0-1A1, U+1AF-1B0, U+1E6-1E7, U+2C7, U+300-301, U+303-304, U+308-309, U+323, U+1E20-1E21, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20AB; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-display: swap; font-weight: 600; src: url(fonts/be-vietnam-pro-vietnamese-600-normal.woff2) format('woff2'); unicode-range: U+D, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-display: swap; font-weight: 600; src: url(fonts/be-vietnam-pro-latin-600-normal.woff2) format('woff2'); unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-display: swap; font-weight: 700; src: url(fonts/be-vietnam-pro-latin-ext-700-normal.woff2) format('woff2'); unicode-range: U+D, U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-121, U+126-12B, U+12E-130, U+139-13A, U+13D-13E, U+141-144, U+147-148, U+14C-14D, U+150-151, U+154-155, U+158-15B, U+15E-16B, U+16E-17E, U+1A0-1A1, U+1AF-1B0, U+1E6-1E7, U+2C7, U+300-301, U+303-304, U+308-309, U+323, U+1E20-1E21, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20AB; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-display: swap; font-weight: 700; src: url(fonts/be-vietnam-pro-vietnamese-700-normal.woff2) format('woff2'); unicode-range: U+D, U+20, U+A0, U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: 'Be Vietnam Pro'; font-style: normal; font-display: swap; font-weight: 700; src: url(fonts/be-vietnam-pro-latin-700-normal.woff2) format('woff2'); unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215; }
+/* Token trùng với frontend/src/styles/tokens.css. Vàng bút dạ quang là màu duy nhất thêm mới cho trang này. */
+:root{color-scheme:light;--primary:#2563eb;--primary-ink:#1d4ed8;--accent-to:#7c3aed;--light:#e9effd;--bg:#f4f4f6;--surface:#fff;--ink:#262524;--muted:#6b6863;--line:#e6e6ea;--secondary:#e7e8ec;--mark:#ffe680;--paper:#f7f6f3;--paper-line:#e2dfd8;--error:#c10007;--error-line:#ff9d9d;--ok:#007a55;--ok-bg:#ecfdf5;--warn:#a34300;--warn-bg:#fff6df;--flag:#e17100;--night:#0b1433;--night-glow:#4668c4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",ui-sans-serif,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2{font-weight:700;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,42px)}
+h3{font-size:18px;font-weight:600;line-height:1.35}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--primary) 45%,transparent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#f1f1f3}
+.btn.main{border:0;color:#fff;background:linear-gradient(to right,var(--primary),var(--accent-to))}
+.btn.main:hover{filter:brightness(1.08)}
+.btn.small{min-height:40px;padding:0 14px;font-size:14px;border-radius:10px}
+.soft{color:var(--muted)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;white-space:nowrap}
+.logo svg{width:34px;height:34px;flex:none}
+.top nav{display:flex;gap:24px;font-size:15px;font-weight:500}
+.top nav a{text-decoration:none;padding:8px 0}
+.top nav a:hover{color:var(--primary-ink)}
+.top .quiet{border-color:transparent}
+.top .end{margin-left:auto;display:flex;gap:8px}
+@media (max-width:820px){.top nav{display:none}}
+@media (max-width:480px){.top .end .btn:last-child{display:none}.top .quiet{border-color:var(--line)}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#dau-trang"><svg viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="g"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect width="34" height="34" rx="10" fill="url(#g)"/><path d="M7 14.5 17 10l10 4.5L17 19 7 14.5zM11 17v4.5c0 1.3 2.7 2.5 6 2.5s6-1.2 6-2.5V17M27 14.5V20" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg>IELTS Prep</a>
+  <nav aria-label="Các phần của trang"><a href="#so-sanh">So sánh</a><a href="#tinh-nang">Tính năng</a><a href="#cac-buoc">Các bước</a><a href="#hoi-dap">Hỏi đáp</a></nav>
+  <div class="end"><button class="btn small quiet" type="button" data-mode="login">Đăng nhập</button><button class="btn small" type="button" data-mode="register">Tạo tài khoản</button></div>
+</div></header>
+
+<main id="dau-trang">
+<style>
+.dark{background:radial-gradient(90% 70% at 78% -6%,var(--night-glow),transparent 62%),radial-gradient(60% 55% at 8% 0%,#26386f,transparent 70%),var(--night);color:#fff}
+.hero{margin:12px 12px 0;padding:72px 20px 0;border-radius:28px;background:#eef2fb;text-align:center;overflow:hidden}
+.hero .who{display:inline-block;padding:5px 14px;border:1px solid #d3dcf2;border-radius:20px;background:#fff;font-size:14px;font-weight:500;color:#43506f}
+.hero h1{margin:18px auto 0;font-size:clamp(36px,5vw,64px);line-height:1.1;max-width:17em}
+.hero .lead{margin:20px auto 0;font-size:18px;max-width:56ch;color:#4d4a46;text-wrap:balance}
+.hero .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.frame{position:relative;overflow:hidden;width:min(1160px,100%);margin:64px auto 0;padding:56px 100px 0 48px;border-radius:24px 24px 0 0}
+.frame .hs{position:absolute;right:32px;top:38%;width:250px;height:auto;border:7px solid #10131f;border-bottom:0;border-radius:36px 36px 0 0;box-shadow:0 0 0 1px rgb(255 255 255/.22),0 20px 60px rgb(5 10 35/.55)}
+.frame .gv{display:block;width:100%;height:auto;border-radius:14px 14px 0 0;box-shadow:0 0 0 1px rgb(255 255 255/.16),0 -14px 70px rgb(120 155 255/.28)}
+@media (min-width:761px) and (max-width:1000px){.frame{padding:36px 56px 0 24px}.frame .hs{width:190px;right:18px;border-radius:28px 28px 0 0}}
+@media (max-width:760px){.hero{margin:8px 8px 0;padding:40px 14px 0;border-radius:22px}.hero .lead{font-size:16.5px;margin-top:14px}.hero .acts{display:grid;margin-top:24px}.frame{height:500px;margin-top:36px;padding:26px 0 0 16px;border-radius:20px 20px 0 0}.frame .gv{width:74%;border-radius:20px 20px 0 0}.frame .hs{right:14px;top:150px;width:62%;border-width:5px;border-radius:28px 28px 0 0}}
+</style>
+<section class="hero">
+  <p class="who">Cho giáo viên và lớp luyện thi IELTS</p>
+  <h1>Giao đề, thi thử và chấm IELTS ở cùng một nơi</h1>
+  <p class="lead">Học sinh làm bài trên giao diện như thi máy. Bạn chấm Writing theo 4 tiêu chí và biết ngay ai chưa nộp.</p>
+  <div class="acts"><button class="btn main" type="button" data-mode="register" data-role="TEACHER">Tạo tài khoản giáo viên</button><button class="btn" type="button" data-mode="login">Đăng nhập</button></div>
+  <div class="frame dark"><picture><source media="(max-width:760px)" srcset="img-phone.webp" width="975" height="2050"><img class="gv" src="img-desk.webp" width="2560" height="1680" alt="Màn Tổng quan của giáo viên: số liệu ba lớp, danh sách 6 học sinh cần chú ý và band trung bình từng lớp"></picture><img class="hs" src="img-hs.webp" width="780" height="1688" alt="Điện thoại của học sinh vừa nhận lời nhắc nộp bài Writing từ giáo viên"></div>
+</section>
+
+<style>
+.block{padding:88px 0}
+.block .intro{max-width:60ch;margin-top:14px;font-size:17px;color:#55524e;text-wrap:pretty}
+.rows{margin-top:40px;border-top:2px solid var(--ink)}
+.rows>div{display:grid;grid-template-columns:170px 1fr 1.15fr;gap:32px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rows .old{color:var(--muted)}
+.rows .new{font-weight:600}
+.rows .new span{background:linear-gradient(transparent 58%,var(--mark) 58% 94%,transparent 94%)}
+.rows .cap{padding:12px 0;font-size:14px;font-weight:600}
+@media (max-width:760px){.block{padding:60px 0}.rows>div{grid-template-columns:1fr;gap:6px;padding:18px 0}.rows .cap{display:none}.rows .old::before{content:"Đang làm: "}.rows .new::before{content:"Với IELTS Prep: ";font-weight:400}}
+</style>
+<section class="block" id="so-sanh"><div class="wrap">
+  <h2>Một bài tập đang phải đi qua bốn nơi</h2>
+  <p class="intro">Đề gửi trong Zalo, bài làm ở Google Forms, nhận xét ở Google Docs, điểm chép tay vào bảng tính. IELTS Prep gom cả vòng đó lại.</p>
+  <div class="rows">
+    <div class="cap"><span></span><span class="soft">Đang làm</span><span>Với IELTS Prep</span></div>
+    <div><h3>Giao bài</h3><p class="old">Gửi file vào nhóm Zalo, tối hôm sau đã trôi</p><p class="new"><span>Giao một lần cho cả lớp, có giờ mở và deadline</span></p></div>
+    <div><h3>Làm bài</h3><p class="old">Google Forms, không giống màn hình thi thật</p><p class="new"><span>Phòng thi chia đôi màn hình, có đồng hồ</span></p></div>
+    <div><h3>Chấm Writing</h3><p class="old">Ghi chú trong Google Docs, tự cộng band</p><p class="new"><span>Form TR, CC, LR, GRA, band tự làm tròn</span></p></div>
+    <div><h3>Theo dõi</h3><p class="old">Nhắn hỏi từng em đã làm chưa</p><p class="new"><span>Danh sách ai đã nộp, lúc nào, ai chưa</span></p></div>
+  </div>
+</div></section>
+<style>
+.plat{margin:0 12px;border-radius:28px;padding:80px 0 72px}
+.plat h2{text-align:center;font-size:clamp(30px,4.2vw,54px);margin-inline:auto}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:48px 0 56px;padding:7px;border:1px solid rgb(255 255 255/.16);border-radius:16px;background:rgb(255 255 255/.09)}
+.tabs button{display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 14px;border:0;border-radius:11px;background:none;color:#fff;text-align:left;font-size:15px;font-weight:500;line-height:1.35}
+.tabs button:hover{background:rgb(255 255 255/.1)}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink)}
+.tabs svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.pane{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:56px;align-items:center;min-height:500px}
+.pane.in{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.pane h3{font-size:clamp(25px,2.7vw,34px);letter-spacing:-.02em;font-weight:700;line-height:1.2;text-wrap:balance}
+.pane .txt p{margin-top:14px;color:#cdd7f3;text-wrap:pretty}
+.pane li{text-wrap:pretty;margin-top:14px;padding-left:34px;position:relative}
+.pane .txt ul{margin-top:22px}
+.pane li::before{content:"";position:absolute;left:0;top:2px;width:21px;height:21px;border-radius:6px;background:rgb(255 255 255/.2)}
+.pane li::after{content:"";position:absolute;left:5px;top:8px;width:10px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;rotate:-45deg}
+.shot img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 1px rgb(255 255 255/.16),0 0 70px rgb(120 155 255/.2)}
+.plat .soon{color:var(--ink)}
+.plat .ui,.plat .desk{color:var(--ink);border:0;box-shadow:0 0 0 1px rgb(255 255 255/.16),0 0 70px rgb(120 155 255/.2)}
+.soon{display:inline-block;margin-bottom:12px;padding:4px 12px;border-radius:20px;background:var(--mark);font-size:13.5px;font-weight:600}
+.ui{border:1px solid var(--line);border-radius:16px;background:#fff;font-size:14.5px;box-shadow:0 16px 36px -26px rgb(20 30 80/.5);overflow:hidden}
+.ui header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line);font-weight:600}
+.ui .r{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #f0f0f3}
+.ui .r:last-child{border:0}
+.ui .r>:last-child:not(:first-child){margin-left:auto;white-space:nowrap}
+.pill{padding:3px 11px;border-radius:14px;font-size:13px;font-weight:500;background:#f4f4f5;color:#52525c;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.wait{background:var(--warn-bg);color:var(--warn)}.pill.go2{background:var(--light);color:var(--primary-ink)}
+.grade{display:grid;grid-template-columns:1.1fr 1fr}
+.grade .essay{padding:16px 18px;border-right:1px solid var(--line);line-height:1.85}
+.grade u{text-decoration-color:var(--flag);text-decoration-thickness:2px;text-underline-offset:4px}
+.crit{display:flex;align-items:center;gap:6px;padding:9px 14px;border-bottom:1px solid #f0f0f3}
+.crit b{flex:1}
+.crit button{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:#fff;font-weight:600}
+.crit button:hover{background:#f1f1f3}
+.crit output{width:34px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.total{display:flex;align-items:baseline;justify-content:space-between;padding:12px 16px;background:var(--light)}
+.total output{font-size:34px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.meter{flex:1;height:9px;border-radius:5px;background:var(--secondary);position:relative}
+.meter i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--primary)}
+.meter i.low{background:var(--flag)}
+.desk{border-radius:18px;overflow:hidden;background:var(--paper);color:var(--ink);border:1px solid #cfccc4;box-shadow:0 30px 60px -30px rgb(10 20 70/.6)}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:12px 18px;background:#fff;border-bottom:1px solid var(--paper-line)}
+.bar b{font-weight:600}
+.clock{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center}
+.net{justify-self:end;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;border:0;background:none;padding:8px;border-radius:10px;min-height:44px}
+.net i{position:relative;width:40px;height:23px;border-radius:12px;background:var(--ok);transition:background .15s;flex:none}
+.net i::after{content:"";position:absolute;top:3px;left:20px;width:17px;height:17px;border-radius:50%;background:#fff;transition:left .15s}
+.net[aria-checked=false] i{background:#a8a49c}.net[aria-checked=false] i::after{left:3px}
+.state{padding:9px 18px;font-size:14px;font-weight:500;background:var(--ok-bg);color:var(--ok);border-bottom:1px solid var(--paper-line);font-variant-numeric:tabular-nums}
+.state.off{background:var(--warn-bg);color:var(--warn)}
+.split{display:grid;grid-template-columns:1fr 1fr}
+.split>div{padding:24px 26px;height:396px;overflow:auto}
+.split>div+div{border-left:6px solid var(--paper-line);background:#fff}
+.split h3{font-size:19px}
+.read p{margin-top:12px;font-size:15.5px;line-height:1.75}
+mark{background:var(--mark);color:inherit;padding:1px 0}
+.q{padding:0 0 18px;margin-bottom:18px;border-bottom:1px solid #eeece7}
+.q:last-child{border:0;margin:0}
+.q>p{font-size:15.5px;font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opts button{min-height:44px;padding:0 14px;border:1px solid #d5d1c9;border-radius:10px;background:#fff;font-size:14px;font-weight:500}
+.opts button:hover{background:var(--paper)}
+.opts button[aria-pressed=true]{border-color:var(--primary);background:var(--light);color:var(--primary-ink);font-weight:600}
+.q input{width:132px;height:36px;padding:0 10px;border:1px solid #bdb9b0;border-radius:8px;font-size:16px}
+.go{display:flex;align-items:center;gap:8px;padding:12px 18px;background:#fff;border-top:1px solid var(--paper-line);font-size:14px}
+.go span{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;border:1px solid #d5d1c9;font-weight:600}
+.go span.done{background:var(--primary);border-color:var(--primary);color:#fff}
+.go em{margin-left:auto;font-style:normal;color:var(--muted)}
+.plat .split>div{padding:20px 22px;height:380px}
+.plat .bar{padding:8px 18px}
+.plat .opts button{padding:0 11px}
+.plat :focus-visible{outline-color:#9db8ff}
+.plat .desk :focus-visible,.plat .ui :focus-visible{outline-color:var(--primary)}
+@media (max-width:1000px){.tabs{display:flex;overflow-x:auto;scrollbar-width:none;margin:32px 0 32px}.tabs button{flex:none}.pane{grid-template-columns:minmax(0,1fr);gap:30px;min-height:0;align-items:start}}
+@media (max-width:760px){.plat{margin:0 8px;border-radius:22px;padding:52px 0 44px}.plat .wrap{width:calc(100% - 32px)}.plat .split{grid-template-columns:1fr}.plat .split>div{height:auto;max-height:220px;padding:18px}.plat .split>div+div{border-left:0;border-top:6px solid var(--paper-line);max-height:none}.bar{grid-template-columns:1fr auto}.bar b{display:none}.clock{text-align:left}}
+@media (max-width:520px){.grade{grid-template-columns:1fr}.grade .essay{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="plat dark" id="tinh-nang"><div class="wrap">
+  <h2>Theo sát từng em,<br>từ bài đầu tới ngày thi</h2>
+  <div class="tabs" role="tablist" aria-label="Tính năng" id="tabs"><button type="button" role="tab" id="tab0" aria-controls="pane0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><path d="m8 14 4-4 3 3 5-6"/></svg><span>Theo dõi<br>từng học sinh</span></button><button type="button" role="tab" id="tab1" aria-controls="pane1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><span>Soạn đề<br>Reading, Writing</span></button><button type="button" role="tab" id="tab2" aria-controls="pane2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7 18-4-8-8-4z"/><path d="M21 3 10 13"/></svg><span>Giao bài,<br>biết ai đã nộp</span></button><button type="button" role="tab" id="tab3" aria-controls="pane3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Phòng thi<br>như thi máy</span></button><button type="button" role="tab" id="tab4" aria-controls="pane4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></svg><span>Chấm Writing<br>4 tiêu chí</span></button></div>
+  <div id="panes">
+    <div class="pane" role="tabpanel" id="pane0" aria-labelledby="tab0"><div class="txt"><span class="soon">Sắp có</span><h3>Thấy em nào cần kéo lên trước ngày thi</h3><ul><li>Band từng kỹ năng so với mục tiêu của em đó</li><li>Cảnh báo khi sắp thi mà chưa đạt, hoặc bỏ bài</li><li>Gửi lời nhắc thẳng tới tài khoản học sinh</li></ul></div>
+    <picture class="shot"><source media="(max-width:760px)" srcset="img-ho-so-phone.webp" width="780" height="1120"><img src="img-ho-so.webp" width="1652" height="1000" loading="lazy" alt="Hồ sơ của Trần Gia Bảo: overall 6.0, mục tiêu 6.5, Writing 5.0 còn thiếu 1.0, thi sau 19 ngày, cần tập trung Writing"></picture></div>
+    <div class="pane" role="tabpanel" id="pane1" aria-labelledby="tab1" hidden></div>
+    <div class="pane" role="tabpanel" id="pane2" aria-labelledby="tab2" hidden></div>
+    <div class="pane" role="tabpanel" id="pane3" aria-labelledby="tab3" hidden><div class="txt"><h3>Mất mạng giữa giờ, bài vẫn còn</h3><p>Đây là phòng thi thật thu nhỏ. Trả lời vài câu rồi tắt mạng ở góc phải để thử.</p><ul><li>Bài đọc bên trái, câu hỏi bên phải</li><li>Giờ thi do máy chủ tính, hết giờ tự nộp</li><li>Tải lại trang vẫn còn nguyên câu trả lời</li></ul></div>
+  <div class="desk">
+    <div class="bar"><b>Reading, đề thử</b><span class="clock" id="clock" aria-label="Thời gian còn lại">59:56</span><button class="net" id="net" type="button" role="switch" aria-checked="true"><span id="netText">Đang có mạng</span><i></i></button></div>
+    <p class="state" id="state" role="status">Bài làm được lưu sau mỗi câu trả lời.</p>
+    <div class="split">
+      <div class="read" tabindex="0" aria-label="Bài đọc"><h3>Farms above the street</h3>
+        <p>For most of the twentieth century, the flat roofs of large cities were left to water tanks and pigeons. In the early 2000s a few residents began to grow lettuce there, mainly for their own kitchens.</p>
+        <p>The first obstacle was weight. Wet soil is heavy, and many older buildings could not carry it. <mark>Trays filled with light mineral wool solved the problem</mark>, because they hold water without the mass of earth.</p>
+        <p>Supporters point out that a planted roof also keeps the rooms below cooler in summer. Critics reply that rooftop farms supply only a small fraction of the food a city eats, and that they will never replace fields.</p></div>
+      <div id="qs"></div>
+    </div>
+    <div class="go"><span id="n1">1</span><span id="n2">2</span><span id="n3">3</span><em id="count">Đã trả lời 0 trên 3 câu</em></div>
+  </div></div>
+    <div class="pane" role="tabpanel" id="pane4" aria-labelledby="tab4" hidden></div>
+  </div>
+</div></section>
+
+<style>
+.cycle{padding-top:88px}
+.cycle .top2{text-align:center}
+.cycle .top2 p{margin:14px auto 0;max-width:52ch;font-size:17px;color:#55524e;text-wrap:balance}
+.track{height:calc(100svh + 190vh)}
+.stage{position:sticky;top:68px;height:calc(100svh - 68px);min-height:520px;width:min(1180px,100% - 24px);margin-inline:auto;overflow:clip}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage path{fill:none;stroke:#d5d9e4;stroke-width:1.5}
+.stage #prog{stroke:var(--primary);stroke-width:3;stroke-linecap:round}
+.stage #tip{fill:var(--primary);stroke:#fff;stroke-width:4}
+.stage #dome{stroke:none;fill:url(#domeFill)}
+.stage li{position:absolute;translate:-50% -20px}
+.stage li button{display:grid;justify-items:center;gap:8px;padding:0;border:0;background:none;font-size:15px;font-weight:500;color:#6d7487}
+.stage li b{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:#eceff6;font-weight:600;transition:background .2s,color .2s}
+.stage li span{padding:7px 13px;border-radius:10px;background:#eceff6;white-space:nowrap;transition:background .2s,color .2s}
+.stage li.done b{background:var(--light);color:var(--primary-ink)}
+.stage li.on b,.stage li.on span{background:var(--night);color:#fff}
+.stage li button:hover span{color:var(--ink)}.stage li.on button:hover span{color:#fff}
+.says{position:absolute;left:50%;translate:-50% 0;width:min(440px,100% - 24px);text-align:center;display:grid}
+.says>div{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .2s}
+.says>div.on{opacity:1;visibility:visible}
+.says b{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--night);color:#fff;font-size:19px}
+.says h3{margin-top:18px;font-size:clamp(27px,3.4vw,42px);font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.says p{margin-top:14px;font-size:17px;color:#4d4a46;text-wrap:balance}
+.says .btn{grid-area:2/1;justify-self:center;margin-top:28px}
+@media (max-width:760px){.cycle{padding-top:60px}.stage li span{display:none}.says h3{margin-top:12px}.says b{display:none}.track{height:calc(100svh + 150vh)}}
+.faq{background:var(--bg)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:64px}
+details{border-bottom:1px solid #d9d9df}
+details:first-child{border-top:1px solid #d9d9df}
+summary{display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:600;font-size:17px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;margin:7px 5px 0;border-right:2px solid;border-bottom:2px solid;rotate:45deg;transition:rotate .15s}
+details[open] summary::after{rotate:225deg;margin-top:12px}
+details p{padding:0 40px 20px 0;color:#55524e;max-width:66ch;text-wrap:pretty}
+@media (max-width:820px){.faq .wrap{grid-template-columns:1fr;gap:28px}}
+.last{background:var(--primary-ink);color:#fff;padding:72px 0}
+.last .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+.last p{margin-top:12px;color:#dbe5ff;max-width:52ch}
+.last .btn{border:0;color:var(--primary-ink)}
+.bot{padding:32px 0 40px;font-size:14px;color:var(--muted)}
+.bot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px}
+.bot p{max-width:76ch;text-wrap:pretty}
+</style>
+<section class="cycle" id="cac-buoc">
+  <div class="wrap top2"><h2>Một bài tập đi trọn một vòng</h2><p>Cuộn xuống để đi qua từng bước, hoặc bấm vào bước bạn muốn xem.</p></div>
+  <div class="track" id="track"><div class="stage" id="stage">
+    <svg aria-hidden="true"><defs><linearGradient id="domeFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eef2fb"/><stop offset=".55" stop-color="#eef2fb"/><stop offset="1" stop-color="#eef2fb" stop-opacity="0"/></linearGradient></defs><path id="dome"/><path id="base"/><path id="prog"/><circle id="tip" r="9"/></svg>
+    <ol id="steps"><li><button type="button" data-s="0" aria-label="Bước 1: Tạo lớp, gửi mã"><b>1</b><span>Tạo lớp, gửi mã</span></button></li><li><button type="button" data-s="1" aria-label="Bước 2: Soạn đề, giao bài"><b>2</b><span>Soạn đề, giao bài</span></button></li><li><button type="button" data-s="2" aria-label="Bước 3: Học sinh làm bài"><b>3</b><span>Học sinh làm bài</span></button></li><li><button type="button" data-s="3" aria-label="Bước 4: Chấm và công bố"><b>4</b><span>Chấm và công bố</span></button></li><li><button type="button" data-s="4" aria-label="Bước 5: Trả bài"><b>5</b><span>Trả bài</span></button></li></ol>
+    <div class="says" id="says"><div><b>1</b><h3>Tạo lớp, gửi mã</h3><p>Mỗi lớp có một mã 6 ký tự. Gửi mã vào nhóm Zalo, học sinh nhập mã là vào lớp.</p></div><div><b>2</b><h3>Soạn đề, giao bài</h3><p>Chọn lớp, giờ mở, deadline và thời lượng. Cả lớp nhận bài cùng lúc.</p></div><div><b>3</b><h3>Học sinh làm bài</h3><p>Các em vào phòng thi như thi máy. Bài tự lưu, hết giờ tự nộp.</p></div><div><b>4</b><h3>Chấm và công bố</h3><p>Reading chấm tự động. Writing do bạn chấm theo TR, CC, LR, GRA rồi công bố.</p></div><div><b>5</b><h3>Trả bài</h3><p>Học sinh xem sai câu nào, mỗi tiêu chí Writing được mấy điểm và vì sao.</p></div><button class="btn main" type="button" data-mode="register" data-role="TEACHER">Tạo tài khoản giáo viên</button></div>
+  </div></div>
+</section>
+
+<section class="block faq" id="hoi-dap"><div class="wrap">
+  <h2>Giáo viên hay hỏi</h2>
+  <div>
+    <details open><summary>Hiện có những kỹ năng nào?</summary><p>Reading và Writing Task 2. Listening và Speaking chưa có trong bản đầu tiên.</p></details>
+    <details><summary>Học sinh mất mạng giữa giờ thì sao?</summary><p>Các em vẫn làm tiếp được. Câu trả lời lưu trên máy và tự gửi lên khi có mạng lại. Hết giờ mà mạng chập chờn, hệ thống nhận bài trễ tối đa 30 giây.</p></details>
+    <details><summary>AI có tự chấm Writing không?</summary><p>Không. AI chỉ gợi ý band và nhận xét khi bạn bấm nút. Điểm học sinh nhận được luôn là điểm bạn quyết định.</p></details>
+    <details><summary>Band trên hệ thống có phải điểm IELTS chính thức không?</summary><p>Không. Đây là band ước tính để luyện thi. Điểm chính thức chỉ có khi thi tại đơn vị tổ chức IELTS.</p></details>
+    <details><summary>Đề của tôi có bị người khác thấy không?</summary><p>Không. Đề bạn soạn chỉ bạn và các lớp được giao mới mở được, và nội dung bị khóa sau khi giao.</p></details>
+  </div>
+</div></section>
+
+<section class="last"><div class="wrap"><div><h2>Giao bài đầu tiên ngay tối nay</h2><p>Tạo tài khoản bằng email, mở lớp, gửi mã cho học sinh.</p></div><button class="btn" type="button" data-mode="register" data-role="TEACHER">Tạo tài khoản giáo viên</button></div></section>
+</main>
+<footer class="bot"><div class="wrap"><p>IELTS là nhãn hiệu của các đơn vị sở hữu kỳ thi. IELTS Prep là nền tảng luyện tập độc lập, không liên kết với các đơn vị này.</p><span>Bản thiết kế, tên và dữ liệu là ví dụ</span></div></footer>
+<style>
+dialog{width:min(420px,100% - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:26px;border:0;border-radius:22px;color:var(--ink);background:#fff;overflow:auto;box-shadow:0 30px 80px rgb(11 20 51/.45)}
+html:has(dialog[open]){overflow:hidden}
+.roles label{align-content:start}
+dialog::backdrop{background:rgb(11 20 51/.6)}
+dialog[open]{animation:in .2s ease-out}
+.dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.dh h2{font-size:23px;letter-spacing:-.02em}
+.dh button{display:grid;place-items:center;width:44px;height:44px;margin:-8px -10px -8px 0;border:0;border-radius:12px;background:none}
+.dh button:hover{background:#f1f1f3}
+.dh svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--secondary)}
+.switch button{min-height:40px;border:0;border-radius:9px;background:none;font-weight:500;font-size:15px;color:#55524e}
+.switch button[aria-selected=true]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgb(0 0 0/.1)}
+dialog form{display:grid;gap:16px;margin-top:20px}
+.field label,.field .name{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field input[type=text],.field input[type=email],.field input[type=password]{width:100%;height:46px;padding:0 14px;border-radius:12px;border:1px solid #d6d6dc;background:#fff}
+.field input:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 16%,transparent)}
+.field.bad input{border-color:var(--error-line)}
+.field .err{margin-top:5px;font-size:13.5px;color:var(--error)}
+.pass{position:relative}.pass input{padding-right:64px!important}
+.pass button{position:absolute;right:5px;top:5px;height:36px;padding:0 10px;border:0;border-radius:8px;background:none;font-size:14px;font-weight:500;color:var(--muted)}
+.pass button:hover{background:#f1f1f3}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.roles label{display:grid;margin:0;padding:10px 12px;border:1px solid #d6d6dc;border-radius:12px;cursor:pointer;font-size:14.5px}
+.roles small{font-weight:400;font-size:13px;color:var(--muted)}
+.roles input{position:absolute;opacity:0}
+.roles label:has(:checked){border-color:var(--primary);background:var(--light);box-shadow:0 0 0 1px var(--primary)}
+.roles label:has(:focus-visible){outline:3px solid color-mix(in srgb,var(--primary) 45%,transparent);outline-offset:2px}
+.say{padding:10px 14px;border-radius:10px;font-size:14px;background:var(--light);color:var(--primary-ink)}
+.foot{margin-top:16px;font-size:14px;color:var(--muted);text-wrap:pretty}
+</style>
+<dialog id="vao" aria-labelledby="dt"><div class="dh"><h2 id="dt">Đăng nhập</h2><button type="button" id="dong" aria-label="Đóng"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></button></div>
+    <div class="switch" role="tablist"><button role="tab" type="button" data-mode="login" aria-selected="true">Đăng nhập</button><button role="tab" type="button" data-mode="register" aria-selected="false">Tạo tài khoản</button></div>
+    <form id="form" novalidate>
+      <p class="say" id="say" role="status" hidden></p>
+      <div class="field" data-only="register" hidden><label for="ten">Họ và tên</label><input id="ten" type="text" autocomplete="name"><p class="err" hidden></p></div>
+      <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="ten@email.com"><p class="err" hidden></p></div>
+      <div class="field"><label for="mk">Mật khẩu</label><div class="pass"><input id="mk" type="password" autocomplete="current-password"><button type="button" id="hien">Hiện</button></div><p class="err" hidden></p></div>
+      <div class="field" data-only="register" hidden><span class="name">Bạn là</span><div class="roles"><label><input type="radio" name="role" id="hs" value="STUDENT" checked>Học sinh<small>Vào lớp, làm bài</small></label><label><input type="radio" name="role" id="gv" value="TEACHER">Giáo viên<small>Soạn đề, chấm bài</small></label></div></div>
+      <button class="btn main" id="gui">Đăng nhập</button>
+    </form>
+    <p class="foot" id="foot"></p>
+</dialog>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const all = (s) => document.querySelectorAll(s);
+const st = { mode: 'login', ans: {}, tab: 0, crit: { TR: 6.5, CC: 7, LR: 6.5, GRA: 6 } };
+
+// ----- Đăng nhập / tạo tài khoản: câu lỗi trùng với validation.ts -----
+function setMode(mode) {
+  st.mode = mode;
+  const reg = mode === 'register';
+  for (const b of all('.switch button')) b.setAttribute('aria-selected', b.dataset.mode === mode);
+  for (const e of all('[data-only]')) e.hidden = !reg;
+  for (const e of all('.err')) e.hidden = true;
+  for (const e of all('.field')) e.classList.remove('bad');
+  $('say').hidden = true;
+  $('dt').textContent = reg ? 'Tạo tài khoản' : 'Đăng nhập';
+  $('gui').textContent = reg ? 'Tạo tài khoản' : 'Đăng nhập';
+  $('mk').autocomplete = reg ? 'new-password' : 'current-password';
+  $('mk').placeholder = reg ? 'Ít nhất 8 ký tự' : '';
+  $('foot').textContent = reg ? 'Học sinh có mã lớp thì tạo tài khoản trước, rồi nhập mã sau khi vào.' : 'Học sinh và giáo viên dùng chung một ô đăng nhập.';
+}
+for (const b of all('[data-mode]')) b.addEventListener('click', () => {
+  setMode(b.dataset.mode);
+  if (b.dataset.role) $('gv').checked = true;
+  if (!$('vao').open) $('vao').showModal();
+  if (!b.closest('.switch')) $(st.mode === 'register' ? 'ten' : 'email').focus({ preventScroll: true });
+});
+$('dong').addEventListener('click', () => $('vao').close());
+$('vao').addEventListener('mousedown', (e) => { if (e.target === $('vao')) $('vao').close(); });
+$('hien').addEventListener('click', () => { const show = $('mk').type === 'password'; $('mk').type = show ? 'text' : 'password'; $('hien').textContent = show ? 'Ẩn' : 'Hiện'; });
+$('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const reg = st.mode === 'register';
+  const check = [['ten', reg && !$('ten').value.trim() && 'Vui lòng nhập họ và tên.'], ['email', !/^\S+@\S+\.\S+$/.test($('email').value.trim()) && 'Email không đúng định dạng.'], ['mk', reg ? $('mk').value.length < 8 && 'Mật khẩu phải có ít nhất 8 ký tự.' : !$('mk').value && 'Vui lòng nhập mật khẩu.']];
+  let first;
+  for (const [id, msg] of check) { const f = $(id).closest('.field'), p = f.querySelector('.err'); f.classList.toggle('bad', !!msg); $(id).setAttribute('aria-invalid', !!msg); p.hidden = !msg; p.textContent = msg || ''; if (msg && !first) first = $(id); }
+  first?.focus();
+  $('say').hidden = !!first;
+  $('say').textContent = 'Đây là bản thiết kế nên chưa đăng nhập thật. Không có gì được gửi đi.';
+});
+
+// ----- Phòng thi thử -----
+const qs = [['Old roofs were strong enough for wet soil.', ['TRUE', 'FALSE', 'NOT GIVEN']], ['The first rooftop growers sold their lettuce to restaurants.', ['TRUE', 'FALSE', 'NOT GIVEN']]];
+$('qs').innerHTML = qs.map(([t, o], i) => `<div class="q"><p>${i + 1}. ${t}</p><div class="opts" role="group" aria-label="Câu ${i + 1}">${o.map((x) => `<button type="button" data-q="${i + 1}" data-v="${x}" aria-pressed="false">${x}</button>`).join('')}</div></div>`).join('') + `<div class="q"><p><label for="q3">3. Critics say rooftop farms supply only a small</label> <input id="q3" autocomplete="off" aria-label="Câu 3, điền một từ"> of a city's food.</p></div>`;
+let online = true, waiting = new Set(), saveTimer;
+const say = (t, off) => { $('state').textContent = t; $('state').classList.toggle('off', !!off); };
+const hm = () => new Date().toLocaleTimeString('vi-VN');
+function paint() {
+  for (const b of all('.opts button')) b.setAttribute('aria-pressed', st.ans[b.dataset.q] === b.dataset.v);
+  let n = 0;
+  for (const i of [1, 2, 3]) { const d = !!st.ans[i]; n += d; $('n' + i).classList.toggle('done', d); }
+  $('count').textContent = `Đã trả lời ${n} trên 3 câu`;
+}
+function answer(q, v) {
+  st.ans[q] = v; paint(); clearTimeout(saveTimer);
+  if (!online) { waiting.add(q); say(`Mất mạng. ${waiting.size} câu đã lưu trên máy này, chờ gửi lên.`, true); return; }
+  say('Đang lưu…');
+  saveTimer = setTimeout(() => say(`Đã lưu lúc ${hm()}`), 600);
+}
+$('qs').addEventListener('click', (e) => { const b = e.target.closest('[data-q]'); if (b) answer(b.dataset.q, b.dataset.v); });
+$('q3').addEventListener('input', (e) => answer(3, e.target.value.trim()));
+$('net').addEventListener('click', () => {
+  online = !online; clearTimeout(saveTimer);
+  $('net').setAttribute('aria-checked', online);
+  $('netText').textContent = online ? 'Đang có mạng' : 'Đã tắt mạng';
+  if (!online) say('Mất mạng. Cứ làm tiếp, bài vẫn lưu trên máy này.', true);
+  else { say(waiting.size ? `Có mạng lại. Đã gửi ${waiting.size} câu lên lúc ${hm()}` : `Có mạng lại. Không câu nào bị mất.`); waiting.clear(); }
+});
+let left = 59 * 60 + 56;
+setInterval(() => { left = Math.max(0, left - 1); $('clock').textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`; }, 1000);
+
+// ----- Tính năng -----
+const list = (a) => `<ul>${a.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+const band = () => (Math.floor((Object.values(st.crit).reduce((a, b) => a + b, 0) / 4) * 2 + 0.5) / 2).toFixed(1);
+const tabs = [
+  [1, () => `<div class="txt"><h3>Đề của bạn, theo đúng dạng câu IELTS</h3>${list(['Reading từ 1 đến 3 passage, chia nhóm câu có hướng dẫn', 'Multiple Choice, True/False/Not Given, điền từ có giới hạn số từ', 'Thiếu đáp án thì chưa cho xuất bản'])}</div>
+    <div class="ui"><header><span>Reading Mock 02</span><span class="pill">Nháp</span></header>
+    ${[['Câu 1 đến 4', 'Multiple Choice', 1], ['Câu 5 đến 8', 'True/False/Not Given', 1], ['Câu 9 đến 13', 'Điền từ, tối đa 2 từ', 0]].map(([a, b, ok]) => `<div class="r"><span><b>${a}</b><br><span class="soft">${b}</span></span><span class="pill ${ok ? 'ok' : 'wait'}">${ok ? 'Đủ đáp án' : 'Thiếu câu 9'}</span></div>`).join('')}</div>`],
+  [2, () => `<div class="txt"><h3>Biết ai đã nộp mà không cần hỏi</h3>${list(['Đặt giờ mở, deadline, thời lượng cho cả lớp', 'Quá hạn là cổng làm bài tự đóng', 'Reading nộp xong có điểm ngay'])}</div>
+    <div class="ui"><header><span>Reading Mock 01, hạn 02/12</span><span class="soft">12/18 đã nộp</span></header>
+    ${[['Phạm Quỳnh Chi', 'Nộp 29/11, 21:05', 'Band 7.0', 'ok'], ['Vũ Ngọc Hân', 'Nộp 30/11, 07:58', 'Band 6.0', 'ok'], ['Trần Gia Bảo', 'Bắt đầu 10:02', 'Đang làm', 'go2'], ['Lê Hoàng Đức', 'Chưa mở bài', 'Chưa nộp', '']].map(([a, b, c, d]) => `<div class="r"><span><b>${a}</b><br><span class="soft">${b}</span></span><span class="pill ${d}">${c}</span></div>`).join('')}</div>`],
+  [4, () => `<div class="txt"><h3>Chấm đủ 4 tiêu chí, khỏi tự tính band</h3><p>Bấm cộng, trừ thử. Band tổng làm tròn theo quy tắc IELTS: 6.25 thành 6.5, 6.75 thành 7.0.</p>${list(['Bài làm và form chấm nằm cạnh nhau', 'Gợi ý AI khi bạn cần, bạn là người chốt điểm', 'Lưu nháp, công bố khi đã xong'])}</div>
+    <div class="ui"><header><span>Writing Task 2</span><span class="soft">287 từ</span></header><div class="grade"><p class="essay">On the other hand, <u>cost of a degree</u> has risen sharply, and many students expect a direct return. Courses that include internships <u>allows</u> learners to gain experience before they graduate.</p><div>
+    ${Object.keys(st.crit).map((k) => `<div class="crit"><b>${k}</b><button type="button" data-c="${k}" data-d="-0.5" aria-label="Giảm ${k}">−</button><output id="c-${k}">${st.crit[k].toFixed(1)}</output><button type="button" data-c="${k}" data-d="0.5" aria-label="Tăng ${k}">+</button></div>`).join('')}
+    <div class="total"><span>Band tổng</span><output id="tong">${band()}</output></div></div></div></div>`],
+];
+function showTab(i, moved) {
+  st.tab = i;
+  for (const [n, b] of [...$('tabs').children].entries()) {
+    b.setAttribute('aria-selected', n === i); b.tabIndex = n === i ? 0 : -1;
+    $('pane' + n).hidden = n !== i; $('pane' + n).classList.toggle('in', !!moved);
+  }
+  if (moved) { const b = $('tabs').children[i]; b.focus({ preventScroll: true }); $('tabs').scrollTo({ left: b.offsetLeft - $('tabs').offsetLeft - 60, behavior: 'smooth' }); }
+}
+$('tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) showTab([...$('tabs').children].indexOf(b), true); });
+$('tabs').addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); showTab((st.tab + d + 5) % 5, true); } });
+
+// ----- Vòng 5 bước: thanh chạy theo vị trí cuộn -----
+const ANG = [170, 130, 90, 50, 10], geo = {};
+const at = (deg, rx = geo.rx, ry = geo.ry) => [geo.cx + rx * Math.cos(deg * Math.PI / 180), geo.cy - ry * Math.sin(deg * Math.PI / 180)];
+const arc = (from, to, rx, ry) => { const [x, y] = at(from, rx, ry), [u, v] = at(to, rx, ry); return `M${x} ${y}A${rx} ${ry} 0 0 1 ${u} ${v}`; };
+function layout() {
+  const W = $('stage').clientWidth, H = $('stage').clientHeight, small = innerWidth <= 760;
+  geo.cx = W / 2; geo.rx = small ? W / 2 - 26 : Math.min(W / 2 - 84, 540);
+  geo.ry = small ? geo.rx : Math.min(geo.rx, H - 162);
+  const top = Math.max(small ? 48 : 52, (H - geo.ry - (small ? 170 : 90)) * 0.42); geo.cy = top + geo.ry;
+  $('base').setAttribute('d', arc(180, 0, geo.rx, geo.ry));
+  const k = small ? 0.68 : 0.78; $('dome').setAttribute('d', arc(180, 0, geo.rx * k, geo.ry * k) + 'Z');
+  for (const [i, li] of [...$('steps').children].entries()) { const [x, y] = at(ANG[i]); li.style.left = x + 'px'; li.style.top = y + 'px'; }
+  $('says').style.top = top + geo.ry * (small ? 0.62 : 0.4) + 'px';
+  move();
+}
+function move() {
+  const t = $('track').getBoundingClientRect(), run = t.height - $('stage').offsetHeight;
+  const p = Math.min(1, Math.max(0, (68 - t.top) / run)), on = Math.round(p * 4), deg = 170 - p * 160, [x, y] = at(deg);
+  $('prog').setAttribute('d', arc(180, deg, geo.rx, geo.ry));
+  $('tip').setAttribute('cx', x); $('tip').setAttribute('cy', y);
+  for (const [i, li] of [...$('steps').children].entries()) { li.className = i === on ? 'on' : i < on ? 'done' : ''; if (i === on) li.firstChild.setAttribute('aria-current', 'step'); else li.firstChild.removeAttribute('aria-current'); $('says').children[i].classList.toggle('on', i === on); }
+}
+$('steps').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; const t = $('track'); scrollTo({ top: scrollY + t.getBoundingClientRect().top - 68 + (t.offsetHeight - $('stage').offsetHeight) * (+b.dataset.s / 4) }); });
+addEventListener('scroll', move, { passive: true });
+new ResizeObserver(layout).observe($('stage'));
+
+$('panes').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b) return; const k = b.dataset.c; st.crit[k] = Math.min(9, Math.max(0, st.crit[k] + +b.dataset.d)); $('c-' + k).textContent = st.crit[k].toFixed(1); $('tong').textContent = band(); });
+
+const start = (d) => { if (d?.mode) Object.assign(st, d); setMode(st.mode); for (const [i, f] of tabs) $('pane' + i).innerHTML = f(); showTab(st.tab); $('tabs').scrollLeft = $('tabs').children[st.tab].offsetLeft - $('tabs').offsetLeft - 60; layout(); if (d?.ans?.[3]) $('q3').value = d.ans[3]; paint(); };
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ ...st }));
+hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+</script>
+</body>
+</html>
