@@ -31,14 +31,14 @@ afterEach(() => {
 });
 
 describe("[FR-GRD-01][FR-GRD-06] Student result route", () => {
-  it("opens the direct URL with the route attemptId and keeps API-36 review locked until its response allows it", async () => {
+  it("[AC-008-05] opens the direct URL with the route attemptId and renders immediate API-36 review (with retry on transient error)", async () => {
     let reviewCalls = 0;
     const fetchMock = vi.fn(async (path: string) => {
       if (path === `/api/v1/attempts/${attemptId}/result`) return json({ data: result });
       if (path === `/api/v1/attempts/${attemptId}/reading-review`) {
         reviewCalls += 1;
         return reviewCalls === 1
-          ? json({ error: { code: "REVIEW_NOT_AVAILABLE", message: "Review unavailable", details: [] } }, 409)
+          ? json({ error: { code: "SERVICE_UNAVAILABLE", message: "Temporary error", details: [] } }, 503)
           : json({ data: review });
       }
       throw new Error(`Unexpected request: ${path}`);
@@ -46,15 +46,15 @@ describe("[FR-GRD-01][FR-GRD-06] Student result route", () => {
     vi.stubGlobal("fetch", fetchMock);
     open(resultPath);
     expect(await screen.findByText("19 / 26")).toBeVisible();
-    expect(await screen.findByText("Đáp án hiện sau deadline")).toBeVisible();
+    expect(await screen.findByRole("alert")).toHaveTextContent("Không thể tải đáp án");
     expect(screen.queryByText("Đáp án đúng")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Kiểm tra lại đáp án" }));
+    fireEvent.click(screen.getByRole("button", { name: "Tải lại đáp án" }));
     expect(await screen.findByText("Đáp án đúng")).toBeVisible();
     expect(screen.getByText("B")).toBeVisible();
     expect(reviewCalls).toBe(2);
   });
 
-  it("uses the existing student route guard on direct access", async () => {
+  it("[AC-008-04] uses the existing student route guard on direct access", async () => {
     const fetchMock = vi.fn(async () => json({ data: [] }));
     vi.stubGlobal("fetch", fetchMock);
     open(resultPath, null);
@@ -63,12 +63,12 @@ describe("[FR-GRD-01][FR-GRD-06] Student result route", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("opens results from a submitted assignment row with its real attemptId", async () => {
+  it("[AC-008-05] opens results from a submitted assignment row with its real attemptId", async () => {
     vi.stubGlobal("fetch", vi.fn(async (path: string) => {
       if (path.startsWith("/api/v1/classes?")) return json({ data: [], pagination: { page: 1, pageSize: 100, total: 0 } });
       if (path.startsWith("/api/v1/assignments?")) return json({ data: [assignment], pagination: { page: 1, pageSize: 10, total: 1 } });
       if (path === `/api/v1/attempts/${attemptId}/result`) return json({ data: result });
-      if (path === `/api/v1/attempts/${attemptId}/reading-review`) return json({ error: { code: "REVIEW_NOT_AVAILABLE", message: "Locked", details: [] } }, 409);
+      if (path === `/api/v1/attempts/${attemptId}/reading-review`) return json({ data: review });
       throw new Error(`Unexpected request: ${path}`);
     }));
     open("/student/assignments");
@@ -76,18 +76,20 @@ describe("[FR-GRD-01][FR-GRD-06] Student result route", () => {
     fireEvent.click(row.getByRole("link", { name: "Xem kết quả" }));
     expect(window.location.pathname).toBe(resultPath);
     expect(await screen.findByText("19 / 26")).toBeVisible();
+    expect(await screen.findByText("Đáp án đúng")).toBeVisible();
   });
 
-  it("offers a result link in the submitted assignment detail", async () => {
+  it("[AC-008-05] offers a result link in the submitted assignment detail", async () => {
     vi.stubGlobal("fetch", vi.fn(async (path: string) => {
       if (path === `/api/v1/assignments/${assignmentId}`) return json({ data: { ...assignment, status: "SUBMITTED" } });
       if (path === `/api/v1/attempts/${attemptId}/result`) return json({ data: result });
-      if (path === `/api/v1/attempts/${attemptId}/reading-review`) return json({ error: { code: "REVIEW_NOT_AVAILABLE", message: "Locked", details: [] } }, 409);
+      if (path === `/api/v1/attempts/${attemptId}/reading-review`) return json({ data: review });
       throw new Error(`Unexpected request: ${path}`);
     }));
     open(`/student/assignments/${assignmentId}`);
     fireEvent.click(await screen.findByRole("link", { name: "Xem kết quả" }));
     expect(window.location.pathname).toBe(resultPath);
     expect(await screen.findByText("19 / 26")).toBeVisible();
+    expect(await screen.findByText("Đáp án đúng")).toBeVisible();
   });
 });

@@ -65,7 +65,7 @@ export function createApp(
   app.use("/api/v1", createWritingRouter());
   app.use("/api/v1", createAiRouter(aiDeps));
   app.use("/api/v1", createAttemptRouter(withDefaults(attemptDeps)));
-  app.use("/api/v1", createGradingRouter(withDefaults(attemptDeps).clock));
+  app.use("/api/v1", createGradingRouter());
   app.use("/api/v1/assignments", createAssignmentRouter(attemptPort));
   app.use("/api/v1/dashboard", createDashboardRouter(attemptPort));
 

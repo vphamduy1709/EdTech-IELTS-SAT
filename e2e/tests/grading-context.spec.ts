@@ -36,8 +36,7 @@ test("[FR-GRD-12][TC-056] giáo viên thấy đề bài và số từ tối thi�
   }
 });
 
-test("[FR-GRD-06][TC-056] học sinh xem lại câu trắc nghiệm bằng nhãn và nội dung lựa chọn", async ({ browser, baseURL }) => {
-  test.setTimeout(100_000); // Chờ thật qua deadline + 30 giây ân hạn.
+test("[FR-GRD-06][TC-056][AC-008-05] học sinh xem lại câu trắc nghiệm bằng nhãn và nội dung lựa chọn ngay sau khi nộp (CR-11)", async ({ browser, baseURL }) => {
   const origin = new URL(baseURL!).origin;
   const teacher = await signIn(browser, origin, "TEACHER");
   const student = await signIn(browser, origin, "STUDENT");
@@ -56,7 +55,7 @@ test("[FR-GRD-06][TC-056] học sinh xem lại câu trắc nghiệm bằng nhãn
       groups: [{ id: randomUUID(), instructions: "Choose one.", questions }],
     }] }, 200, "PUT");
     await mutate(teacher.context, origin, `/exams/${examId}/publish`, undefined, 200);
-    const deadline = Date.now() + 10_000;
+    const deadline = Date.now() + 3_600_000;
     const assignment = await mutate<{ id: string }>(teacher.context, origin, "/assignments", {
       classId: cls.id, examId, opensAt: new Date(Date.now() - 60_000).toISOString(),
       deadline: new Date(deadline).toISOString(), durationMinutes: 15,
@@ -71,13 +70,7 @@ test("[FR-GRD-06][TC-056] học sinh xem lại câu trắc nghiệm bằng nhãn
 
     await student.page.goto(`/student/attempts/${attemptId}/result`);
     const review = student.page.getByRole("region", { name: "Xem đáp án Reading" });
-    await expect(review).toContainText("Đáp án hiện sau deadline");
-    await expect(review).not.toContainText("A. 1890");
-    await expect(async () => {
-      await review.getByRole("button", { name: "Kiểm tra lại đáp án" }).click();
-      await expect(review.getByRole("table")).toBeVisible({ timeout: 2_000 });
-    }).toPass({ timeout: 60_000, intervals: [3_000] });
-    expect(Date.now()).toBeGreaterThan(deadline + 29_000);
+    await expect(review.getByRole("table")).toBeVisible();
     const first = review.getByRole("row").nth(1);
     await expect(first.getByRole("cell", { name: "B. 1900" })).toBeVisible();
     await expect(first.getByRole("cell", { name: "A. 1890" })).toBeVisible();
