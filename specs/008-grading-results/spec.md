@@ -2,7 +2,7 @@
 
 **Feature Branch**: `feat/008-grading-results`
 **Created**: 2026-12-07
-**Status**: Draft for PO review
+**Status**: Implemented (`CR-11` / `D-18`, 2026-12-31)
 **Input**: Sprint 2 Cluster C: T-030, T-031, T-033, T-034, T-037 MUST; T-040 SHOULD.
 
 ## User Scenarios & Testing *(mandatory)*
@@ -122,3 +122,4 @@ Giáo viên có thể yêu cầu và xem trạng thái gợi ý AI trên màn ch
 | 1.1 | 2026-12-29 | Vũ | Bổ sung mã truy vết `AC-008-01..12` cho 12 kịch bản nghiệm thu và thêm mục History. |
 | 1.2 | 2026-12-29 | Vũ | Gộp thay đổi của PR #53: `AC-008-05` nêu rõ giao diện `hs-ket-qua`, nhãn đáp án thay UUID, bộ lọc và badge (`T-031`). |
 | 1.3 | 2026-12-30 | Vũ | Áp dụng `CR-11` / `D-18`: cập nhật `AC-008-04`, `AC-008-05`, `FR-GRD-06`, `NFR-SEC-02`, `SC-002` — mở đáp án Reading ngay sau khi `submitted` + `graded` (thay thế khóa `deadline + 30s` cũ), giữ chặn khi `in_progress` và kiểm tra chủ bài. |
+| 1.4 | 2026-12-31 | Vũ | Hoàn tất triển khai code & test cho `CR-11` (`UC-08`); chuyển trạng thái đặc tả từ `Draft for PO review` sang `Implemented`. |
