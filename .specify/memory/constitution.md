@@ -38,10 +38,12 @@ The desktop-only exam room (`>= 1280 x 720`, `NFR-USA-01`) MUST persist answers 
 - Never commit `.env`, `.env.*` (except `.env.example`), API keys, or credentials.
 - All database schema changes MUST go through Prisma migrations under `backend/prisma/migrations/`.
 - When `docs/` or code changes affect requirements, update `docs/planning/traceability-matrix.md` and `specs/<NNN-feature>/` accordingly.
+- Whenever `docs/requirements/business-rules.md` (BR), `docs/requirements/use-case-specification.md` (UC), `docs/requirements/user-stories.md` (US), or any `specs/<NNN-feature>/spec.md` is modified, record the change in **two places**: (1) an inline `History` note directly underneath the modified item/section (using `<br>` inside Markdown tables so rows stay valid), and (2) a summary `## History` table at the end of the file, referencing the `CR-xx` / `D-xx` ID for business-rule changes.
 
-**Version**: 1.1.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-12-30
+**Version**: 1.2.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-12-31
 
 ## History
 
 - **1.0.0** (2026-11-29): Initial constitution ratified.
 - **1.1.0** (2026-12-30, PO Vũ): Amended Principle III per `CR-11` / `D-18` — Reading answer keys and per-question correctness are available to the attempt owner immediately after submission and grading (`submitted` + `graded`); safe exam payloads and `in_progress` attempts remain strictly key-free, and Listening stays gated until `due_at + 30s`.
+- **1.2.0** (2026-12-31, PO Vũ): Added dual-layer History rule (inline under modified item + summary table at end of file) for BR, UC, US, and feature specs.

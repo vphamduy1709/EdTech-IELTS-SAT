@@ -413,6 +413,7 @@ Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy
 **Ràng buộc & Truy vết:** BR: BR-GRD-02 (`CR-11`, `D-18`) | NFR: NFR-SEC-02 | Khi bài đang làm (`in_progress`), payload đề không chứa đáp án và API review bị chặn; chỉ trả đáp án cho chính chủ bài sau khi `submitted` và `graded`.
 
 - **AC1 (Xem đáp án Reading ngay sau nộp và bảo vệ khi đang làm bài — Scenario UC-08, CR-11):** **Given** bài Reading Test 3 có deadline 22:00 và Student D đang làm bài lúc 20:00, rồi nộp bài lúc 20:15; **When** kiểm tra dữ liệu lúc 20:00 (`in_progress`) và mở trang kết quả lúc 20:16 (trước deadline); **Then** lúc 20:00 payload server không chứa đáp án và gọi review bị từ chối; lúc 20:16 Student D thấy ngay số câu đúng, band và từng câu đúng/sai kèm đáp án đúng; Student khác gọi review bài của Student D vẫn bị từ chối.
+- **History:** v1 (2026-11-28, Team): khởi tạo — chỉ xem đáp án Reading sau `deadline + 30s` · v2 (2026-12-30, PO Vũ): `CR-11` / `D-18` — xem ngay đáp án từng câu Reading sau khi nộp & chấm, giữ chặn khi `in_progress`.
 
 **US-GRD-03 – Chấm Writing theo rubric 4 tiêu chí trên màn hình chia đôi  \[MUST\]**  •  Sprint: Sprint 2  •  UC-07  •  FR-GRD-02, FR-GRD-03, FR-GRD-04
 
@@ -608,6 +609,14 @@ Bảng dưới đây đối chiếu toàn bộ 55 User Story (45 MUST, 10 SHOULD
 | US-GRD-11 | F06 · GRD | SHOULD | S3M (hàng đợi) | UC-08 | FR-GRD-14 | NFR-SEC-02 |
 
 `S3M` là mã của Sprint 3 (mới), khác với `S3` là tuần phát hành 21–25/12/2026.
+
+## **History**
+
+| Version | Date | Author | Summary |
+| --- | --- | --- | --- |
+| 1.0 | 2026-11-28 | Team | Khởi tạo đặc tả User Stories baseline MVP (`US-AUTH`, `US-CLS`, `US-EXM`, `US-ASG`, `US-TAKE`, `US-GRD`, `US-DSH`, `US-NTF`). |
+| 1.1 | 2026-12-27 | PO (Vũ) | Áp dụng `CR-10` (Sprint 3 mới): bổ sung User Stories cho Listening, Speaking, Writing Task 1 và hiển thị đáp án nâng cao. |
+| 1.2 | 2026-12-30 | PO (Vũ) | Áp dụng `CR-11` / `D-18`: cập nhật `US-GRD-02` mở đáp án từng câu Reading ngay sau khi nộp & chấm (`submitted` + `graded`), giữ chặn khi `in_progress`; bổ sung 2 tầng History theo quy ước mới. |
 
 ---
 

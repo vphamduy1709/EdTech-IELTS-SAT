@@ -40,7 +40,7 @@ Tài liệu này mô tả quy trình làm việc chuẩn hiện tại của nhó
 2. Bật DB local nếu làm Backend: `docker compose up -d`.
 3. Thực hiện lần lượt các mục trong `specs/<NNN-feature>/tasks.md` (có thể tự code hoặc chạy `/speckit-implement` để AI đọc `AGENTS.md` + `constitution.md` và làm theo `tasks.md`).
 4. Hoàn thành mục nào thì đánh dấu `- [x]` vào `tasks.md` trong cùng Pull Request.
-5. Nếu phát hiện spec chưa rõ hoặc cần đổi nghiệp vụ: trao đổi với PO/nhóm để chốt và cập nhật luôn `spec.md` (hoặc ghi vào [`change-decision-log.md`](change-decision-log.md)), không tự ý làm lệch spec trong im lặng.
+5. Nếu phát hiện spec chưa rõ hoặc cần đổi nghiệp vụ: trao đổi với PO/nhóm để chốt, ghi vào [`change-decision-log.md`](change-decision-log.md) (`CR-xx`/`D-xx`), và cập nhật đồng bộ tài liệu trước khi sửa code (không tự ý làm lệch spec). Mọi chỉnh sửa trên BR (`business-rules.md`), UC (`use-case-specification.md`), US (`user-stories.md`) và `specs/*/spec.md` **phải ghi đủ 2 tầng History**: dòng lịch sử ngay dưới mục bị sửa + bảng `## History` tổng hợp ở cuối file.
 
 ### Bước 3: Viết Test & Cập nhật Traceability *(Bắt buộc theo Testing Guide)*
 Chi tiết mẫu code và lệnh chạy xem tại **[`testing-guide.md`](testing-guide.md)**. Tóm tắt quy trình bắt buộc trong PR:
