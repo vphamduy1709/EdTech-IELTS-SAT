@@ -1,4 +1,4 @@
-**Use Case:** [UC-XX — Tên Use Case](docs/requirements/use-case-specification.md)
+**Use Case:** [UC-XX — Tên Use Case](https://github.com/vphamduy1709/EdTech-IELTS-SAT/blob/main/docs/requirements/use-case-specification.md)
 **Task:** T-XXX | **Covers:** FR-..., NFR-..., TC-...
 **Wireframe (nếu có UI):** T-013 (`<screen-id>` trong `docs/design/design-1/app/wireframe.html`)
 
@@ -17,3 +17,4 @@
 - [ ] Backend/Frontend `lint`, `build`, `test:coverage` đều xanh
 - [ ] `node scripts/check-traceability.mjs` pass
 - [ ] Đã đối chiếu UI thực tế với wireframe (nếu có thay đổi giao diện)
+- [ ] Nếu có sửa BR / UC / US / `specs/*/spec.md`: đã ghi đủ 2 tầng History (ngay dưới mục bị sửa + bảng `## History` cuối file)

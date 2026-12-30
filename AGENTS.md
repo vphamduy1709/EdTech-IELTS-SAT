@@ -49,3 +49,6 @@ This file is the entry point for AI coding agents working on this repository. Re
    node scripts/check-traceability.mjs
    ```
    Never use `.skip`, `.only`, or `.fixme` on traced tests.
+8. **Dual-layer spec & requirement history (MANDATORY):** Whenever editing `docs/requirements/business-rules.md` (BR), `docs/requirements/use-case-specification.md` (UC), `docs/requirements/user-stories.md` (US), or `specs/*/spec.md`, ALWAYS update history in **two places**:
+   - Directly underneath the edited BR / UC / US / User Story (for BR table cells, keep it on the same Markdown row using `<br>` so the table never breaks).
+   - In the summary `## History` table at the bottom of the file, citing the relevant `CR-xx` / `D-xx` or PR/task ID.
