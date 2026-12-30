@@ -40,7 +40,7 @@ describe("[FR-AUTH-01] registration form", () => {
     go("/register");
     render(<App />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Đăng ký" }));
+    fireEvent.click(screen.getByRole("button", { name: "Tạo tài khoản" }));
 
     expect(await screen.findByText("Vui lòng nhập họ và tên.")).toBeInTheDocument();
     expect(screen.getByText("Email không đúng định dạng.")).toBeInTheDocument();
@@ -55,7 +55,7 @@ describe("[FR-AUTH-01] registration form", () => {
     fireEvent.change(screen.getByLabelText("Họ và tên"), { target: { value: "An" } });
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: "an@demo.com" } });
     fireEvent.change(screen.getByLabelText("Mật khẩu"), { target: { value: "1234567" } });
-    fireEvent.click(screen.getByRole("button", { name: "Đăng ký" }));
+    fireEvent.click(screen.getByRole("button", { name: "Tạo tài khoản" }));
 
     const pwd = screen.getByLabelText("Mật khẩu");
     expect(await screen.findByText("Mật khẩu phải có ít nhất 8 ký tự.")).toBeInTheDocument();
@@ -80,7 +80,7 @@ describe("[FR-AUTH-01] registration form", () => {
     fireEvent.change(screen.getByLabelText("Họ và tên"), { target: { value: "An" } });
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: "dup@demo.com" } });
     fireEvent.change(screen.getByLabelText("Mật khẩu"), { target: { value: "Password123!" } });
-    fireEvent.click(screen.getByRole("button", { name: "Đăng ký" }));
+    fireEvent.click(screen.getByRole("button", { name: "Tạo tài khoản" }));
 
     expect(await screen.findByText("Email này đã được sử dụng.")).toHaveAttribute(
       "id",
@@ -100,7 +100,7 @@ describe("[FR-AUTH-01] registration form", () => {
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: student.email } });
     fireEvent.change(screen.getByLabelText("Mật khẩu"), { target: { value: "Password123!" } });
     fireEvent.click(screen.getByLabelText("Học sinh"));
-    fireEvent.click(screen.getByRole("button", { name: "Đăng ký" }));
+    fireEvent.click(screen.getByRole("button", { name: "Tạo tài khoản" }));
 
     expect(await screen.findByRole("heading", { name: `Chào ${student.fullName}` })).toBeInTheDocument();
     expect(window.location.pathname).toBe("/student");
@@ -138,6 +138,22 @@ describe("[FR-AUTH-02] login and logout", () => {
 
     expect(await screen.findByRole("heading", { name: "Lớp học" })).toBeInTheDocument();
     expect(window.location.pathname).toBe("/teacher/classes");
+  });
+
+  it.each([
+    ["the exam being taken", "/student/assignments/a1", "/student/assignments/a1"],
+    ["the student home when the path leaves the app", "//evil.example/student", "/student"],
+  ])("[FR-AUTH-04][TC-068][AC-015-07] returns to %s after signing in again", async (_target, next, expected) => {
+    fetchMock().mockResolvedValueOnce(json(200, { data: { user: student, expiresAt: EXPIRES } }));
+    go(`/login?reauth=1&next=${encodeURIComponent(next)}`);
+    render(<App />);
+    expect(screen.getByText(/Bài làm đang lưu trên máy này vẫn được giữ/)).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: student.email } });
+    fireEvent.change(screen.getByLabelText("Mật khẩu"), { target: { value: "Password123!" } });
+    fireEvent.click(screen.getByRole("button", { name: "Đăng nhập" }));
+
+    await waitFor(() => expect(window.location.pathname).toBe(expected));
   });
 
   it("[AC-001-05] logs out, clears the session and blocks internal pages afterwards", async () => {

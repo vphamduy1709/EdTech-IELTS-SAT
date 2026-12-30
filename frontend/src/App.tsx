@@ -1,12 +1,10 @@
 import { TeacherGradingPage } from "./features/grading/TeacherGradingPage.tsx";
-import { BrowserRouter, Link, Navigate, Outlet, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { AppLayout } from "./components/AppLayout.tsx";
 import { ProtectedRoute } from "./components/ProtectedRoute.tsx";
 import { AuthProvider } from "./features/auth/AuthContext.tsx";
-import { useAuth } from "./features/auth/useAuth.ts";
 import { LoginPage } from "./features/auth/LoginPage.tsx";
 import { RegisterPage } from "./features/auth/RegisterPage.tsx";
-import { roleHome } from "./features/auth/roleHome.ts";
 import { TeacherClassesPage } from "./features/classroom/TeacherClassesPage.tsx";
 import { StudentClassesPage, StudentSchedulePage } from "./features/classroom/StudentClassesPage.tsx";
 import { ExamListPage } from "./features/exam/ExamListPage.tsx";
@@ -16,31 +14,20 @@ import { AssignmentSubmissionsPage } from "./features/assignment/AssignmentSubmi
 import { StudentAssignmentDetailPage, StudentAssignmentsPage } from "./features/assignment/StudentAssignmentsPage.tsx";
 import { MockExamRoomPage } from "./features/exam-room/MockExamRoomPage.tsx";
 import { LiveExamRoomPage } from "./features/exam-room/live/LiveExamRoomPage.tsx";
+import { LandingPage } from "./features/landing/LandingPage.tsx";
 import { StudentHomePage } from "./features/dashboard/StudentHomePage.tsx";
 import { StudentResultRoute } from "./features/grading/StudentResultPage.tsx";
-
-function Landing() {
-  const { user } = useAuth();
-  if (user) return <Navigate to={roleHome(user.role)} replace />;
-  return (
-    <main style={{ maxWidth: 720, margin: "64px auto", padding: "0 24px" }}>
-      <h1>IELTS Test Prep Platform</h1>
-      <p>MVP: IELTS Reading &amp; Writing Task 2.</p>
-      <p>
-        <Link to="/login">Đăng nhập</Link> · <Link to="/register">Đăng ký</Link>
-      </p>
-    </main>
-  );
-}
 
 export function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
         <Routes>
-          <Route path="/" element={<Landing />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/" element={<LandingPage />}>
+            <Route index element={null} />
+            <Route path="login" element={<LoginPage />} />
+            <Route path="register" element={<RegisterPage />} />
+          </Route>
           <Route
             path="/teacher"
             element={

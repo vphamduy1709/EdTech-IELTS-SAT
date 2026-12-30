@@ -63,7 +63,7 @@ Các task phát hành T-045 đến T-050 (UAT, bản v1.0, video, báo cáo) v�
 | 19/04 | Chốt tính năng, chỉ còn sửa lỗi | Tắt cờ của kỹ năng chưa đạt, vẫn phát hành phần còn lại |
 | 27/04 | TC-057 đạt trên staging, review tổng kết | Ghi phần còn lại vào sprint sau |
 
-**Hàng đợi SHOULD** (35 SP, chỉ kéo vào sau khi xong MUST, theo thứ tự): T-052, T-076, T-077, T-078, T-079, T-080, T-081. Ngoại lệ: T-082 (trang giới thiệu, CR-12) đã có code nháp nên PO chọn thời điểm merge, trước cuối ngày 05/01 hoặc từ 08/01. T-081 phải xong trước khi bản ghi Speaking đầu tiên đủ 90 ngày sau công bố.
+**Hàng đợi SHOULD** (35 SP, chỉ kéo vào sau khi xong MUST, theo thứ tự): T-052, T-076, T-077, T-078, T-079, T-080, T-081. Ngoại lệ: T-082 (trang giới thiệu, CR-12) đã làm xong ngày 31/12/2026 theo yêu cầu của PO. T-081 phải xong trước khi bản ghi Speaking đầu tiên đủ 90 ngày sau công bố.
 
 **Definition of Done**
 
@@ -165,4 +165,4 @@ T-028 và T-036 giữ dòng cũ ở mục 3; phần còn lại (2 SP và 5 SP) d
 | T-079 | S3M |  |  | F06 | (SHOULD) Xem lại kèm đề và giải thích | Sprint 3 (mới), hàng đợi SHOULD | FR-GRD-14 |  | SHOULD | Frontend | Vũ |  | 5.0 | Medium | Not Started |  |  |  | Đạt TC-065 | Merge qua Pull Request có review, CI xanh; giao diện khớp wireframe và nối API thật; chạy trên Chrome, Edge, Firefox từ 1280 × 720 |
 | T-080 | S3M |  |  | F03 | (SHOULD) Gắn nhãn bản đồ, sơ đồ | Sprint 3 (mới), hàng đợi SHOULD | FR-EXM-14 |  | SHOULD | Backend | Vũ |  | 3.0 | Low | Not Started |  |  |  | Đạt TC-064 | Merge qua Pull Request có 1 review, CI xanh; unit và integration test pass; tài liệu API cập nhật; quyền được kiểm tra phía server |
 | T-081 | S3M |  |  | F05 | (SHOULD) Tự xóa bản ghi sau 90 ngày | Sprint 3 (mới), hàng đợi SHOULD | N/A | NFR-SEC-07 | SHOULD | Backend | Vũ |  | 3.0 | Low | Not Started |  |  |  | Đạt TC-066 | Merge qua Pull Request có 1 review, CI xanh; unit và integration test pass; tài liệu API cập nhật; quyền được kiểm tra phía server |
-| T-082 | S3M |  |  | F01 | (SHOULD) Trang giới thiệu và đăng nhập mới | Sprint 3 (mới), hàng đợi SHOULD; trang giới thiệu ở `/`, form đăng nhập và đăng ký mở ngay trên trang | FR-AUTH-04 |  | SHOULD | Frontend | Vũ |  | 3.0 | Low | In Progress |  |  | T-014, T-015 | Đạt TC-067, TC-068, TC-069 | Merge qua Pull Request có review, CI xanh; giao diện khớp wireframe và nối API thật; chạy trên Chrome, Edge, Firefox từ 1280 × 720 |
+| T-082 | S3M |  |  | F01 | (SHOULD) Trang giới thiệu và đăng nhập mới | Sprint 3 (mới), hàng đợi SHOULD; trang giới thiệu ở `/`, form đăng nhập và đăng ký mở ngay trên trang | FR-AUTH-04 |  | SHOULD | Frontend | Vũ |  | 3.0 | Low | Done |  |  | T-014, T-015 | Đạt TC-067, TC-068, TC-069 | Merge qua Pull Request có review, CI xanh; giao diện khớp wireframe và nối API thật; chạy trên Chrome, Edge, Firefox từ 1280 × 720 |

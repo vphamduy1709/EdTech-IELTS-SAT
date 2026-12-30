@@ -82,7 +82,7 @@ describe("[FR-AUTH-01] App routing", () => {
         <App />
       </MemoryRouter>,
     );
-    expect(screen.getByRole("heading", { name: "IELTS Test Prep Platform" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Giao đề, thi thử và chấm IELTS ở cùng một nơi" })).toBeInTheDocument();
   });
 });
 ```

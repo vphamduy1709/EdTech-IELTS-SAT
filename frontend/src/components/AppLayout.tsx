@@ -47,14 +47,14 @@ export function AppLayout({ title, children }: AppLayoutProps) {
   return (
     <div className="app-layout" data-menu-open={menuOpen}>
       <header className="app-mobile-bar">
-        <strong>IELTS &amp; SAT</strong>
+        <strong>IELTS Prep</strong>
         <button ref={menuButton} type="button" aria-label={menuOpen ? "Đóng menu" : "Mở menu"}
           aria-expanded={menuOpen} aria-controls="app-sidebar" onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
       </header>
       <aside id="app-sidebar" className="app-sidebar">
-        <div className="app-brand"><GraduationCap aria-hidden="true" /><div><strong>IELTS &amp; SAT</strong><small>{title}</small></div></div>
+        <div className="app-brand"><GraduationCap aria-hidden="true" /><div><strong>IELTS Prep</strong><small>{title}</small></div></div>
         <nav aria-label="Điều hướng chính">
           {user?.role === "STUDENT" && <NavLink end to="/student" onClick={() => setMenuOpen(false)}><House aria-hidden="true" />Trang chủ</NavLink>}
           <NavLink to={user ? `${base}/classes` : "/"} onClick={() => setMenuOpen(false)}><BookOpen aria-hidden="true" />{user?.role === "STUDENT" ? "Lớp của tôi" : "Lớp học"}</NavLink>

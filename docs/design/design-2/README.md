@@ -32,6 +32,6 @@ Số liệu trong wireframe là giả. Các ngưỡng cảnh báo (30 ngày trư
 
 ## Trang đăng nhập kiểu landing page
 
-Mở `landing/index.html`. Gộp `/`, `/login` và `/register` vào một trang: đầu trang có ảnh màn hình sản phẩm lớn, form đăng nhập và tạo tài khoản mở dạng cửa sổ. Bên dưới là so sánh cách làm cũ, khối tính năng nền tối 5 tab (có phòng thi bấm thử), vòng cung 5 bước chạy theo cuộn, hỏi đáp. Khi làm thật, `/login` mở sẵn cửa sổ đăng nhập. **Trạng thái: đã chốt theo CR-12 / D-19 (31/12/2026).** Code React sẽ nằm ở `frontend/src/features/landing/` và `frontend/src/features/auth/` (T-082, PR riêng). Ba điểm bản cài đặt phải khác bản mẫu ghi ở [`docs/design/README.md`](../README.md).
+Mở `landing/index.html`. Gộp `/`, `/login` và `/register` vào một trang: đầu trang có ảnh màn hình sản phẩm lớn, form đăng nhập và tạo tài khoản mở dạng cửa sổ. Bên dưới là so sánh cách làm cũ, khối tính năng nền tối 5 tab (có phòng thi bấm thử), vòng cung 5 bước chạy theo cuộn, hỏi đáp. Khi làm thật, `/login` mở sẵn cửa sổ đăng nhập. **Trạng thái: đã chốt theo CR-12 / D-19 (31/12/2026).** Code React nằm ở `frontend/src/features/landing/` và `frontend/src/features/auth/` (T-082). Ba điểm bản cài đặt phải khác bản mẫu ghi ở [`docs/design/README.md`](../README.md).
 
 Khác Design 1: font Be Vietnam Pro (app đang dùng Inter) và thêm màu vàng bút dạ quang `#ffe680`. Tab "Theo dõi học sinh" ghi "Sắp có" vì chưa được xây.

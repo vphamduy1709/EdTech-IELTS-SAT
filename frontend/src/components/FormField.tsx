@@ -6,6 +6,8 @@ interface FormFieldProps {
   label: string;
   error?: string;
   hint?: string;
+  /** Có className thì màn đó tự định kiểu bằng CSS, bỏ style mặc định bên dưới. */
+  className?: string;
   children: ReactNode;
 }
 
@@ -13,7 +15,7 @@ interface FormFieldProps {
  * Nhãn + ô nhập + lỗi gắn đúng ô (aria-invalid, aria-describedby).
  * Lỗi hiển thị ngay tại ô tương ứng theo FR-AUTH-01 / BR-AUTH-03.
  */
-export function FormField({ id, label, error, hint, children }: FormFieldProps) {
+export function FormField({ id, label, error, hint, className, children }: FormFieldProps) {
   const errorId = `${id}-error`;
   const hintId = `${id}-hint`;
   const describedBy = [hint ? hintId : null, error ? errorId : null].filter(Boolean).join(" ") || undefined;
@@ -26,19 +28,21 @@ export function FormField({ id, label, error, hint, children }: FormFieldProps) 
       })
     : input;
 
+  const plain = className === undefined;
+
   return (
-    <div style={{ marginBottom: 16 }}>
-      <label htmlFor={id} style={{ display: "block", fontWeight: 600, marginBottom: 4 }}>
+    <div className={className} style={plain ? { marginBottom: 16 } : undefined}>
+      <label htmlFor={id} style={plain ? { display: "block", fontWeight: 600, marginBottom: 4 } : undefined}>
         {label}
       </label>
       {control}
       {hint && (
-        <p id={hintId} style={{ color: "#475569", margin: "4px 0 0", fontSize: 14 }}>
+        <p id={hintId} style={plain ? { color: "#475569", margin: "4px 0 0", fontSize: 14 } : undefined}>
           {hint}
         </p>
       )}
       {error && (
-        <p id={errorId} role="alert" style={{ color: "#b91c1c", margin: "4px 0 0", fontSize: 14 }}>
+        <p id={errorId} role="alert" style={plain ? { color: "#b91c1c", margin: "4px 0 0", fontSize: 14 } : undefined}>
           {error}
         </p>
       )}

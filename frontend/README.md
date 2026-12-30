@@ -7,7 +7,8 @@ Thư mục giao diện người dùng (deploy trên **Vercel**), tổ chức the
 - `src/components/`: UI primitives dùng chung (layout, form field, phân trang, route bảo vệ).
 - `src/lib/`: API client và hook dùng chung (`useResource`, `useIdempotencyKey`).
 - `src/styles/tokens.css`: token giao diện T-013 (CSS variables).
-- `src/features/auth/`: Trang đăng ký, đăng nhập, bảo vệ route và điều hướng theo vai trò (`Teacher` / `Student`).
+- `src/features/landing/`: Trang giới thiệu kiêm đăng nhập. `/`, `/login`, `/register` dùng chung trang này; hai route sau mở form trong hộp thoại.
+- `src/features/auth/`: Form đăng ký, đăng nhập, bảo vệ route và điều hướng theo vai trò (`Teacher` / `Student`).
 - `src/features/classroom/`: Quản lý lớp học, tham gia lớp bằng mã 6 ký tự, lịch buổi học.
 - `src/features/exam/`: Trình soạn đề Reading và Writing Task 2 cho giáo viên.
 - `src/features/assignment/`: Giao bài cho lớp, danh sách bài được giao của học sinh (5 trạng thái) và danh sách nộp của giáo viên.

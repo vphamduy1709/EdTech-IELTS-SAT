@@ -24,7 +24,7 @@ Thay trang chủ công khai và hai trang đăng nhập, đăng ký bằng một
 
 **Project Type**: Web application, chỉ phần `frontend/`
 
-**Performance Goals**: Ảnh dưới màn hình đầu tải khi cần. Trang giới thiệu tách thành gói JavaScript riêng để người đã đăng nhập không phải tải (xem [research.md](research.md), R5).
+**Performance Goals**: Ảnh dưới màn hình đầu tải khi cần. Trang giới thiệu nằm chung gói JavaScript với app, tăng khoảng 21 KB trước nén (xem [research.md](research.md), R5).
 
 **Constraints**: Không đổi API contract v1.1.1, database, backend. CSS thuần với token ở `frontend/src/styles/tokens.css`; CSS của trang giới thiệu không ảnh hưởng tới màn trong app.
 
