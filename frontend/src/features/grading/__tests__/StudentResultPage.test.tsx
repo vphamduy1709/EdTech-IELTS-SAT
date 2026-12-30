@@ -22,7 +22,7 @@ describe("[FR-GRD-01] Student result summary", () => {
     expect(await screen.findByText("Bài Writing đang chờ chấm")).toBeInTheDocument();
   });
 
-  it("[AC-008-04] shows Reading score, T-013 metadata, and hides answers while API-36 is locked", async () => {
+  it("[AC-008-05] shows Reading score, T-013 metadata, and immediate per-question answers with segmented filter tabs", async () => {
     result.mockResolvedValue({
       attemptId: "a",
       skill: "READING",
@@ -35,37 +35,7 @@ describe("[FR-GRD-01] Student result summary", () => {
       targetBand: 6.5,
       submittedAt: "2026-11-29T13:41:00.000Z",
       elapsedMinutes: 52,
-      reviewAvailableAt: "2026-12-02T17:00:00.000Z",
     });
-    review.mockRejectedValue(new ApiError(409, "REVIEW_NOT_AVAILABLE", "Locked", {}));
-    render(<StudentResultPage attemptId="a" />);
-    expect(await screen.findByRole("heading", { level: 1, name: "Reading Mock 01 · Rooftop farming" })).toBeInTheDocument();
-    expect(screen.getByText(/IELTS 6\.5 · Tối 2-4-6/)).toBeInTheDocument();
-    expect(screen.getByText("Đạt mục tiêu")).toBeInTheDocument();
-    expect(screen.getByText("73%")).toBeInTheDocument();
-    expect(screen.getByText("19 / 26")).toBeInTheDocument();
-    expect(screen.getByText("52 phút")).toBeInTheDocument();
-    expect(screen.getByText("Đã chấm tự động")).toBeInTheDocument();
-    expect(await screen.findByText("Đáp án hiện sau deadline")).toBeInTheDocument();
-    expect(screen.queryByText("Đáp án đúng")).not.toBeInTheDocument();
-    expect(screen.queryByText("Locked")).not.toBeInTheDocument();
-  });
-});
-
-describe("[FR-GRD-06] Student review rendering", () => {
-  it("shows a retryable review error without answers", async () => {
-    result.mockResolvedValue({ attemptId: "a", skill: "READING", status: "GRADED", rawCorrect: 1, totalQuestions: 1, band: 4 });
-    review.mockRejectedValueOnce(new Error("Network unavailable"));
-    review.mockResolvedValueOnce({ attemptId: "a", questions: [{ questionId: "q", number: 1, studentAnswer: "A", correctAnswers: ["B"], studentAnswerLabel: "A", correctAnswerLabels: ["B"], correct: false }] });
-    render(<StudentResultPage attemptId="a" />);
-    expect(await screen.findByRole("alert")).toHaveTextContent("Không thể kiểm tra đáp án");
-    expect(screen.queryByText("Đáp án đúng")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Kiểm tra lại đáp án" }));
-    expect(await screen.findByText("Đáp án đúng")).toBeInTheDocument();
-  });
-
-  it("[AC-008-05] shows per-question answers with segmented filter tabs only after API-36 returns them", async () => {
-    result.mockResolvedValue({ attemptId: "a", skill: "READING", status: "GRADED", rawCorrect: 1, totalQuestions: 2, band: 4 });
     review.mockResolvedValue({
       attemptId: "a",
       questions: [
@@ -74,8 +44,16 @@ describe("[FR-GRD-06] Student review rendering", () => {
       ],
     });
     render(<StudentResultPage attemptId="a" />);
+    expect(await screen.findByRole("heading", { level: 1, name: "Reading Mock 01 · Rooftop farming" })).toBeInTheDocument();
+    expect(screen.getByText(/IELTS 6\.5 · Tối 2-4-6/)).toBeInTheDocument();
+    expect(screen.getByText("Đạt mục tiêu")).toBeInTheDocument();
+    expect(screen.getByText("73%")).toBeInTheDocument();
+    expect(screen.getByText("19 / 26")).toBeInTheDocument();
+    expect(screen.getByText("52 phút")).toBeInTheDocument();
+    expect(screen.getByText("Đã chấm tự động")).toBeInTheDocument();
     expect(await screen.findByText("Đáp án đúng")).toBeInTheDocument();
     expect(screen.getByText("Bỏ trống")).toBeInTheDocument();
+    expect(screen.queryByText("Đáp án hiện sau deadline")).not.toBeInTheDocument();
     const allTab = screen.getByRole("button", { name: /^Tất cả\s+2$/ });
     const wrongTab = screen.getByRole("button", { name: /^Sai\s+1$/ });
     expect(allTab).toHaveAttribute("aria-pressed", "true");
@@ -87,8 +65,21 @@ describe("[FR-GRD-06] Student review rendering", () => {
     fireEvent.click(allTab);
     expect(screen.getByText("Câu 1")).toBeInTheDocument();
   });
+});
 
-  it("shows option labels and text instead of internal ids", async () => {
+describe("[FR-GRD-06] Student review rendering", () => {
+  it("[AC-008-04] shows a retryable review error without leaking answers when API-36 fails", async () => {
+    result.mockResolvedValue({ attemptId: "a", skill: "READING", status: "GRADED", rawCorrect: 1, totalQuestions: 1, band: 4 });
+    review.mockRejectedValueOnce(new Error("Network unavailable"));
+    review.mockResolvedValueOnce({ attemptId: "a", questions: [{ questionId: "q", number: 1, studentAnswer: "A", correctAnswers: ["B"], studentAnswerLabel: "A", correctAnswerLabels: ["B"], correct: false }] });
+    render(<StudentResultPage attemptId="a" />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Không thể tải đáp án");
+    expect(screen.queryByText("Đáp án đúng")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Tải lại đáp án" }));
+    expect(await screen.findByText("Đáp án đúng")).toBeInTheDocument();
+  });
+
+  it("[AC-008-05] shows option labels and text instead of internal ids", async () => {
     result.mockResolvedValue({ attemptId: "a", skill: "READING", status: "GRADED", rawCorrect: 0, totalQuestions: 1, band: 4 });
     review.mockResolvedValue({
       attemptId: "a",
@@ -108,15 +99,15 @@ describe("[FR-GRD-06] Student review rendering", () => {
     expect(screen.queryByText(/uuid-/)).not.toBeInTheDocument();
   });
 
-  it("keeps an error response from revealing old review data", async () => {
+  it("[AC-008-04] keeps an error response from revealing old review data", async () => {
     result.mockResolvedValue({ attemptId: "a", skill: "READING", status: "GRADED", rawCorrect: 1, totalQuestions: 1, band: 4 });
     review.mockResolvedValueOnce({ attemptId: "a", questions: [{ questionId: "q", number: 1, studentAnswer: "A", correctAnswers: ["B"], studentAnswerLabel: "A", correctAnswerLabels: ["B"], correct: false }] })
-      .mockRejectedValueOnce(new ApiError(409, "REVIEW_NOT_AVAILABLE", "Locked", {}));
+      .mockRejectedValueOnce(new ApiError(409, "ATTEMPT_NOT_SUBMITTED", "Not submitted", {}));
     render(<StudentResultPage attemptId="a" />);
     expect(await screen.findByText("Đáp án đúng")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Kiểm tra lại đáp án" }));
+    fireEvent.click(screen.getByRole("button", { name: "Tải lại đáp án" }));
     await waitFor(() => expect(screen.queryByText("Đáp án đúng")).not.toBeInTheDocument());
-    expect(screen.getByText("Đáp án hiện sau deadline")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("Không thể tải đáp án");
   });
 });
 

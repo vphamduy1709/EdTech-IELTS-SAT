@@ -37,8 +37,31 @@ function containsSensitiveFields(value: unknown): boolean {
   return /"(?:correctAnswers?|correctAnswerLabels?|studentAnswerLabel|correct|isCorrect|answerKeys?|questionKey|key|accepted|correctOptionId|correctValue|explanation|solution)"\s*:/i.test(JSON.stringify(value).replace(/[_-]/g, ""));
 }
 
-describe("[FR-GRD-06][TC-026] Student result and review release", () => {
-  it("[AC-008-04][AC-008-05] returns Reading aggregate at before/equal cutoff; releases answers only after DB time is strictly greater", async () => {
+describe("[FR-GRD-06][NFR-SEC-02][TC-026] Student result and immediate Reading review (CR-11)", () => {
+  it("[AC-008-04] blocks result and review while Reading attempt is in_progress and leaks no keys in safe exam/status responses", async () => {
+    const t0 = baseTime();
+    const s = await setupAssignment({ skill: "reading", t0 });
+    const opened = await start(s);
+    expect(opened.status).toBe(201);
+    expect(containsSensitiveFields(opened.body)).toBe(false);
+    const { attemptId } = opened.body.data as { attemptId: string };
+
+    const safeStatus = await status(s, attemptId);
+    expect(safeStatus.status).toBe(200);
+    expect(containsSensitiveFields(safeStatus.body)).toBe(false);
+
+    const earlyResult = await get(s, resultPath(attemptId));
+    expect(earlyResult.status).toBe(409);
+    expect(earlyResult.body.error.code).toBe("ATTEMPT_NOT_SUBMITTED");
+    expect(containsSensitiveFields(earlyResult.body)).toBe(false);
+
+    const earlyReview = await get(s, reviewPath(attemptId));
+    expect(earlyReview.status).toBe(409);
+    expect(earlyReview.body.error.code).toBe("ATTEMPT_NOT_SUBMITTED");
+    expect(containsSensitiveFields(earlyReview.body)).toBe(false);
+  });
+
+  it("[AC-008-05] returns Reading aggregate and per-question review immediately after submit before deadline", async () => {
     const { s, t0, attemptId } = await submittedReading();
     const expectedReadingResult = {
       attemptId,
@@ -52,26 +75,18 @@ describe("[FR-GRD-06][TC-026] Student result and review release", () => {
       targetBand: null,
       submittedAt: at(t0, 5).toISOString(),
       elapsedMinutes: 5,
-      reviewAvailableAt: at(t0, 120, 30).toISOString(),
     };
-    for (const instant of [at(t0, 120, 29, 999), at(t0, 120, 30)]) {
-      s.time.set(instant);
-      const result = await get(s, resultPath(attemptId));
-      expect(result.status).toBe(200);
-      expect(result.headers["cache-control"]).toBe("no-store");
-      expect(result.body.data).toEqual(expectedReadingResult);
-      expect(containsSensitiveFields(result.body)).toBe(false);
-      const review = await get(s, reviewPath(attemptId));
-      expect(review.status).toBe(409);
-      expect(review.body.error.code).toBe("REVIEW_NOT_AVAILABLE");
-      expect(containsSensitiveFields(review.body)).toBe(false);
-      const safeStatus = await status(s, attemptId);
-      expect(safeStatus.status).toBe(200);
-      expect(containsSensitiveFields(safeStatus.body)).toBe(false);
-    }
-    s.time.set(at(t0, 120, 30, 1));
+    // Still well before assignment deadline (t0 + 120m) — CR-11 releases Reading review immediately after submit/grade.
+    s.time.set(at(t0, 5, 1));
+    const result = await get(s, resultPath(attemptId));
+    expect(result.status).toBe(200);
+    expect(result.headers["cache-control"]).toBe("no-store");
+    expect(result.body.data).toEqual(expectedReadingResult);
+    expect(containsSensitiveFields(result.body)).toBe(false);
+
     const review = await get(s, reviewPath(attemptId));
     expect(review.status).toBe(200);
+    expect(review.headers["cache-control"]).toBe("no-store");
     expect(review.body.data).toEqual({ attemptId, questions: [
       { questionId: s.questionIds.mcq, number: 1, studentAnswer: OPTION_A, correctAnswers: [OPTION_A],
         studentAnswerLabel: "A. 1890", correctAnswerLabels: ["A. 1890"], correct: true },
@@ -80,16 +95,11 @@ describe("[FR-GRD-06][TC-026] Student result and review release", () => {
       { questionId: s.questionIds.gap, number: 3, studentAnswer: null, correctAnswers: ["zebracrossing"],
         studentAnswerLabel: null, correctAnswerLabels: ["zebracrossing"], correct: false },
     ] });
-    const aggregate = await get(s, resultPath(attemptId));
-    expect(aggregate.status).toBe(200);
-    expect(aggregate.body.data).toEqual(expectedReadingResult);
-    expect(containsSensitiveFields(aggregate.body)).toBe(false);
     expect(containsSensitiveFields((await status(s, attemptId)).body)).toBe(false);
   });
 
-  it("labels a wrong choice, NOT GIVEN and a cleared answer without internal ids", async () => {
-    const { s, t0, attemptId } = await submittedReading({ mcq: OPTION_B, tfng: "NOT_GIVEN", gap: " " });
-    s.time.set(at(t0, 121));
+  it("[AC-008-05] labels a wrong choice, NOT GIVEN and a cleared answer without internal ids", async () => {
+    const { s, attemptId } = await submittedReading({ mcq: OPTION_B, tfng: "NOT_GIVEN", gap: " " });
     const { questions } = (await get(s, reviewPath(attemptId)).expect(200)).body.data;
     expect(questions.map((q: { studentAnswerLabel: string | null; correctAnswerLabels: string[] }) =>
       [q.studentAnswerLabel, q.correctAnswerLabels])).toEqual([
@@ -97,22 +107,21 @@ describe("[FR-GRD-06][TC-026] Student result and review release", () => {
     ]);
   });
 
-  it("rejects missing session, Teacher, foreign Student, and removed enrollment before disclosing results", async () => {
+  it("[AC-008-04] rejects missing session, Teacher, foreign Student, and removed enrollment before disclosing results", async () => {
     const { s, t0, attemptId } = await submittedReading();
-    s.time.set(at(t0, 121));
     for (const path of [resultPath(attemptId), reviewPath(attemptId)]) {
       expect((await request(s.app).get(path)).status).toBe(401);
       expect((await get(s, path, s.teacherCookie)).status).toBe(403);
       expect((await get(s, path, s.outsiderCookie)).status).toBe(404);
       expect((await get(s, path, s.outsiderCookie)).body).not.toHaveProperty("data");
     }
-    await prisma.enrollment.update({ where: { classId_studentId: { classId: s.classId, studentId: s.student.id } }, data: { removedAt: at(t0, 120) } });
+    await prisma.enrollment.update({ where: { classId_studentId: { classId: s.classId, studentId: s.student.id } }, data: { removedAt: at(t0, 6) } });
     for (const path of [resultPath(attemptId), reviewPath(attemptId)]) {
       expect((await get(s, path)).status).toBe(404);
     }
   });
 
-  it("rejects an active attempt and a Writing review without querying keys", async () => {
+  it("[AC-008-04] rejects an active Writing attempt and a Writing review without querying keys", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     const opened = await start(s);

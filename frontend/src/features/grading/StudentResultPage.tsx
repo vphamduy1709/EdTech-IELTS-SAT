@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { Check, ChevronRight, Lock, RefreshCw, Trophy, X } from "lucide-react";
+import { Check, ChevronRight, RefreshCw, Trophy, X } from "lucide-react";
 import { Link, Navigate, useInRouterContext, useParams } from "react-router-dom";
-import { ApiError } from "../../lib/api-client.ts";
 import { useResource } from "../../lib/useResource.ts";
 import { getReadingReview, getStudentResult, type ReadingReview, type StudentResult } from "./grading.api.ts";
 import "./student-result.css";
@@ -53,7 +52,7 @@ function StudentResultContent({ attemptId }: { attemptId: string }) {
   const [revision, setRevision] = useState(0);
   const [reviewRevision, setReviewRevision] = useState(0);
   const [review, setReview] = useState<ReadingReview | null>(null);
-  const [reviewState, setReviewState] = useState<"loading" | "locked" | "error" | "available">("loading");
+  const [reviewState, setReviewState] = useState<"loading" | "error" | "available">("loading");
   const [onlyWrong, setOnlyWrong] = useState(false);
   const load = useCallback(() => getStudentResult(attemptId), [attemptId]);
   const { data, loading, error } = useResource(load, revision);
@@ -67,10 +66,10 @@ function StudentResultContent({ attemptId }: { attemptId: string }) {
       if (!active) return;
       setReview(value);
       setReviewState("available");
-    }).catch((reason: unknown) => {
+    }).catch(() => {
       if (!active) return;
       setReview(null);
-      setReviewState(reason instanceof ApiError && reason.code === "REVIEW_NOT_AVAILABLE" ? "locked" : "error");
+      setReviewState("error");
     });
     return () => { active = false; };
   }, [attemptId, data, reviewRevision]);
@@ -90,9 +89,6 @@ function StudentResultContent({ attemptId }: { attemptId: string }) {
   const visibleQuestions = review
     ? review.questions.filter((question) => !onlyWrong || !question.correct)
     : [];
-  const availableLabel = data?.skill === "READING" && data.reviewAvailableAt
-    ? formatDateTime(data.reviewAvailableAt)
-    : null;
 
   return (
     <div className="student-result-page">
@@ -167,34 +163,16 @@ function StudentResultContent({ attemptId }: { attemptId: string }) {
           <section className="student-result-card student-result-review" aria-label="Xem đáp án Reading">
             {reviewState === "loading" && (
               <div className="student-result-empty">
-                <p role="status" className="student-result-status">Đang kiểm tra quyền xem đáp án…</p>
-              </div>
-            )}
-
-            {reviewState === "locked" && (
-              <div className="student-result-empty">
-                <span className="student-result-empty-icon" aria-hidden="true">
-                  <Lock size={20} />
-                </span>
-                <h2>Đáp án hiện sau deadline</h2>
-                <p>
-                  {availableLabel
-                    ? `Bạn xem được đáp án từng câu sau ${availableLabel} (hết hạn bài giao + 30 giây ân hạn). Bây giờ bạn chỉ thấy điểm.`
-                    : "Bạn chỉ thấy điểm cho đến khi hết hạn bài giao và 30 giây ân hạn."}
-                </p>
-                <button type="button" className="student-result-ghost-btn" onClick={refreshReview}>
-                  <RefreshCw size={14} aria-hidden="true" />
-                  Kiểm tra lại đáp án
-                </button>
+                <p role="status" className="student-result-status">Đang tải đáp án…</p>
               </div>
             )}
 
             {reviewState === "error" && (
               <div className="student-result-empty">
-                <p role="alert" className="student-result-error">Không thể kiểm tra đáp án lúc này. Vui lòng thử lại.</p>
+                <p role="alert" className="student-result-error">Không thể tải đáp án lúc này. Vui lòng thử lại.</p>
                 <button type="button" className="student-result-ghost-btn" onClick={refreshReview}>
                   <RefreshCw size={14} aria-hidden="true" />
-                  Kiểm tra lại đáp án
+                  Tải lại đáp án
                 </button>
               </div>
             )}
@@ -263,7 +241,7 @@ function StudentResultContent({ attemptId }: { attemptId: string }) {
                 <div className="student-result-review-foot">
                   <button type="button" className="student-result-ghost-btn" onClick={refreshReview}>
                     <RefreshCw size={14} aria-hidden="true" />
-                    Kiểm tra lại đáp án
+                    Tải lại đáp án
                   </button>
                 </div>
               </>

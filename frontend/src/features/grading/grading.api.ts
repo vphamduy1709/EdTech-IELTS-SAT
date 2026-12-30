@@ -16,7 +16,6 @@ export type StudentResult =
       rawCorrect: number;
       totalQuestions: number;
       band: number;
-      reviewAvailableAt?: string;
     } & ResultMetadata)
   | { attemptId: string; skill: "WRITING"; status: "SUBMITTED" }
   | ({

@@ -3,14 +3,12 @@ import { z } from "zod";
 import type { AuthUser } from "../auth/auth.types.js";
 import { loadStudentAssignmentAccess } from "../assignment/assignment.attempt-port.js";
 import { loadOwnedResultAttempt, loadReviewAnswerRows } from "../attempt/grading-result.port.js";
-import type { AttemptClock } from "../attempt/attempt.clock.js";
 import { storedToWire } from "../attempt/attempt.answers.js";
 import { loadReleasedReadingQuestions, loadResultExamMeta } from "../exam/exam.result.port.js";
 import type { QuestionSpec } from "../exam/exam.student-view.js";
 import { prisma } from "../../shared/db/prisma.js";
 import { errors } from "../../shared/http/errors.js";
 
-const GRACE_MS = 30_000;
 const CRITERIA = ["TR", "CC", "LR", "GRA"] as const;
 const choiceKey = z.object({ correct: z.string().min(1) });
 const gapKey = z.object({ accepted: z.array(z.string().min(1)).min(1) });
@@ -58,7 +56,6 @@ export function getStudentResult(user: AuthUser, attemptId: string) {
         targetBand: assignment.targetBand,
         submittedAt: attempt.submittedAt ? attempt.submittedAt.toISOString() : null,
         elapsedMinutes: computeElapsedMinutes(attempt.startedAt, attempt.submittedAt),
-        reviewAvailableAt: new Date(assignment.dueAt.getTime() + GRACE_MS).toISOString(),
       };
     }
     if (attempt.resultStatus !== "graded") return { attemptId, skill: "WRITING" as const, status: "SUBMITTED" as const };
@@ -124,13 +121,11 @@ function reviewQuestionSpec(question: ReleasedQuestion): { spec: QuestionSpec; c
   throw unavailable();
 }
 
-/** API-36: check owner, submitted Reading and fresh DB time before reading any key or per-question correctness. */
-export function getReadingReview(user: AuthUser, attemptId: string, clock: AttemptClock) {
+/** API-36 (CR-11): check owner, submitted & graded Reading before reading any key or per-question correctness. */
+export function getReadingReview(user: AuthUser, attemptId: string) {
   return prisma.$transaction(async (tx) => {
     const { attempt, assignment, skill } = await authorizedAttempt(user, attemptId, tx);
     if (skill !== "reading") throw errors.wrongExamSkill();
-    const now = await clock.now(tx);
-    if (now.getTime() <= assignment.dueAt.getTime() + GRACE_MS) throw errors.reviewNotAvailable();
     if (attempt.resultStatus !== "graded" || attempt.maxScore === null) throw unavailable();
 
     const exam = await loadReleasedReadingQuestions(user.orgId, assignment.examId, tx);
