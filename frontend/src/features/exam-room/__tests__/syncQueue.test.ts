@@ -90,7 +90,7 @@ describe("SyncQueue (T-023 spike)", () => {
     expect(env.transport.requests).toHaveLength(1);
   });
 
-  it("[NFR-REL-02] keeps answers on the device while offline and syncs them within 10 seconds of reconnecting", async () => {
+  it("[NFR-REL-02][AC-005-08] keeps answers on the device while offline and syncs them within 10 seconds of reconnecting", async () => {
     const env = await setup();
     await env.answer("q-1", "A");
     await env.time.advance(1000);

@@ -24,7 +24,7 @@ function record(questionId: string, patch: Partial<LocalDraftRecord>): LocalDraf
 }
 
 describe("exam model from API-28 SafeExamDto (T-028)", () => {
-  it("[FR-TAKE-02] maps Reading passages, question types and wire values without answer keys", () => {
+  it("[FR-TAKE-02][AC-007-01] maps Reading passages, question types and wire values without answer keys", () => {
     const exam = fromSafeExam(readingExamDto);
     if (exam.skill !== "reading") throw new Error("expected reading");
     expect(exam.passages[0].paragraphs).toEqual(["First paragraph about farms.", "Second paragraph about water."]);
@@ -36,7 +36,7 @@ describe("exam model from API-28 SafeExamDto (T-028)", () => {
     expect(JSON.stringify(exam)).not.toMatch(/"(isCorrect|answerKey|correctAnswer|correct|answer)"\s*:/);
   });
 
-  it("[FR-TAKE-02] numbers shared-content placeholders and maps YES/NO/NOT GIVEN", () => {
+  it("[FR-TAKE-02][AC-007-01] numbers shared-content placeholders and maps YES/NO/NOT GIVEN", () => {
     const exam = fromSafeExam({
       ...readingExamDto,
       passages: [{
@@ -57,7 +57,7 @@ describe("exam model from API-28 SafeExamDto (T-028)", () => {
     expect(ynng.type === "tfng" && ynng.options.map((option) => option.value)).toEqual(["YES", "NO", "NOT_GIVEN"]);
   });
 
-  it("[FR-TAKE-03] maps a Writing task and splits the prompt into paragraphs", () => {
+  it("[FR-TAKE-03][AC-007-01] maps a Writing task and splits the prompt into paragraphs", () => {
     expect(fromSafeExam(writingExamDto)).toEqual({
       skill: "writing",
       title: "Writing Task 2",
@@ -75,7 +75,7 @@ describe("exam model from API-28 SafeExamDto (T-028)", () => {
 });
 
 describe("live session helpers (T-028)", () => {
-  it("[NFR-TIME-01][FR-TAKE-04] converts server endsAt/serverNow to the browser's monotonic clock", () => {
+  it("[NFR-TIME-01][FR-TAKE-04][AC-007-01] converts server endsAt/serverNow to the browser's monotonic clock", () => {
     // Nhận phản hồi lúc performance.now() = 1000: còn 40 phút, ân hạn thêm 30 giây; thời lượng 60 phút.
     expect(localDeadlineOf(timing, 1000)).toEqual({ endsAt: 1000 + 40 * 60_000, closeAt: 1000 + 40 * 60_000 + 30_000, durationSeconds: 3600 });
   });
@@ -90,7 +90,7 @@ describe("live session helpers (T-028)", () => {
       .toEqual({ kind: "writing", essay: "" });
   });
 
-  it("[NFR-REL-03] restores unsynced device changes over the server copy and lets the server win for confirmed ones", () => {
+  it("[NFR-REL-03][AC-007-07] restores unsynced device changes over the server copy and lets the server win for confirmed ones", () => {
     const server = new Map([
       ["q1", { kind: "reading" as const, value: "B", markedForReview: false }],
       ["q2", { kind: "reading" as const, value: "C", markedForReview: true }],
@@ -107,7 +107,7 @@ describe("live session helpers (T-028)", () => {
     expect(mergeRestored(undefined, [record("q9", {})]).get("q9")).toBeDefined();
   });
 
-  it("[FR-TAKE-08] reuses the submit operationKey only for an identical retry", () => {
+  it("[FR-TAKE-08][AC-007-09] reuses the submit operationKey only for an identical retry", () => {
     const change = { clientId: "c", clientSeq: 3, anchorToken: "t", elapsedMs: 1, questionId: "q", value: "A", markedForReview: false };
     expect(submitSignatureOf("MANUAL", [change])).toBe(submitSignatureOf("MANUAL", [{ ...change, elapsedMs: 9 }]));
     expect(submitSignatureOf("MANUAL", [change])).not.toBe(submitSignatureOf("AUTO", [change]));

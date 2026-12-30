@@ -29,7 +29,7 @@ const removeStudent = (s: Setup) => request(s.app).delete(`/api/v1/classes/${s.c
   .set("Origin", ORIGIN).set("Cookie", s.teacherCookie);
 
 describe("[FR-CLS-04][BR-CLS-06] Removing a student cannot race with starting an attempt", () => {
-  it("start holds the enrollment first: removal waits, then sees the new attempt and returns 409", async () => {
+  it("[AC-002-09] start holds the enrollment first: removal waits, then sees the new attempt and returns 409", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     const student: AuthUser = {

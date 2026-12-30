@@ -20,7 +20,7 @@ afterEach(() => {
 });
 
 describe("mock exam room", () => {
-  it("[FR-TAKE-04] warns at five minutes, stops at zero and clears the timer on unmount", () => {
+  it("[FR-TAKE-04][AC-005-04] warns at five minutes, stops at zero and clears the timer on unmount", () => {
     vi.useFakeTimers();
     const { unmount } = render(
       <ExamRoomTopBar candidateName={candidateName} skill="Reading" durationSeconds={301} onSubmit={vi.fn()} />,
@@ -44,7 +44,7 @@ describe("mock exam room", () => {
     expect(vi.getTimerCount()).toBe(0);
   });
 
-  it("[FR-TAKE-03][FR-TAKE-08][FR-TAKE-10] renders the Reading question types, preserves answers and toggles review", () => {
+  it("[FR-TAKE-03][FR-TAKE-08][FR-TAKE-10][AC-005-03][AC-005-06] renders the Reading question types, preserves answers and toggles review", () => {
     render(<MemoryRouter><ReadingExamRoom candidateName={candidateName} /></MemoryRouter>);
     fireEvent.click(within(screen.getByRole("group", { name: /^1 / })).getAllByRole("radio")[0]);
     fireEvent.click(within(screen.getByRole("group", { name: /^3 / })).getByRole("radio", { name: "Not Given" }));
@@ -68,7 +68,7 @@ describe("mock exam room", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("[FR-TAKE-05][FR-TAKE-08] counts words, warns below the minimum and confirms mock submission", () => {
+  it("[FR-TAKE-05][FR-TAKE-08][AC-005-05] counts words, warns below the minimum and confirms mock submission", () => {
     render(<MemoryRouter><WritingExamRoom candidateName={candidateName} /></MemoryRouter>);
     const editor = screen.getByRole("textbox", { name: "Bài luận của bạn" });
     const count = screen.getByRole("status", { name: "Số từ" });

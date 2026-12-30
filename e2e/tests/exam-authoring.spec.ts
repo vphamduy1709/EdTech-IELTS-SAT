@@ -65,7 +65,7 @@ async function seedThirteenQuestionExam(context: BrowserContext, baseURL: string
   return data;
 }
 
-test("[FR-EXM-01][FR-EXM-02][TC-008] Reading form changes with the question type and new questions inherit it", async ({ browser, baseURL }) => {
+test("[FR-EXM-01][FR-EXM-02][TC-008][AC-003-02] Reading form changes with the question type and new questions inherit it", async ({ browser, baseURL }) => {
   const { context, page } = await teacher(browser, baseURL!);
   await createExam(page, `Reading Mock ${randomUUID().slice(0, 8)}`, "Reading");
 
@@ -140,7 +140,7 @@ test("[FR-EXM-01][FR-EXM-02][TC-008] Reading form changes with the question type
   await context.close();
 });
 
-test("[FR-EXM-04][TC-010] Publishing an exam with question 9 missing its answer is blocked and question 9 is flagged", async ({ browser, baseURL }) => {
+test("[FR-EXM-04][TC-010][AC-003-05] Publishing an exam with question 9 missing its answer is blocked and question 9 is flagged", async ({ browser, baseURL }) => {
   const { context, page } = await teacher(browser, baseURL!);
   const exam = await seedThirteenQuestionExam(context, baseURL!);
   await page.goto(`/teacher/exams/${exam.examId}`);
@@ -171,7 +171,7 @@ test("[FR-EXM-04][TC-010] Publishing an exam with question 9 missing its answer 
   await context.close();
 });
 
-test("[FR-EXM-03][TC-009] Writing Task 2 defaults to 250 words, cannot publish an empty prompt, then publishes", async ({ browser, baseURL }) => {
+test("[FR-EXM-03][TC-009][AC-003-04][AC-003-06] Writing Task 2 defaults to 250 words, cannot publish an empty prompt, then publishes", async ({ browser, baseURL }) => {
   const { context, page } = await teacher(browser, baseURL!);
   await createExam(page, `Writing Task 2 ${randomUUID().slice(0, 8)}`, "Writing");
   await expect(page.getByLabel("Số từ tối thiểu")).toHaveValue("250");

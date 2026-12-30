@@ -47,7 +47,7 @@ afterEach(() => {
 });
 
 describe("exam room with local autosave (T-023 spike)", { timeout: 15_000 }, () => {
-  it("[NFR-REL-01][NFR-REL-03] saves Reading answers and review flags on the device and restores them after a reload", async () => {
+  it("[NFR-REL-01][NFR-REL-03][AC-005-07] saves Reading answers and review flags on the device and restores them after a reload", async () => {
     const transport = new MockSyncTransport();
     const first = renderRoom("reading", transport);
     await waitUntilEditable();
@@ -69,7 +69,7 @@ describe("exam room with local autosave (T-023 spike)", { timeout: 15_000 }, () 
     expect(screen.getByRole("button", { name: "Bỏ đánh dấu xem lại câu 2", exact: true })).toHaveAttribute("aria-pressed", "true");
   });
 
-  it("[NFR-REL-02] keeps saving on the device while offline and shows the approved offline banner", async () => {
+  it("[NFR-REL-02][AC-005-08] keeps saving on the device while offline and shows the approved offline banner", async () => {
     const transport = new MockSyncTransport();
     renderRoom("reading", transport);
     await waitUntilEditable();

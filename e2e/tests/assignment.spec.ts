@@ -63,7 +63,7 @@ async function submitWriting(context: BrowserContext, origin: string, id: string
 
 const rubric = (score: number) => ["TR", "CC", "LR", "GRA"].map(criterion => ({ criterion, score, comment: "" }));
 
-test("[FR-ASG-01][FR-ASG-04][TC-014] giáo viên giao đề đã xuất bản và xem học sinh chưa nộp", async ({ browser, baseURL }) => {
+test("[FR-ASG-01][FR-ASG-04][TC-014][AC-004-01][AC-004-05] giáo viên giao đề đã xuất bản và xem học sinh chưa nộp", async ({ browser, baseURL }) => {
   const origin = new URL(baseURL!).origin;
   const teacher = await signIn(browser, origin, "TEACHER");
   const student = await signIn(browser, origin, "STUDENT");
@@ -150,7 +150,7 @@ test("[FR-ASG-01][FR-ASG-04][TC-014] giáo viên giao đề đã xuất bản v�
   }
 });
 
-test("[FR-ASG-03][TC-013] học sinh thấy đủ năm trạng thái và cổng Bắt đầu theo phản hồi server", async ({ browser, baseURL }) => {
+test("[FR-ASG-03][TC-013][AC-004-03] học sinh thấy đủ năm trạng thái và cổng Bắt đầu theo phản hồi server", async ({ browser, baseURL }) => {
   const origin = new URL(baseURL!).origin;
   const teacher = await signIn(browser, origin, "TEACHER");
   const student = await signIn(browser, origin, "STUDENT");
@@ -219,7 +219,7 @@ test("[FR-ASG-03][TC-013] học sinh thấy đủ năm trạng thái và cổng 
   }
 });
 
-test("[FR-TAKE-05][TC-018][FR-GRD-02][FR-GRD-03][TC-027][FR-GRD-05][TC-029] làm Writing, chấm từ danh sách nộp đến công bố", async ({ browser, baseURL }, testInfo) => {
+test("[FR-TAKE-05][TC-018][FR-GRD-02][FR-GRD-03][TC-027][FR-GRD-05][TC-029][AC-008-07][AC-008-08][AC-008-09][AC-007-09] làm Writing, chấm từ danh sách nộp đến công bố", async ({ browser, baseURL }, testInfo) => {
   const origin = new URL(baseURL!).origin;
   const teacher = await signIn(browser, origin, "TEACHER");
   const student = await signIn(browser, origin, "STUDENT");

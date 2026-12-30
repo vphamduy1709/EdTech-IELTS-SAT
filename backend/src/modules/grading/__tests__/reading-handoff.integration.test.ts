@@ -29,7 +29,7 @@ async function setupReading(pinnedQuestionCount = 3) {
 }
 
 describe("[FR-GRD-01][TC-025] Reading handoff to T-027", () => {
-  it("grades a manual submission, exposes only the aggregate and replays without scoring twice", async () => {
+  it("[AC-006-13][AC-008-01][AC-008-03] grades a manual submission, exposes only the aggregate and replays without scoring twice", async () => {
     const { s, t0, session } = await setupReading();
     s.time.set(at(t0, 5));
     const operationKey = randomUUID();
@@ -76,7 +76,7 @@ describe("[FR-GRD-01][TC-025] Reading handoff to T-027", () => {
     expect(await prisma.attemptAnswer.count({ where: { attemptId: session.attemptId } })).toBe(0);
   });
 
-  it("auto-closes through the same adapter, counts missing answers, and does not invent answer rows", async () => {
+  it("[AC-006-16][AC-006-17] auto-closes through the same adapter, counts missing answers, and does not invent answer rows", async () => {
     const { s, t0, session } = await setupReading();
     await prisma.attemptAnswer.create({
       data: { attemptId: session.attemptId, questionId: s.questionIds.mcq, response: { choice: "A" },

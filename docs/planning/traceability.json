@@ -829,5 +829,47 @@
       "status": "pending",
       "tests": []
     }
+  ],
+  "acStatus": [
+    {
+      "id": "AC-005-01",
+      "status": "manual",
+      "reason": "Review thiết kế wireframe/mockup phòng thi (TC-024, docs/design/design-1/exam-room/wireframe.html)"
+    },
+    {
+      "id": "AC-006-18",
+      "status": "pending",
+      "reason": "Chưa có integration test cho race đồng thời giữa Student API-30 và autoclose job"
+    },
+    {
+      "id": "AC-007-02",
+      "status": "pending",
+      "reason": "Mới có test cho REAUTH_REQUIRED; thiếu test thông báo cho ASSIGNMENT_NOT_OPEN, ATTEMPT_CLOSED, ATTEMPT_EXPIRED và CLASS_ARCHIVED"
+    },
+    {
+      "id": "AC-007-03",
+      "status": "pending",
+      "reason": "Chưa có test màn \"Chưa kết nối được máy chủ\" và nút Thử lại dùng cùng operationKey"
+    },
+    {
+      "id": "AC-007-06",
+      "status": "pending",
+      "reason": "Mới có test ở tầng lưu trữ (localDraftStore); chưa có test áp bản canonical từ ACK SUPERSEDED vào giao diện phòng thi"
+    },
+    {
+      "id": "AC-007-10",
+      "status": "pending",
+      "reason": "Đã có test khóa sửa và gửi AUTO; thiếu test thử lại mỗi 2 giây trong ân hạn và màn \"Đã hết giờ\" khi quá ân hạn"
+    },
+    {
+      "id": "AC-007-14",
+      "status": "pending",
+      "reason": "Đã có test đồng bộ và xóa bản nháp (logoutDrafts); chưa có test hộp thoại xác nhận khi đăng xuất"
+    },
+    {
+      "id": "AC-007-15",
+      "status": "pending",
+      "reason": "Chưa có test cho navigator.storage.persist()"
+    }
   ]
 }

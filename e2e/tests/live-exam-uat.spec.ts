@@ -73,7 +73,7 @@ async function serverAnswers(context: BrowserContext, attemptId: string, expecte
   }, { timeout, intervals: [100, 250, 500] }).toBe(true);
 }
 
-test("[FR-TAKE-04][NFR-TIME-01][TC-017] đồng hồ phòng thi thật theo server và cảnh báo mốc 5 phút", async ({ browser, baseURL }) => {
+test("[FR-TAKE-04][NFR-TIME-01][TC-017][AC-007-01][AC-007-05] đồng hồ phòng thi thật theo server và cảnh báo mốc 5 phút", async ({ browser, baseURL }) => {
   test.setTimeout(70_000);
   const origin = new URL(baseURL!).origin;
   const teacher = await signIn(browser, origin, "TEACHER");
@@ -100,7 +100,7 @@ test("[FR-TAKE-04][NFR-TIME-01][TC-017] đồng hồ phòng thi thật theo serv
   }
 });
 
-test("[FR-TAKE-06][NFR-REL-01][TC-019][NFR-REL-02][TC-020][FR-TAKE-07][NFR-REL-03][TC-021][FR-TAKE-08][TC-022] lưu, mất mạng, khôi phục và nộp Reading qua phòng thi thật", async (
+test("[FR-TAKE-06][NFR-REL-01][TC-019][NFR-REL-02][TC-020][FR-TAKE-07][NFR-REL-03][TC-021][FR-TAKE-08][TC-022][AC-007-04][AC-007-05][AC-007-07][AC-007-08][AC-007-09] lưu, mất mạng, khôi phục và nộp Reading qua phòng thi thật", async (
   { browser, baseURL }, testInfo,
 ) => {
   test.setTimeout(100_000);

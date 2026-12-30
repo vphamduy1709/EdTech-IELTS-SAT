@@ -131,7 +131,7 @@ describe("[FR-EXM-02] Reading editor form follows the question type", () => {
     expect(within(questionCard(2)).getByRole("button", { name: "Yes / No / NG" })).toHaveAttribute("aria-pressed", "true");
   });
 
-  it("asks before clearing a question that has data; keeping the old type changes nothing", async () => {
+  it("[AC-003-02] asks before clearing a question that has data; keeping the old type changes nothing", async () => {
     vi.mocked(api.getExam).mockResolvedValue(readingExam([
       { id: "q-6", type: "TRUE_FALSE_NOT_GIVEN", number: 1, content: "Mineral wool is heavier.", variant: "TFNG", correctValue: "FALSE" },
     ]));
@@ -183,7 +183,7 @@ describe("[FR-EXM-02] Reading editor form follows the question type", () => {
     expect(await screen.findByText("Đã lưu nháp")).toBeInTheDocument();
   });
 
-  it("adds, reorders and removes passages and groups with continuous numbering", async () => {
+  it("[AC-003-03] adds, reorders and removes passages and groups with continuous numbering", async () => {
     vi.mocked(api.getExam).mockResolvedValue(readingExam([gapQuestion(1)]));
     openAsTeacher(`/teacher/exams/${EXAM_ID}`);
     await screen.findByLabelText("Nội dung passage 1");
@@ -211,7 +211,7 @@ describe("[FR-EXM-02] Reading editor form follows the question type", () => {
 describe("[FR-EXM-04][TC-010] Publish guard marks the question without an answer", () => {
   const thirteen = () => readingExam(Array.from({ length: 13 }, (_, i) => gapQuestion(i + 1, i === 8 ? [] : ["answer"])));
 
-  it("keeps the exam as draft, flags question 9, lists it in the outline and scrolls to it", async () => {
+  it("[AC-003-05] keeps the exam as draft, flags question 9, lists it in the outline and scrolls to it", async () => {
     vi.mocked(api.getExam).mockResolvedValue(thirteen());
     vi.mocked(api.publishExam).mockRejectedValue(new ApiError(422, "EXAM_INVALID", "Đề chưa đủ điều kiện xuất bản.", {
       "passages/0/groups/0/questions/8/acceptedAnswers": "Câu 9: thiếu đáp án được chấp nhận.",
@@ -271,7 +271,7 @@ describe("[FR-EXM-04][TC-010] Publish guard marks the question without an answer
     expect(await screen.findByText("Nháp")).toBeInTheDocument();
   });
 
-  it("makes an assigned exam read-only except for its title (BR-EXM-07)", async () => {
+  it("[AC-003-07] makes an assigned exam read-only except for its title (BR-EXM-07)", async () => {
     const locked = readingExam([gapQuestion(1)], { status: "PUBLISHED", contentLocked: true });
     vi.mocked(api.getExam).mockResolvedValue(locked);
     vi.mocked(api.updateTitle).mockResolvedValue({ ...locked, title: "Reading Mock 02 (2026)" });
@@ -302,7 +302,7 @@ describe("[FR-EXM-04][TC-010] Publish guard marks the question without an answer
 });
 
 describe("[FR-EXM-03] Writing Task 2 editor", () => {
-  it("leaves minWords to the server default, previews the prompt and flags an empty prompt on publish", async () => {
+  it("[AC-003-04][AC-003-06] leaves minWords to the server default, previews the prompt and flags an empty prompt on publish", async () => {
     vi.mocked(api.getExam).mockResolvedValue(writingExam);
     vi.mocked(api.saveDraft).mockImplementation(async (_id, body) => ({ ...writingExam, prompt: "prompt" in body ? body.prompt : "" }));
     vi.mocked(api.publishExam).mockRejectedValueOnce(new ApiError(422, "EXAM_INVALID", "Đề chưa đủ điều kiện.", { prompt: "Đề bài không được rỗng." }));

@@ -31,7 +31,7 @@ beforeEach(async () => {
 });
 
 describe("[FR-AUTH-01][TC-001] registration", () => {
-  it("creates a teacher, sets an HttpOnly session cookie and returns AuthResult", async () => {
+  it("[AC-001-01] creates a teacher, sets an HttpOnly session cookie and returns AuthResult", async () => {
     const app = createApp();
     const res = await request(app).post(REGISTER).set("Origin", ORIGIN).send(validRegister);
 
@@ -62,7 +62,7 @@ describe("[FR-AUTH-01][TC-001] registration", () => {
     expect(member.role).toBe("student");
   });
 
-  it("rejects a duplicate email regardless of case with 409 EMAIL_IN_USE at /email", async () => {
+  it("[AC-001-02] rejects a duplicate email regardless of case with 409 EMAIL_IN_USE at /email", async () => {
     const app = createApp();
     await request(app).post(REGISTER).set("Origin", ORIGIN).send(validRegister);
 
@@ -77,7 +77,7 @@ describe("[FR-AUTH-01][TC-001] registration", () => {
     expect(await prisma.user.count()).toBe(1);
   });
 
-  it("rejects a password shorter than 8 characters with 422 VALIDATION_ERROR at /password", async () => {
+  it("[AC-001-02] rejects a password shorter than 8 characters with 422 VALIDATION_ERROR at /password", async () => {
     const app = createApp();
     const res = await request(app)
       .post(REGISTER)
@@ -125,7 +125,7 @@ describe("[NFR-SEC-01][TC-004] password storage and session lifetime", () => {
     expect(user.passwordHash.startsWith("$argon2id$")).toBe(true);
   });
 
-  it("creates a session that expires 24 hours after creation and stores only a token hash", async () => {
+  it("[AC-001-01] creates a session that expires 24 hours after creation and stores only a token hash", async () => {
     const app = createApp();
     const res = await request(app).post(REGISTER).set("Origin", ORIGIN).send(validRegister);
     const cookieValue = sessionCookie(res.headers["set-cookie"])!.split(";")[0].slice("session=".length);
@@ -140,7 +140,7 @@ describe("[NFR-SEC-01][TC-004] password storage and session lifetime", () => {
 });
 
 describe("[FR-AUTH-02] login and logout", () => {
-  it("logs in with correct credentials and returns the role from membership", async () => {
+  it("[AC-001-03] logs in with correct credentials and returns the role from membership", async () => {
     await createUser({ email: "student@demo.com", role: "student" });
     const app = createApp();
 
@@ -155,7 +155,7 @@ describe("[FR-AUTH-02] login and logout", () => {
     expect(sessionCookie(res.headers["set-cookie"])).toBeDefined();
   });
 
-  it("returns the same generic 401 INVALID_CREDENTIALS for wrong password and unknown email", async () => {
+  it("[AC-001-04] returns the same generic 401 INVALID_CREDENTIALS for wrong password and unknown email", async () => {
     await createUser({ email: "student@demo.com", role: "student" });
     const app = createApp();
 
@@ -174,7 +174,7 @@ describe("[FR-AUTH-02] login and logout", () => {
     expect(sessionCookie(wrongPassword.headers["set-cookie"])).toBeUndefined();
   });
 
-  it("revokes the session on logout so the old cookie no longer works", async () => {
+  it("[AC-001-05] revokes the session on logout so the old cookie no longer works", async () => {
     await createUser({ email: "teacher@demo.com", role: "teacher" });
     const app = createApp();
     const cookie = await loginCookie(app, "teacher@demo.com");
@@ -197,14 +197,14 @@ describe("[FR-AUTH-02] login and logout", () => {
 });
 
 describe("[FR-AUTH-03][TC-003] server-side authentication and role checks", () => {
-  it("returns 401 when no session cookie is sent", async () => {
+  it("[AC-001-06] returns 401 when no session cookie is sent", async () => {
     const app = createApp();
     const res = await request(app).post(LOGOUT).set("Origin", ORIGIN);
     expect(res.status).toBe(401);
     expect(res.body.error.code).toBe("UNAUTHENTICATED");
   });
 
-  it("returns 401 for an expired session", async () => {
+  it("[AC-001-06] returns 401 for an expired session", async () => {
     const teacher = await createUser({ email: "teacher@demo.com", role: "teacher" });
     const app = createApp();
     const cookie = await loginCookie(app, "teacher@demo.com");
@@ -217,7 +217,7 @@ describe("[FR-AUTH-03][TC-003] server-side authentication and role checks", () =
     expect(res.status).toBe(401);
   });
 
-  it("returns 401 for a revoked session", async () => {
+  it("[AC-001-06] returns 401 for a revoked session", async () => {
     const teacher = await createUser({ email: "teacher@demo.com", role: "teacher" });
     const app = createApp();
     const cookie = await loginCookie(app, "teacher@demo.com");
@@ -230,7 +230,7 @@ describe("[FR-AUTH-03][TC-003] server-side authentication and role checks", () =
     expect(res.status).toBe(401);
   });
 
-  it("returns 403 when a student calls a teacher-only route", async () => {
+  it("[AC-001-07] returns 403 when a student calls a teacher-only route", async () => {
     await createUser({ email: "student@demo.com", role: "student" });
     const app = express();
     app.use(cookieParser());

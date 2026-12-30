@@ -5,7 +5,7 @@ test.setTimeout(60_000);
 
 const PASSWORD = "TestPassword123!";
 
-test("[FR-AUTH-01] register validates fields, keeps inputs on error, rejects duplicate email and routes by role", async ({ browser, baseURL }) => {
+test("[FR-AUTH-01][AC-001-01][AC-001-02] register validates fields, keeps inputs on error, rejects duplicate email and routes by role", async ({ browser, baseURL }) => {
   const teacherEmail = `teacher-${randomUUID()}@example.com`;
   const studentEmail = `student-${randomUUID()}@example.com`;
 
@@ -66,7 +66,7 @@ test("[FR-AUTH-01] register validates fields, keeps inputs on error, rejects dup
   }
 });
 
-test("[FR-AUTH-02][TC-002] login persists across reload, logout revokes session and blocks protected routes", async ({ browser, baseURL }) => {
+test("[FR-AUTH-02][TC-002][AC-001-03][AC-001-04][AC-001-05] login persists across reload, logout revokes session and blocks protected routes", async ({ browser, baseURL }) => {
   const origin = new URL(baseURL!).origin;
   const studentEmail = `tc002-student-${randomUUID()}@example.com`;
   const teacherEmail = `tc002-teacher-${randomUUID()}@example.com`;

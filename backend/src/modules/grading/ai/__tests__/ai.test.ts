@@ -36,7 +36,7 @@ async function fixture(opts: { skill?: "reading" | "writing"; submitted?: boolea
 }
 
 describe("[FR-GRD-07][TC-036] AI writing suggestion", () => {
-  it("[NFR-PERF-02] acknowledges within 300 ms without calling the AI, then returns the suggestion", async () => {
+  it("[NFR-PERF-02][AC-006-20][AC-006-22] acknowledges within 300 ms without calling the AI, then returns the suggestion", async () => {
     const { s, ask, poll, deps, suggest, attemptId } = await fixture();
     await poll(randomUUID()).expect(404); // làm nóng kết nối DB trước khi đo
     const began = performance.now();
@@ -68,7 +68,7 @@ describe("[FR-GRD-07][TC-036] AI writing suggestion", () => {
     expect(JSON.stringify(result.body)).not.toMatch(/suggestion|6\.5/);
   });
 
-  it("reuses a finished suggestion and replays the same operation key", async () => {
+  it("[AC-006-20] reuses a finished suggestion and replays the same operation key", async () => {
     const { ask, deps, suggest } = await fixture();
     const first = await ask("k1").expect(202);
     expect((await ask("k1").expect(202)).body).toEqual(first.body);
@@ -102,14 +102,14 @@ describe("[FR-GRD-07][TC-036] AI writing suggestion", () => {
     expect(suggest).toHaveBeenCalledTimes(1);
   });
 
-  it("rejects a different active input with AI_JOB_IN_PROGRESS", async () => {
+  it("[AC-006-20] rejects a different active input with AI_JOB_IN_PROGRESS", async () => {
     const { ask } = await fixture();
     await ask().expect(202);
     await prisma.aiJob.updateMany({ data: { promptVersion: "old" } });
     expect((await ask().expect(409)).body.error.code).toBe("AI_JOB_IN_PROGRESS");
   });
 
-  it("fails with AI_TIMEOUT when the response arrives after 90 seconds and allows a manual retry", async () => {
+  it("[AC-006-21] fails with AI_TIMEOUT when the response arrives after 90 seconds and allows a manual retry", async () => {
     const { ask, poll, deps, suggest, later } = await fixture();
     const { jobId } = (await ask().expect(202)).body.data;
     suggest.mockImplementationOnce(async () => {
@@ -150,7 +150,7 @@ describe("[FR-GRD-07][TC-036] AI writing suggestion", () => {
     expect((await ask().expect(202)).body.data.jobId).not.toBe(jobId);
   });
 
-  it("[NFR-SEC-04] retries invalid output at most twice, then fails", async () => {
+  it("[NFR-SEC-04][AC-006-21] retries invalid output at most twice, then fails", async () => {
     const { ask, poll, deps, suggest } = await fixture();
     const { jobId } = (await ask().expect(202)).body.data;
     suggest.mockImplementation(async () => output("{\"scores\":{}}"));
@@ -169,7 +169,7 @@ describe("[FR-GRD-07][TC-036] AI writing suggestion", () => {
     expect((await poll(jobId)).body.data.status).toBe("SUCCEEDED");
   });
 
-  it("stops on service error, missing provider or exhausted budget while manual grading still works", async () => {
+  it("[AC-008-12] stops on service error, missing provider or exhausted budget while manual grading still works", async () => {
     const { s, ask, poll, deps, suggest, attemptId } = await fixture();
     const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
     const fail = async () => {
@@ -228,7 +228,7 @@ describe("[FR-GRD-07][TC-036] AI writing suggestion", () => {
       expect(await prisma.aiJob.count()).toBe(0);
     });
 
-  it("returns FEATURE_DISABLED after authentication when the flag is off", async () => {
+  it("[AC-006-23] returns FEATURE_DISABLED after authentication when the flag is off", async () => {
     const { ask, poll } = await fixture({ enabled: false });
     expect((await ask().expect(404)).body.error.code).toBe("FEATURE_DISABLED");
     expect((await poll(randomUUID()).expect(404)).body.error.code).toBe("FEATURE_DISABLED");

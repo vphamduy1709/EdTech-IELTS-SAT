@@ -48,7 +48,7 @@ describe("[FR-AUTH-01] registration form", () => {
     expect(fetchMock()).not.toHaveBeenCalled();
   });
 
-  it("rejects a password shorter than 8 characters at the password field", async () => {
+  it("[AC-001-02] rejects a password shorter than 8 characters at the password field", async () => {
     go("/register");
     render(<App />);
 
@@ -64,7 +64,7 @@ describe("[FR-AUTH-01] registration form", () => {
     expect(fetchMock()).not.toHaveBeenCalled();
   });
 
-  it("shows a duplicate email error at the email field and keeps other values except password", async () => {
+  it("[AC-001-02] shows a duplicate email error at the email field and keeps other values except password", async () => {
     fetchMock().mockResolvedValueOnce(
       json(409, {
         error: {
@@ -91,7 +91,7 @@ describe("[FR-AUTH-01] registration form", () => {
     expect(screen.getByLabelText("Mật khẩu")).toHaveValue("");
   });
 
-  it("creates a student account, stores the session and lands on the student home", async () => {
+  it("[AC-001-01] creates a student account, stores the session and lands on the student home", async () => {
     fetchMock().mockResolvedValueOnce(json(201, { data: { user: student, expiresAt: EXPIRES } }));
     go("/register");
     render(<App />);
@@ -110,7 +110,7 @@ describe("[FR-AUTH-01] registration form", () => {
 });
 
 describe("[FR-AUTH-02] login and logout", () => {
-  it("shows one generic message for wrong credentials without marking any field", async () => {
+  it("[AC-001-04] shows one generic message for wrong credentials without marking any field", async () => {
     fetchMock().mockResolvedValueOnce(
       json(401, { error: { code: "INVALID_CREDENTIALS", message: "Email hoặc mật khẩu không đúng.", details: [] } }),
     );
@@ -127,7 +127,7 @@ describe("[FR-AUTH-02] login and logout", () => {
     expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
   });
 
-  it("logs in a teacher and routes to the teacher home", async () => {
+  it("[AC-001-03] logs in a teacher and routes to the teacher home", async () => {
     fetchMock().mockResolvedValueOnce(json(200, { data: { user: teacher, expiresAt: EXPIRES } }));
     go("/login");
     render(<App />);
@@ -140,7 +140,7 @@ describe("[FR-AUTH-02] login and logout", () => {
     expect(window.location.pathname).toBe("/teacher/classes");
   });
 
-  it("logs out, clears the session and blocks internal pages afterwards", async () => {
+  it("[AC-001-05] logs out, clears the session and blocks internal pages afterwards", async () => {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(teacher));
     go("/teacher");
     render(<App />);

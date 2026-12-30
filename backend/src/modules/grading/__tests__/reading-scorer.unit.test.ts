@@ -13,7 +13,7 @@ const questions: ReadingQuestionSnapshot[] = [
 ];
 
 describe("[FR-GRD-01][TC-025] scoreReading", () => {
-  it("scores MCQ, TFNG/YNNG and normalized gap variants from frozen answers", () => {
+  it("[AC-008-02] scores MCQ, TFNG/YNNG and normalized gap variants from frozen answers", () => {
     const result = scoreReading(questions, [
       { questionId: "q1", value: "B" },
       { questionId: "q2", value: "NOT_GIVEN" },
@@ -26,7 +26,7 @@ describe("[FR-GRD-01][TC-025] scoreReading", () => {
     expect(result.questions.slice(4).every((row) => !row.isCorrect && row.score === 0)).toBe(true);
   });
 
-  it("normalizes NFC and curly apostrophes, while blank and over-limit answers are wrong", () => {
+  it("[AC-008-02] normalizes NFC and curly apostrophes, while blank and over-limit answers are wrong", () => {
     const gap: ReadingQuestionSnapshot = {
       id: "gap", type: "gap_fill", accepted: ["café's bridge"], maxWords: 2,
     };
@@ -39,7 +39,7 @@ describe("[FR-GRD-01][TC-025] scoreReading", () => {
     expect(scoreReading([gap], [{ questionId: "gap", value: "café's old bridge" }], singleScale).rawScore).toBe(0);
   });
 
-  it("uses the exact pinned 13-question scale, including 10 correct → band 7", () => {
+  it("[AC-008-01] uses the exact pinned 13-question scale, including 10 correct → band 7", () => {
     const answers = questions.slice(0, 10).map((q) => ({
       questionId: q.id, value: q.type === "gap_fill" ? "bridge" : q.correct,
     }));

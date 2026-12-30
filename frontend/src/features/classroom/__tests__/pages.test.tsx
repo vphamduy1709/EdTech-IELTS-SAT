@@ -36,7 +36,7 @@ function clickButton(name: string) {
 }
 
 describe("[FR-CLS-01][FR-CLS-02][FR-CLS-04][FR-CLS-05] Teacher page integration", () => {
-  it("creates a class with ClassInput and an Idempotency-Key, then opens its detail", async () => {
+  it("[AC-002-01] creates a class with ClassInput and an Idempotency-Key, then opens its detail", async () => {
     vi.mocked(api.createClass).mockResolvedValue(cls);
     open("TEACHER");
     clickButton("Tạo lớp");
@@ -63,7 +63,7 @@ describe("[FR-CLS-01][FR-CLS-02][FR-CLS-04][FR-CLS-05] Teacher page integration"
     expect(second[1]).toBe(first[1]);
   });
 
-  it("shows the class schedule from API-06, saves edits and creates a session", async () => {
+  it("[AC-002-12] shows the class schedule from API-06, saves edits and creates a session", async () => {
     vi.mocked(api.updateClass).mockResolvedValue(cls);
     vi.mocked(api.createSession).mockResolvedValue(session);
     open("TEACHER", "/teacher/classes/class-a");
@@ -84,7 +84,7 @@ describe("[FR-CLS-01][FR-CLS-02][FR-CLS-04][FR-CLS-05] Teacher page integration"
     await waitFor(() => expect(api.createSession).toHaveBeenCalledWith("class-a", { startsAt: new Date("2026-12-01T18:00").toISOString(), endsAt: new Date("2026-12-01T19:00").toISOString(), meetingUrl: "https://zoom.us/j/123" }, expect.any(String)));
   });
 
-  it("requires confirmation to remove, preserves roster on 409, then refreshes after success", async () => {
+  it("[AC-002-09] requires confirmation to remove, preserves roster on 409, then refreshes after success", async () => {
     const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
     vi.mocked(api.removeStudent).mockRejectedValueOnce(new ApiError(409, "ACTIVE_ATTEMPT_EXISTS", "Học sinh còn bài làm chưa đóng.", {}));
     open("TEACHER", "/teacher/classes/class-a");
@@ -101,7 +101,7 @@ describe("[FR-CLS-01][FR-CLS-02][FR-CLS-04][FR-CLS-05] Teacher page integration"
     expect(await screen.findByText("Lớp chưa có học sinh.")).toBeInTheDocument();
   });
 
-  it("refreshes a regenerated code and makes archived classes read-only", async () => {
+  it("[AC-002-02][AC-002-03] refreshes a regenerated code and makes archived classes read-only", async () => {
     vi.spyOn(window, "confirm").mockReturnValue(true);
     vi.mocked(api.regenerateJoinCode).mockResolvedValue({ joinCode: "K7Q2PA" });
     vi.mocked(api.archiveClass).mockResolvedValue(undefined);
@@ -129,7 +129,7 @@ describe("[FR-CLS-01][FR-CLS-02][FR-CLS-04][FR-CLS-05] Teacher page integration"
 });
 
 describe("[FR-CLS-03][FR-CLS-06] Student page integration", () => {
-  it("requires a valid-length code, previews teacher, and only joins after confirmation", async () => {
+  it("[AC-002-04] requires a valid-length code, previews teacher, and only joins after confirmation", async () => {
     vi.mocked(api.joinClass).mockImplementation(async () => {
       vi.mocked(api.getClass).mockResolvedValue({ ...studentCls, id: "class-b", name: "IELTS B" });
       return { class: { ...studentCls, id: "class-b", name: "IELTS B" }, enrollmentId: "e1", alreadyJoined: false };
@@ -149,7 +149,7 @@ describe("[FR-CLS-03][FR-CLS-06] Student page integration", () => {
     expect(window.location.pathname).toBe("/student/classes/class-b");
   });
 
-  it("reports an existing membership from the join result and opens the class (UC-03 2b)", async () => {
+  it("[AC-002-07] reports an existing membership from the join result and opens the class (UC-03 2b)", async () => {
     vi.mocked(api.getClass).mockResolvedValue(studentCls);
     vi.mocked(api.previewJoin).mockResolvedValue({ className: cls.name, teacherName: "Cô Lan" });
     vi.mocked(api.joinClass).mockResolvedValue({ class: studentCls, enrollmentId: "e1", alreadyJoined: true });
@@ -162,7 +162,7 @@ describe("[FR-CLS-03][FR-CLS-06] Student page integration", () => {
     expect(window.location.pathname).toBe("/student/classes/class-a");
   });
 
-  it("invalidates confirmation if a code changes and shows a 404 from the join race", async () => {
+  it("[AC-002-06] invalidates confirmation if a code changes and shows a 404 from the join race", async () => {
     vi.mocked(api.joinClass).mockRejectedValue(new ApiError(404, "INVALID_JOIN_CODE", "Mã lớp không hợp lệ.", {}));
     open("STUDENT");
     clickButton("Tham gia lớp");
@@ -178,7 +178,7 @@ describe("[FR-CLS-03][FR-CLS-06] Student page integration", () => {
     expect(screen.queryByRole("button", { name: "Xác nhận tham gia" })).not.toBeInTheDocument();
   });
 
-  it("shows paginated upcoming sessions with the class name", async () => {
+  it("[AC-002-11] shows paginated upcoming sessions with the class name", async () => {
     vi.mocked(api.listUpcomingSessions).mockResolvedValue({ data: [session], pagination: { page: 1, pageSize: 10, total: 11 } });
     open("STUDENT", "/student/schedule");
     const schedule = await screen.findByRole("region", { name: "Buổi học sắp tới" });

@@ -66,7 +66,7 @@ afterEach(() => {
 });
 
 describe("live exam room (T-028)", { timeout: 15_000 }, () => {
-  it("[FR-TAKE-01][FR-TAKE-04][NFR-TIME-01] opens the real exam from API-28 and counts down from server time, not the device clock", async () => {
+  it("[FR-TAKE-01][FR-TAKE-04][NFR-TIME-01][AC-007-01] opens the real exam from API-28 and counts down from server time, not the device clock", async () => {
     openApp();
     expect(await screen.findByRole("heading", { name: "Rooftop farming" })).toBeInTheDocument();
     expect(screen.getByText("Nguyễn Thị Thảo")).toBeInTheDocument();
@@ -78,7 +78,7 @@ describe("live exam room (T-028)", { timeout: 15_000 }, () => {
     expect(server.startCalls).toBe(1);
   });
 
-  it("[FR-TAKE-06][NFR-REL-01] saves each answer on the device first, then syncs it through API-29 with anchorToken and elapsedMs only", async () => {
+  it("[FR-TAKE-06][NFR-REL-01][AC-007-04] saves each answer on the device first, then syncs it through API-29 with anchorToken and elapsedMs only", async () => {
     openApp();
     await waitUntilEditable();
     fireEvent.click(within(questionGroup(1)).getByRole("radio", { name: /To improve access/ }));
@@ -98,7 +98,7 @@ describe("live exam room (T-028)", { timeout: 15_000 }, () => {
     await waitFor(() => expect(screen.getByText("Đã lưu")).toBeInTheDocument());
   });
 
-  it("[FR-TAKE-07][NFR-REL-03] after a reload restores unsynced device answers plus answers committed from another device, with the server's remaining time", async () => {
+  it("[FR-TAKE-07][NFR-REL-03][AC-007-07][AC-007-08] after a reload restores unsynced device answers plus answers committed from another device, with the server's remaining time", async () => {
     const first = openApp();
     await waitUntilEditable();
     goOffline();
@@ -122,7 +122,7 @@ describe("live exam room (T-028)", { timeout: 15_000 }, () => {
     await waitFor(() => expect(server.answers.get(Q_MCQ)?.value).toBe(OPTION_B), { timeout: 3000 });
   });
 
-  it("[NFR-REL-02] warns that answers only count if reconnected before time runs out when offline in the last five minutes", async () => {
+  it("[NFR-REL-02][AC-007-05] warns that answers only count if reconnected before time runs out when offline in the last five minutes", async () => {
     server.endsAt = server.now + 4 * 60_000;
     openApp();
     await waitUntilEditable();
@@ -135,7 +135,7 @@ describe("live exam room (T-028)", { timeout: 15_000 }, () => {
     expect(screen.queryByText(/Cần kết nối lại/)).not.toBeInTheDocument();
   });
 
-  it("[FR-TAKE-08] submits through API-30 with the changes still waiting to sync, then clears the device draft", async () => {
+  it("[FR-TAKE-08][AC-007-09][AC-007-11] submits through API-30 with the changes still waiting to sync, then clears the device draft", async () => {
     openApp();
     await waitUntilEditable();
     fireEvent.click(within(questionGroup(2)).getByRole("radio", { name: "True" }));
@@ -154,7 +154,7 @@ describe("live exam room (T-028)", { timeout: 15_000 }, () => {
     expectReadingResult();
   });
 
-  it("[FR-TAKE-08][FR-GRD-01] still shows the result when the submit response was lost and the attempt is already closed", async () => {
+  it("[FR-TAKE-08][FR-GRD-01][AC-007-11] still shows the result when the submit response was lost and the attempt is already closed", async () => {
     openApp();
     await waitUntilEditable();
     server.status = "SUBMITTED";
@@ -177,7 +177,7 @@ describe("live exam room (T-028)", { timeout: 15_000 }, () => {
     expect(screen.getByRole("link", { name: "Xem bài được giao" })).toHaveClass("exam-button--primary");
   });
 
-  it("[FR-TAKE-08] keeps the dialog open with a retry when the submit request cannot reach the server", async () => {
+  it("[FR-TAKE-08][AC-007-09] keeps the dialog open with a retry when the submit request cannot reach the server", async () => {
     openApp();
     await waitUntilEditable();
     server.failNext.submit = "network";
@@ -203,7 +203,7 @@ describe("live exam room (T-028)", { timeout: 15_000 }, () => {
     expect(screen.getByText(/Hết giờ, bài Reading đã được tự nộp/)).toBeInTheDocument();
   });
 
-  it("[FR-TAKE-07][NFR-SEC-01] keeps the draft and offers to sign in again when the session expires mid-exam", async () => {
+  it("[FR-TAKE-07][NFR-SEC-01][AC-007-12] keeps the draft and offers to sign in again when the session expires mid-exam", async () => {
     openApp();
     await waitUntilEditable();
     server.failNext.sync = { status: 401, code: "UNAUTHENTICATED" };
@@ -223,7 +223,7 @@ describe("live exam room (T-028)", { timeout: 15_000 }, () => {
     expect(await draftRows()).toHaveLength(1);
   });
 
-  it("[FR-TAKE-07] stops the room when the server reports the attempt was already submitted elsewhere", async () => {
+  it("[FR-TAKE-07][AC-007-11][AC-007-13] stops the room when the server reports the attempt was already submitted elsewhere", async () => {
     openApp();
     await waitUntilEditable();
     server.status = "SUBMITTED";

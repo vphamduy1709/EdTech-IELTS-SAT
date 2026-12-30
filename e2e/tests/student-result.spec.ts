@@ -4,7 +4,7 @@ import { assignReading, mutate, signIn } from "../fixtures/reading-assignment";
 
 test.setTimeout(90_000);
 
-test("[FR-GRD-01][FR-GRD-06][NFR-SEC-02][TC-026] Reading chỉ mở đáp án sau deadline và 30 giây ân hạn", async ({ browser, baseURL }) => {
+test("[FR-GRD-01][FR-GRD-06][NFR-SEC-02][TC-026][AC-008-04][AC-008-05] Reading chỉ mở đáp án sau deadline và 30 giây ân hạn", async ({ browser, baseURL }) => {
   const origin = new URL(baseURL!).origin;
   const teacher = await signIn(browser, origin, "TEACHER");
   const student = await signIn(browser, origin, "STUDENT");

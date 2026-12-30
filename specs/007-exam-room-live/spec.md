@@ -18,33 +18,33 @@ Thay dữ liệu giả của phòng thi bằng API thật của Stream A (`specs
 
 Từ trang chi tiết bài (`hs-bat-dau`), học sinh bấm **Bắt đầu làm bài** / **Tiếp tục làm bài** → `/student/assignments/:assignmentId/exam` gọi `API-28` (giữ `operationKey` khi lỗi mạng) và hiển thị đề an toàn.
 
-1. **Given** `API-28` trả `201/200`, **Then** phòng thi hiển thị đề Reading (MCQ theo id phương án, TFNG/YNNG theo `TRUE/FALSE/NOT_GIVEN`, điền từ, đoạn chung `{{q:id}}` đổi thành số câu) hoặc Writing; đồng hồ còn lại = `endsAt − serverNow`, đếm bằng `performance.now()` (đổi giờ máy không ảnh hưởng — `NFR-TIME-01`).
-2. **Given** `401 REAUTH_REQUIRED`, `409 ASSIGNMENT_NOT_OPEN / ATTEMPT_CLOSED / ATTEMPT_EXPIRED / CLASS_ARCHIVED`, **Then** quay lại trang chi tiết với thông báo tương ứng; `REAUTH_REQUIRED` đổi nút thành **Đăng nhập lại**.
-3. **Given** lỗi mạng/5xx, **Then** màn "Chưa kết nối được máy chủ" có nút **Thử lại** (cùng `operationKey`).
+1. **[AC-007-01]** **Given** `API-28` trả `201/200`, **Then** phòng thi hiển thị đề Reading (MCQ theo id phương án, TFNG/YNNG theo `TRUE/FALSE/NOT_GIVEN`, điền từ, đoạn chung `{{q:id}}` đổi thành số câu) hoặc Writing; đồng hồ còn lại = `endsAt − serverNow`, đếm bằng `performance.now()` (đổi giờ máy không ảnh hưởng — `NFR-TIME-01`).
+2. **[AC-007-02]** **Given** `401 REAUTH_REQUIRED`, `409 ASSIGNMENT_NOT_OPEN / ATTEMPT_CLOSED / ATTEMPT_EXPIRED / CLASS_ARCHIVED`, **Then** quay lại trang chi tiết với thông báo tương ứng; `REAUTH_REQUIRED` đổi nút thành **Đăng nhập lại**.
+3. **[AC-007-03]** **Given** lỗi mạng/5xx, **Then** màn "Chưa kết nối được máy chủ" có nút **Thử lại** (cùng `operationKey`).
 
 ### US2 — Tự lưu trên máy, đồng bộ nền, chịu mất mạng (P1)
 
-1. Mỗi thay đổi ghi IndexedDB ≤ 1 giây và gửi `API-29` ≤ 10 giây (`NFR-REL-01`); change chỉ mang `anchorToken` + `elapsedMs`, không có giờ máy.
-2. Mất mạng: banner "Đang offline – bài vẫn được lưu trên máy"; khi còn ≤ 5 phút đổi thành cảnh báo "Cần kết nối lại trước khi hết giờ để bài làm được tính" (`NFR-REL-02`).
-3. ACK `SUPERSEDED` (thiết bị khác ghi mới hơn) → áp bản canonical vào giao diện, trừ câu đang có lần ghi bài luận chờ.
+1. **[AC-007-04]** Mỗi thay đổi ghi IndexedDB ≤ 1 giây và gửi `API-29` ≤ 10 giây (`NFR-REL-01`); change chỉ mang `anchorToken` + `elapsedMs`, không có giờ máy.
+2. **[AC-007-05]** Mất mạng: banner "Đang offline – bài vẫn được lưu trên máy"; khi còn ≤ 5 phút đổi thành cảnh báo "Cần kết nối lại trước khi hết giờ để bài làm được tính" (`NFR-REL-02`).
+3. **[AC-007-06]** ACK `SUPERSEDED` (thiết bị khác ghi mới hơn) → áp bản canonical vào giao diện, trừ câu đang có lần ghi bài luận chờ.
 
 ### US3 — Khôi phục khi tải lại / đổi máy (P1)
 
-1. Mở lại: câu trả lời khởi tạo = bản server (`API-28 answers`) gộp với change trên máy **chưa được xác nhận**; change đã xác nhận nhường cho bản server. Server quyết định "bản cập nhật sau cùng" theo giờ server qua LWW của `API-29` (`NFR-REL-03`, `BR-TAKE-04`).
-2. Thời gian còn lại lấy lại từ `API-28` (không reset).
+1. **[AC-007-07]** Mở lại: câu trả lời khởi tạo = bản server (`API-28 answers`) gộp với change trên máy **chưa được xác nhận**; change đã xác nhận nhường cho bản server. Server quyết định "bản cập nhật sau cùng" theo giờ server qua LWW của `API-29` (`NFR-REL-03`, `BR-TAKE-04`).
+2. **[AC-007-08]** Thời gian còn lại lấy lại từ `API-28` (không reset).
 
 ### US4 — Nộp bài và tự nộp khi hết giờ (P1)
 
-1. **Nộp bài**: hộp thoại xác nhận → `API-30 MANUAL` kèm mọi change chưa xác nhận (ghi ngay lần ghi bài luận đang hẹn trước khi lấy). Lỗi mạng giữ hộp thoại, nút **Thử nộp lại** dùng lại `operationKey` khi nội dung không đổi.
-2. **Hết giờ** theo đồng hồ server: khóa sửa bài, hiện "Đã hết giờ làm bài", sau 1,5 giây gửi `API-30 AUTO`, thử lại mỗi 2 giây tới hết 30 giây ân hạn; quá ân hạn → màn "Đã hết giờ" (job server đóng bài, `FR-TAKE-09`).
-3. Thành công hoặc `409 ATTEMPT_CLOSED/GRACE_EXPIRED` → xóa bản nháp trên máy, hiện màn kết thúc có liên kết về trang bài.
+1. **[AC-007-09]** **Nộp bài**: hộp thoại xác nhận → `API-30 MANUAL` kèm mọi change chưa xác nhận (ghi ngay lần ghi bài luận đang hẹn trước khi lấy). Lỗi mạng giữ hộp thoại, nút **Thử nộp lại** dùng lại `operationKey` khi nội dung không đổi.
+2. **[AC-007-10]** **Hết giờ** theo đồng hồ server: khóa sửa bài, hiện "Đã hết giờ làm bài", sau 1,5 giây gửi `API-30 AUTO`, thử lại mỗi 2 giây tới hết 30 giây ân hạn; quá ân hạn → màn "Đã hết giờ" (job server đóng bài, `FR-TAKE-09`).
+3. **[AC-007-11]** Thành công hoặc `409 ATTEMPT_CLOSED/GRACE_EXPIRED` → xóa bản nháp trên máy, hiện màn kết thúc có liên kết về trang bài.
 
 ### US5 — Hết phiên, đăng xuất, bài đã đóng (P2)
 
-1. `401` khi đồng bộ: dừng gửi, khóa sửa, giữ bản nháp, banner **Đăng nhập lại** → `/login?reauth=1&next=<phòng thi>`; đăng nhập lại đúng tài khoản thì quay về phòng thi và đồng bộ tiếp.
-2. Bài đã đóng ở nơi khác (`409 ATTEMPT_CLOSED` hoặc `API-31 SUBMITTED`) → màn "Bài làm đã đóng", xóa bản nháp.
-3. Đăng xuất (học sinh): đồng bộ các change đang chờ; còn change chưa lên được thì hỏi xác nhận; sau đó xóa mọi bản nháp của người dùng trên máy (ADR D10).
-4. Xin `navigator.storage.persist()` (best-effort) khi mở phòng thi.
+1. **[AC-007-12]** `401` khi đồng bộ: dừng gửi, khóa sửa, giữ bản nháp, banner **Đăng nhập lại** → `/login?reauth=1&next=<phòng thi>`; đăng nhập lại đúng tài khoản thì quay về phòng thi và đồng bộ tiếp.
+2. **[AC-007-13]** Bài đã đóng ở nơi khác (`409 ATTEMPT_CLOSED` hoặc `API-31 SUBMITTED`) → màn "Bài làm đã đóng", xóa bản nháp.
+3. **[AC-007-14]** Đăng xuất (học sinh): đồng bộ các change đang chờ; còn change chưa lên được thì hỏi xác nhận; sau đó xóa mọi bản nháp của người dùng trên máy (ADR D10).
+4. **[AC-007-15]** Xin `navigator.storage.persist()` (best-effort) khi mở phòng thi.
 
 ## Requirements
 
@@ -57,3 +57,10 @@ Từ trang chi tiết bài (`hs-bat-dau`), học sinh bấm **Bắt đầu làm 
 - **SC-001**: Vitest phủ US1–US5 (`liveExamRoom.test.tsx`, `liveSession.test.ts`, `httpSyncTransport.test.ts`, `logoutDrafts.test.ts`), toàn bộ test frontend xanh, `tsc`, `eslint`, `vite build` sạch.
 - **SC-002**: Độ phủ thư mục `exam-room/live` ≥ 60% dòng (`NFR-MNT-01`).
 - **SC-003**: `TC-019..021` (E2E) vẫn `pending` trong `traceability.json` cho tới khi Stream D viết Playwright; test unit gắn tag `[FR-*]/[NFR-*]`, không gắn `TC-xxx` để không đánh dấu nhầm là đã có E2E.
+
+## History
+
+| Version | Date | Author | Summary |
+| --- | --- | --- | --- |
+| 1.0 | 2026-12-18 | Vũ | Khởi tạo đặc tả `007-exam-room-live` cho Sprint 2 Stream B (`T-028`). |
+| 1.1 | 2026-12-29 | Vũ | Bổ sung mã truy vết `AC-007-01..15` cho 15 tiêu chí nghiệm thu và thêm mục History; 6 tiêu chí chưa có test đủ được ghi `pending` trong `traceability.json`. |

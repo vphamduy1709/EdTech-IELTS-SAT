@@ -24,12 +24,12 @@ Là một Student, khi bấm Bắt đầu tôi muốn hệ thống tạo đúng 
 
 **Acceptance Scenarios**:
 
-1. **Given** Student đang ghi danh (`removed_at IS NULL`) vào lớp đang hoạt động, Assignment `active` và giờ DB trong `[opens_at, due_at]`, **When** gọi `API-28` lần đầu, **Then** server tạo `attempts` với `started_at = giờ DB`, `ends_at = least(started_at + duration, due_at)` (`BR-ASG-05`, `FR-TAKE-01`), trả `201` kèm `closeAt = endsAt + 30s`, `serverNow`, `anchorToken` đã ký và đề **an toàn** (không có đáp án, `BR-TAKE-07`).
-2. **Given** đã có Attempt `in_progress` và giờ DB `< endsAt`, **When** gọi lại `API-28` (bấm 2 lần, mở 2 tab, máy khác, hoặc retry cùng `operationKey`), **Then** trả `200 resumed=true` với cùng `attemptId`, `startedAt`, `endsAt`, toàn bộ câu trả lời đã commit và cờ Xem lại, `serverNow` và `anchorToken` mới; không tạo Attempt thứ hai (`BR-ASG-03`, `FR-TAKE-07`, `BR-TAKE-04`).
-3. **Given** giờ DB ngoài `[opens_at, due_at]` và chưa có Attempt, **When** gọi `API-28`, **Then** trả `409 ASSIGNMENT_NOT_OPEN` (`FR-ASG-02`, `BR-ASG-04`). Đúng tại `due_at` vẫn tạo được Attempt nhưng còn 0 giây, `anchorToken = null`, không sửa được.
-4. **Given** Attempt đã hết giờ hoặc đã đóng, **When** gọi `API-28`, **Then** trả `409 ATTEMPT_EXPIRED` / `ATTEMPT_CLOSED`; client đọc kết quả qua `API-31`.
-5. **Given** tạo Attempt **mới** mà phiên đăng nhập còn ít hơn `durationMinutes + 30s`, **When** gọi `API-28`, **Then** trả `401 REAUTH_REQUIRED` và không tạo Attempt (`BR-AUTH-05`, `NFR-SEC-01`). Quy tắc này không áp dụng khi tiếp tục Attempt đang mở.
-6. **Given** Student gọi `API-31` cho Attempt của mình, **When** Attempt còn `in_progress` (kể cả trong ân hạn), **Then** trả câu trả lời canonical, `canEdit = serverNow < endsAt`, `anchorToken` chỉ khi còn sửa được; **When** Attempt đã đóng, **Then** trả trạng thái và kết quả tổng hợp, `answers = []`, không lộ bản chấm nháp Writing.
+1. **[AC-006-01]** **Given** Student đang ghi danh (`removed_at IS NULL`) vào lớp đang hoạt động, Assignment `active` và giờ DB trong `[opens_at, due_at]`, **When** gọi `API-28` lần đầu, **Then** server tạo `attempts` với `started_at = giờ DB`, `ends_at = least(started_at + duration, due_at)` (`BR-ASG-05`, `FR-TAKE-01`), trả `201` kèm `closeAt = endsAt + 30s`, `serverNow`, `anchorToken` đã ký và đề **an toàn** (không có đáp án, `BR-TAKE-07`).
+2. **[AC-006-02]** **Given** đã có Attempt `in_progress` và giờ DB `< endsAt`, **When** gọi lại `API-28` (bấm 2 lần, mở 2 tab, máy khác, hoặc retry cùng `operationKey`), **Then** trả `200 resumed=true` với cùng `attemptId`, `startedAt`, `endsAt`, toàn bộ câu trả lời đã commit và cờ Xem lại, `serverNow` và `anchorToken` mới; không tạo Attempt thứ hai (`BR-ASG-03`, `FR-TAKE-07`, `BR-TAKE-04`).
+3. **[AC-006-03]** **Given** giờ DB ngoài `[opens_at, due_at]` và chưa có Attempt, **When** gọi `API-28`, **Then** trả `409 ASSIGNMENT_NOT_OPEN` (`FR-ASG-02`, `BR-ASG-04`). Đúng tại `due_at` vẫn tạo được Attempt nhưng còn 0 giây, `anchorToken = null`, không sửa được.
+4. **[AC-006-04]** **Given** Attempt đã hết giờ hoặc đã đóng, **When** gọi `API-28`, **Then** trả `409 ATTEMPT_EXPIRED` / `ATTEMPT_CLOSED`; client đọc kết quả qua `API-31`.
+5. **[AC-006-05]** **Given** tạo Attempt **mới** mà phiên đăng nhập còn ít hơn `durationMinutes + 30s`, **When** gọi `API-28`, **Then** trả `401 REAUTH_REQUIRED` và không tạo Attempt (`BR-AUTH-05`, `NFR-SEC-01`). Quy tắc này không áp dụng khi tiếp tục Attempt đang mở.
+6. **[AC-006-06]** **Given** Student gọi `API-31` cho Attempt của mình, **When** Attempt còn `in_progress` (kể cả trong ân hạn), **Then** trả câu trả lời canonical, `canEdit = serverNow < endsAt`, `anchorToken` chỉ khi còn sửa được; **When** Attempt đã đóng, **Then** trả trạng thái và kết quả tổng hợp, `answers = []`, không lộ bản chấm nháp Writing.
 
 ---
 
@@ -43,12 +43,12 @@ Là một Student đang làm bài (kể cả khi mạng chập chờn hoặc là
 
 **Acceptance Scenarios**:
 
-1. **Given** change hợp lệ với `anchorToken` đúng chữ ký, đúng Attempt và `elapsedMs >= 0`, **When** server nhận, **Then** server tự tính `clientTs = giờ phát anchor + elapsedMs`; client không gửi giờ máy (`BR-TAKE-02`, `NFR-TIME-01`).
-2. **Given** dòng đã lưu có `client_ts` nhỏ hơn, **When** change mới tới, **Then** ghi đè bằng upsert có điều kiện `WHERE excluded.client_ts > attempt_answers.client_ts` và trả `APPLIED`. **Given** `client_ts` mới nhỏ hơn, **Then** `SUPERSEDED`, giữ dòng cũ. **Given** bằng nhau và cùng nội dung, **Then** `DUPLICATE`. **Given** bằng nhau nhưng khác nội dung, **Then** `SUPERSEDED` + `TIMESTAMP_CONFLICT` (contract §7.2, `NFR-REL-03`).
-3. **Given** change có `clientTs >= endsAt`, **When** server nhận, **Then** `REJECTED CHANGE_AFTER_CUTOFF`; **Given** `clientTs` lớn hơn giờ DB lúc nhận, **Then** `REJECTED FUTURE_TIMESTAMP`; anchor sai chữ ký/khác Attempt → `INVALID_ANCHOR`; sai câu/dạng/giá trị → `INVALID_ANSWER`. Mỗi change bị từ chối riêng, các change hợp lệ cùng batch vẫn được ghi.
-4. **Given** giờ DB lúc nhận `> closeAt` (`endsAt + 30s`), **When** gọi `API-29`, **Then** từ chối cả batch `409 GRACE_EXPIRED`; Attempt đã đóng → `409 ATTEMPT_CLOSED` (`NFR-TIME-02`).
-5. **Given** mọi outcome, **When** trả ACK, **Then** ACK chỉ gửi sau khi transaction commit, giữ đúng thứ tự input, `canonical` là dòng cuối đã commit của câu đó, kèm `serverNow` và `anchorToken` mới khi còn sửa được; ACK **không** chứa đáp án hay `isCorrect` (`NFR-SEC-02`).
-6. **Given** retry cùng `operationKey` và cùng payload, **When** gọi lại, **Then** không ghi lại, trả lại outcome đã ghi với `canonical` mới nhất; cùng key khác payload → `409 IDEMPOTENCY_CONFLICT`.
+1. **[AC-006-07]** **Given** change hợp lệ với `anchorToken` đúng chữ ký, đúng Attempt và `elapsedMs >= 0`, **When** server nhận, **Then** server tự tính `clientTs = giờ phát anchor + elapsedMs`; client không gửi giờ máy (`BR-TAKE-02`, `NFR-TIME-01`).
+2. **[AC-006-08]** **Given** dòng đã lưu có `client_ts` nhỏ hơn, **When** change mới tới, **Then** ghi đè bằng upsert có điều kiện `WHERE excluded.client_ts > attempt_answers.client_ts` và trả `APPLIED`. **Given** `client_ts` mới nhỏ hơn, **Then** `SUPERSEDED`, giữ dòng cũ. **Given** bằng nhau và cùng nội dung, **Then** `DUPLICATE`. **Given** bằng nhau nhưng khác nội dung, **Then** `SUPERSEDED` + `TIMESTAMP_CONFLICT` (contract §7.2, `NFR-REL-03`).
+3. **[AC-006-09]** **Given** change có `clientTs >= endsAt`, **When** server nhận, **Then** `REJECTED CHANGE_AFTER_CUTOFF`; **Given** `clientTs` lớn hơn giờ DB lúc nhận, **Then** `REJECTED FUTURE_TIMESTAMP`; anchor sai chữ ký/khác Attempt → `INVALID_ANCHOR`; sai câu/dạng/giá trị → `INVALID_ANSWER`. Mỗi change bị từ chối riêng, các change hợp lệ cùng batch vẫn được ghi.
+4. **[AC-006-10]** **Given** giờ DB lúc nhận `> closeAt` (`endsAt + 30s`), **When** gọi `API-29`, **Then** từ chối cả batch `409 GRACE_EXPIRED`; Attempt đã đóng → `409 ATTEMPT_CLOSED` (`NFR-TIME-02`).
+5. **[AC-006-11]** **Given** mọi outcome, **When** trả ACK, **Then** ACK chỉ gửi sau khi transaction commit, giữ đúng thứ tự input, `canonical` là dòng cuối đã commit của câu đó, kèm `serverNow` và `anchorToken` mới khi còn sửa được; ACK **không** chứa đáp án hay `isCorrect` (`NFR-SEC-02`).
+6. **[AC-006-12]** **Given** retry cùng `operationKey` và cùng payload, **When** gọi lại, **Then** không ghi lại, trả lại outcome đã ghi với `canonical` mới nhất; cùng key khác payload → `409 IDEMPOTENCY_CONFLICT`.
 
 ---
 
@@ -62,10 +62,10 @@ Là một Student, tôi muốn bấm Nộp bài (hoặc để máy tự nộp kh
 
 **Acceptance Scenarios**:
 
-1. **Given** Attempt `in_progress`, **When** gọi `API-30` với `submissionType = MANUAL` trước `endsAt`, **Then** server khóa dòng Attempt (`SELECT … FOR UPDATE`), áp các change cuối bằng cùng luật LWW/cutoff của US2, đặt `status = submitted`, `submit_source = manual`, `submitted_at = giờ DB` trong **một transaction**; Reading gọi hàm chấm của Stream C (`H2`) trong cùng transaction, Writing để `result_status = pending` (`FR-TAKE-08`, `FR-GRD-01`).
-2. **Given** `submissionType = AUTO` khi giờ DB `< endsAt`, **When** gọi `API-30`, **Then** `422 VALIDATION_ERROR`. **Given** giờ DB trong `[endsAt, closeAt]`, **Then** chấp nhận (MANUAL hoặc AUTO), `submit_source = client_timeout`, chỉ ghi các change có `clientTs < endsAt` (`BR-TAKE-06`). **Given** giờ DB `> closeAt`, **Then** `409 GRACE_EXPIRED`.
-3. **Given** Attempt đã được nộp, **When** gọi lại `API-30` cùng `operationKey`, **Then** trả đúng kết quả đã commit (idempotent); khác key → `409 ATTEMPT_CLOSED`.
-4. **Given** bài Writing chưa đủ số từ tối thiểu hoặc Reading còn câu trống, **When** nộp, **Then** server vẫn nhận (cảnh báo là việc của UI, `BR-TAKE-05`); bài luận được chuẩn hóa xuống dòng `CRLF → LF` và server tính lại `word_count`.
+1. **[AC-006-13]** **Given** Attempt `in_progress`, **When** gọi `API-30` với `submissionType = MANUAL` trước `endsAt`, **Then** server khóa dòng Attempt (`SELECT … FOR UPDATE`), áp các change cuối bằng cùng luật LWW/cutoff của US2, đặt `status = submitted`, `submit_source = manual`, `submitted_at = giờ DB` trong **một transaction**; Reading gọi hàm chấm của Stream C (`H2`) trong cùng transaction, Writing để `result_status = pending` (`FR-TAKE-08`, `FR-GRD-01`).
+2. **[AC-006-14]** **Given** `submissionType = AUTO` khi giờ DB `< endsAt`, **When** gọi `API-30`, **Then** `422 VALIDATION_ERROR`. **Given** giờ DB trong `[endsAt, closeAt]`, **Then** chấp nhận (MANUAL hoặc AUTO), `submit_source = client_timeout`, chỉ ghi các change có `clientTs < endsAt` (`BR-TAKE-06`). **Given** giờ DB `> closeAt`, **Then** `409 GRACE_EXPIRED`.
+3. **[AC-006-15]** **Given** Attempt đã được nộp, **When** gọi lại `API-30` cùng `operationKey`, **Then** trả đúng kết quả đã commit (idempotent); khác key → `409 ATTEMPT_CLOSED`.
+4. **[AC-006-16]** **Given** bài Writing chưa đủ số từ tối thiểu hoặc Reading còn câu trống, **When** nộp, **Then** server vẫn nhận (cảnh báo là việc của UI, `BR-TAKE-05`); bài luận được chuẩn hóa xuống dòng `CRLF → LF` và server tính lại `word_count`.
 
 ---
 
@@ -79,9 +79,9 @@ Là một Student mất mạng hoặc đã đóng trình duyệt khi hết giờ
 
 **Acceptance Scenarios**:
 
-1. **Given** Attempt `in_progress` có `ends_at + 30s < giờ DB`, **When** job chạy (mỗi 15–30 giây và **một lượt ngay khi server khởi động** để đóng các bài quá hạn trong lúc downtime, `SEQ-14`), **Then** job khóa dòng bằng `FOR UPDATE SKIP LOCKED`, đóng với `submit_source = server_close` và gọi cùng hàm hoàn tất với `API-30` (Reading chấm ngay, Writing chờ chấm).
-2. **Given** Student và job cùng nộp một Attempt, **When** hai transaction chạy đồng thời, **Then** chỉ một lần hoàn tất thắng; lần còn lại kiểm tra lại trạng thái sau khi lấy khóa và không chấm lần hai.
-3. **Given** chạy nhiều instance backend, **When** các job cùng quét, **Then** `SKIP LOCKED` bảo đảm không đóng trùng.
+1. **[AC-006-17]** **Given** Attempt `in_progress` có `ends_at + 30s < giờ DB`, **When** job chạy (mỗi 15–30 giây và **một lượt ngay khi server khởi động** để đóng các bài quá hạn trong lúc downtime, `SEQ-14`), **Then** job khóa dòng bằng `FOR UPDATE SKIP LOCKED`, đóng với `submit_source = server_close` và gọi cùng hàm hoàn tất với `API-30` (Reading chấm ngay, Writing chờ chấm).
+2. **[AC-006-18]** **Given** Student và job cùng nộp một Attempt, **When** hai transaction chạy đồng thời, **Then** chỉ một lần hoàn tất thắng; lần còn lại kiểm tra lại trạng thái sau khi lấy khóa và không chấm lần hai.
+3. **[AC-006-19]** **Given** chạy nhiều instance backend, **When** các job cùng quét, **Then** `SKIP LOCKED` bảo đảm không đóng trùng.
 
 ---
 
@@ -95,10 +95,10 @@ Là một Teacher, tôi muốn bấm "Gợi ý AI" cho bài Writing đã nộp v
 
 **Acceptance Scenarios**:
 
-1. **Given** cờ bật, Teacher sở hữu lớp và bài Writing đã nộp, **When** gọi `API-37`, **Then** chỉ `INSERT ai_jobs (queued)` và trả `202 PENDING` trong `≤ 300 ms`; cùng `input_hash` + `prompt_version` đã thành công → `200 SUCCEEDED` (tái sử dụng, không gọi LLM lại); job khác input đang chạy → `409 AI_JOB_IN_PROGRESS` (`NFR-PERF-02`, `BR-GRD-06`).
-2. **Given** worker xử lý job, **When** kết quả sai định dạng hoặc band ngoài `0–9` bước `0,5`, **Then** thử lại tối đa 2 lần (tổng 3 lần gọi); quá 90 giây tính từ `queued_at` → `timeout` (`NFR-SEC-04`).
-3. **Given** bất kỳ kết quả AI nào, **When** lưu, **Then** chỉ ghi `ai_jobs.result` (và `ai_band`/`ai_comment` nếu Stream C cung cấp port), **không bao giờ** ghi `grade_items.band`, `grades.status`, `attempts.band` hay `result_status` (`BR-AUTH-08`).
-4. **Given** cờ tắt, **When** gọi `API-37`/`API-38`, **Then** `404 FEATURE_DISABLED`; mọi luồng MUST vẫn chạy bình thường.
+1. **[AC-006-20]** **Given** cờ bật, Teacher sở hữu lớp và bài Writing đã nộp, **When** gọi `API-37`, **Then** chỉ `INSERT ai_jobs (queued)` và trả `202 PENDING` trong `≤ 300 ms`; cùng `input_hash` + `prompt_version` đã thành công → `200 SUCCEEDED` (tái sử dụng, không gọi LLM lại); job khác input đang chạy → `409 AI_JOB_IN_PROGRESS` (`NFR-PERF-02`, `BR-GRD-06`).
+2. **[AC-006-21]** **Given** worker xử lý job, **When** kết quả sai định dạng hoặc band ngoài `0–9` bước `0,5`, **Then** thử lại tối đa 2 lần (tổng 3 lần gọi); quá 90 giây tính từ `queued_at` → `timeout` (`NFR-SEC-04`).
+3. **[AC-006-22]** **Given** bất kỳ kết quả AI nào, **When** lưu, **Then** chỉ ghi `ai_jobs.result` (và `ai_band`/`ai_comment` nếu Stream C cung cấp port), **không bao giờ** ghi `grade_items.band`, `grades.status`, `attempts.band` hay `result_status` (`BR-AUTH-08`).
+4. **[AC-006-23]** **Given** cờ tắt, **When** gọi `API-37`/`API-38`, **Then** `404 FEATURE_DISABLED`; mọi luồng MUST vẫn chạy bình thường.
 
 ---
 
@@ -181,3 +181,10 @@ Bảng journal/receipt (một dòng cho mỗi change server đã nhận) phục 
 - **Owner test case**: `testing-and-quality.md` ghi Vũ là owner `TC-015`, `TC-023`, `TC-036`; sprint-2-planning §2.2 giao các TC này cho Stream A. Spec này theo sprint-2-planning: Quang viết test integration, Vũ (`T-035`) tổng hợp coverage/traceability. Cần cập nhật cột owner trong `testing-and-quality.md` sau khi PO duyệt.
 - **`T-039`** chỉ làm khi PO kéo SHOULD; nhà cung cấp LLM chưa chọn, CI chỉ dùng mock (ngân sách < 10 USD).
 - **Tải lại khi offline hoàn toàn** không mở được ứng dụng nếu chưa có Service Worker (ADR `T-023`) — giới hạn phía client, không thuộc Stream A.
+
+## History
+
+| Version | Date | Author | Summary |
+| --- | --- | --- | --- |
+| 1.0 | 2026-12-09 | Quang | Khởi tạo đặc tả `006-attempt-engine` cho Sprint 2 Stream A (`T-027`, `T-029`, `T-039`). |
+| 1.1 | 2026-12-29 | Vũ | Bổ sung mã truy vết `AC-006-01..23` cho 23 kịch bản nghiệm thu và thêm mục History. |

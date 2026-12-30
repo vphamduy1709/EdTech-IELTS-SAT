@@ -59,7 +59,7 @@ function enroll(studentId = student.id, removedAt: Date | null = null) {
 }
 
 describe("[FR-ASG-01][FR-ASG-02][TC-012] giao đề và cổng theo giờ DB", () => {
-  it("tạo bài, khóa nội dung đề và chỉ thực hiện một lần khi gửi lặp", async () => {
+  it("[AC-004-01] tạo bài, khóa nội dung đề và chỉ thực hiện một lần khi gửi lặp", async () => {
     const key = randomUUID();
     const [first, replay] = await Promise.all([assign({}, key), assign({}, key)]);
     expect(first.status).toBe(201);
@@ -82,7 +82,7 @@ describe("[FR-ASG-01][FR-ASG-02][TC-012] giao đề và cổng theo giờ DB", (
     expect(conflict.body.error.code).toBe("IDEMPOTENCY_CONFLICT");
   });
 
-  it("chặn nháp, thời gian sai, thời lượng sai và lớp lưu trữ", async () => {
+  it("[AC-004-02] chặn nháp, thời gian sai, thời lượng sai và lớp lưu trữ", async () => {
     const invalid = await assign({ deadline: windowInput.opensAt });
     expect(invalid.status).toBe(422);
     expect(invalid.body.error).toMatchObject({ code: "INVALID_ASSIGNMENT_WINDOW", details: [{ path: "/deadline" }] });
@@ -100,7 +100,7 @@ describe("[FR-ASG-01][FR-ASG-02][TC-012] giao đề và cổng theo giờ DB", (
     expect(await prisma.assignment.count()).toBe(0);
   });
 
-  it("chỉ giao Reading khi có bảng band đúng số câu và giữ bảng đã chọn khi giao thêm", async () => {
+  it("[AC-004-01][AC-004-02] chỉ giao Reading khi có bảng band đúng số câu và giữ bảng đã chọn khi giao thêm", async () => {
     await prisma.exam.update({ where: { id: examId }, data: { skill: "reading" } });
     const section = await prisma.examSection.create({ data: { examId, kind: "reading_passage", position: 1 } });
     const group = await prisma.questionGroup.create({ data: { sectionId: section.id, position: 1 } });
@@ -125,7 +125,7 @@ describe("[FR-ASG-01][FR-ASG-02][TC-012] giao đề và cổng theo giờ DB", (
     expect(next.lockedAt).toEqual(first.lockedAt);
   });
 
-  it("trả đóng trước giờ mở và sau deadline, cho học sinh vào lớp muộn thấy bài đang mở", async () => {
+  it("[AC-004-04] trả đóng trước giờ mở và sau deadline, cho học sinh vào lớp muộn thấy bài đang mở", async () => {
     const time = Date.now();
     const future = await assign({ opensAt: new Date(time + 300_000), deadline: new Date(time + 900_000) });
     const open = await assign();
@@ -160,7 +160,7 @@ describe("[FR-ASG-03] trạng thái và quyền đọc", () => {
     expect(assignmentState(window, new Date(+dueAt - 1), false, ongoing)).toMatchObject({ canStartOrResume: false });
   });
 
-  it("đọc SUBMITTED/GRADED qua port, lớp archive chỉ còn bài đã nộp và xóa ghi danh mất quyền", async () => {
+  it("[AC-004-03] đọc SUBMITTED/GRADED qua port, lớp archive chỉ còn bài đã nộp và xóa ghi danh mất quyền", async () => {
     const submitted = await assign();
     const graded = await assign();
     await assign();
@@ -178,7 +178,7 @@ describe("[FR-ASG-03] trạng thái và quyền đọc", () => {
 });
 
 describe("[FR-ASG-04][TC-014] danh sách nộp dành cho giáo viên", () => {
-  it("có học sinh chưa nộp, người đã nộp bị xóa và điểm qua port, phân trang sau khi lọc", async () => {
+  it("[AC-004-05] có học sinh chưa nộp, người đã nộp bị xóa và điểm qua port, phân trang sau khi lọc", async () => {
     const done = await createUser({ email: "done@demo.com", role: "student", fullName: "Bình" });
     const removed = await createUser({ email: "removed@demo.com", role: "student", fullName: "Chi" });
     await enroll();

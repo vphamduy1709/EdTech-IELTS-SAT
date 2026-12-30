@@ -18,9 +18,9 @@ Là một Teacher, tôi muốn soạn đề Reading gồm 1–3 passage, mỗi p
 
 **Acceptance Scenarios**:
 
-1. **Given** Teacher đang soạn đề Reading, **When** dán nội dung passage (1–3 passages), **Then** hệ thống giữ nguyên định dạng xuống dòng và chia đoạn (`BR-EXM-01`).
-2. **Given** Teacher thêm câu hỏi mới sau câu 5 dạng `TFNG`, **When** bấm Thêm câu, **Then** câu 6 mặc định chọn dạng `TFNG`; nếu đổi dạng câu đã có dữ liệu sang dạng khác thì hệ thống hỏi xác nhận trước khi xóa trường không tương thích (`BR-EXM-03`).
-3. **Given** Teacher thêm/xóa/đổi thứ tự câu hỏi hoặc nhóm câu trên đề chưa giao, **When** lưu đề, **Then** số thứ tự câu (`questions.number`) được đánh lại liên tục từ 1 đến hết đề (`FR-EXM-05`, `TC-011`).
+1. **[AC-003-01]** **Given** Teacher đang soạn đề Reading, **When** dán nội dung passage (1–3 passages), **Then** hệ thống giữ nguyên định dạng xuống dòng và chia đoạn (`BR-EXM-01`).
+2. **[AC-003-02]** **Given** Teacher thêm câu hỏi mới sau câu 5 dạng `TFNG`, **When** bấm Thêm câu, **Then** câu 6 mặc định chọn dạng `TFNG`; nếu đổi dạng câu đã có dữ liệu sang dạng khác thì hệ thống hỏi xác nhận trước khi xóa trường không tương thích (`BR-EXM-03`).
+3. **[AC-003-03]** **Given** Teacher thêm/xóa/đổi thứ tự câu hỏi hoặc nhóm câu trên đề chưa giao, **When** lưu đề, **Then** số thứ tự câu (`questions.number`) được đánh lại liên tục từ 1 đến hết đề (`FR-EXM-05`, `TC-011`).
 
 ---
 
@@ -34,7 +34,7 @@ Là một Teacher, tôi muốn tạo đề Writing Task 2 với đề bài và s
 
 **Acceptance Scenarios**:
 
-1. **Given** Teacher chọn tạo đề Writing, **When** không nhập số từ tối thiểu, **Then** hệ thống gán mặc định `250` (`FR-EXM-03`).
+1. **[AC-003-04]** **Given** Teacher chọn tạo đề Writing, **When** không nhập số từ tối thiểu, **Then** hệ thống gán mặc định `250` (`FR-EXM-03`).
 
 ---
 
@@ -48,9 +48,9 @@ Là một Teacher, tôi có thể lưu Nháp bất kỳ lúc nào; nhưng chỉ 
 
 **Acceptance Scenarios**:
 
-1. **Given** đề Reading còn câu thiếu trường bắt buộc hoặc thiếu đáp án trong `question_keys`, **When** Teacher bấm Xuất bản (`POST /api/v1/exams/{examId}/publish`), **Then** server từ chối (`422 EXAM_INVALID`, `details[].path` trỏ tới câu lỗi), đề giữ trạng thái `draft`, giao diện đánh dấu câu lỗi và cuộn tới câu lỗi đầu tiên (`BR-EXM-06`).
-2. **Given** đề Writing có đề bài rỗng, **When** bấm Xuất bản, **Then** bị từ chối và giữ `draft`.
-3. **Given** đề đã được giao (`exams.locked_at IS NOT NULL`), **When** Teacher gửi yêu cầu sửa nội dung/câu hỏi/đáp án, **Then** server từ chối (`409 EXAM_LOCKED`); chỉ cho phép sửa tiêu đề (`PATCH /api/v1/exams/{examId}/title`) (`BR-EXM-07`).
+1. **[AC-003-05]** **Given** đề Reading còn câu thiếu trường bắt buộc hoặc thiếu đáp án trong `question_keys`, **When** Teacher bấm Xuất bản (`POST /api/v1/exams/{examId}/publish`), **Then** server từ chối (`422 EXAM_INVALID`, `details[].path` trỏ tới câu lỗi), đề giữ trạng thái `draft`, giao diện đánh dấu câu lỗi và cuộn tới câu lỗi đầu tiên (`BR-EXM-06`).
+2. **[AC-003-06]** **Given** đề Writing có đề bài rỗng, **When** bấm Xuất bản, **Then** bị từ chối và giữ `draft`.
+3. **[AC-003-07]** **Given** đề đã được giao (`exams.locked_at IS NOT NULL`), **When** Teacher gửi yêu cầu sửa nội dung/câu hỏi/đáp án, **Then** server từ chối (`409 EXAM_LOCKED`); chỉ cho phép sửa tiêu đề (`PATCH /api/v1/exams/{examId}/title`) (`BR-EXM-07`).
 
 ---
 
@@ -87,3 +87,10 @@ Là một Teacher, tôi có thể lưu Nháp bất kỳ lúc nào; nhưng chỉ 
 - **SC-001**: `TC-008`, `TC-009`, `TC-010`, `TC-011` trong `docs/planning/testing-and-quality.md` đều `Pass`.
 - **SC-002**: 2 kịch bản nghiệm thu `UC-04` (form đổi theo dạng câu + chặn xuất bản đề thiếu đáp án) đạt 100%.
 - **SC-003**: Độ phủ test module `exam` đạt `>= 60%`.
+
+## History
+
+| Version | Date | Author | Summary |
+| --- | --- | --- | --- |
+| 1.0 | 2026-11-29 | Team (Spec Kit) | Khởi tạo và phê duyệt đặc tả `003-exam-authoring` cho Sprint 1 (`FR-EXM-01..05`, `UC-04`). |
+| 1.1 | 2026-12-29 | Vũ | Bổ sung mã truy vết `AC-003-01..07` cho 7 kịch bản nghiệm thu và thêm mục History. |

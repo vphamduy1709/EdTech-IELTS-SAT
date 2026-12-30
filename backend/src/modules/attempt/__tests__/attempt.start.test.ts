@@ -6,7 +6,7 @@ import { at, baseTime, OPTION_A, ORIGIN, setupAssignment, start, status } from "
 /** API-28 (startOrResume) và API-31 (getAttemptStatus): specs/006-attempt-engine US1, SEQ-11. */
 
 describe("[FR-TAKE-01][FR-TAKE-04] API-28 start or resume", () => {
-  it("first start returns 201 with DB times, a signed anchor and a safe exam without answer keys", async () => {
+  it("[AC-006-01] first start returns 201 with DB times, a signed anchor and a safe exam without answer keys", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "reading", t0 });
     const res = await start(s);
@@ -43,14 +43,14 @@ describe("[FR-TAKE-01][FR-TAKE-04] API-28 start or resume", () => {
     });
   });
 
-  it("endsAt is the earlier of start + duration and the deadline", async () => {
+  it("[AC-006-01] endsAt is the earlier of start + duration and the deadline", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ t0, dueAt: at(t0, 20) });
     const res = await start(s);
     expect(res.body.data.endsAt).toBe(at(t0, 20).toISOString());
   });
 
-  it("resume returns 200 with the same attempt, original times, saved answers and a fresh anchor", async () => {
+  it("[AC-006-02] resume returns 200 with the same attempt, original times, saved answers and a fresh anchor", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "reading", t0 });
     const first = (await start(s)).body.data;
@@ -75,7 +75,7 @@ describe("[FR-TAKE-01][FR-TAKE-04] API-28 start or resume", () => {
     expect(await prisma.attempt.count()).toBe(1);
   });
 
-  it("concurrent first starts create exactly one attempt (one 201, one 200)", async () => {
+  it("[AC-006-02] concurrent first starts create exactly one attempt (one 201, one 200)", async () => {
     const s = await setupAssignment({ t0: baseTime() });
     const results = await Promise.all([start(s), start(s), start(s)]);
     expect(results.map((r) => r.status).sort()).toEqual([200, 200, 201]);
@@ -83,7 +83,7 @@ describe("[FR-TAKE-01][FR-TAKE-04] API-28 start or resume", () => {
     expect(await prisma.attempt.count()).toBe(1);
   });
 
-  it("rejects starting before opensAt or after the deadline with 409 ASSIGNMENT_NOT_OPEN", async () => {
+  it("[AC-006-03] rejects starting before opensAt or after the deadline with 409 ASSIGNMENT_NOT_OPEN", async () => {
     const t0 = baseTime();
     const early = await setupAssignment({ t0, opensAt: at(t0, 1) });
     expect((await start(early)).body.error.code).toBe("ASSIGNMENT_NOT_OPEN");
@@ -94,7 +94,7 @@ describe("[FR-TAKE-01][FR-TAKE-04] API-28 start or resume", () => {
     expect(await prisma.attempt.count()).toBe(0);
   });
 
-  it("first start exactly at the deadline gets 0 seconds and no anchor", async () => {
+  it("[AC-006-03] first start exactly at the deadline gets 0 seconds and no anchor", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ t0, dueAt: t0, opensAt: at(t0, -10) });
     const res = await start(s);
@@ -102,7 +102,7 @@ describe("[FR-TAKE-01][FR-TAKE-04] API-28 start or resume", () => {
     expect(res.body.data).toMatchObject({ startedAt: t0.toISOString(), endsAt: t0.toISOString(), anchorToken: null });
   });
 
-  it("requires re-login when the session ends before duration + 30s, without creating an attempt", async () => {
+  it("[AC-006-05] requires re-login when the session ends before duration + 30s, without creating an attempt", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ t0 });
     await prisma.authSession.updateMany({ data: { expiresAt: at(t0, 40, 29) } });
@@ -112,7 +112,7 @@ describe("[FR-TAKE-01][FR-TAKE-04] API-28 start or resume", () => {
     expect(await prisma.attempt.count()).toBe(0);
   });
 
-  it("resuming after endsAt is 409 ATTEMPT_EXPIRED; after submission 409 ATTEMPT_CLOSED", async () => {
+  it("[AC-006-04] resuming after endsAt is 409 ATTEMPT_EXPIRED; after submission 409 ATTEMPT_CLOSED", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ t0 });
     const { attemptId } = (await start(s)).body.data;
@@ -168,7 +168,7 @@ describe("[FR-AUTH-03] Attempt access control", () => {
 });
 
 describe("[FR-TAKE-04][FR-TAKE-09] API-31 status", () => {
-  it("in progress: answers, canEdit and anchor before endsAt; in grace: no edit, no anchor", async () => {
+  it("[AC-006-06] in progress: answers, canEdit and anchor before endsAt; in grace: no edit, no anchor", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "reading", t0 });
     const session = (await start(s)).body.data;

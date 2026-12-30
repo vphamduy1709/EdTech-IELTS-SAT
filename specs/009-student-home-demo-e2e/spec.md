@@ -32,3 +32,10 @@ Giáo viên xem tỷ lệ nộp và band trung bình từng bài được giao, 
 ## Nguồn đối chiếu
 
 [Yêu cầu chức năng](../../docs/requirements/functional-requirements.md) · [Yêu cầu phi chức năng](../../docs/requirements/non-functional-requirements.md) · [Quy tắc nghiệp vụ](../../docs/requirements/business-rules.md) · [Danh mục test case](../../docs/planning/testing-and-quality.md)
+
+## History
+
+| Version | Date | Author | Summary |
+| --- | --- | --- | --- |
+| 1.0 | 2026-12-07 | Quân | Khởi tạo đặc tả `009-student-home-demo-e2e` cho Sprint 2 Cluster D (`T-032`, `T-036`, `T-038`, `T-041..043`). |
+| 1.1 | 2026-12-29 | Vũ | Bổ sung mục History để đồng bộ chuẩn tài liệu spec toàn dự án. |

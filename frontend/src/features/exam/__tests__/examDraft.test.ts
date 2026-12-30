@@ -38,7 +38,7 @@ describe("[FR-EXM-02] Question form follows the question type", () => {
     expect(emptyQuestion("GAP_FILL")).toMatchObject({ wordLimit: null, acceptedAnswers: [] });
   });
 
-  it("gives a new question the type of the previous one, including the TFNG/YNNG variant (BR-EXM-03)", () => {
+  it("[AC-003-02] gives a new question the type of the previous one, including the TFNG/YNNG variant (BR-EXM-03)", () => {
     expect(questionAfter(undefined).type).toBe("MULTIPLE_CHOICE");
     expect(questionAfter(gap("q1")).type).toBe("GAP_FILL");
     const next = questionAfter(tfng("q1", { variant: "YNNG" }));
@@ -46,7 +46,7 @@ describe("[FR-EXM-02] Question form follows the question type", () => {
     expect(next.id).not.toBe("q1");
   });
 
-  it("asks for confirmation only when the question already has data", () => {
+  it("[AC-003-02] asks for confirmation only when the question already has data", () => {
     expect(hasData(mcq("q1"))).toBe(false);
     expect(hasData(mcq("q1", { content: "Stem" }))).toBe(true);
     expect(hasData(mcq("q1", { options: [{ id: "a", text: "Monday" }, { id: "b", text: "" }] }))).toBe(true);
@@ -86,7 +86,7 @@ describe("[FR-EXM-02] Question form follows the question type", () => {
 });
 
 describe("[FR-EXM-05] Continuous question numbering across the exam", () => {
-  it("numbers questions 1..N over passages and groups and renumbers after reorder", () => {
+  it("[AC-003-03] numbers questions 1..N over passages and groups and renumbers after reorder", () => {
     const passages = [passage("p1", [[mcq("a"), mcq("b")], [tfng("c")]]), passage("p2", [[gap("d")]])];
     expect([...questionNumbers(passages)]).toEqual([["a", 1], ["b", 2], ["c", 3], ["d", 4]]);
     expect(countQuestions(passages)).toBe(4);

@@ -116,7 +116,7 @@ async function expectPublishErrors(body: object, paths: string[], skill: "READIN
 }
 
 describe("[FR-EXM-03][TC-009] Writing Task 2 authoring", () => {
-  it("defaults minWords to 250 on create and when the draft omits it", async () => {
+  it("[AC-003-04] defaults minWords to 250 on create and when the draft omits it", async () => {
     const exam = await createExam("WRITING");
     expect(exam).toEqual({
       examId: exam.examId,
@@ -148,7 +148,7 @@ describe("[FR-EXM-03][TC-009] Writing Task 2 authoring", () => {
     expect(errorPaths(res)).toEqual(["/minWords"]);
   });
 
-  it("publishes only with a non-empty prompt", async () => {
+  it("[AC-003-06] publishes only with a non-empty prompt", async () => {
     await expectPublishErrors({ prompt: " \n " }, ["/prompt"], "WRITING");
     const { examId } = await createExam("WRITING");
     await saveDraft(examId, { prompt: "Discuss." });
@@ -157,7 +157,7 @@ describe("[FR-EXM-03][TC-009] Writing Task 2 authoring", () => {
 });
 
 describe("[FR-EXM-04][TC-010] Publish guard and content lock", () => {
-  it("rejects publishing when question 9 of 13 has no accepted answer, then publishes once it is filled", async () => {
+  it("[AC-003-05] rejects publishing when question 9 of 13 has no accepted answer, then publishes once it is filled", async () => {
     const { examId } = await createExam("READING");
     const questions = Array.from({ length: 13 }, (_, i) => (i === 8 ? gap({ acceptedAnswers: [] }) : tfng()));
     const draft = reading(...questions);
@@ -189,7 +189,7 @@ describe("[FR-EXM-04][TC-010] Publish guard and content lock", () => {
     expect(second.publishedAt).toEqual(first.publishedAt);
   });
 
-  it("keeps content and answers unchanged once the exam is assigned; only the title is editable", async () => {
+  it("[AC-003-07] keeps content and answers unchanged once the exam is assigned; only the title is editable", async () => {
     const { examId } = await createExam("READING");
     const question = tfng();
     const draft = reading(question);
@@ -210,7 +210,7 @@ describe("[FR-EXM-04][TC-010] Publish guard and content lock", () => {
     expect((await publish(examId)).status).toBe(200);
   });
 
-  it("locks an assigned Writing exam too", async () => {
+  it("[AC-003-07] locks an assigned Writing exam too", async () => {
     const { examId } = await createExam("WRITING");
     await saveDraft(examId, { prompt: "Original" });
     await lockExam(examId);
@@ -227,7 +227,7 @@ describe("[FR-EXM-04][TC-010] Publish guard and content lock", () => {
     expect((await prisma.exam.findUniqueOrThrow({ where: { id: examId } })).publishedAt).toBeNull();
   });
 
-  it("reports every missing required field by type", async () => {
+  it("[AC-003-05] reports every missing required field by type", async () => {
     const q = "/passages/0/groups/0/questions";
     const bare = (type: string) => ({ id: randomUUID(), type });
     await expectPublishErrors(reading(bare("MULTIPLE_CHOICE"), bare("TRUE_FALSE_NOT_GIVEN"), bare("GAP_FILL")), [
@@ -288,7 +288,7 @@ describe("[FR-EXM-04][TC-010] Publish guard and content lock", () => {
 });
 
 describe("[FR-EXM-05][TC-011] Continuous question numbering", () => {
-  it("renumbers 1..N across passages after adding, deleting and reordering questions and groups", async () => {
+  it("[AC-003-03] renumbers 1..N across passages after adding, deleting and reordering questions and groups", async () => {
     const { examId } = await createExam("READING");
     const [a, b, c, d, e] = [mcq(), tfng(), gap(), tfng(), mcq()];
     const g1 = group([a, b]);
@@ -320,7 +320,7 @@ describe("[FR-EXM-05][TC-011] Continuous question numbering", () => {
 });
 
 describe("[FR-EXM-01][FR-EXM-02] Reading draft", () => {
-  it("round-trips the three question types, keeps passage whitespace and stores answers only in question_keys", async () => {
+  it("[AC-003-01] round-trips the three question types, keeps passage whitespace and stores answers only in question_keys", async () => {
     const { examId } = await createExam("READING");
     const questions = [mcq(), tfng({ variant: "YNNG", correctValue: "YES" }), gap()];
     const draft = reading(...questions);

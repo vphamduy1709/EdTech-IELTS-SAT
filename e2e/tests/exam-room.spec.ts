@@ -17,7 +17,7 @@ test.beforeEach(async ({ page, baseURL }) => {
   await expect(page).toHaveURL(/\/student$/);
 });
 
-test("[FR-TAKE-02][FR-TAKE-03][FR-TAKE-10][TC-016] resize, scroll independently and navigate Reading states", async ({ page }) => {
+test("[FR-TAKE-02][FR-TAKE-03][FR-TAKE-10][TC-016][AC-005-02][AC-005-03] resize, scroll independently and navigate Reading states", async ({ page }) => {
   await page.goto("/student/exam-room/reading");
   const passage = page.getByRole("region", { name: "Bài đọc" });
   const questions = page.getByRole("region", { name: "Câu hỏi" });
@@ -69,7 +69,7 @@ test("[FR-TAKE-02][FR-TAKE-03][FR-TAKE-10][TC-016] resize, scroll independently 
   await expect(page.getByRole("group", { name: /^1 / }).getByRole("radio").first()).toBeChecked();
 });
 
-test("[FR-TAKE-05][TC-018] update the Writing word count as the essay changes", async ({ page }) => {
+test("[FR-TAKE-05][TC-018][AC-005-05] update the Writing word count as the essay changes", async ({ page }) => {
   await page.goto("/student/exam-room/writing");
   const editor = page.getByRole("textbox", { name: "Bài luận của bạn" });
   const count = page.getByRole("status", { name: "Số từ" });
@@ -85,7 +85,7 @@ test("[FR-TAKE-05][TC-018] update the Writing word count as the essay changes", 
   expect(await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight])).toEqual([1280, 720]);
 });
 
-test("[FR-TAKE-08][NFR-REL-02] confirm or cancel a mock submission through the native dialog", async ({ page, context }) => {
+test("[FR-TAKE-08][NFR-REL-02][AC-005-05] confirm or cancel a mock submission through the native dialog", async ({ page, context }) => {
   await page.goto("/student/exam-room/writing");
   const editor = page.getByRole("textbox", { name: "Bài luận của bạn" });
   await editor.fill("Public transport matters.");
