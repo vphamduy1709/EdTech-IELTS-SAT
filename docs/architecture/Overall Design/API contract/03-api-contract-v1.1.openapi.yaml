@@ -9201,11 +9201,12 @@ paths:
       tags:
       - GradingApi
       summary: getReadingReview
-      description: 'Student owner, authorized history; submitted Reading
+      description: 'Student owner, authorized history; submitted & graded Reading
 
 
-        serverNow > assignment.deadline + 30s grace (strict; FR-GRD-06, NFR-SEC-02, BR-GRD-02); only then per-question
-        key/correctness; safe exam không bao giờ có key.'
+        CR-11 / D-18: available immediately after Reading attempt is submitted and graded (FR-GRD-06, NFR-SEC-02,
+        BR-GRD-02); active in_progress attempts return 409 ATTEMPT_NOT_SUBMITTED; safe exam không bao giờ có key.
+        REVIEW_NOT_AVAILABLE is deprecated for Reading.'
       x-endpoint-id: API-36
       x-frontend: '`ResultUI.getReadingReview()`'
       x-controller: '`GradingApi.getReadingReview()`'

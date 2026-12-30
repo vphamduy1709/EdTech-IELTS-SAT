@@ -12,7 +12,7 @@ Backend (`backend/src/modules/`) MUST be organized by business domain (`auth`, `
 - Passwords MUST be hashed with salt (Argon2id or bcrypt); raw passwords and auth payloads MUST NEVER be logged (`BR-AUTH-04`, `NFR-SEC-01`).
 - Sessions expire after 24 hours (`NFR-SEC-01`) using `HttpOnly`, `Secure` (in production), `SameSite=Lax` cookies (or explicit cross-origin cookie config) with immediate server-side revocation on logout.
 - Every endpoint MUST enforce authentication, role checks (`Teacher` / `Student`), and ownership/enrollment checks on the server (`FR-AUTH-03`).
-- Exam answer keys MUST NEVER be returned to students before `due_at + 30s` (`NFR-SEC-02`); draft Writing grades MUST NEVER be visible to students until published.
+- Exam answer keys MUST NEVER be returned to students while an attempt is `in_progress` or via any safe exam payload (`NFR-SEC-02`); Reading answer keys and per-question correctness are returned only to the attempt owner after the attempt is `submitted` and `graded` (`CR-11`, `D-18`), while Listening answer keys/transcripts remain gated until `due_at + 30s` (`BR-GRD-08`). Draft Writing grades MUST NEVER be visible to students until published.
 - Exam timing MUST be controlled by server/DB `now()` with a 30-second late-submission grace period (`NFR-TIME-01`, `NFR-TIME-02`).
 
 ### IV. Offline Resilience in the Exam Room
@@ -39,4 +39,9 @@ The desktop-only exam room (`>= 1280 x 720`, `NFR-USA-01`) MUST persist answers 
 - All database schema changes MUST go through Prisma migrations under `backend/prisma/migrations/`.
 - When `docs/` or code changes affect requirements, update `docs/planning/traceability-matrix.md` and `specs/<NNN-feature>/` accordingly.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29
+**Version**: 1.1.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-12-30
+
+## History
+
+- **1.0.0** (2026-11-29): Initial constitution ratified.
+- **1.1.0** (2026-12-30, PO Vũ): Amended Principle III per `CR-11` / `D-18` — Reading answer keys and per-question correctness are available to the attempt owner immediately after submission and grading (`submitted` + `graded`); safe exam payloads and `in_progress` attempts remain strictly key-free, and Listening stays gated until `due_at + 30s`.

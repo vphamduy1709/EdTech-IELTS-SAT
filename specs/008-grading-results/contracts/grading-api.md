@@ -8,11 +8,11 @@ Canonical: `docs/architecture/Overall Design/API contract/03-api-contract-v1.1.m
 | 33 | PUT `/api/v1/attempts/{attemptId}/writing-grade/draft` | Teacher owner | Full replacement of 0–4 unique scores, Origin; overall null if incomplete; no Student visibility |
 | 34 | POST `/api/v1/attempts/{attemptId}/writing-grade/publish` | Teacher owner | Four valid scores, Origin and `Idempotency-Key`; atomic publish, band projection, audit; retry same key same outcome |
 | 35 | GET `/api/v1/attempts/{attemptId}/result` | Student owner | Reading summary (plus `hs-ket-qua` display metadata: `examTitle`, `className`, `targetBand`, `submittedAt`, `elapsedMinutes`, `reviewAvailableAt`); Writing pending status only or published rubric (with display metadata) |
-| 36 | GET `/api/v1/attempts/{attemptId}/reading-review` | Student owner | Submitted Reading, DB now strictly > Assignment deadline + 30s; only then question keys/correctness, plus v1.2 `studentAnswerLabel` / `correctAnswerLabels` so UI displays option labels and text instead of internal UUIDs |
+| 36 | GET `/api/v1/attempts/{attemptId}/reading-review` | Student owner | Submitted & graded Reading (`CR-11` — immediately available after submit/grade, no deadline + 30s gate); returns question keys/correctness plus v1.2 `studentAnswerLabel` / `correctAnswerLabels` so UI displays option labels and text instead of internal UUIDs |
 | 37 (SHOULD) | POST `/api/v1/attempts/{attemptId}/ai-suggestions` | Teacher owner | T-040 frontend call only, backend T-039 |
 | 38 (SHOULD) | GET `/api/v1/ai-suggestions/{jobId}` | Teacher owner | T-040 polling only, backend T-039 |
 
-API-36 early response is `409 REVIEW_NOT_AVAILABLE` (non-submitted Attempt: `409 ATTEMPT_NOT_SUBMITTED`; wrong skill: `422 WRONG_EXAM_SKILL`); it must contain no `correctAnswers`, `correct`, `isCorrect`, key or equivalent. API-35 never includes per-question correctness. API-28/31 safe exam DTO is Quang's responsibility and must never include keys; TC-026 spans both clusters.
+API-36 for a non-submitted (`in_progress`) Attempt returns `409 ATTEMPT_NOT_SUBMITTED` (wrong skill: `422 WRONG_EXAM_SKILL`; `409 REVIEW_NOT_AVAILABLE` is deprecated for Reading per `CR-11` and reserved for Listening per `BR-GRD-08`); error responses must contain no `correctAnswers`, `correct`, `isCorrect`, key or equivalent. API-35 never includes per-question correctness. API-28/31 safe exam DTO is Quang's responsibility and must never include keys; TC-026 spans both clusters.
 
 ## H0 coordination, not a new public API
 

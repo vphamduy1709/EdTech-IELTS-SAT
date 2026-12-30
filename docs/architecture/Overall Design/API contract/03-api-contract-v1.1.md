@@ -1752,9 +1752,9 @@ Headers: `Cache-Control`
 
 **Actor:** Student. **Trace:** FR-GRD-06.
 
-Student owner, authorized history; submitted Reading
+Student owner, authorized history; submitted & graded Reading (`CR-11`)
 
-serverNow > assignment.deadline + 30s grace (strict; FR-GRD-06, NFR-SEC-02, BR-GRD-02); only then per-question key/correctness; safe exam không bao giờ có key.
+Available immediately after Reading attempt is `submitted` and `graded` (no longer gated by `assignment.deadline + 30s` per `CR-11` / `D-18`, `FR-GRD-06`, `NFR-SEC-02`, `BR-GRD-02`); active (`in_progress`) attempts return `409 ATTEMPT_NOT_SUBMITTED`; safe exam không bao giờ có key.
 
 | Parameter | Location | Required | Schema / description |
 |---|---|---|---|
@@ -1784,7 +1784,7 @@ serverNow > assignment.deadline + 30s grace (strict; FR-GRD-06, NFR-SEC-02, BR-G
 ```
 Headers: `Cache-Control`
 
-**Errors:** `400` MALFORMED_REQUEST; `401` UNAUTHENTICATED; `403` FORBIDDEN; `404` NOT_FOUND; `409` ATTEMPT_NOT_SUBMITTED; REVIEW_NOT_AVAILABLE; `422` VALIDATION_ERROR; WRONG_EXAM_SKILL; `429` RATE_LIMITED; `500` INTERNAL_ERROR; `503` SERVICE_UNAVAILABLE.
+**Errors:** `400` MALFORMED_REQUEST; `401` UNAUTHENTICATED; `403` FORBIDDEN; `404` NOT_FOUND; `409` ATTEMPT_NOT_SUBMITTED; `REVIEW_NOT_AVAILABLE` *(deprecated cho Reading từ `CR-11`)*; `422` VALIDATION_ERROR; WRONG_EXAM_SKILL; `429` RATE_LIMITED; `500` INTERNAL_ERROR; `503` SERVICE_UNAVAILABLE.
 
 ### API-37 — `POST /api/v1/attempts/{attemptId}/ai-suggestions` — `requestSuggestion` (SHOULD)
 
