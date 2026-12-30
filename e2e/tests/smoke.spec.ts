@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
-test("home page renders platform title on desktop viewport", async ({ page }) => {
+test("home page renders the landing headline on desktop viewport", async ({ page }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "IELTS Test Prep Platform" }),
+    page.getByRole("heading", { name: "Giao đề, thi thử và chấm IELTS ở cùng một nơi" }),
   ).toBeVisible();
 });

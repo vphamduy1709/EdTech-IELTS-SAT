@@ -11,6 +11,14 @@ afterEach(() => {
   cleanup();
 });
 
+// jsdom chưa cài đặt hộp thoại modal; trang đăng nhập mở bằng showModal().
+HTMLDialogElement.prototype.showModal ??= function () { this.open = true; };
+HTMLDialogElement.prototype.close ??= function () {
+  if (!this.open) return;
+  this.open = false;
+  this.dispatchEvent(new Event("close"));
+};
+
 // Node 22+ có sẵn `localStorage` toàn cục (thử nghiệm); khi không có --localstorage-file
 // nó trả về giá trị hỏng và che mất localStorage của jsdom. Thay bằng bản bộ nhớ đơn giản.
 if (typeof window.localStorage?.getItem !== "function") {

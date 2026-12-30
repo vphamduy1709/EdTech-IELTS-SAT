@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-31
 
-**Status**: Draft, chờ PO duyệt qua PR tài liệu
+**Status**: Implemented (`CR-12` / `D-19`, `T-082`, 2026-12-31)
 
 **Sprint Tasks**: `T-082` (Vũ) — SHOULD
 
@@ -145,3 +145,4 @@ Là một Guest mở trang từ link gửi qua điện thoại, tôi muốn đ�
 | Version | Date | Author | Summary |
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-31 | Vũ (Spec Kit) | Khởi tạo đặc tả trang giới thiệu và đăng nhập theo `CR-12` / `D-19`, task `T-082` (`AC-015-01..11`). |
+| 1.1 | 2026-12-31 | Vũ | Hoàn tất code và test của `T-082`; chuyển trạng thái đặc tả từ `Draft` sang `Implemented`. Tiêu chí nghiệm thu không đổi. |

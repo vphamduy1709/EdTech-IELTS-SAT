@@ -1,9 +1,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
+import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { ApiError } from "../../lib/api-client.ts";
 import { FormField } from "../../components/FormField.tsx";
+import { PasswordInput } from "./PasswordInput.tsx";
 import { useAuth } from "./useAuth.ts";
 import { login as loginApi } from "./auth.api.ts";
 import { roleHome, safeNextPath } from "./roleHome.ts";
@@ -52,33 +53,24 @@ export function LoginPage() {
   };
 
   return (
-    <main style={{ maxWidth: 480, margin: "64px auto", padding: "0 24px" }}>
-      <h1>Đăng nhập</h1>
-      {reauth && <p role="status">Đăng nhập lại đúng tài khoản để tiếp tục. Bài làm đang lưu trên máy này vẫn được giữ.</p>}
+    <>
+      <form className="auth-form" onSubmit={handleSubmit(onSubmit)} noValidate>
+        {reauth && <p className="auth-note" role="status">Đăng nhập lại đúng tài khoản để tiếp tục. Bài làm đang lưu trên máy này vẫn được giữ.</p>}
+        {formError && <p className="auth-alert" role="alert">{formError}</p>}
 
-      {formError && (
-        <p role="alert" style={{ color: "#b91c1c" }}>
-          {formError}
-        </p>
-      )}
-
-      <form onSubmit={handleSubmit(onSubmit)} noValidate>
-        <FormField id="email" label="Email" error={errors.email?.message}>
-          <input id="email" type="email" autoComplete="email" {...register("email")} />
+        <FormField className="auth-field" id="email" label="Email" error={errors.email?.message}>
+          <input id="email" type="email" autoComplete="email" placeholder="ten@email.com" {...register("email")} />
         </FormField>
 
-        <FormField id="password" label="Mật khẩu" error={errors.password?.message}>
-          <input id="password" type="password" autoComplete="current-password" {...register("password")} />
+        <FormField className="auth-field" id="password" label="Mật khẩu" error={errors.password?.message}>
+          <PasswordInput id="password" autoComplete="current-password" {...register("password")} />
         </FormField>
 
-        <button type="submit" disabled={isSubmitting}>
+        <button className="auth-submit" type="submit" disabled={isSubmitting}>
           Đăng nhập
         </button>
       </form>
-
-      <p>
-        Chưa có tài khoản? <Link to="/register">Đăng ký</Link>
-      </p>
-    </main>
+      <p className="auth-foot">Học sinh và giáo viên dùng chung một ô đăng nhập.</p>
+    </>
   );
 }

@@ -22,14 +22,14 @@ test("[FR-AUTH-01][AC-001-01][AC-001-02] register validates fields, keeps inputs
     await teacherPage.getByLabel("Email", { exact: true }).fill(teacherEmail);
     await teacherPage.getByLabel("Mật khẩu", { exact: true }).fill("short");
     await teacherPage.getByLabel("Giáo viên", { exact: true }).check();
-    await teacherPage.getByRole("button", { name: "Đăng ký", exact: true }).click();
+    await teacherPage.getByRole("button", { name: "Tạo tài khoản", exact: true }).click();
     await expect(teacherPage.getByRole("alert")).toContainText("8 ký tự");
     await expect(teacherPage.getByLabel("Họ và tên", { exact: true })).toHaveValue("Cô Lan E2E");
     await expect(teacherPage.getByLabel("Email", { exact: true })).toHaveValue(teacherEmail);
 
     // Đăng ký Teacher hợp lệ -> chuyển sang /teacher/classes.
     await teacherPage.getByLabel("Mật khẩu", { exact: true }).fill(PASSWORD);
-    await teacherPage.getByRole("button", { name: "Đăng ký", exact: true }).click();
+    await teacherPage.getByRole("button", { name: "Tạo tài khoản", exact: true }).click();
     await expect(teacherPage).toHaveURL(/\/teacher\/classes$/);
     await expect(teacherPage.getByRole("navigation", { name: "Điều hướng chính" }).getByRole("link", { name: "Đề thi", exact: true })).toBeVisible();
 
@@ -40,7 +40,7 @@ test("[FR-AUTH-01][AC-001-01][AC-001-02] register validates fields, keeps inputs
     await dupPage.getByLabel("Email", { exact: true }).fill(teacherEmail.toUpperCase());
     await dupPage.getByLabel("Mật khẩu", { exact: true }).fill(PASSWORD);
     await dupPage.getByLabel("Học sinh", { exact: true }).check();
-    await dupPage.getByRole("button", { name: "Đăng ký", exact: true }).click();
+    await dupPage.getByRole("button", { name: "Tạo tài khoản", exact: true }).click();
     await expect(dupPage.getByRole("alert")).toContainText(/đã được sử dụng/i);
     await expect(dupPage.getByLabel("Họ và tên", { exact: true })).toHaveValue("Người Trùng Email");
     await expect(dupPage.getByLabel("Email", { exact: true })).toHaveValue(teacherEmail.toUpperCase());
@@ -53,7 +53,7 @@ test("[FR-AUTH-01][AC-001-01][AC-001-02] register validates fields, keeps inputs
     await studentPage.getByLabel("Email", { exact: true }).fill(studentEmail);
     await studentPage.getByLabel("Mật khẩu", { exact: true }).fill(PASSWORD);
     await studentPage.getByLabel("Học sinh", { exact: true }).check();
-    await studentPage.getByRole("button", { name: "Đăng ký", exact: true }).click();
+    await studentPage.getByRole("button", { name: "Tạo tài khoản", exact: true }).click();
     await expect(studentPage).toHaveURL(/\/student$/);
     await expect(studentPage.getByRole("navigation", { name: "Điều hướng chính" }).getByRole("link", { name: "Lịch học", exact: true })).toBeVisible();
 
@@ -153,4 +153,46 @@ test("[FR-AUTH-02][TC-002][AC-001-03][AC-001-04][AC-001-05] login persists acros
     await studentCtx.close();
     await teacherCtx.close();
   }
+});
+
+test("[FR-AUTH-04][TC-067][AC-015-02] Esc and the browser Back button close the form without leaving the landing page", async ({ page }) => {
+  const headline = page.getByRole("heading", { level: 1 });
+  await page.goto("/");
+
+  for (const close of [() => page.keyboard.press("Escape"), () => page.goBack()]) {
+    await page.getByRole("banner").getByRole("link", { name: "Đăng nhập", exact: true }).click();
+    await expect(page).toHaveURL(/\/login$/);
+    await expect(page.getByLabel("Email", { exact: true })).toBeFocused();
+    await close();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page).toHaveURL(/\/$/);
+    await expect(headline).toBeVisible();
+  }
+});
+
+test("[FR-AUTH-04][AC-015-11] a 375 px wide phone can read the page and register without sideways scrolling", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  const sideways = () => page.evaluate(() => {
+    window.scrollTo(200, window.scrollY);
+    return window.scrollX;
+  });
+  await page.goto("/");
+
+  for (const tab of await page.getByRole("tab").all()) {
+    await tab.click();
+    expect(await sideways()).toBe(0);
+  }
+  await page.getByRole("contentinfo").scrollIntoViewIfNeeded();
+  expect(await sideways()).toBe(0);
+
+  await page.getByRole("banner").getByRole("link", { name: "Đăng nhập", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("link", { name: "Tạo tài khoản", exact: true }).click();
+  expect(await dialog.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
+  await dialog.getByLabel("Họ và tên", { exact: true }).fill("Cô Mai Điện Thoại");
+  await dialog.getByLabel("Email", { exact: true }).fill(`phone-${randomUUID()}@example.com`);
+  await dialog.getByLabel("Mật khẩu", { exact: true }).fill(PASSWORD);
+  await dialog.getByLabel("Giáo viên", { exact: true }).check();
+  await dialog.getByRole("button", { name: "Tạo tài khoản", exact: true }).click();
+  await expect(page).toHaveURL(/\/teacher\/classes$/);
 });

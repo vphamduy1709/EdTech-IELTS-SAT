@@ -1,12 +1,25 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import App from "./App.tsx";
+import { AppLayout } from "./components/AppLayout.tsx";
+import { AuthProvider } from "./features/auth/AuthContext.tsx";
 
 describe("App", () => {
-  it("renders the platform heading", () => {
+  it("renders the landing page heading", () => {
     render(<App />);
     expect(
-      screen.getByRole("heading", { name: "IELTS Test Prep Platform" }),
+      screen.getByRole("heading", { name: "Giao đề, thi thử và chấm IELTS ở cùng một nơi" }),
     ).toBeInTheDocument();
+  });
+
+  it("[FR-AUTH-04][TC-069][AC-015-10] uses one product name on the landing page and in the app menu", () => {
+    const { unmount } = render(<App />);
+    expect(within(screen.getByRole("banner")).getByText("IELTS Prep")).toBeInTheDocument();
+    unmount();
+
+    render(<MemoryRouter><AuthProvider><AppLayout title="Giáo viên">Nội dung</AppLayout></AuthProvider></MemoryRouter>);
+    expect(within(screen.getByRole("complementary")).getByText("IELTS Prep")).toBeInTheDocument();
+    expect(screen.queryByText(/IELTS & SAT/)).not.toBeInTheDocument();
   });
 });
