@@ -381,7 +381,7 @@ Cần header `Idempotency-Key`.
 | API-32 | Thêm `prompt`, `minWords` và `tasks`. |
 | API-33, 34 | Đề chỉ có Task 2 gửi `scores` như cũ. Đề có Task 1 gửi `tasks`; Task 1 dùng TA thay TR. Band chung có trọng số, làm tròn một lần (BR-GRD-12). |
 | API-35 | Thêm kết quả Listening, Speaking, điểm từng task Writing và metadata hiển thị tùy chọn cho màn `hs-ket-qua` (`examTitle`, `className`, `targetBand`, `submittedAt`, `elapsedMinutes`, `reviewAvailableAt`). |
-| API-36 | Dùng cho cả Listening, giữ tên `reading-review`. Thêm `studentAnswerLabel`, `correctAnswerLabels` và `listeningParts` (transcript, audio). |
+| API-36 | Dùng cho cả Listening, giữ tên `reading-review`. Thêm `studentAnswerLabel`, `correctAnswerLabels` và `listeningParts` (transcript, audio). Với Reading (`CR-11`): trả ngay sau khi nộp & chấm (`submitted` + `graded`), không chờ deadline; với Listening (`BR-GRD-08`): vẫn chỉ trả sau deadline + 30 giây. |
 | API-37 | Luôn lấy bài Task 2. Đề chỉ có Task 1: `422 WRONG_EXAM_SKILL`. |
 
 API-25, 26 và 41 không đổi cấu trúc, chỉ có thêm giá trị `LISTENING` và `SPEAKING` ở trường `skill`. API-19 và API-24 không nằm trong danh sách thay đổi ở bản nháp PO đã duyệt; hai API này được thêm để đáp ứng BR-ASG-09 và BR-GRD-07.
@@ -404,7 +404,7 @@ Với đề Writing, các trường cũ ở cấp ngoài (`prompt`, `minWords`, 
 
 ## 5. Quy tắc bảo mật
 
-- Transcript và đáp án không có trong API-28, 30, 31 và 35 ở mọi thời điểm. API-36 chỉ trả sau deadline + 30 giây.
+- Transcript và đáp án không có trong API-28, 30, 31 và 35 ở mọi thời điểm. Với Reading (`CR-11`), API-36 chỉ trả cho chủ bài sau khi Attempt đã `submitted` và `graded` (chặn khi `in_progress` bằng `409 ATTEMPT_NOT_SUBMITTED`); với Listening (`BR-GRD-08`), API-36 chỉ trả sau deadline + 30 giây (`409 REVIEW_NOT_AVAILABLE` trước mốc).
 - Không API nào trả khóa lưu trữ của file. Link tải lên của Supabase [có hạn cố định 2 giờ](https://supabase.com/docs/reference/javascript/storage-from-createsigneduploadurl), nên mốc 15 phút của bản ghi được kiểm tra ở API-46.
 - Dữ liệu file đi thẳng giữa trình duyệt và kho, không qua `/api`, nên giới hạn 4 MiB mỗi yêu cầu của backend không đổi.
 

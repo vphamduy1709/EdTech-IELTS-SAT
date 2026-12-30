@@ -396,7 +396,7 @@ Epic TAKE là trái tim kỹ thuật của sản phẩm (UC-06), giải quyết 
 
 ## **7. Epic F06: Chấm bài & Kết quả (GRD)**
 
-Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy trình chấm Writing Task 2 theo 4 tiêu chí IELTS (TR, CC, LR, GRA) với quy tắc làm tròn chuẩn. Đồng thời, hệ thống bảo vệ nghiêm ngặt đáp án Reading trước deadline + 30 giây ân hạn (NFR-SEC-02) và tách biệt gợi ý chấm AI (SHOULD) khỏi quyền quyết định điểm cuối cùng của giáo viên.
+Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy trình chấm Writing Task 2 theo 4 tiêu chí IELTS (TR, CC, LR, GRA) với quy tắc làm tròn chuẩn. Đồng thời, hệ thống bảo vệ nghiêm ngặt đáp án trong lúc đang làm bài (`in_progress`, `NFR-SEC-02`), cho phép chủ bài Reading xem đáp án ngay sau khi nộp & chấm (`CR-11`) và tách biệt gợi ý chấm AI (SHOULD) khỏi quyền quyết định điểm cuối cùng của giáo viên.
 
 **US-GRD-01 – Tự động chấm bài Reading và quy đổi band ngay khi nộp  \[MUST\]**  •  Sprint: Sprint 2  •  UC-08  •  FR-GRD-01
 
@@ -406,13 +406,13 @@ Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy
 
 - **AC1 (Chấm tự động 3 dạng câu Reading): Given** đề Reading gồm MCQ, TFNG/YNNG và Điền từ (giới hạn 2 từ, đáp án "climate change"); **When** Student nộp bài với câu điền từ "  Climate Change  " và một câu vượt 3 từ; **Then** câu "  Climate Change  " được tính đúng, câu vượt giới hạn từ hoặc bỏ trống tính sai, tổng câu đúng quy đổi sang band và chuyển bài sang trạng thái Đã chấm.
 
-**US-GRD-02 – Xem kết quả ngay và chỉ xem đáp án Reading sau deadline + 30 giây ân hạn  \[MUST\]**  •  Sprint: Sprint 2  •  UC-08  •  FR-GRD-06
+**US-GRD-02 – Xem kết quả và đáp án từng câu Reading ngay sau khi nộp bài (`CR-11`)  \[MUST\]**  •  Sprint: Sprint 2  •  UC-08  •  FR-GRD-06
 
-**Là một Student**, tôi muốn xem ngay số câu đúng và band khi vừa nộp Reading, nhưng chỉ xem chi tiết đúng/sai từng câu kèm đáp án đúng sau khi qua deadline + 30 giây ân hạn, để *rút kinh nghiệm từ câu sai mà không làm lộ đáp án cho các bạn cùng lớp chưa thi*.
+**Là một Student**, tôi muốn xem ngay số câu đúng, band và chi tiết đúng/sai từng câu kèm đáp án đúng khi vừa nộp bài Reading, để *rút kinh nghiệm ngay lập tức từ các câu sai*.
 
-**Ràng buộc & Truy vết:** BR: BR-GRD-02 | NFR: NFR-SEC-02 | Trước deadline + 30 giây ân hạn, API không trả về trường đáp án đúng hay đúng/sai từng câu
+**Ràng buộc & Truy vết:** BR: BR-GRD-02 (`CR-11`, `D-18`) | NFR: NFR-SEC-02 | Khi bài đang làm (`in_progress`), payload đề không chứa đáp án và API review bị chặn; chỉ trả đáp án cho chính chủ bài sau khi `submitted` và `graded`.
 
-- **AC1 (Chống lộ đáp án trước deadline + 30 giây ân hạn (Scenario UC-08)): Given** bài Reading Test 3 có deadline 22:00 và Student D đã nộp lúc 20:15; **When** Student D mở lại bài lúc 21:00 và mở lại lần nữa lúc 22:05; **Then** lúc 21:00 chỉ thấy số câu đúng/band (payload server không chứa đáp án); lúc 22:05 thấy từng câu đúng/sai kèm đáp án đúng.
+- **AC1 (Xem đáp án Reading ngay sau nộp và bảo vệ khi đang làm bài — Scenario UC-08, CR-11):** **Given** bài Reading Test 3 có deadline 22:00 và Student D đang làm bài lúc 20:00, rồi nộp bài lúc 20:15; **When** kiểm tra dữ liệu lúc 20:00 (`in_progress`) và mở trang kết quả lúc 20:16 (trước deadline); **Then** lúc 20:00 payload server không chứa đáp án và gọi review bị từ chối; lúc 20:16 Student D thấy ngay số câu đúng, band và từng câu đúng/sai kèm đáp án đúng; Student khác gọi review bài của Student D vẫn bị từ chối.
 
 **US-GRD-03 – Chấm Writing theo rubric 4 tiêu chí trên màn hình chia đôi  \[MUST\]**  •  Sprint: Sprint 2  •  UC-07  •  FR-GRD-02, FR-GRD-03, FR-GRD-04
 

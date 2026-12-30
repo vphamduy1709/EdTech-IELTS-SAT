@@ -21,15 +21,20 @@ Học sinh nộp Reading và nhận tổng số câu đúng cùng band từ bả
 
 ### User Story 2 - Xem kết quả và đáp án an toàn (Priority: P1, MUST)
 
-Học sinh xem điểm Reading ngay sau nộp, rồi xem đáp án từng câu khi đã qua deadline của Assignment cộng 30 giây. Học sinh Writing chỉ thấy điểm và nhận xét sau khi giáo viên công bố.
+Học sinh xem ngay điểm và đáp án từng câu Reading sau khi nộp và được chấm tự động (`CR-11`), trong khi dữ liệu đề lúc đang làm bài (`in_progress`) tuyệt đối không chứa đáp án và người khác không xem được. Học sinh Writing chỉ thấy điểm và nhận xét sau khi giáo viên công bố.
 
-**Independent Test**: Gọi trực tiếp dữ liệu kết quả trước, đúng tại và sau mốc mở đáp án bằng tài khoản sở hữu và tài khoản khác; xem hai trạng thái của `hs-ket-qua`.
+**Independent Test**: Gọi trực tiếp dữ liệu đề/kết quả khi bài đang làm (`in_progress`), khi đã nộp (kể cả trước deadline), bằng tài khoản sở hữu và tài khoản khác; kiểm tra hiển thị trên `hs-ket-qua`.
 
 **Acceptance Scenarios**:
 
-1. **[AC-008-04]** **Given** Reading đã nộp và giờ server chưa vượt `assignment.deadline + 30s`, **When** học sinh xem kết quả hoặc cố mở review, **Then** chỉ có điểm tổng; không có answer key, `isCorrect`, đúng/sai từng câu hay trường tương đương trong bất kỳ phản hồi nào.
-2. **[AC-008-05]** **Given** giờ server đã vượt mốc đó, **When** chính học sinh mở review, **Then** thấy câu trả lời, đáp án đúng và đúng/sai từng câu trên giao diện `hs-ket-qua` khớp wireframe T-013 (dùng `studentAnswerLabel`/`correctAnswerLabels` để không hiện UUID nội bộ, có bộ lọc `Tất cả` / `Sai` và badge `Đúng` / `Sai`).
+1. **[AC-008-04]** **Given** Reading đang làm (`in_progress`) hoặc người gọi không phải chủ bài làm, **When** mở đề an toàn hoặc cố gọi review/result, **Then** bị từ chối (`409 ATTEMPT_NOT_SUBMITTED` / `404` / `403`); không có answer key, `isCorrect`, đúng/sai từng câu hay trường tương đương trong bất kỳ phản hồi nào (`CR-11`, thay thế điều kiện khóa theo `deadline + 30s` cũ).
+2. **[AC-008-05]** **Given** Reading đã `submitted` và `graded` (kể cả trước deadline bài giao, theo `CR-11`), **When** chính học sinh mở trang kết quả và review, **Then** thấy ngay band, số câu đúng, câu trả lời, đáp án đúng và đúng/sai từng câu trên giao diện `hs-ket-qua` khớp wireframe T-013 (dùng `studentAnswerLabel`/`correctAnswerLabels` để không hiện UUID nội bộ, có bộ lọc `Tất cả` / `Sai` và badge `Đúng` / `Sai`).
 3. **[AC-008-06]** **Given** Writing chỉ có bản chấm nháp, **When** học sinh mở kết quả, **Then** chỉ thấy trạng thái chờ chấm; không thấy điểm, nhận xét hoặc gợi ý AI.
+
+**History (US2):**
+- v1 (2026-12-07, Khánh): Khởi tạo — Reading khóa đáp án trước `assignment.deadline + 30s` (`AC-008-04`, `AC-008-05`).
+- v2 (2026-12-29, Vũ): PR #53 (`T-031`) — `AC-008-05` bổ sung hiển thị nhãn đáp án thay UUID, bộ lọc `Tất cả` / `Sai` và badge `Đúng` / `Sai`.
+- v3 (2026-12-30, PO Vũ): `CR-11` / `D-18` — cập nhật `AC-008-04`, `AC-008-05`: mở đáp án Reading ngay sau `submitted` + `graded` (kể cả trước deadline), giữ chặn khi `in_progress` và người ngoài.
 
 ### User Story 3 - Giáo viên chấm Writing (Priority: P1, MUST)
 
@@ -57,7 +62,7 @@ Giáo viên có thể yêu cầu và xem trạng thái gợi ý AI trên màn ch
 
 ### Edge Cases
 
-- Mốc mở đáp án là deadline Assignment, không phải `endsAt` của Attempt; đúng tại mốc vẫn ẩn, chỉ mở khi giờ server lớn hơn mốc.
+- Reading mở đáp án ngay khi Attempt chuyển sang `submitted` và `graded` (`CR-11`, thay thế quy tắc khóa theo `assignment.deadline + 30s`); khi `in_progress` vẫn tuyệt đối ẩn đáp án. *(Listening giữ nguyên khóa theo `deadline + 30s` theo `BR-GRD-08`.)*
 - Học sinh khác, giáo viên không sở hữu lớp, bài chưa nộp và sai kỹ năng không được xem dữ liệu ngoài quyền.
 - Đề thiếu bảng band cho đúng số câu phải bị chặn ở khâu giao bài; Cluster C không tự tạo bảng hay quy đổi tuyến tính.
 - Điền từ: việc trim khoảng trắng và giới hạn số từ còn gắn `[Đề xuất]` trong BR-GRD-01; cần PO xác nhận trước khi khóa test theo cách đó.
@@ -72,10 +77,10 @@ Giáo viên có thể yêu cầu và xem trạng thái gợi ý AI trên màn ch
 - **FR-GRD-03** (MUST): Bốn tiêu chí TR, CC, LR, GRA, mỗi điểm 0–9 bước 0,5, nhận xét riêng và lưu người chấm (`BR-GRD-03`, `UC-07`).
 - **FR-GRD-04** (MUST): Band tổng là trung bình bốn điểm làm tròn về 0,5 gần nhất; bốn mẫu chuẩn: 6.125→6.0, 6.25→6.5, 6.625→6.5, 6.75→7.0 (`BR-GRD-04`, `UC-07`).
 - **FR-GRD-05** (MUST): Lưu nháp không hiển thị cho học sinh; công bố điểm hợp lệ mới hiển thị; không sửa sau công bố theo API v1.1.1 (`BR-GRD-05`, `UC-07`).
-- **FR-GRD-06** (MUST): Chỉ cấp đáp án và đúng/sai từng câu khi giờ server **lớn hơn** deadline Assignment + 30 giây (`BR-GRD-02`, `NFR-SEC-02`, `NFR-TIME-02`, `UC-08`).
+- **FR-GRD-06** (MUST): Cấp đáp án và đúng/sai từng câu Reading cho chính chủ bài làm ngay sau khi Attempt đã `submitted` và `graded` (`BR-GRD-02`, `NFR-SEC-02`, `UC-08`, `CR-11`); chặn khi bài đang `in_progress`.
 - **FR-GRD-07** (SHOULD, chỉ T-040 frontend): Hiển thị yêu cầu và trạng thái gợi ý, cho giáo viên chủ động chấp nhận/sửa; AI không công bố điểm (`BR-GRD-06`, `NFR-PERF-02`, `NFR-SEC-04`, `UC-07`). Backend AI thuộc T-039 của Cluster A.
 - **NFR-SEC-01** (T-037): Kiểm chứng phiên 24 giờ, mật khẩu băm và không ghi bí mật vào log (`TC-004`).
-- **NFR-SEC-02** (T-037): Kiểm chứng phản hồi trước và sau deadline + 30 giây, kể cả `isCorrect` và các alias (`TC-026`).
+- **NFR-SEC-02** (T-037): Kiểm chứng không lộ đáp án/alias `isCorrect` khi bài Reading đang `in_progress` hoặc người gọi không phải chủ bài, và trả đáp án ngay cho chủ bài sau khi nộp (`TC-026`, `CR-11`).
 - **NFR-PERF-01** (T-037): Kiểm thử tải thao tác chính (đăng nhập, mở đề, lưu bài, nộp bài) p95 < 500 ms với 50 học sinh × 20 bài được giao; bổ sung API-35 kết quả trong kịch bản tải.
 - **NFR-SEC-03** (T-037): Quét bí mật trong repo/CI (gitleaks) và kiểm tra không có khóa Supabase/Railway/LLM trong mã, log hay bundle frontend.
 - **NFR-MNT-01** (MUST): Unit/integration test cho logic chấm điểm và bảo mật đạt mục tiêu độ phủ nghiệp vụ ít nhất 60%; test truy vết theo `TC-025`, `TC-026`, `TC-028`, `TC-029`, `TC-004`.
@@ -84,7 +89,7 @@ Giáo viên có thể yêu cầu và xem trạng thái gợi ý AI trên màn ch
 ### Key Entities
 
 - **Attempt / AttemptAnswer**: Bài đã nộp, câu trả lời đóng băng, số đúng, band và trạng thái kết quả.
-- **Assignment**: Deadline quyết định thời điểm công bố đáp án Reading.
+- **Assignment**: Lưu phạm vi lớp, đề thi và hạn nộp; với Reading không còn khóa xem đáp án sau nộp (`CR-11`).
 - **BandScale**: Bảng quy đổi theo đúng tổng số câu; do dữ liệu được nhóm xác nhận cung cấp.
 - **Grade / GradeItem**: Một bản chấm Writing cho bài luận, bốn tiêu chí và trạng thái nháp/công bố.
 
@@ -93,7 +98,7 @@ Giáo viên có thể yêu cầu và xem trạng thái gợi ý AI trên màn ch
 ### Measurable Outcomes
 
 - **SC-001**: 100% ví dụ Reading đã biết đáp án trả đúng số câu và band theo bảng cấu hình; không dùng phép quy đổi tuyến tính.
-- **SC-002**: 0 trường đáp án hoặc đúng/sai từng câu được cung cấp cho Student trước và đúng tại deadline + 30 giây trong TC-026; sau mốc, chính chủ bài xem được từng câu.
+- **SC-002**: 0 trường đáp án hoặc đúng/sai từng câu được cung cấp cho Student khi đang làm bài (`in_progress`) hoặc cho người không phải chủ bài trong TC-026; ngay sau khi nộp & chấm Reading (kể cả trước deadline), chính chủ bài xem được từng câu (`CR-11`).
 - **SC-003**: 4/4 ví dụ làm tròn BR-GRD-04 cho đúng band.
 - **SC-004**: Nháp Writing không lộ điểm/nhận xét; bản đủ bốn điểm công bố một lần và học sinh thấy cả bốn tiêu chí, nhận xét, band.
 - **SC-005**: 100% tác vụ MUST tiếp tục được hoàn thành khi chức năng AI tắt.
@@ -116,3 +121,4 @@ Giáo viên có thể yêu cầu và xem trạng thái gợi ý AI trên màn ch
 | 1.0 | 2026-12-07 | Khánh | Khởi tạo đặc tả `008-grading-results` cho Sprint 2 Cluster C (`T-030`, `T-031`, `T-033`, `T-034`, `T-037`, `T-040`). |
 | 1.1 | 2026-12-29 | Vũ | Bổ sung mã truy vết `AC-008-01..12` cho 12 kịch bản nghiệm thu và thêm mục History. |
 | 1.2 | 2026-12-29 | Vũ | Gộp thay đổi của PR #53: `AC-008-05` nêu rõ giao diện `hs-ket-qua`, nhãn đáp án thay UUID, bộ lọc và badge (`T-031`). |
+| 1.3 | 2026-12-30 | Vũ | Áp dụng `CR-11` / `D-18`: cập nhật `AC-008-04`, `AC-008-05`, `FR-GRD-06`, `NFR-SEC-02`, `SC-002` — mở đáp án Reading ngay sau khi `submitted` + `graded` (thay thế khóa `deadline + 30s` cũ), giữ chặn khi `in_progress` và kiểm tra chủ bài. |

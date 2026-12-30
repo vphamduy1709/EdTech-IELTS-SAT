@@ -280,7 +280,7 @@ Reading được chấm tự động ngay khi nộp; Writing do Teacher chấm t
 | FR-GRD-03 | Form chấm có 4 tiêu chí TR, CC, LR, GRA; mỗi tiêu chí nhận điểm 0–9 bước 0,5 và một ô nhận xét. | MUST |
 | FR-GRD-04 | Band tổng = trung bình 4 tiêu chí, làm tròn theo quy tắc IELTS (.25 lên .5; .75 lên số nguyên kế tiếp). | MUST |
 | FR-GRD-05 | Teacher lưu nháp hoặc công bố kết quả; Student chỉ thấy điểm Writing sau khi công bố. | MUST |
-| FR-GRD-06 | Sau deadline + 30 giây ân hạn (NFR-TIME-02), Student xem lại bài Reading với đáp án đúng/sai từng câu; trước mốc này chỉ thấy số điểm. Với câu Multiple Choice, câu trả lời và đáp án hiện bằng nhãn A, B, C kèm nội dung lựa chọn. | MUST |
+| FR-GRD-06 | Ngay sau khi nộp bài Reading và hệ thống chấm tự động xong (`CR-11`), chính chủ bài làm xem lại bài Reading với đáp án đúng/sai từng câu; bài chưa nộp (`in_progress`) không được truy cập đáp án. Với câu Multiple Choice, câu trả lời và đáp án hiện bằng nhãn A, B, C kèm nội dung lựa chọn. | MUST |
 | FR-GRD-07 | AI gợi ý chấm: Teacher bấm "Gợi ý AI"; hệ thống xử lý mà không chặn thao tác của Teacher, rồi hiển thị band dự kiến cho 4 tiêu chí và danh sách lỗi ngữ pháp/từ vựng kèm trích dẫn. Teacher chấp nhận hoặc sửa, AI không tự công bố điểm. | SHOULD |
 | FR-GRD-08 | Bài Listening được chấm tự động khi nộp và quy đổi band theo bảng Listening. (BR-GRD-07) | MUST |
 | FR-GRD-09 | Sau deadline + 30 giây, Student xem đáp án từng câu, transcript và nghe lại audio. (BR-GRD-02, 08) | MUST |
@@ -296,7 +296,7 @@ Reading được chấm tự động ngay khi nộp; Writing do Teacher chấm t
 - Điền từ: đúng khi trùng một trong các cách điền được chấp nhận, không phân biệt hoa thường. Bỏ khoảng trắng thừa hai đầu và tính sai nếu vượt giới hạn số từ (đề xuất).
 - Câu bỏ trống tính sai.
 - Band quy đổi theo bảng cấu hình ứng với số câu của đề: đề 40 câu dùng bảng Academic, đề có số câu khác dùng bảng riêng đã được nhóm xác nhận; không quy đổi tuyến tính.
-- Trước deadline + 30 giây ân hạn, server không gửi đáp án trong dữ liệu trả về, vì các bạn khác có thể vẫn đang làm (NFR-SEC-02).
+- Trong lúc đang làm bài (`in_progress`), server tuyệt đối không gửi đáp án trong dữ liệu trả về (NFR-SEC-02). Ngay sau khi nộp và chấm xong (`CR-11`), chính chủ bài làm xem được đáp án từng câu Reading; học sinh khác vẫn bị chặn.
 
 ### **6.3 Quy tắc chấm Writing**
 

@@ -9322,15 +9322,17 @@ paths:
       tags:
       - GradingApi
       summary: getReadingReview
-      description: 'Student owner, authorized history; submitted Reading
+      description: 'Student owner, authorized history; submitted & graded Reading (CR-11) or Listening
 
 
-        serverNow > assignment.deadline + 30s grace (strict; FR-GRD-06, NFR-SEC-02, BR-GRD-02); only then per-question
-        key/correctness; safe exam không bao giờ có key.
+        CR-11 / D-18: for Reading, available immediately after the attempt is submitted and graded (FR-GRD-06,
+        NFR-SEC-02, BR-GRD-02); active in_progress attempts return 409 ATTEMPT_NOT_SUBMITTED; safe exam không bao giờ
+        có key.
 
 
-        v1.2: Also serves Listening; the operation keeps its name. Transcript, audio and answers only after deadline
-        + 30 seconds. Multiple choice answers include display labels.'
+        v1.2: Also serves Listening; the operation keeps its name. For Listening, transcript, audio and answers remain
+        gated until deadline + 30 seconds (409 REVIEW_NOT_AVAILABLE before cutoff; BR-GRD-08). Multiple choice answers
+        include display labels.'
       x-endpoint-id: API-36
       x-frontend: '`ResultUI.getReadingReview()`'
       x-controller: '`GradingApi.getReadingReview()`'

@@ -493,11 +493,10 @@ Scenario: AI lỗi không chặn việc chấm
 | Hậu điều kiện | Không đổi dữ liệu; chỉ đọc |
 | Yêu cầu | FR-GRD-01, 06, 08, 09; NFR-SEC-02, 05; mở rộng FR-GRD-14 (SHOULD) |
 
-**Luồng chính – Bài Reading**
+**Luồng chính – Bài Reading (`CR-11`)**
 
 1. Ngay khi Student nộp, hệ thống đếm số câu đúng và quy đổi ra band theo bảng quy đổi cấu hình ứng với số câu của đề (đề 40 câu dùng bảng Academic; đề số câu khác dùng bảng riêng đã được nhóm xác nhận).
-1. Student thấy số câu đúng và band.
-1. Sau deadline + 30 giây ân hạn, Student mở lại bài và xem từng câu đúng/sai kèm đáp án đúng.
+1. Student thấy ngay số câu đúng, band và kết quả đúng/sai từng câu kèm đáp án đúng (không cần chờ hết deadline bài giao).
 
 **Luồng chính – Bài Writing**
 
@@ -511,18 +510,20 @@ Scenario: AI lỗi không chặn việc chấm
 
 **Luồng thay thế và ngoại lệ**
 
-- **3a. Trước deadline + 30 giây ân hạn: chỉ thấy số điểm**, không thấy đáp án, vì các bạn khác trong lớp có thể vẫn đang làm. Server không gửi đáp án trong dữ liệu trả về (NFR-SEC-02).
+- **R1a. Bài Reading đang làm (`in_progress`) hoặc truy cập bởi học sinh khác:** Server từ chối truy cập review và tuyệt đối không gửi đáp án trong dữ liệu đề thi (NFR-SEC-02, FR-AUTH-03). *(Ghi chú: quy tắc cũ `3a` khóa đáp án Reading trước deadline + 30 giây đã được thay thế bởi `CR-11` / `D-18`; Listening vẫn giữ khóa sau deadline + 30 giây theo `BR-GRD-08`.)*
 - **W1a. Bài Writing chưa công bố hoặc còn là nháp:** hiện trạng thái Đã nộp, không có điểm.
 
-**Tiêu chí nghiệm thu (đề xuất)**
+**Tiêu chí nghiệm thu**
 
-Scenario: Đáp án chỉ hiện sau deadline
-  Given bài Reading Test 3 có deadline 22:00 và Student D đã nộp lúc 20:15
-  When Student D mở lại bài lúc 21:00
-  Then Student D thấy số câu đúng và band
-  And dữ liệu server trả về không chứa đáp án đúng
-  When Student D mở lại bài lúc 22:05
-  Then Student D thấy từng câu đúng/sai kèm đáp án đúng
+Scenario: Xem đáp án Reading ngay sau nộp và bảo vệ khi đang làm bài (CR-11)
+  Given bài Reading Test 3 có deadline 22:00 và Student D đang làm bài lúc 20:00
+  When kiểm tra dữ liệu trả về lúc 20:00 (khi Attempt còn `in_progress`)
+  Then dữ liệu đề từ server không chứa đáp án đúng và yêu cầu mở review bị từ chối
+  When Student D nộp bài lúc 20:15 và mở trang kết quả lúc 20:16 (trước deadline)
+  Then Student D thấy ngay số câu đúng, band và từng câu đúng/sai kèm đáp án đúng
+  And một Student khác gọi API xem review bài của Student D vẫn bị từ chối
+
+*(Deprecated bởi CR-11: kịch bản cũ "Đáp án chỉ hiện sau deadline" cho Reading lúc 21:00 chỉ thấy điểm và 22:05 mới thấy đáp án.)*
 
 **Mở rộng Sprint 3 (mới)**
 
@@ -530,6 +531,12 @@ Scenario: Đáp án chỉ hiện sau deadline
 - **Speaking (FR-GRD-11):** sau khi Teacher công bố, Student thấy 4 điểm, nhận xét, band và nghe lại bản ghi của mình.
 - **Câu Multiple Choice (FR-GRD-06):** câu trả lời và đáp án hiện bằng nhãn A, B, C kèm nội dung lựa chọn.
 - **Mở rộng (SHOULD, FR-GRD-14):** màn xem lại hiện passage hoặc transcript, câu hỏi và lời giải thích.
+
+**History**
+
+- v1 (2026-11-28, Team): Khởi tạo `UC-08` cho baseline MVP — Reading khóa đáp án trước `deadline + 30s`; Writing hiện điểm sau khi Teacher công bố.
+- v2 (2026-12-27, PO Vũ): `CR-10` — bổ sung luồng mở rộng Listening (`FR-GRD-08, 09`), Speaking (`FR-GRD-11`), nhãn lựa chọn MCQ (`FR-GRD-06`) và giải thích (`FR-GRD-14`, SHOULD).
+- v3 (2026-12-30, PO Vũ): `CR-11` / `D-18` — cập nhật luồng Reading mở đáp án từng câu ngay sau khi nộp và chấm (`submitted` + `graded`), thay thế ngoại lệ cũ `3a` bằng `R1a` (chặn khi `in_progress` và người ngoài); Listening giữ nguyên sau `deadline + 30s`.
 
 ## **11. Ma trận truy vết**
 
@@ -558,3 +565,11 @@ Bước demo theo SRS mục 7.3; bước 7 (mở GitHub) không thuộc use case
 | FR-NTF-01, 02 Thông báo, nhắc hạn | SHOULD | Chưa có | Ghi là luồng mở rộng của UC-05 và UC-07 |
 
 Bước 6 của demo (dashboard lớp) dùng FR-DSH-02, nên UC-09 cần có trước buổi bảo vệ nếu nhóm giữ bước này.
+
+## **History**
+
+| Version | Date | Author | Summary |
+| --- | --- | --- | --- |
+| 1.0 | 2026-11-28 | Team | Khởi tạo đặc tả `UC-01`–`UC-08` cho baseline MVP; `UC-08` khóa đáp án Reading trước `deadline + 30s`. |
+| 1.1 | 2026-12-27 | PO (Vũ) | Áp dụng `CR-10` (Sprint 3 mới): bổ sung luồng mở rộng Listening, Speaking và Writing hai task cho `UC-04`–`UC-08`. |
+| 1.2 | 2026-12-30 | PO (Vũ) | Áp dụng `CR-11` / `D-18` cho `UC-08`: mở đáp án từng câu Reading ngay sau khi nộp và chấm (`submitted` + `graded`), giữ chặn khi `in_progress` và kiểm tra chủ bài; Listening giữ nguyên sau `deadline + 30s`. |
