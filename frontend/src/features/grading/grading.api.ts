@@ -1,9 +1,31 @@
 import { apiFetch } from "../../lib/api-client.ts";
 
+export interface ResultMetadata {
+  examTitle?: string;
+  className?: string;
+  targetBand?: number | null;
+  submittedAt?: string | null;
+  elapsedMinutes?: number | null;
+}
+
 export type StudentResult =
-  | { attemptId: string; skill: "READING"; status: "GRADED"; rawCorrect: number; totalQuestions: number; band: number }
+  | ({
+      attemptId: string;
+      skill: "READING";
+      status: "GRADED";
+      rawCorrect: number;
+      totalQuestions: number;
+      band: number;
+      reviewAvailableAt?: string;
+    } & ResultMetadata)
   | { attemptId: string; skill: "WRITING"; status: "SUBMITTED" }
-  | { attemptId: string; skill: "WRITING"; status: "GRADED"; band: number; publishedCriteria: Array<{ criterion: "TR" | "CC" | "LR" | "GRA"; score: number; comment: string }> };
+  | ({
+      attemptId: string;
+      skill: "WRITING";
+      status: "GRADED";
+      band: number;
+      publishedCriteria: Array<{ criterion: "TR" | "CC" | "LR" | "GRA"; score: number; comment: string }>;
+    } & ResultMetadata);
 
 export interface ReadingReview {
   attemptId: string;

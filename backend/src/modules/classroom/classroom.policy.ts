@@ -36,13 +36,19 @@ export async function lockOwnedClass(user: AuthUser, classId: string, tx: Prisma
  * Nếu bên xóa giữ khóa trước, Postgres kiểm lại dòng ghi danh đã cập nhật sau khi chờ nên trả null. Không ghi danh → null.
  */
 export async function lockStudentClass(user: AuthUser, classId: string, tx: Prisma.TransactionClient) {
-  const rows = await tx.$queryRaw<Array<{ status: string }>>`
-    SELECT c.status FROM classes c
+  const rows = await tx.$queryRaw<Array<{ status: string; name: string; targetBand: Prisma.Decimal | null }>>`
+    SELECT c.status, c.name, c.target_band AS "targetBand" FROM classes c
     JOIN enrollments e ON e.class_id = c.id
     WHERE c.id = ${classId}::uuid AND c.org_id = ${user.orgId}::uuid
       AND e.student_id = ${user.id}::uuid AND e.removed_at IS NULL
     FOR SHARE OF c, e`;
-  return rows[0] ? { active: rows[0].status === "active" } : null;
+  return rows[0]
+    ? {
+        active: rows[0].status === "active",
+        name: rows[0].name,
+        targetBand: rows[0].targetBand === null ? null : Number(rows[0].targetBand),
+      }
+    : null;
 }
 
 /** Scope cho AssignmentManagement, gồm lớp archived để đọc lịch sử khi còn ghi danh. */

@@ -5,7 +5,7 @@ import { loadStudentAssignmentAccess } from "../assignment/assignment.attempt-po
 import { loadOwnedResultAttempt, loadReviewAnswerRows } from "../attempt/grading-result.port.js";
 import type { AttemptClock } from "../attempt/attempt.clock.js";
 import { storedToWire } from "../attempt/attempt.answers.js";
-import { loadReleasedReadingQuestions, loadResultExamSkill } from "../exam/exam.result.port.js";
+import { loadReleasedReadingQuestions, loadResultExamMeta } from "../exam/exam.result.port.js";
 import type { QuestionSpec } from "../exam/exam.student-view.js";
 import { prisma } from "../../shared/db/prisma.js";
 import { errors } from "../../shared/http/errors.js";
@@ -22,26 +22,44 @@ type Tx = Prisma.TransactionClient;
 
 function unavailable() { return errors.serviceUnavailable("Dữ liệu kết quả chưa sẵn sàng."); }
 
+function computeElapsedMinutes(startedAt: Date, submittedAt: Date | null): number | null {
+  if (!submittedAt) return null;
+  const elapsedMs = Math.max(0, submittedAt.getTime() - startedAt.getTime());
+  return Math.max(1, Math.round(elapsedMs / 60_000));
+}
+
 async function authorizedAttempt(user: AuthUser, attemptId: string, tx: Tx) {
   const attempt = await loadOwnedResultAttempt(user, attemptId, tx);
   if (!attempt) throw errors.notFound();
   const assignment = await loadStudentAssignmentAccess(user, attempt.assignmentId, tx);
   if (!assignment) throw errors.notFound();
   if (attempt.status !== "submitted") throw errors.attemptNotSubmitted();
-  const skill = await loadResultExamSkill(user.orgId, assignment.examId, tx);
-  if (!skill) throw errors.notFound();
-  return { attempt, assignment, skill };
+  const exam = await loadResultExamMeta(user.orgId, assignment.examId, tx);
+  if (!exam) throw errors.notFound();
+  return { attempt, assignment, skill: exam.skill, examTitle: exam.title };
 }
 
 /** API-35: allowlist only the aggregate Reading result or published Writing rubric. */
 export function getStudentResult(user: AuthUser, attemptId: string) {
   return prisma.$transaction(async (tx) => {
-    const { attempt, skill } = await authorizedAttempt(user, attemptId, tx);
+    const { attempt, assignment, skill, examTitle } = await authorizedAttempt(user, attemptId, tx);
     if (skill === "reading") {
       if (attempt.resultStatus !== "graded" || attempt.rawScore === null || attempt.maxScore === null || attempt.band === null ||
           attempt.maxScore < 1 || attempt.rawScore < 0 || attempt.rawScore > attempt.maxScore) throw unavailable();
-      return { attemptId, skill: "READING" as const, status: "GRADED" as const,
-        rawCorrect: attempt.rawScore, totalQuestions: attempt.maxScore, band: Number(attempt.band) };
+      return {
+        attemptId,
+        skill: "READING" as const,
+        status: "GRADED" as const,
+        rawCorrect: attempt.rawScore,
+        totalQuestions: attempt.maxScore,
+        band: Number(attempt.band),
+        examTitle,
+        className: assignment.className,
+        targetBand: assignment.targetBand,
+        submittedAt: attempt.submittedAt ? attempt.submittedAt.toISOString() : null,
+        elapsedMinutes: computeElapsedMinutes(attempt.startedAt, attempt.submittedAt),
+        reviewAvailableAt: new Date(assignment.dueAt.getTime() + GRACE_MS).toISOString(),
+      };
     }
     if (attempt.resultStatus !== "graded") return { attemptId, skill: "WRITING" as const, status: "SUBMITTED" as const };
     const grade = await tx.grade.findFirst({
@@ -54,8 +72,18 @@ export function getStudentResult(user: AuthUser, attemptId: string) {
       if (!item || item.band === null) throw unavailable();
       return { criterion, score: Number(item.band), comment: item.comment ?? "" };
     });
-    return { attemptId, skill: "WRITING" as const, status: "GRADED" as const,
-      band: Number(grade.overallBand), publishedCriteria: criteria };
+    return {
+      attemptId,
+      skill: "WRITING" as const,
+      status: "GRADED" as const,
+      band: Number(grade.overallBand),
+      publishedCriteria: criteria,
+      examTitle,
+      className: assignment.className,
+      targetBand: assignment.targetBand,
+      submittedAt: attempt.submittedAt ? attempt.submittedAt.toISOString() : null,
+      elapsedMinutes: computeElapsedMinutes(attempt.startedAt, attempt.submittedAt),
+    };
   });
 }
 
