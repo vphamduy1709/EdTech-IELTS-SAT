@@ -49,7 +49,7 @@ This file is the entry point for AI coding agents working on this repository. Re
    - Acceptance criteria are coded `AC<n>-<US>` (e.g. `AC2-US-CLS-01`) and issued only in `docs/requirements/user-stories.md`; specs and tests reuse the same code. Old `AC-NNN-XX` codes are listed in `docs/planning/ac-code-mapping.md`; never use them in new work.
    - Backend/frontend story tests live at `__tests__/UC-<nn>-<desc>/US-<MODULE>-<nn>-<desc>.test.ts(x)`; technical tests stay directly in `__tests__/`, named after the code; E2E files are `e2e/tests/UC-<nn>-<desc>.spec.ts`.
    - `describe` titles carry `[UC-xx][US-*][FR-*]`; every `it`/`test` title carries `[TC-xxx][AC<n>-<US>]` (AC only when no TC applies), e.g. `[TC-005][AC2-US-CLS-01] ...`. Never put TC or AC tags on `describe`.
-   - Update `docs/planning/traceability.json` (`status: "implemented"`, `tests: [...]`, `acs: [...]`) in the same PR, and verify before opening the PR:
+   - Update `docs/planning/traceability.json` (`status: "implemented"`, `tests: [...]`, `acs: [...]`) and the `Related AC` column of `docs/planning/testing-and-quality.md` in the same PR. When a BR is added or remapped, update both UC ↔ BR tables in `docs/planning/traceability-matrix.md`. Verify before opening the PR:
    ```sh
    node scripts/check-traceability.mjs
    ```

@@ -50,7 +50,7 @@ Chi tiết mẫu code và lệnh chạy xem tại **[`testing-guide.md`](testing
    - E2E (`Playwright`, `1280×720`): `e2e/tests/UC-<nn>-<mô-tả>.spec.ts`.
    - Test kỹ thuật dùng chung cho nhiều US nằm ngay trong `__tests__/`, đặt tên theo file code.
 2. **Gắn tag truy vết:** `describe` ghi `[UC][US][FR]`, từng `it`/`test` ghi `[TC-xxx][AC<n>-<US>]`, ví dụ `[TC-005][AC2-US-CLS-01] còn bài đang mở: không cho lưu trữ`. Test không thuộc TC nào thì chỉ ghi AC. **Không dùng `.skip()`, `.only()`, `.fixme()`**.
-3. **Cập nhật [`traceability.json`](traceability.json):** Đổi `status` của `TC-xxx` từ `"pending"` → `"implemented"` và điền đường dẫn file test vào `"tests"` và các AC được kiểm chứng vào `"acs"`.
+3. **Cập nhật [`traceability.json`](traceability.json):** Đổi `status` của `TC-xxx` từ `"pending"` → `"implemented"` và điền đường dẫn file test vào `"tests"` và các AC được kiểm chứng vào `"acs"`; ghi cùng các AC đó vào cột `Related AC` trong [`testing-and-quality.md`](testing-and-quality.md).
 4. **Chạy kiểm tra toàn bộ ở máy trước khi push:**
    ```bash
    npm --prefix backend run lint && npm --prefix backend run build && npm --prefix backend run test:coverage

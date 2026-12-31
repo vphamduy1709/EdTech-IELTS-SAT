@@ -77,6 +77,8 @@ Với mỗi TC đã có test, đổi `status` thành `"implemented"`, ghi đư�
 }
 ```
 
+Ghi cùng các AC đó vào cột `Related AC` của TC trong [`testing-and-quality.md`](testing-and-quality.md). TC chưa có test thì ghi AC dự kiến, hoặc `—` nếu không có AC nào khớp. Story chưa được cấp mã AC mới thì ghi dạng `US-TAKE-10/AC2*`.
+
 AC đã có trong spec mà chưa có test thì khai trong `acStatus` với `status` là `pending` (hoặc `manual`) và `reason`. Có test rồi thì xóa dòng đó.
 
 ### 2.5 Tra từ AC sang test và ngược lại
@@ -92,6 +94,8 @@ git ls-files "*US-CLS-01*"
 npx vitest run -t "AC2-US-CLS-01"
 ```
 
+Tra từ Use Case hoặc Business Rule: xem hai bảng UC → BR và BR → UC ở cuối [`traceability-matrix.md`](traceability-matrix.md). Bảng BR → UC ghi luôn User Story, từ đó tìm AC và TC. Thêm hoặc đổi BR thì cập nhật cả hai bảng trong cùng Pull Request.
+
 Ngược lại, khi một test đỏ: AC trong tên test → tiêu chí cùng mã trong `user-stories.md` và `specs/` → `plan.md` của spec đó để biết file code liên quan.
 
 `node scripts/check-traceability.mjs` (chạy trong CI) báo lỗi khi:
@@ -100,7 +104,9 @@ Ngược lại, khi một test đỏ: AC trong tên test → tiêu chí cùng m�
 - TC hay AC nằm ở `describe`, hoặc sai thứ tự;
 - file của một US nằm sai thư mục UC, hoặc AC đầu tiên không thuộc US của file;
 - AC có trong spec nhưng không có test và không khai trong `acStatus`;
-- `tests` hoặc `acs` trong `traceability.json` lệch với tag thật.
+- `tests` hoặc `acs` trong `traceability.json` lệch với tag thật;
+- cột `Related AC` lệch với `acs`, để trống, hoặc ghi AC không có trong `user-stories.md`;
+- có BR chưa ánh xạ tới UC nào, thiếu UC hoặc User Story đã dẫn BR đó, hoặc hai bảng UC → BR và BR → UC không khớp nhau.
 
 ---
 

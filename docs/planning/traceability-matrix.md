@@ -116,3 +116,108 @@
 | NFR-SEC-07 | NFR | SEC | Bản ghi Speaking tự xóa sau 90 ngày kể từ khi công bố điểm. | SHOULD | UC-06, UC-07 | F05 | Vũ | Kiểm chứng: Integration với đồng hồ giả lập. | Pending | Sprint 3 (mới), CR-10 | T-081 | 1.0 | 3.0 | TC-066 | Not Started | Not Run | OK |  | S3M: hàng đợi SHOULD |
 | NFR-USA-03 | NFR | USA | Thu âm chạy trên Chrome, Edge và Firefox bản mới nhất. Trình duyệt không hỗ trợ được báo trước khi bắt đầu lượt làm. | MUST | UC-06 | F05 | Vũ | Kiểm chứng: Thử tay với micro thật trên 3 trình duyệt. | Pending | Sprint 3 (mới), CR-10 | T-060, T-073 | 2.0 | 11.0 | TC-050, TC-058 | Not Started | Not Run | OK | 2027-04-27 | S3M: theo lịch |
 | NFR-PERF-05 | NFR | PERF | Audio của đề Listening 30 phút tải xong trong 20 giây với mạng 10 Mbps. | SHOULD | UC-06 | F05 | Vũ | Kiểm chứng: Đo với audio 64 kbps, khoảng 14 MB. | Pending | Sprint 3 (mới), CR-10 | T-065 | 1.0 | 8.0 | TC-059 | Not Started | Not Run | OK | 2027-03-09 | S3M: theo lịch |
+
+## Ánh xạ Use Case và Business Rule
+
+> Phần này chỉ có trong repo, không đồng bộ từ Google Sheet; khi đồng bộ lại phải giữ nguyên. `scripts/check-traceability.mjs` kiểm tra hai bảng trong CI.
+
+UC của mỗi BR lấy từ cột "Nguồn tham chiếu" trong [`business-rules.md`](../requirements/business-rules.md) và từ các User Story có dẫn BR đó trong [`user-stories.md`](../requirements/user-stories.md). UC bổ sung ngoài hai nguồn này có lý do ở cột Ghi chú. UC-09 mới là đề xuất, chưa có trong `use-case-specification.md`.
+
+### UC → BR
+
+| UC | Tên | Business Rule |
+| --- | --- | --- |
+| UC-01 | Đăng ký / đăng nhập | BR-AUTH-01, BR-AUTH-02, BR-AUTH-03, BR-AUTH-04, BR-AUTH-05, BR-AUTH-06, BR-AUTH-07 |
+| UC-02 | Quản lý lớp và buổi học | BR-CLS-01, BR-CLS-02, BR-CLS-03, BR-CLS-06, BR-CLS-07, BR-CLS-09 |
+| UC-03 | Tham gia lớp bằng mã | BR-CLS-04, BR-CLS-05, BR-CLS-08 |
+| UC-04 | Soạn đề 4 kỹ năng | BR-EXM-01, BR-EXM-02, BR-EXM-03, BR-EXM-04, BR-EXM-05, BR-EXM-06, BR-EXM-07, BR-EXM-08, BR-EXM-09, BR-EXM-10, BR-EXM-11, BR-EXM-12, BR-EXM-13, BR-MED-01 |
+| UC-05 | Giao bài cho lớp | BR-EXM-07, BR-ASG-01, BR-ASG-02, BR-ASG-03, BR-ASG-04, BR-ASG-05, BR-ASG-06, BR-ASG-07, BR-ASG-08, BR-ASG-09, BR-ASG-10, BR-ASG-11, BR-NTF-01 |
+| UC-06 | Làm bài thi | BR-AUTH-05, BR-EXM-12, BR-ASG-04, BR-ASG-05, BR-ASG-11, BR-TAKE-01, BR-TAKE-02, BR-TAKE-03, BR-TAKE-04, BR-TAKE-05, BR-TAKE-06, BR-TAKE-07, BR-TAKE-08, BR-TAKE-09, BR-TAKE-10, BR-TAKE-11, BR-TAKE-12, BR-TAKE-13, BR-TAKE-14, BR-TAKE-15, BR-MED-01, BR-MED-03 |
+| UC-07 | Chấm Writing và Speaking theo rubric | BR-AUTH-08, BR-TAKE-15, BR-GRD-03, BR-GRD-04, BR-GRD-05, BR-GRD-06, BR-GRD-09, BR-GRD-10, BR-GRD-11, BR-GRD-12, BR-NTF-01, BR-MED-01, BR-MED-02, BR-MED-03 |
+| UC-08 | Xem kết quả và đáp án | BR-GRD-01, BR-GRD-02, BR-GRD-07, BR-GRD-08, BR-GRD-10, BR-GRD-11, BR-MED-01, BR-MED-02 |
+| UC-09 | Trang chủ và thống kê (đề xuất) | BR-DSH-01, BR-DSH-02, BR-DSH-03, BR-DSH-04 |
+
+BR-AUTH-07 (phân quyền và quyền sở hữu) xếp ở UC-01 nhưng áp dụng cho mọi UC có truy cập dữ liệu.
+
+### BR → UC
+
+Cột User Story là các story dẫn BR đó ở dòng "Ràng buộc & Truy vết"; `—` là chưa có story nào dẫn. Từ User Story tìm tiếp AC trong `user-stories.md`, rồi TC trong [`testing-and-quality.md`](testing-and-quality.md).
+
+| BR | Quy tắc | UC | User Story | Ghi chú |
+| --- | --- | --- | --- | --- |
+| BR-AUTH-01 | Đăng ký tài khoản | UC-01 | US-AUTH-01 |  |
+| BR-AUTH-02 | Luồng sau khi đăng ký hợp lệ | UC-01 | US-AUTH-01 |  |
+| BR-AUTH-03 | Xử lý lỗi đăng ký | UC-01 | US-AUTH-01 |  |
+| BR-AUTH-04 | Bảo mật mật khẩu | UC-01 | US-AUTH-01 |  |
+| BR-AUTH-05 | Phiên đăng nhập & Đăng xuất | UC-01, UC-06 | US-AUTH-02 | UC-06: kiểm tra phiên còn đủ thời gian khi Bắt đầu (AC5-US-TAKE-01) |
+| BR-AUTH-06 | Thông báo lỗi đăng nhập | UC-01 | US-AUTH-02 |  |
+| BR-AUTH-07 | Kiểm tra phân quyền & quyền sở hữu ở Server | UC-01 | US-AUTH-03 | Dùng chung: áp dụng cho mọi UC có truy cập dữ liệu |
+| BR-AUTH-08 | Vai trò hệ thống ngoài (Dịch vụ AI) | UC-07 | — | Theo FR-GRD-07 |
+| BR-CLS-01 | Thông tin & Sở hữu lớp học | UC-02 | US-CLS-01 |  |
+| BR-CLS-02 | Lưu trữ thay cho xóa lớp | UC-02 | US-CLS-01 |  |
+| BR-CLS-03 | Mã tham gia lớp 6 ký tự | UC-02 | US-CLS-02 |  |
+| BR-CLS-04 | Quy trình Student tham gia lớp | UC-03 | US-CLS-03 |  |
+| BR-CLS-05 | Ngoại lệ khi nhập mã lớp | UC-03 | US-CLS-03 |  |
+| BR-CLS-06 | Xóa học sinh khỏi lớp | UC-02 | US-CLS-04 |  |
+| BR-CLS-07 | Lịch buổi học & Link phòng họp | UC-02 | US-CLS-05 |  |
+| BR-CLS-08 | Xem lịch học | UC-03 | US-CLS-06 |  |
+| BR-CLS-09 | Nhận xét sau buổi học | UC-02 | US-CLS-07 |  |
+| BR-EXM-01 | Cấu trúc đề Reading | UC-04 | US-EXM-01 |  |
+| BR-EXM-02 | Đánh số câu liên tục | UC-04 | US-EXM-03 |  |
+| BR-EXM-03 | Kế thừa dạng câu & Chuyển đổi dạng câu | UC-04 | US-EXM-02 |  |
+| BR-EXM-04 | Ràng buộc theo Dạng câu hỏi Reading | UC-04 | US-EXM-02, US-EXM-06 |  |
+| BR-EXM-05 | Cấu trúc đề Writing Task 2 | UC-04 | US-EXM-04 |  |
+| BR-EXM-06 | Trạng thái Nháp & Điều kiện Xuất bản | UC-04 | US-EXM-05 |  |
+| BR-EXM-07 | Khóa đề đã giao | UC-04, UC-05 | US-EXM-05 |  |
+| BR-EXM-08 | Cấu trúc đề Listening | UC-04 | US-EXM-07 |  |
+| BR-EXM-09 | File audio | UC-04 | US-EXM-07 |  |
+| BR-EXM-10 | Cấu trúc đề Speaking | UC-04 | US-EXM-08 |  |
+| BR-EXM-11 | Điều kiện xuất bản | UC-04 | US-EXM-07, US-EXM-08 |  |
+| BR-EXM-12 | Đề Writing hai task | UC-04, UC-06 | US-EXM-09 |  |
+| BR-EXM-13 | Dạng câu mới | UC-04 | US-EXM-10 |  |
+| BR-ASG-01 | Điều kiện giao bài | UC-05 | US-ASG-01 |  |
+| BR-ASG-02 | Ràng buộc thời gian của Assignment | UC-05 | US-ASG-01 |  |
+| BR-ASG-03 | Giới hạn lượt làm bài | UC-05 | US-ASG-02 |  |
+| BR-ASG-04 | Kiểm soát cổng mở/đóng bài | UC-05, UC-06 | US-ASG-02 |  |
+| BR-ASG-05 | Công thức tính thời điểm kết thúc lượt làm (end\_at) | UC-05, UC-06 | US-TAKE-01 |  |
+| BR-ASG-06 | Trạng thái bài được giao hiển thị cho Student | UC-05 | US-ASG-03 |  |
+| BR-ASG-07 | Học sinh tham gia lớp muộn | UC-05 | US-ASG-02 |  |
+| BR-ASG-08 | Theo dõi danh sách nộp bài | UC-05 | US-ASG-04 |  |
+| BR-ASG-09 | Thời lượng tối thiểu | UC-05 | US-ASG-05 |  |
+| BR-ASG-10 | Trạng thái | UC-05 | US-ASG-05 |  |
+| BR-ASG-11 | Bắt đầu sát deadline | UC-05, UC-06 | — | Theo FR-ASG-05, FR-TAKE-01 |
+| BR-TAKE-01 | Giao diện & Công cụ phòng thi | UC-06 | US-TAKE-02, US-TAKE-03, US-TAKE-04 |  |
+| BR-TAKE-02 | Tính toàn vẹn thời gian (Server Authority) | UC-06 | US-TAKE-01, US-TAKE-04 |  |
+| BR-TAKE-03 | Tự lưu & Làm bài khi mất mạng | UC-06 | US-TAKE-05 |  |
+| BR-TAKE-04 | Xử lý khi tải lại trang hoặc mở máy khác trong lúc Attempt còn hạn | UC-06 | US-TAKE-06 |  |
+| BR-TAKE-05 | Nộp bài chủ động | UC-06 | US-TAKE-07 |  |
+| BR-TAKE-06 | Hết giờ, Thời gian ân hạn 30 giây & Tự đóng Attempt | UC-06 | US-TAKE-08 |  |
+| BR-TAKE-07 | Chống lộ đáp án trong đề thi | UC-06 | US-TAKE-01 |  |
+| BR-TAKE-08 | Chuẩn bị nghe | UC-06 | US-TAKE-09 |  |
+| BR-TAKE-09 | Nghe một lần | UC-06 | US-TAKE-10 |  |
+| BR-TAKE-10 | Tải lại trang khi đang nghe | UC-06 | US-TAKE-10 |  |
+| BR-TAKE-11 | Chuẩn bị nói | UC-06 | US-TAKE-11 |  |
+| BR-TAKE-12 | Nhịp thu âm | UC-06 | US-TAKE-12 |  |
+| BR-TAKE-13 | Gửi bản ghi | UC-06 | US-TAKE-13 |  |
+| BR-TAKE-14 | Bản ghi đến muộn | UC-06 | US-TAKE-13 |  |
+| BR-TAKE-15 | Thiếu bản ghi | UC-06, UC-07 | — | Theo FR-TAKE-15, FR-GRD-10 |
+| BR-GRD-01 | Chấm tự động Reading | UC-08 | US-GRD-01 |  |
+| BR-GRD-02 | Kiểm soát hiển thị đáp án Reading | UC-08 | US-GRD-02 |  |
+| BR-GRD-03 | Chấm Writing theo Rubric 4 tiêu chí | UC-07 | US-GRD-03 |  |
+| BR-GRD-04 | Quy tắc làm tròn Band tổng Writing | UC-07 | US-GRD-03 |  |
+| BR-GRD-05 | Lưu nháp & Công bố điểm Writing | UC-07 | US-GRD-04 |  |
+| BR-GRD-06 | Gợi ý chấm Writing bằng AI | UC-07 | US-GRD-05 |  |
+| BR-GRD-07 | Chấm Listening | UC-08 | US-GRD-06 |  |
+| BR-GRD-08 | Xem lại Listening | UC-08 | US-GRD-06 |  |
+| BR-GRD-09 | Rubric Speaking | UC-07 | US-GRD-07 |  |
+| BR-GRD-10 | Band Speaking | UC-07, UC-08 | US-GRD-07, US-GRD-08 |  |
+| BR-GRD-11 | Nháp và công bố Speaking | UC-07, UC-08 | US-GRD-07, US-GRD-08 |  |
+| BR-GRD-12 | Writing hai task | UC-07 | — | Theo FR-GRD-13 |
+| BR-DSH-01 | Trang chủ Student | UC-09 | US-DSH-01 |  |
+| BR-DSH-02 | Dashboard lớp & Xuất CSV cho Teacher | UC-09 | US-DSH-02, US-DSH-03 |  |
+| BR-DSH-03 | Biểu đồ tiến bộ cá nhân | UC-09 | US-DSH-04 |  |
+| BR-DSH-04 | Hiệu năng thống kê | UC-09 | — | Theo nhóm yêu cầu DSH |
+| BR-NTF-01 | Thông báo trong ứng dụng | UC-05, UC-07 | US-NTF-01, US-NTF-02 |  |
+| BR-MED-01 | File riêng tư | UC-04, UC-06, UC-07, UC-08 | US-EXM-07 | Theo NFR-SEC-05 |
+| BR-MED-02 | Ai được nghe bản ghi | UC-07, UC-08 | — | Teacher nghe khi chấm, Student nghe khi xem kết quả |
+| BR-MED-03 | Thông báo và lưu trữ | UC-06, UC-07 | US-TAKE-11 | Theo FR-TAKE-13, NFR-SEC-07 |
