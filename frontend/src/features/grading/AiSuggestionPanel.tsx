@@ -36,6 +36,7 @@ interface Props {
   apply: (scores: Suggestion["scores"]) => void;
 }
 
+// AC: AC1-US-GRD-05, AC2-US-GRD-05
 export function AiSuggestionPanel({ attemptId, locked, canFill, apply }: Props) {
   const [state, setState] = useState<State>({ kind: "idle" });
   const keys = useIdempotencyKey();

@@ -11,6 +11,7 @@ interface Props {
 }
 
 /** Danh sách buổi học theo SessionView (API contract v1.1.1): tên lớp, giờ bắt đầu/kết thúc, link phòng học. */
+// AC: AC1-US-CLS-05, AC1-US-CLS-06
 export function UpcomingSessionsList({ sessions, heading = "Buổi học sắp tới", emptyText = "Chưa có buổi học sắp tới." }: Props) {
   const id = useId();
   const sorted = [...sessions].sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));

@@ -29,6 +29,7 @@ function readStoredUser(): AuthUser | null {
   }
 }
 
+// AC: AC1-US-AUTH-02, AC3-US-AUTH-02
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(() => readStoredUser());
 

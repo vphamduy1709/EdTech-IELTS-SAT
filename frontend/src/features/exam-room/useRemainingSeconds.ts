@@ -7,6 +7,7 @@ const secondsUntil = (target: number) => Math.max(0, Math.ceil((target - perform
  * ảnh hưởng khi học sinh chỉnh đồng hồ máy — NFR-TIME-01). Không có `endsAt` thì đếm `durationSeconds` từ lúc mở
  * (phòng thi mô phỏng T-022). Gọi `onTimeUp` đúng một lần khi về 0.
  */
+// AC: AC3-US-TAKE-01, AC1-US-TAKE-04
 export function useRemainingSeconds(durationSeconds: number, endsAt?: number, onTimeUp?: () => void): number {
   const [remaining, setRemaining] = useState(() => (endsAt === undefined ? durationSeconds : secondsUntil(endsAt)));
   const timeUp = useRef(onTimeUp);

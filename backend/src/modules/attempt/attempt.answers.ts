@@ -39,6 +39,7 @@ export function readingToStored(spec: QuestionSpec, value: string | null): Store
 }
 
 /** Bài luận chuẩn hóa xuống dòng CRLF → LF trước khi lưu để so sánh và đếm từ ổn định giữa thiết bị. */
+// AC: AC4-US-TAKE-07
 export function essayToStored(essay: string): StoredResponse {
   const text = essay.replace(/\r\n?/g, "\n");
   return { text, word_count: countWords(text) };

@@ -242,6 +242,7 @@ html:has(.lp) { scroll-behavior: smooth; scroll-padding-top: 84px; }
   .lp-grade { grid-template-columns: 1fr; }
   .lp-essay { border-right: 0; border-bottom: 1px solid var(--border-strong); }
 }
+/* AC: AC10-US-AUTH-04 */
 @media (max-width: 480px) {
   .lp-top-actions a:last-child { display: none; }
   .lp-button-quiet { border-color: var(--border-strong); }

@@ -6,6 +6,7 @@ import type { Role } from "../modules/auth/auth.types.js";
  * Chặn yêu cầu nếu vai trò không nằm trong danh sách (FR-AUTH-03).
  * Phải đặt sau authenticate. Không có user → 401; sai vai trò → 403.
  */
+// AC: AC1-US-AUTH-03
 export function requireRole(...roles: Role[]) {
   return (req: Request, _res: Response, next: NextFunction) => {
     if (!req.user) {

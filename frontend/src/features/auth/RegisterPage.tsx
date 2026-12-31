@@ -10,6 +10,7 @@ import { roleHome } from "./roleHome.ts";
 import { type RegisterFormValues, registerFormSchema } from "./validation.ts";
 import { FormField } from "../../components/FormField.tsx";
 
+// AC: AC1-US-AUTH-01, AC2-US-AUTH-01, AC3-US-AUTH-04
 export function RegisterPage() {
   const navigate = useNavigate();
   const [params] = useSearchParams();

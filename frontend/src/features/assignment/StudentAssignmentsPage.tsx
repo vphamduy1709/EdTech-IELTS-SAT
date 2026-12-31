@@ -16,6 +16,7 @@ function AssignmentStatus({ status }: { status: StudentAssignment["status"] }) {
   return <span className="assignment-badge" data-status={status}>{statusLabels[status]}</span>;
 }
 
+// AC: AC1-US-ASG-03
 export function StudentAssignmentsPage() {
   const navigate = useNavigate();
   const [page, setPage] = useState(1);
@@ -100,6 +101,7 @@ const startErrorMessages: Record<StartErrorCode, string> = {
   UNAVAILABLE: "Chưa mở được bài làm. Hãy kiểm tra lại trạng thái bài rồi thử lại.",
 };
 
+// AC: AC1-US-ASG-02, AC5-US-TAKE-01, AC6-US-TAKE-01
 function StudentAssignmentDetail({ assignmentId }: { assignmentId: string }) {
   const [revision, setRevision] = useState(0);
   const load = useCallback(() => getAssignment<StudentAssignment>(assignmentId), [assignmentId]);

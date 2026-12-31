@@ -15,6 +15,9 @@ const CODE_TEST_DIRS = [
   "e2e/tests",
 ];
 const CODE_TEST_EXT_RE = /\.(test|spec)\.(ts|tsx|js|jsx)$/;
+// Code sản phẩm ghi AC ở hàm chính bằng comment, ví dụ "// AC: AC2-US-CLS-01".
+const CODE_DIRS = ["backend/src", "frontend/src"];
+const CODE_EXT_RE = /\.(ts|tsx|css)$/;
 const TC_ID_RE = /^TC-\d{3}$/;
 // Mã AC do user-stories.md cấp: AC<n>-US-<MODULE>-<STT>.
 const AC_ID_RE = /^AC\d+-(US-[A-Z]+-\d{2})$/;
@@ -157,7 +160,7 @@ function checkBrUcMapping(stories, errors) {
   return brToUc.size;
 }
 
-function collectTestFiles(dirRel) {
+function collectFiles(dirRel, matches) {
   const absDir = path.join(repoRoot, dirRel);
   if (!fs.existsSync(absDir)) return [];
   const results = [];
@@ -171,12 +174,40 @@ function collectTestFiles(dirRel) {
       const fullPath = path.join(current, entry.name);
       if (entry.isDirectory()) {
         stack.push(fullPath);
-      } else if (CODE_TEST_EXT_RE.test(entry.name)) {
+      } else if (matches(entry.name)) {
         results.push(path.relative(repoRoot, fullPath).replaceAll(path.sep, "/"));
       }
     }
   }
   return results.sort();
+}
+
+const collectTestFiles = (dirRel) => collectFiles(dirRel, (name) => CODE_TEST_EXT_RE.test(name));
+
+/** AC ghi trong code sản phẩm phải có thật; AC đã có test thì phải có ít nhất một comment ở code. */
+function checkCodeAcComments(issued, acById, errors) {
+  const inCode = new Set();
+  const files = CODE_DIRS.flatMap((dir) => collectFiles(dir, (name) => CODE_EXT_RE.test(name) && !CODE_TEST_EXT_RE.test(name)))
+    .filter((file) => !file.includes("/__tests__/"));
+  for (const file of files) {
+    fs.readFileSync(path.join(repoRoot, file), "utf8").split(/\r?\n/).forEach((line, i) => {
+      for (const old of line.match(/\bAC-\d{3}-\d{2}\b|\bUS-[A-Z]+-\d{2} AC\d+\b/g) ?? []) {
+        errors.push(`${file}:${i + 1} uses the old code "${old}"; write AC<n>-US-<MODULE>-<nn>.`);
+      }
+      const codes = line.match(/\bAC\d+-US-[A-Z]+-\d+\b/g) ?? [];
+      if (/^\s*(\/\/|\/\*) AC:/.test(line) && codes.length === 0) errors.push(`${file}:${i + 1} has an "AC:" comment without a valid code.`);
+      for (const ac of codes) {
+        if (!issued.has(ac)) errors.push(`${file}:${i + 1} mentions ${ac}, which is not defined in user-stories.md.`);
+        inCode.add(ac);
+      }
+    });
+  }
+  for (const ac of acById.values()) {
+    if (ac.tests.size > 0 && !inCode.has(ac.id)) {
+      errors.push(`${ac.id} has tests but no "// AC: ${ac.id}" comment in ${CODE_DIRS.join(" or ")}.`);
+    }
+  }
+  return inCode.size;
 }
 
 /** Đọc các User Story và mã AC đã cấp trong user-stories.md. */
@@ -424,6 +455,8 @@ function main() {
     }
   }
 
+  const codeAcs = checkCodeAcComments(issued, acById, errors);
+
   // `acs` của mỗi TC trong traceability.json phải khớp với tag trên tiêu đề test.
   for (const entry of byId.values()) {
     const found = tcAcs.get(entry.id) ?? { all: new Set(), exact: new Set() };
@@ -494,6 +527,7 @@ function main() {
     console.log(`  ${sprint}: ${c.implemented} implemented, ${c.manual} manual, ${c.pending} pending (total ${c.total})`);
   }
 
+  console.log(`  ACs marked in code: ${codeAcs}`);
   console.log(`  Business rules mapped to use cases: ${mappedBrs}`);
 
   // Print AC coverage summary

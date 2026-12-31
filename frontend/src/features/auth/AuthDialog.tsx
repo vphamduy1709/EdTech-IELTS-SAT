@@ -10,6 +10,7 @@ const TABS = [
 ] as const;
 
 /** Hộp thoại chung của `/login` và `/register`; đóng lại thì về trang chủ. */
+// AC: AC1-US-AUTH-04, AC2-US-AUTH-04, AC6-US-AUTH-04
 export function AuthDialog({ children }: { children: ReactNode }) {
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);

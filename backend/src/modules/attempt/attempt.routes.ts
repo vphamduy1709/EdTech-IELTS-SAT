@@ -44,6 +44,7 @@ export function createAttemptRouter(deps: AttemptDeps): Router {
       res.status(out.status).json({ data: await refreshSyncAck(user, attemptId, stored, deps) });
     }));
 
+  // AC: AC3-US-TAKE-07
   router.post("/attempts/:attemptId/submit", ...student, validateBody(submitInputSchema),
     asyncHandler(async (req, res) => {
       const user = currentUser(req);

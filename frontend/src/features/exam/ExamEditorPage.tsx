@@ -114,6 +114,7 @@ function ExamEditor({ examId }: { examId: string }) {
     if (targetId) setScrollTarget({ id: targetId });
   }
 
+  // AC: AC3-US-EXM-05
   async function handleError(error: unknown) {
     if (error instanceof ApiError && error.code === "EXAM_LOCKED") {
       applyExam(await api.getExam(examId));
@@ -153,12 +154,14 @@ function ExamEditor({ examId }: { examId: string }) {
     }
   }
 
+  // AC: AC2-US-EXM-05
   const onSave = () => run("save", async () => {
     setBanner(null);
     const saved = await save();
     if (saved) setBanner({ kind: "success", title: "Đã lưu nháp" });
   });
 
+  // AC: AC1-US-EXM-05, AC2-US-EXM-04
   const onPublish = () => run("publish", async () => {
     setBanner(null);
     if (dirty && !(await save())) return;
@@ -177,6 +180,7 @@ function ExamEditor({ examId }: { examId: string }) {
     }
   });
 
+  // AC: AC3-US-EXM-05
   const onTitle = () => run("title", async () => {
     const next = title.trim();
     if (!next || next.length > 255) {

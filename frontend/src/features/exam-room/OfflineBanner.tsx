@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
  * `session`: phòng thi mô phỏng T-022, bài chỉ nằm trong phiên.
  * `device`: đã có tự lưu trên máy (T-023), dùng đúng chữ của thiết kế đã chốt.
  */
+// AC: AC2-US-TAKE-05
 export function OfflineBanner({ offline, variant = "session", nearDeadline = false }: {
   offline: boolean;
   variant?: "session" | "device";

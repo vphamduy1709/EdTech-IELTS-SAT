@@ -14,6 +14,7 @@ import type { AttemptDeps } from "./attempt.ports.js";
 
 const BATCH = 200;
 
+// AC: AC1-US-TAKE-08, AC4-US-TAKE-08, AC5-US-TAKE-08
 async function closeOne(attemptId: string, deps: AttemptDeps): Promise<boolean> {
   return prisma.$transaction(async (tx) => {
     const rows = await tx.$queryRaw<Array<{ id: string }>>`

@@ -81,9 +81,26 @@ Ghi cùng các AC đó vào cột `Related AC` của TC trong [`testing-and-qual
 
 AC đã có trong spec mà chưa có test thì khai trong `acStatus` với `status` là `pending` (hoặc `manual`) và `reason`. Có test rồi thì xóa dòng đó.
 
-### 2.5 Tra từ AC sang test và ngược lại
+### 2.5 Ghi AC trong code sản phẩm
+
+Ghi một dòng ngay trên hàm, component, hook hoặc khối xử lý chính của AC:
+
+```ts
+/** API-08: 204; archive lặp lại vẫn 204. */
+// AC: AC2-US-CLS-01
+export async function archiveClass(...) {
+```
+
+- Một AC có thể ghi ở nhiều nơi (ví dụ backend và frontend); một hàm có thể ghi nhiều AC, cách nhau bằng dấu phẩy.
+- Không ghi ở hàm dùng chung (gọi API, định dạng ngày, component giao diện chung), trừ khi hàm đó là nơi quyết định tiêu chí, như `authenticate`.
+- Chuyển logic sang hàm khác thì chuyển comment theo. Script chỉ biết mã có thật hay không, không biết comment có đúng chỗ, nên người review phải xem.
+
+### 2.6 Tra từ AC sang code, test và ngược lại
 
 ```bash
+# AC này được xử lý ở đâu trong code?
+git grep -n "AC: .*AC2-US-CLS-01" -- backend/src frontend/src
+
 # AC này có những test nào?
 git grep -n "AC2-US-CLS-01" -- backend frontend e2e
 
@@ -96,7 +113,7 @@ npx vitest run -t "AC2-US-CLS-01"
 
 Tra từ Use Case hoặc Business Rule: xem hai bảng UC → BR và BR → UC ở cuối [`traceability-matrix.md`](traceability-matrix.md). Bảng BR → UC ghi luôn User Story, từ đó tìm AC và TC. Thêm hoặc đổi BR thì cập nhật cả hai bảng trong cùng Pull Request.
 
-Ngược lại, khi một test đỏ: AC trong tên test → tiêu chí cùng mã trong `user-stories.md` và `specs/` → `plan.md` của spec đó để biết file code liên quan.
+Ngược lại, khi một test đỏ: AC trong tên test → tiêu chí cùng mã trong `user-stories.md` và `specs/` → comment `// AC:` cùng mã trong code để biết hàm cần xem.
 
 `node scripts/check-traceability.mjs` (chạy trong CI) báo lỗi khi:
 
@@ -105,6 +122,7 @@ Ngược lại, khi một test đỏ: AC trong tên test → tiêu chí cùng m�
 - file của một US nằm sai thư mục UC, hoặc AC đầu tiên không thuộc US của file;
 - AC có trong spec nhưng không có test và không khai trong `acStatus`;
 - `tests` hoặc `acs` trong `traceability.json` lệch với tag thật;
+- code sản phẩm ghi AC chưa được cấp hoặc mã cũ, hoặc AC đã có test mà chưa có comment `// AC:` trong code;
 - cột `Related AC` lệch với `acs`, để trống, hoặc ghi AC không có trong `user-stories.md`;
 - có BR chưa ánh xạ tới UC nào, thiếu UC hoặc User Story đã dẫn BR đó, hoặc hai bảng UC → BR và BR → UC không khớp nhau.
 

@@ -101,6 +101,7 @@ function sameAnswer(a: DraftAnswer, b: DraftAnswer): boolean {
  * Áp một ChangeOutcome vào bản ghi đang lưu trên máy (hàm thuần, dùng chung cho mọi backend).
  * Trả `null` khi không cần đổi gì.
  */
+// AC: AC3-US-TAKE-05, AC4-US-TAKE-06
 export function reduceOutcome(record: LocalDraftRecord | undefined, outcome: ChangeOutcome): {
   next: LocalDraftRecord;
   effect: "synced" | "replaced" | "rejected";

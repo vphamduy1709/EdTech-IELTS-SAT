@@ -27,6 +27,7 @@ const dateFields = [
   { name: "deadline", legend: "Hạn nộp", date: "Ngày hết hạn", time: "Giờ hết hạn" },
 ] as const;
 
+// AC: AC1-US-ASG-01, AC2-US-ASG-01
 export function AssignExamForm({ classes, classId, onUncertain, onDismiss, onAssigned }: Props) {
   const id = useId();
   const sending = useRef(false);

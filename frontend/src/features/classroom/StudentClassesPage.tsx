@@ -41,6 +41,7 @@ export function StudentClassesPage() {
   }
 
   // UC-03 bước 2: tìm lớp theo mã, hiện tên lớp và tên giáo viên để xác nhận.
+  // AC: AC1-US-CLS-03, AC2-US-CLS-03
   async function showPreview(event: FormEvent) {
     event.preventDefault();
     if (busy) return;
@@ -56,6 +57,7 @@ export function StudentClassesPage() {
   }
 
   // UC-03 bước 3; luồng 2b: đã ở trong lớp thì báo đã tham gia và mở trang lớp, không ghi danh lần hai.
+  // AC: AC1-US-CLS-03, AC2-US-CLS-03, AC3-US-CLS-03
   async function confirmJoin() {
     if (!preview || busy) return;
     setBusy(true); setError("");
@@ -115,6 +117,7 @@ export function StudentClassesPage() {
   );
 }
 
+// AC: AC1-US-CLS-06
 export function StudentSchedulePage() {
   const [page, setPage] = useState(1);
   const [revision, setRevision] = useState(0);

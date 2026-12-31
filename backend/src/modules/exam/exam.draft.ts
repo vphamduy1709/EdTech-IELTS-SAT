@@ -73,6 +73,7 @@ export function findTreeErrors(draft: DraftReading): ErrorDetail[] {
 }
 
 /** Dựng các dòng DB: position theo thứ tự mảng, number liên tục 1..N toàn đề (FR-EXM-05, BR-EXM-02). */
+// AC: AC1-US-EXM-01, AC1-US-EXM-03
 export function buildReadingRows(examId: string, draft: DraftReading) {
   const sections: Prisma.ExamSectionCreateManyInput[] = [];
   const groups: Prisma.QuestionGroupCreateManyInput[] = [];

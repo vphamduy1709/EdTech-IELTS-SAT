@@ -59,6 +59,7 @@ export function toChange(record: LocalDraftRecord): AnswerChange {
 
 const signatureOf = (changes: readonly AnswerChange[]) => changes.map((c) => `${c.clientId}:${c.clientSeq}`).join(",");
 
+// AC: AC1-US-TAKE-05, AC2-US-TAKE-05, AC5-US-TAKE-05, AC1-US-TAKE-06
 export class SyncQueue {
   private readonly options: Required<Omit<SyncQueueOptions, "onState" | "onAck">> & Pick<SyncQueueOptions, "onState" | "onAck">;
   private state: SyncState = { phase: "idle", pending: 0, lastSyncedAt: null, lastError: null, stopReason: null };

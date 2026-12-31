@@ -27,6 +27,7 @@ interface SessionFormProps {
   onCancel?: () => void;
 }
 
+// AC: AC1-US-CLS-05, AC2-US-CLS-05
 export function SessionForm({ onSave, onCancel }: SessionFormProps) {
   const id = useId();
   const [saveError, setSaveError] = useState("");

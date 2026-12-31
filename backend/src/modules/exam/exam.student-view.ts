@@ -125,6 +125,7 @@ export interface StudentExamView {
 }
 
 /** AttemptManagement đã kiểm quyền với Assignment trước khi gọi; examId lấy từ Assignment cùng org. */
+// AC: AC1-US-TAKE-01, AC2-US-GRD-02
 export async function loadStudentExam(
   orgId: string, examId: string, db: Prisma.TransactionClient,
 ): Promise<StudentExamView | null> {

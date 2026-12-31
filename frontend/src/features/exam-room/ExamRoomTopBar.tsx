@@ -19,6 +19,7 @@ function SelfTimedCountdown({ durationSeconds }: { durationSeconds: number }) {
   return <Countdown remaining={useRemainingSeconds(durationSeconds)} />;
 }
 
+// AC: AC1-US-TAKE-04
 function Countdown({ remaining, live = false }: { remaining: number; live?: boolean }) {
   const warning = remaining <= 300;
   const label = remaining === 0 ? (live ? "Hết giờ" : "Hết giờ mô phỏng") : warning ? "Sắp hết giờ" : "Thời gian còn lại";
