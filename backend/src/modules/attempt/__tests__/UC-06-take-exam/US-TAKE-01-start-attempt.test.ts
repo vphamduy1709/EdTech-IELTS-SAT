@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { prisma } from "../../../../shared/db/prisma.js";
 import { at, baseTime, OPTION_A, setupAssignment, start } from "../fixtures.js";
 
+/** API-28 (startOrResume) và API-31 (getAttemptStatus): specs/006-attempt-engine US1, SEQ-11. */
 describe("[UC-06][US-TAKE-01][FR-TAKE-01] bắt đầu lượt làm bài (API-28)", () => {
   it("[AC1-US-TAKE-01] first start returns 201 with DB times, a signed anchor and a safe exam without answer keys", async () => {
     const t0 = baseTime();
