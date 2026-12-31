@@ -12,7 +12,11 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/auth/__tests__/auth.test.ts"
+        "backend/src/modules/auth/__tests__/UC-01-auth/US-AUTH-01-register.test.ts"
+      ],
+      "acs": [
+        "AC1-US-AUTH-01",
+        "AC2-US-AUTH-01"
       ]
     },
     {
@@ -25,7 +29,11 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "e2e/tests/auth.spec.ts"
+        "e2e/tests/UC-01-auth.spec.ts"
+      ],
+      "acs": [
+        "AC1-US-AUTH-02",
+        "AC2-US-AUTH-02"
       ]
     },
     {
@@ -38,8 +46,15 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/auth/__tests__/auth.test.ts",
-        "backend/src/modules/classroom/__tests__/classroom.test.ts"
+        "backend/src/modules/auth/__tests__/UC-01-auth/US-AUTH-02-login-logout.test.ts",
+        "backend/src/modules/auth/__tests__/UC-01-auth/US-AUTH-03-role-check.test.ts",
+        "backend/src/modules/classroom/__tests__/UC-01-auth/US-AUTH-02-classroom-session.test.ts",
+        "backend/src/modules/classroom/__tests__/UC-01-auth/US-AUTH-03-classroom-access.test.ts"
+      ],
+      "acs": [
+        "AC3-US-AUTH-02",
+        "AC1-US-AUTH-03",
+        "AC2-US-AUTH-03"
       ]
     },
     {
@@ -52,8 +67,11 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/auth/__tests__/auth.test.ts",
+        "backend/src/modules/auth/__tests__/UC-01-auth/US-AUTH-01-register.test.ts",
         "backend/src/modules/grading/__tests__/grading-security.integration.test.ts"
+      ],
+      "acs": [
+        "AC1-US-AUTH-01"
       ]
     },
     {
@@ -67,7 +85,16 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/classroom/__tests__/classroom.test.ts"
+        "backend/src/modules/classroom/__tests__/UC-02-manage-class/US-CLS-01-manage-class.test.ts",
+        "backend/src/modules/classroom/__tests__/UC-02-manage-class/US-CLS-02-regenerate-code.test.ts",
+        "backend/src/modules/classroom/__tests__/UC-02-manage-class/US-CLS-04-remove-student.test.ts"
+      ],
+      "acs": [
+        "AC1-US-CLS-01",
+        "AC2-US-CLS-01",
+        "AC1-US-CLS-02",
+        "AC1-US-CLS-04",
+        "AC2-US-CLS-04"
       ]
     },
     {
@@ -81,7 +108,11 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "e2e/tests/classroom.spec.ts"
+        "e2e/tests/UC-03-join-class.spec.ts"
+      ],
+      "acs": [
+        "AC1-US-CLS-02",
+        "AC1-US-CLS-03"
       ]
     },
     {
@@ -95,7 +126,11 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "e2e/tests/classroom.spec.ts"
+        "e2e/tests/UC-02-class-sessions.spec.ts"
+      ],
+      "acs": [
+        "AC2-US-CLS-05",
+        "AC1-US-CLS-06"
       ]
     },
     {
@@ -109,7 +144,11 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "e2e/tests/exam-authoring.spec.ts"
+        "e2e/tests/UC-04-author-exam.spec.ts"
+      ],
+      "acs": [
+        "AC1-US-EXM-02",
+        "AC2-US-EXM-02"
       ]
     },
     {
@@ -122,8 +161,12 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/exam/__tests__/exam.test.ts",
-        "e2e/tests/exam-authoring.spec.ts"
+        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-04-writing-task-2.test.ts",
+        "e2e/tests/UC-04-author-exam.spec.ts"
+      ],
+      "acs": [
+        "AC1-US-EXM-04",
+        "AC2-US-EXM-04"
       ]
     },
     {
@@ -136,11 +179,15 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/exam/__tests__/exam.test.ts",
+        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-05-publish-exam.test.ts",
         "backend/src/modules/exam/__tests__/exam.unit.test.ts",
-        "frontend/src/features/exam/__tests__/examDraft.test.ts",
-        "frontend/src/features/exam/__tests__/exam.test.tsx",
-        "e2e/tests/exam-authoring.spec.ts"
+        "e2e/tests/UC-04-author-exam.spec.ts",
+        "frontend/src/features/exam/__tests__/UC-04-author-exam/US-EXM-05-publish-exam.test.tsx",
+        "frontend/src/features/exam/__tests__/examDraft.test.ts"
+      ],
+      "acs": [
+        "AC1-US-EXM-05",
+        "AC3-US-EXM-05"
       ]
     },
     {
@@ -153,8 +200,11 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/exam/__tests__/exam.test.ts",
+        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-03-question-numbering.test.ts",
         "backend/src/modules/exam/__tests__/exam.unit.test.ts"
+      ],
+      "acs": [
+        "AC1-US-EXM-03"
       ]
     },
     {
@@ -168,7 +218,13 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/assignment/__tests__/assignment.test.ts"
+        "backend/src/modules/assignment/__tests__/UC-05-assign-exam/US-ASG-01-assign-exam.test.ts",
+        "backend/src/modules/assignment/__tests__/UC-05-assign-exam/US-ASG-02-open-gate.test.ts"
+      ],
+      "acs": [
+        "AC1-US-ASG-01",
+        "AC2-US-ASG-01",
+        "AC2-US-ASG-02"
       ]
     },
     {
@@ -181,7 +237,10 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "e2e/tests/assignment.spec.ts"
+        "e2e/tests/UC-05-assign-exam.spec.ts"
+      ],
+      "acs": [
+        "AC1-US-ASG-03"
       ]
     },
     {
@@ -194,8 +253,12 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/assignment/__tests__/assignment.test.ts",
-        "e2e/tests/assignment.spec.ts"
+        "backend/src/modules/assignment/__tests__/UC-05-assign-exam/US-ASG-04-submission-list.test.ts",
+        "e2e/tests/UC-05-assign-exam.spec.ts"
+      ],
+      "acs": [
+        "AC1-US-ASG-01",
+        "AC1-US-ASG-04"
       ]
     },
     {
@@ -209,7 +272,11 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/attempt/__tests__/attempt.time.test.ts"
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-01-end-time.test.ts"
+      ],
+      "acs": [
+        "AC2-US-TAKE-01",
+        "AC2-US-TAKE-08"
       ]
     },
     {
@@ -224,7 +291,11 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "e2e/tests/exam-room.spec.ts"
+        "e2e/tests/UC-06-mock-room.spec.ts"
+      ],
+      "acs": [
+        "AC1-US-TAKE-02",
+        "AC2-US-TAKE-02"
       ]
     },
     {
@@ -236,7 +307,13 @@
       "testType": "E2E",
       "plannedSprint": "S2",
       "status": "implemented",
-      "tests": ["e2e/tests/live-exam-uat.spec.ts"]
+      "tests": [
+        "e2e/tests/UC-06-live-room.spec.ts"
+      ],
+      "acs": [
+        "AC3-US-TAKE-01",
+        "AC2-US-TAKE-05"
+      ]
     },
     {
       "id": "TC-018",
@@ -248,8 +325,11 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "e2e/tests/exam-room.spec.ts",
-        "e2e/tests/assignment.spec.ts"
+        "e2e/tests/UC-06-mock-room.spec.ts",
+        "e2e/tests/UC-07-grade-writing.spec.ts"
+      ],
+      "acs": [
+        "AC1-US-TAKE-03"
       ]
     },
     {
@@ -262,7 +342,12 @@
       "testType": "E2E",
       "plannedSprint": "S2",
       "status": "implemented",
-      "tests": ["e2e/tests/live-exam-uat.spec.ts"]
+      "tests": [
+        "e2e/tests/UC-06-live-room.spec.ts"
+      ],
+      "acs": [
+        "AC1-US-TAKE-05"
+      ]
     },
     {
       "id": "TC-020",
@@ -273,7 +358,12 @@
       "testType": "E2E",
       "plannedSprint": "S2",
       "status": "implemented",
-      "tests": ["e2e/tests/live-exam-uat.spec.ts"]
+      "tests": [
+        "e2e/tests/UC-06-live-room.spec.ts"
+      ],
+      "acs": [
+        "AC2-US-TAKE-05"
+      ]
     },
     {
       "id": "TC-021",
@@ -285,7 +375,12 @@
       "testType": "E2E",
       "plannedSprint": "S2",
       "status": "implemented",
-      "tests": ["e2e/tests/live-exam-uat.spec.ts"]
+      "tests": [
+        "e2e/tests/UC-06-live-room.spec.ts"
+      ],
+      "acs": [
+        "AC1-US-TAKE-06"
+      ]
     },
     {
       "id": "TC-022",
@@ -296,7 +391,12 @@
       "testType": "E2E",
       "plannedSprint": "S2",
       "status": "implemented",
-      "tests": ["e2e/tests/live-exam-uat.spec.ts"]
+      "tests": [
+        "e2e/tests/UC-06-live-room.spec.ts"
+      ],
+      "acs": [
+        "AC1-US-TAKE-07"
+      ]
     },
     {
       "id": "TC-023",
@@ -309,7 +409,12 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/attempt/__tests__/attempt.autoclose.test.ts"
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-08-auto-close.test.ts"
+      ],
+      "acs": [
+        "AC1-US-TAKE-08",
+        "AC2-US-TAKE-08",
+        "AC5-US-TAKE-08"
       ]
     },
     {
@@ -333,8 +438,16 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/grading/__tests__/reading-scorer.unit.test.ts",
-        "backend/src/modules/grading/__tests__/reading-handoff.integration.test.ts"
+        "backend/src/modules/grading/__tests__/UC-06-take-exam/US-TAKE-08-reading-auto-close.test.ts",
+        "backend/src/modules/grading/__tests__/UC-08-view-result/US-GRD-01-reading-score.test.ts",
+        "backend/src/modules/grading/__tests__/reading-scorer.unit.test.ts"
+      ],
+      "acs": [
+        "AC1-US-GRD-01",
+        "AC2-US-GRD-01",
+        "AC2-US-TAKE-07",
+        "AC4-US-TAKE-07",
+        "AC1-US-TAKE-08"
       ]
     },
     {
@@ -348,8 +461,14 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/grading/__tests__/result-security.integration.test.ts",
-        "e2e/tests/student-result.spec.ts"
+        "backend/src/modules/grading/__tests__/UC-07-grade-writing/US-GRD-04-student-visibility.test.ts",
+        "backend/src/modules/grading/__tests__/UC-08-view-result/US-GRD-02-result-security.test.ts",
+        "e2e/tests/UC-08-view-result.spec.ts"
+      ],
+      "acs": [
+        "AC1-US-GRD-02",
+        "AC2-US-GRD-02",
+        "AC1-US-GRD-04"
       ]
     },
     {
@@ -363,7 +482,10 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "e2e/tests/assignment.spec.ts"
+        "e2e/tests/UC-07-grade-writing.spec.ts"
+      ],
+      "acs": [
+        "AC2-US-GRD-03"
       ]
     },
     {
@@ -377,6 +499,9 @@
       "status": "implemented",
       "tests": [
         "backend/src/modules/grading/__tests__/writing-band.unit.test.ts"
+      ],
+      "acs": [
+        "AC1-US-GRD-03"
       ]
     },
     {
@@ -389,8 +514,13 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/grading/__tests__/writing-publication.integration.test.ts",
-        "e2e/tests/assignment.spec.ts"
+        "backend/src/modules/grading/__tests__/UC-07-grade-writing/US-GRD-04-publish-score.test.ts",
+        "e2e/tests/UC-07-grade-writing.spec.ts"
+      ],
+      "acs": [
+        "AC2-US-GRD-03",
+        "AC1-US-GRD-04",
+        "AC2-US-GRD-04"
       ]
     },
     {
@@ -404,7 +534,8 @@
       "status": "implemented",
       "tests": [
         "e2e/tests/student-home.spec.ts"
-      ]
+      ],
+      "acs": []
     },
     {
       "id": "TC-031",
@@ -417,7 +548,8 @@
       "status": "implemented",
       "tests": [
         "backend/perf/grading.spec.ts"
-      ]
+      ],
+      "acs": []
     },
     {
       "id": "TC-032",
@@ -430,7 +562,8 @@
       "status": "implemented",
       "tests": [
         ".github/workflows/secret-scan.yml"
-      ]
+      ],
+      "acs": []
     },
     {
       "id": "TC-033",
@@ -465,7 +598,8 @@
       "status": "implemented",
       "tests": [
         "backend/src/shared/seed/__tests__/demo-seed.test.ts"
-      ]
+      ],
+      "acs": []
     },
     {
       "id": "TC-036",
@@ -479,8 +613,14 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/grading/ai/__tests__/ai.test.ts",
+        "backend/src/modules/grading/ai/__tests__/UC-07-grade-writing/US-GRD-05-ai-suggestion.test.ts",
         "backend/src/modules/grading/ai/__tests__/ai.validate.unit.test.ts"
+      ],
+      "acs": [
+        "AC1-US-GRD-05",
+        "AC2-US-GRD-05",
+        "AC3-US-GRD-05",
+        "AC4-US-GRD-05"
       ]
     },
     {
@@ -713,7 +853,13 @@
       "testType": "E2E",
       "plannedSprint": "S3M",
       "status": "implemented",
-      "tests": ["e2e/tests/grading-context.spec.ts"]
+      "tests": [
+        "e2e/tests/UC-07-grading-context.spec.ts",
+        "e2e/tests/UC-08-reading-review.spec.ts"
+      ],
+      "acs": [
+        "AC1-US-GRD-02"
+      ]
     },
     {
       "id": "TC-057",
@@ -839,8 +985,15 @@
       "plannedSprint": "S3M",
       "status": "implemented",
       "tests": [
-        "frontend/src/features/landing/__tests__/landing.test.tsx",
-        "e2e/tests/auth.spec.ts"
+        "e2e/tests/UC-01-auth.spec.ts",
+        "frontend/src/features/landing/__tests__/UC-01-auth/US-AUTH-04-landing-page.test.tsx"
+      ],
+      "acs": [
+        "AC1-US-AUTH-04",
+        "AC2-US-AUTH-04",
+        "AC3-US-AUTH-04",
+        "AC6-US-AUTH-04",
+        "AC7-US-AUTH-04"
       ]
     },
     {
@@ -853,8 +1006,11 @@
       "plannedSprint": "S3M",
       "status": "implemented",
       "tests": [
-        "frontend/src/features/landing/__tests__/landing.test.tsx",
-        "frontend/src/features/auth/__tests__/auth.test.tsx"
+        "frontend/src/features/auth/__tests__/UC-01-auth/US-AUTH-04-return-to-exam.test.tsx",
+        "frontend/src/features/landing/__tests__/UC-01-auth/US-AUTH-04-landing-page.test.tsx"
+      ],
+      "acs": [
+        "AC4-US-AUTH-04"
       ]
     },
     {
@@ -867,51 +1023,51 @@
       "plannedSprint": "S3M",
       "status": "implemented",
       "tests": [
-        "frontend/src/features/landing/__tests__/landing.test.tsx",
-        "frontend/src/App.test.tsx"
+        "frontend/src/App.test.tsx",
+        "frontend/src/features/landing/__tests__/UC-01-auth/US-AUTH-04-landing-page.test.tsx"
+      ],
+      "acs": [
+        "AC5-US-AUTH-04",
+        "AC8-US-AUTH-04",
+        "AC9-US-AUTH-04"
       ]
     }
   ],
   "acStatus": [
     {
-      "id": "AC-005-01",
-      "status": "manual",
-      "reason": "Review thiết kế wireframe/mockup phòng thi (TC-024, docs/design/design-1/exam-room/wireframe.html)"
-    },
-    {
-      "id": "AC-006-18",
-      "status": "pending",
-      "reason": "Chưa có integration test cho race đồng thời giữa Student API-30 và autoclose job"
-    },
-    {
-      "id": "AC-007-02",
-      "status": "pending",
-      "reason": "Mới có test cho REAUTH_REQUIRED; thiếu test thông báo cho ASSIGNMENT_NOT_OPEN, ATTEMPT_CLOSED, ATTEMPT_EXPIRED và CLASS_ARCHIVED"
-    },
-    {
-      "id": "AC-007-03",
-      "status": "pending",
-      "reason": "Chưa có test màn \"Chưa kết nối được máy chủ\" và nút Thử lại dùng cùng operationKey"
-    },
-    {
-      "id": "AC-007-06",
-      "status": "pending",
-      "reason": "Mới có test ở tầng lưu trữ (localDraftStore); chưa có test áp bản canonical từ ACK SUPERSEDED vào giao diện phòng thi"
-    },
-    {
-      "id": "AC-007-10",
-      "status": "pending",
-      "reason": "Đã có test khóa sửa và gửi AUTO; thiếu test thử lại mỗi 2 giây trong ân hạn và màn \"Đã hết giờ\" khi quá ân hạn"
-    },
-    {
-      "id": "AC-007-14",
+      "id": "AC4-US-AUTH-02",
       "status": "pending",
       "reason": "Đã có test đồng bộ và xóa bản nháp (logoutDrafts); chưa có test hộp thoại xác nhận khi đăng xuất"
     },
     {
-      "id": "AC-007-15",
+      "id": "AC6-US-TAKE-01",
+      "status": "pending",
+      "reason": "Mới có test cho REAUTH_REQUIRED; thiếu test thông báo cho ASSIGNMENT_NOT_OPEN, ATTEMPT_CLOSED, ATTEMPT_EXPIRED và CLASS_ARCHIVED"
+    },
+    {
+      "id": "AC7-US-TAKE-01",
+      "status": "pending",
+      "reason": "Chưa có test màn \"Chưa kết nối được máy chủ\" và nút Thử lại dùng cùng operationKey"
+    },
+    {
+      "id": "AC6-US-TAKE-05",
       "status": "pending",
       "reason": "Chưa có test cho navigator.storage.persist()"
+    },
+    {
+      "id": "AC4-US-TAKE-06",
+      "status": "pending",
+      "reason": "Mới có test ở tầng lưu trữ (localDraftStore); chưa có test áp bản canonical từ ACK SUPERSEDED vào giao diện phòng thi"
+    },
+    {
+      "id": "AC4-US-TAKE-08",
+      "status": "pending",
+      "reason": "Chưa có integration test cho race đồng thời giữa Student API-30 và autoclose job"
+    },
+    {
+      "id": "AC6-US-TAKE-08",
+      "status": "pending",
+      "reason": "Đã có test khóa sửa và gửi AUTO; thiếu test thử lại mỗi 2 giây trong ân hạn và màn \"Đã hết giờ\" khi quá ân hạn"
     }
   ]
 }

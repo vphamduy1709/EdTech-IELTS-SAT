@@ -3,8 +3,8 @@
 **Wireframe (nếu có UI):** T-013 (`<screen-id>` trong `docs/design/design-1/app/wireframe.html`)
 
 ### Acceptance Criteria (AC)
-- [ ] **AC-1:** <mô tả tiêu chí nghiệm thu 1>
-- [ ] **AC-2:** <mô tả tiêu chí nghiệm thu 2>
+- [ ] **AC1-US-XXX-NN:** <chép tiêu chí cùng mã từ `docs/requirements/user-stories.md`>
+- [ ] **AC2-US-XXX-NN:** <...>
 
 ### Tóm tắt thay đổi
 - **Docs:** 
@@ -15,6 +15,7 @@
 ### Checklist trước khi merge
 - [ ] Đã link đúng Use Case (`UC-xx`), Task (`T-xxx`), `FR-*`/`TC-*` và AC
 - [ ] Backend/Frontend `lint`, `build`, `test:coverage` đều xanh
+- [ ] Test đặt đúng thư mục UC / file US, tên test có TC và AC; `traceability.json` đã cập nhật `tests`, `acs`
 - [ ] `node scripts/check-traceability.mjs` pass
 - [ ] Đã đối chiếu UI thực tế với wireframe (nếu có thay đổi giao diện)
 - [ ] Nếu có sửa BR / UC / US / `specs/*/spec.md`: đã ghi đủ 2 tầng History (ngay dưới mục bị sửa + bảng `## History` cuối file)

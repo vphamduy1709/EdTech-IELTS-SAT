@@ -8,7 +8,7 @@
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - Register & Auto-Login by Role (Priority: P1)
+### User Story 1 (US-AUTH-01) - Register & Auto-Login by Role (Priority: P1)
 
 Là một Guest (Teacher hoặc Student), tôi muốn đăng ký tài khoản bằng họ tên, email, mật khẩu (tối thiểu 8 ký tự) và chọn vai trò để tự động đăng nhập và được đưa tới trang chủ đúng vai trò của mình.
 
@@ -18,16 +18,17 @@ Là một Guest (Teacher hoặc Student), tôi muốn đăng ký tài khoản b�
 
 **Acceptance Scenarios**:
 
-1. **[AC-001-01]** **Given** Guest đang ở trang `/register`, **When** nhập đầy đủ họ tên, email chưa tồn tại, mật khẩu `>= 8` ký tự, chọn `Teacher`, bấm Tạo tài khoản, **Then** hệ thống tạo `users` + `org_members(role='teacher')` + `auth_sessions`, set cookie `HttpOnly` 24h và chuyển hướng sang `/teacher`.
-2. **[AC-001-02]** **Given** Guest đang ở trang `/register`, **When** nhập email đã tồn tại (không phân biệt hoa/thường) hoặc mật khẩu `< 8` ký tự, **Then** server từ chối (`409` cho email trùng, `422` cho validation), giao diện báo lỗi ngay tại ô tương ứng và giữ lại họ tên, email, vai trò (chỉ xóa/giữ an toàn ô mật khẩu).
+1. **[AC1-US-AUTH-01]** **Given** Guest đang ở trang `/register`, **When** nhập đầy đủ họ tên, email chưa tồn tại, mật khẩu `>= 8` ký tự, chọn `Teacher`, bấm Tạo tài khoản, **Then** hệ thống tạo `users` + `org_members(role='teacher')` + `auth_sessions`, set cookie `HttpOnly` 24h và chuyển hướng sang `/teacher`.
+2. **[AC2-US-AUTH-01]** **Given** Guest đang ở trang `/register`, **When** nhập email đã tồn tại (không phân biệt hoa/thường) hoặc mật khẩu `< 8` ký tự, **Then** server từ chối (`409` cho email trùng, `422` cho validation), giao diện báo lỗi ngay tại ô tương ứng và giữ lại họ tên, email, vai trò (chỉ xóa/giữ an toàn ô mật khẩu).
 
 **History (US1):**
 - v1 (2026-11-29, Team): Khởi tạo.
 - v2 (2026-12-31, PO Vũ): `CR-12` / `D-19` — `AC-001-01` đổi tên nút "Đăng ký" thành "Tạo tài khoản"; hành vi giữ nguyên.
+- v3 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề.
 
 ---
 
-### User Story 2 - Login, Session Persistence (24h) & Logout (Priority: P1)
+### User Story 2 (US-AUTH-02) - Login, Session Persistence (24h) & Logout (Priority: P1)
 
 Là một Teacher hoặc Student đã có tài khoản, tôi muốn đăng nhập để duy trì phiên trong 24 giờ (không bị mất phiên khi tải lại trang) và đăng xuất khi dùng xong để bảo vệ tài khoản.
 
@@ -37,13 +38,17 @@ Là một Teacher hoặc Student đã có tài khoản, tôi muốn đăng nhậ
 
 **Acceptance Scenarios**:
 
-1. **[AC-001-03]** **Given** người dùng nhập đúng email và mật khẩu trên `/login`, **When** gửi form, **Then** server tạo bản ghi `auth_sessions` với `expires_at = created_at + 24h`, set cookie `HttpOnly` và điều hướng về `/teacher` hoặc `/student` theo `org_members.role`.
-2. **[AC-001-04]** **Given** người dùng nhập sai email hoặc sai mật khẩu, **When** gửi form, **Then** server trả `401` với thông báo lỗi chung (không tiết lộ sai email hay sai mật khẩu để tránh dò tài khoản, `BR-AUTH-06`).
-3. **[AC-001-05]** **Given** người dùng đã đăng nhập, **When** bấm Đăng xuất (`POST /api/v1/auth/logout`), **Then** server đánh dấu `revoked_at = now()`, xóa cookie phiên, frontend xóa trạng thái phiên và điều hướng về `/login`; các trang bảo vệ không còn truy cập được (`TC-002`).
+1. **[AC1-US-AUTH-02]** **Given** người dùng nhập đúng email và mật khẩu trên `/login`, **When** gửi form, **Then** server tạo bản ghi `auth_sessions` với `expires_at = created_at + 24h`, set cookie `HttpOnly` và điều hướng về `/teacher` hoặc `/student` theo `org_members.role`.
+2. **[AC2-US-AUTH-02]** **Given** người dùng nhập sai email hoặc sai mật khẩu, **When** gửi form, **Then** server trả `401` với thông báo lỗi chung (không tiết lộ sai email hay sai mật khẩu để tránh dò tài khoản, `BR-AUTH-06`).
+3. **[AC1-US-AUTH-02]** **Given** người dùng đã đăng nhập, **When** bấm Đăng xuất (`POST /api/v1/auth/logout`), **Then** server đánh dấu `revoked_at = now()`, xóa cookie phiên, frontend xóa trạng thái phiên và điều hướng về `/login`; các trang bảo vệ không còn truy cập được (`TC-002`).
+
+**History (US2):**
+- v1 (2026-11-29, Team (Spec Kit)): Khởi tạo.
+- v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề.
 
 ---
 
-### User Story 3 - Server-Side Role & Ownership Enforcement (Priority: P1)
+### User Story 3 (US-AUTH-02, US-AUTH-03) - Server-Side Role & Ownership Enforcement (Priority: P1)
 
 Là hệ thống, mọi API nghiệp vụ phải kiểm tra xác thực, vai trò và quyền sở hữu dữ liệu ở phía backend (không chỉ ẩn nút trên giao diện) để ngăn truy cập trái phép.
 
@@ -53,9 +58,14 @@ Là hệ thống, mọi API nghiệp vụ phải kiểm tra xác thực, vai tr�
 
 **Acceptance Scenarios**:
 
-1. **[AC-001-06]** **Given** Request không có session hoặc session đã hết hạn/revoked, **When** gọi API yêu cầu đăng nhập, **Then** server trả `401 Unauthorized`.
-2. **[AC-001-07]** **Given** tài khoản `Student`, **When** gọi API dành riêng cho `Teacher` (ví dụ `POST /api/v1/classes`), **Then** server trả `403 Forbidden`.
-3. **[AC-001-08]** **Given** tài khoản `Student` thuộc lớp A, **When** gọi API truy cập tài nguyên của lớp B mà mình không ghi danh, **Then** server từ chối (`403`/`404`) và không trả bất kỳ dữ liệu nào của lớp B.
+1. **[AC3-US-AUTH-02]** **Given** Request không có session hoặc session đã hết hạn/revoked, **When** gọi API yêu cầu đăng nhập, **Then** server trả `401 Unauthorized`.
+2. **[AC1-US-AUTH-03]** **Given** tài khoản `Student`, **When** gọi API dành riêng cho `Teacher` (ví dụ `POST /api/v1/classes`), **Then** server trả `403 Forbidden`.
+3. **[AC1-US-AUTH-03]** **Given** tài khoản `Student` thuộc lớp A, **When** gọi API truy cập tài nguyên của lớp B mà mình không ghi danh, **Then** server từ chối (`403`/`404`) và không trả bất kỳ dữ liệu nào của lớp B.
+4. **[AC2-US-AUTH-03]** **Given** Teacher A không sở hữu lớp B, **When** Teacher A gọi API sửa, lưu trữ, tạo lại mã hoặc xem danh sách nộp của lớp B, **Then** server trả `404` và không trả dữ liệu của lớp B.
+
+**History (US3):**
+- v1 (2026-11-29, Team (Spec Kit)): Khởi tạo.
+- v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề; thêm kịch bản `AC2-US-AUTH-03` (đã có trong `user-stories.md` nhưng spec chưa ghi).
 
 ---
 
@@ -98,3 +108,4 @@ Là hệ thống, mọi API nghiệp vụ phải kiểm tra xác thực, vai tr�
 | 1.0 | 2026-11-29 | Team (Spec Kit) | Khởi tạo và phê duyệt đặc tả `001-auth` cho Sprint 1 (`FR-AUTH-01..03`, `UC-01`). |
 | 1.1 | 2026-12-28 | Vũ | Bổ sung mã truy vết `AC-001-01..08` cho 8 kịch bản nghiệm thu và thêm mục History. |
 | 1.2 | 2026-12-31 | Vũ | Áp dụng `CR-12` / `D-19`: `AC-001-01` đổi tên nút thành "Tạo tài khoản"; trang giới thiệu và cách mở form đặc tả ở `specs/015-landing-login`. |
+| 1.3 | 2026-12-31 | Quang | Áp dụng `CR-13` / `D-20`: dùng mã AC của `user-stories.md` (`AC<n>-<US>`) thay mã riêng `AC-001-xx`; ghi mã US ở tiêu đề User Story. Bảng mã cũ – mới: `docs/planning/ac-code-mapping.md`. Hành vi không đổi. |

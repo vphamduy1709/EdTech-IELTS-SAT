@@ -7,7 +7,7 @@
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - Reading được chấm khi nộp (Priority: P1, MUST)
+### User Story 1 (US-GRD-01) - Reading được chấm khi nộp (Priority: P1, MUST)
 
 Học sinh nộp Reading và nhận tổng số câu đúng cùng band từ bảng quy đổi đúng số câu của đề. Đây là kết quả tổng hợp, chưa phải phần xem đáp án.
 
@@ -15,11 +15,15 @@ Học sinh nộp Reading và nhận tổng số câu đúng cùng band từ bả
 
 **Acceptance Scenarios**:
 
-1. **[AC-008-01]** **Given** bài Reading đã nộp và bảng quy đổi hợp lệ cho đúng tổng số câu, **When** chấm, **Then** lưu một kết quả ổn định gồm số đúng, tổng câu và band.
-2. **[AC-008-02]** **Given** câu Multiple Choice, TFNG/YNNG, điền từ và câu bỏ trống, **When** chấm, **Then** đối chiếu từng dạng theo BR-GRD-01; câu bỏ trống sai.
-3. **[AC-008-03]** **Given** cùng bài được yêu cầu nộp lại hoặc tự đóng đồng thời, **When** kết quả đã có, **Then** không chấm hai lần hoặc thay đổi kết quả đã lưu.
+1. **[AC1-US-GRD-01]** **Given** bài Reading đã nộp và bảng quy đổi hợp lệ cho đúng tổng số câu, **When** chấm, **Then** lưu một kết quả ổn định gồm số đúng, tổng câu và band.
+2. **[AC1-US-GRD-01]** **Given** câu Multiple Choice, TFNG/YNNG, điền từ và câu bỏ trống, **When** chấm, **Then** đối chiếu từng dạng theo BR-GRD-01; câu bỏ trống sai.
+3. **[AC2-US-GRD-01]** **Given** cùng bài được yêu cầu nộp lại hoặc tự đóng đồng thời, **When** kết quả đã có, **Then** không chấm hai lần hoặc thay đổi kết quả đã lưu.
 
-### User Story 2 - Xem kết quả và đáp án an toàn (Priority: P1, MUST)
+**History (US1):**
+- v1 (2026-12-07, Khánh): Khởi tạo.
+- v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề.
+
+### User Story 2 (US-GRD-02, US-GRD-04) - Xem kết quả và đáp án an toàn (Priority: P1, MUST)
 
 Học sinh xem ngay điểm và đáp án từng câu Reading sau khi nộp và được chấm tự động (`CR-11`), trong khi dữ liệu đề lúc đang làm bài (`in_progress`) tuyệt đối không chứa đáp án và người khác không xem được. Học sinh Writing chỉ thấy điểm và nhận xét sau khi giáo viên công bố.
 
@@ -27,16 +31,17 @@ Học sinh xem ngay điểm và đáp án từng câu Reading sau khi nộp và 
 
 **Acceptance Scenarios**:
 
-1. **[AC-008-04]** **Given** Reading đang làm (`in_progress`) hoặc người gọi không phải chủ bài làm, **When** mở đề an toàn hoặc cố gọi review/result, **Then** bị từ chối (`409 ATTEMPT_NOT_SUBMITTED` / `404` / `403`); không có answer key, `isCorrect`, đúng/sai từng câu hay trường tương đương trong bất kỳ phản hồi nào (`CR-11`, thay thế điều kiện khóa theo `deadline + 30s` cũ).
-2. **[AC-008-05]** **Given** Reading đã `submitted` và `graded` (kể cả trước deadline bài giao, theo `CR-11`), **When** chính học sinh mở trang kết quả và review, **Then** thấy ngay band, số câu đúng, câu trả lời, đáp án đúng và đúng/sai từng câu trên giao diện `hs-ket-qua` khớp wireframe T-013 (dùng `studentAnswerLabel`/`correctAnswerLabels` để không hiện UUID nội bộ, có bộ lọc `Tất cả` / `Sai` và badge `Đúng` / `Sai`).
-3. **[AC-008-06]** **Given** Writing chỉ có bản chấm nháp, **When** học sinh mở kết quả, **Then** chỉ thấy trạng thái chờ chấm; không thấy điểm, nhận xét hoặc gợi ý AI.
+1. **[AC2-US-GRD-02]** **Given** Reading đang làm (`in_progress`) hoặc người gọi không phải chủ bài làm, **When** mở đề an toàn hoặc cố gọi review/result, **Then** bị từ chối (`409 ATTEMPT_NOT_SUBMITTED` / `404` / `403`); không có answer key, `isCorrect`, đúng/sai từng câu hay trường tương đương trong bất kỳ phản hồi nào (`CR-11`, thay thế điều kiện khóa theo `deadline + 30s` cũ).
+2. **[AC1-US-GRD-02]** **Given** Reading đã `submitted` và `graded` (kể cả trước deadline bài giao, theo `CR-11`), **When** chính học sinh mở trang kết quả và review, **Then** thấy ngay band, số câu đúng, câu trả lời, đáp án đúng và đúng/sai từng câu trên giao diện `hs-ket-qua` khớp wireframe T-013 (dùng `studentAnswerLabel`/`correctAnswerLabels` để không hiện UUID nội bộ, có bộ lọc `Tất cả` / `Sai` và badge `Đúng` / `Sai`).
+3. **[AC1-US-GRD-04]** **Given** Writing chỉ có bản chấm nháp, **When** học sinh mở kết quả, **Then** chỉ thấy trạng thái chờ chấm; không thấy điểm, nhận xét hoặc gợi ý AI.
 
 **History (US2):**
 - v1 (2026-12-07, Khánh): Khởi tạo — Reading khóa đáp án trước `assignment.deadline + 30s` (`AC-008-04`, `AC-008-05`).
 - v2 (2026-12-29, Vũ): PR #53 (`T-031`) — `AC-008-05` bổ sung hiển thị nhãn đáp án thay UUID, bộ lọc `Tất cả` / `Sai` và badge `Đúng` / `Sai`.
 - v3 (2026-12-30, PO Vũ): `CR-11` / `D-18` — cập nhật `AC-008-04`, `AC-008-05`: mở đáp án Reading ngay sau `submitted` + `graded` (kể cả trước deadline), giữ chặn khi `in_progress` và người ngoài.
+- v4 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề.
 
-### User Story 3 - Giáo viên chấm Writing (Priority: P1, MUST)
+### User Story 3 (US-GRD-03, US-GRD-04) - Giáo viên chấm Writing (Priority: P1, MUST)
 
 Giáo viên sở hữu lớp mở bài Writing đã nộp, đọc bài và số từ ở khung trái, nhập bốn điểm cùng nhận xét ở khung phải, lưu nháp và công bố khi đủ điểm.
 
@@ -44,12 +49,17 @@ Giáo viên sở hữu lớp mở bài Writing đã nộp, đọc bài và số 
 
 **Acceptance Scenarios**:
 
-1. **[AC-008-07]** **Given** bài Writing đã nộp, **When** giáo viên sở hữu lớp mở màn chấm, **Then** thấy bài bất biến, số từ và bốn tiêu chí TR, CC, LR, GRA.
-2. **[AC-008-08]** **Given** điểm thuộc 0–9 bước 0,5 và nhận xét theo tiêu chí, **When** lưu nháp, **Then** bản chấm ghi người chấm nhưng học sinh vẫn chỉ thấy trạng thái đã nộp.
-3. **[AC-008-09]** **Given** đủ bốn điểm hợp lệ, **When** giáo viên công bố, **Then** band tổng và điểm/nhận xét của bốn tiêu chí cùng hiện cho học sinh; bản công bố không sửa được trong MVP.
-4. **[AC-008-10]** **Given** thiếu điểm hoặc điểm ngoài miền, **When** công bố, **Then** từ chối và chỉ rõ tiêu chí lỗi; không lộ bản chấm nháp.
+1. **[AC2-US-GRD-03]** **Given** bài Writing đã nộp, **When** giáo viên sở hữu lớp mở màn chấm, **Then** thấy bài bất biến, số từ và bốn tiêu chí TR, CC, LR, GRA.
+2. **[AC1-US-GRD-04]** **Given** điểm thuộc 0–9 bước 0,5 và nhận xét theo tiêu chí, **When** lưu nháp, **Then** bản chấm ghi người chấm nhưng học sinh vẫn chỉ thấy trạng thái đã nộp.
+3. **[AC1-US-GRD-04]** **Given** đủ bốn điểm hợp lệ, **When** giáo viên công bố, **Then** band tổng và điểm/nhận xét của bốn tiêu chí cùng hiện cho học sinh; bản công bố không sửa được trong MVP.
+4. **[AC2-US-GRD-04]** **Given** thiếu điểm hoặc điểm ngoài miền, **When** công bố, **Then** từ chối và chỉ rõ tiêu chí lỗi; không lộ bản chấm nháp.
+5. **[AC1-US-GRD-03]** **Given** Teacher nhập đủ bốn tiêu chí, **When** hệ thống tính band tổng, **Then** trung bình `.25` làm tròn lên `.5` và `.75` làm tròn lên band kế tiếp (6.25 → 6.5; 6.75 → 7.0) (`BR-GRD-04`).
 
-### User Story 4 - Gợi ý AI cho giáo viên (Priority: P2, SHOULD)
+**History (US3):**
+- v1 (2026-12-07, Khánh): Khởi tạo.
+- v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề; thêm kịch bản `AC1-US-GRD-03` (đã có trong `user-stories.md` nhưng spec chưa ghi).
+
+### User Story 4 (US-GRD-05) - Gợi ý AI cho giáo viên (Priority: P2, SHOULD)
 
 Giáo viên có thể yêu cầu và xem trạng thái gợi ý AI trên màn chấm, giữ nguyên khả năng chấm tay. Chỉ làm khi T-039 cung cấp dịch vụ và PO cho phép kéo SHOULD.
 
@@ -57,8 +67,12 @@ Giáo viên có thể yêu cầu và xem trạng thái gợi ý AI trên màn ch
 
 **Acceptance Scenarios**:
 
-1. **[AC-008-11]** **Given** AI được bật, **When** giáo viên yêu cầu gợi ý, **Then** giao diện tiếp tục cho nhập điểm và hiển thị trạng thái từ dịch vụ.
-2. **[AC-008-12]** **Given** AI lỗi hoặc bị tắt, **When** giáo viên chấm tay, **Then** lưu nháp/công bố MUST vẫn hoạt động.
+1. **[AC1-US-GRD-05]** **Given** AI được bật, **When** giáo viên yêu cầu gợi ý, **Then** giao diện tiếp tục cho nhập điểm và hiển thị trạng thái từ dịch vụ.
+2. **[AC2-US-GRD-05]** **Given** AI lỗi hoặc bị tắt, **When** giáo viên chấm tay, **Then** lưu nháp/công bố MUST vẫn hoạt động.
+
+**History (US4):**
+- v1 (2026-12-07, Khánh): Khởi tạo.
+- v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề.
 
 ### Edge Cases
 
@@ -123,3 +137,4 @@ Giáo viên có thể yêu cầu và xem trạng thái gợi ý AI trên màn ch
 | 1.2 | 2026-12-29 | Vũ | Gộp thay đổi của PR #53: `AC-008-05` nêu rõ giao diện `hs-ket-qua`, nhãn đáp án thay UUID, bộ lọc và badge (`T-031`). |
 | 1.3 | 2026-12-30 | Vũ | Áp dụng `CR-11` / `D-18`: cập nhật `AC-008-04`, `AC-008-05`, `FR-GRD-06`, `NFR-SEC-02`, `SC-002` — mở đáp án Reading ngay sau khi `submitted` + `graded` (thay thế khóa `deadline + 30s` cũ), giữ chặn khi `in_progress` và kiểm tra chủ bài. |
 | 1.4 | 2026-12-31 | Vũ | Hoàn tất triển khai code & test cho `CR-11` (`UC-08`); chuyển trạng thái đặc tả từ `Draft for PO review` sang `Implemented`. |
+| 1.5 | 2026-12-31 | Quang | Áp dụng `CR-13` / `D-20`: dùng mã AC của `user-stories.md` (`AC<n>-<US>`) thay mã riêng `AC-008-xx`; ghi mã US ở tiêu đề User Story. Bảng mã cũ – mới: `docs/planning/ac-code-mapping.md`. Hành vi không đổi. |

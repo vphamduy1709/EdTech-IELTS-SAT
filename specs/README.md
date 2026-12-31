@@ -44,3 +44,6 @@ Ngoài danh sách trên, CR-12 (31/12/2026) thêm một feature đã có đặc 
 
 - Mỗi feature có 3 file cốt lõi: `spec.md`, `plan.md`, `tasks.md`.
 - Khi bắt đầu code bất kỳ task `T-xxx` nào, chỉ định AI đọc đúng thư mục `specs/<NNN-feature>/` tương ứng hoặc chạy `/speckit-implement`.
+- Mã AC trong `spec.md` lấy từ [`docs/requirements/user-stories.md`](../docs/requirements/user-stories.md), dạng `AC<n>-<US>` (ví dụ `AC2-US-CLS-01`). Spec chỉ bổ sung chi tiết kỹ thuật cho tiêu chí đó. Cần tiêu chí mới thì thêm vào `user-stories.md` trước.
+- Tiêu đề User Story trong spec ghi kèm mã US thật: `### User Story 1 (US-CLS-01, US-CLS-02) - ...`. Số 1, 2, 3 chỉ là thứ tự trong spec, dùng để `plan.md` và `tasks.md` tham chiếu.
+- `plan.md`, `tasks.md`, `research.md` viết trước 31/12/2026 còn mã cũ `AC-<spec>-<số>`; tra [`ac-code-mapping.md`](../docs/planning/ac-code-mapping.md).

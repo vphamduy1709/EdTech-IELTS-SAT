@@ -20,6 +20,8 @@
 
 > Ghi nhận T-023 ngày 06/12/2026: hoàn tất Spike tự lưu trên thiết bị (IndexedDB) & đồng bộ nền theo API-29/§7.2 với ADR đã PO duyệt tại `specs/005-exam-room-ui/spike-autosave-adr.md` và 36 Vitest test trong `frontend/src/features/exam-room/__tests__/`. Cập nhật `FR-TAKE-06`, `NFR-REL-01`, `NFR-REL-02`, `NFR-REL-03` sang `In Progress` (chờ tích hợp Attempt API thật ở Sprint 2 cho `TC-019`, `TC-020`, `TC-021`).
 
+> CR-13 ngày 31/12/2026: file test được chia lại theo UC và US, mã AC đổi sang dạng `AC<n>-<US>`. Tên file test trong các ghi nhận ở trên là tên tại thời điểm chạy; vị trí hiện tại của từng TC xem [`traceability.json`](traceability.json).
+
 | Requirement ID | Type | Module | Requirement | Priority | Related Use Case | Feature ID | Owner | Acceptance Criteria | Acceptance Status | Notes | Linked Task IDs | Task Count | Linked SP | Linked Test Case IDs | Implementation Status | Testing Status | Coverage Flag | Latest Planned End | Delivery Forecast |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | FR-AUTH-01 | FR | AUTH | Người dùng đăng ký bằng họ tên, email, mật khẩu (tối thiểu 8 ký tự) và chọn vai trò Teacher hoặc Student. Email là duy nhất. | MUST | UC-01 | F01 | Khánh | Đạt mô tả yêu cầu và kịch bản nghiệm thu của use case liên quan | Pending |  | T-014, T-015 | 2 | 5 | TC-001 | Done | Pass | OK | 2026-12-02 | On plan |

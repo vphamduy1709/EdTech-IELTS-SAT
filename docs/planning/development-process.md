@@ -27,9 +27,9 @@ Tài liệu này mô tả quy trình làm việc chuẩn hiện tại của nhó
 ### Bước 1: Nhận task & Kiểm tra Spec (`specs/`)
 1. Xem task `T-xxx` được giao trong [`sprint-plan.md`](sprint-plan.md) (hoặc Google Sheet `02 Sprint Planning`), kiểm tra cột `Dependencies` và `Definition of Done`.
 2. Mở thư mục `specs/<NNN-feature>/` tương ứng (VD: `specs/001-auth/` cho `T-014`, `T-015`).
-   - Đọc `spec.md` (yêu cầu `FR-*`, `BR-*`, kịch bản nghiệm thu), `plan.md` (API/file cần tạo), `tasks.md` (danh sách việc nhỏ).
+   - Đọc `spec.md` (yêu cầu `FR-*`, `BR-*`, kịch bản nghiệm thu kèm mã AC, ví dụ `AC2-US-CLS-01`), `plan.md` (API/file cần tạo), `tasks.md` (danh sách việc nhỏ).
    - Đối chiếu các `TC-xxx` liên quan trong [`testing-and-quality.md`](testing-and-quality.md).
-3. Nếu chuẩn bị làm một feature mới chưa có trong `specs/` (VD: sang Sprint 2 làm `F06`, `F07`), chạy chuỗi lệnh Spec Kit **`/speckit-specify` → `/speckit-plan` → `/speckit-tasks`** và để Product Owner (`Vũ`) duyệt `spec.md` trước khi code.
+3. Nếu chuẩn bị làm một feature mới chưa có trong `specs/` (VD: sang Sprint 2 làm `F06`, `F07`), chạy chuỗi lệnh Spec Kit **`/speckit-specify` → `/speckit-plan` → `/speckit-tasks`** và để Product Owner (`Vũ`) duyệt `spec.md` trước khi code. Mã AC lấy từ [`user-stories.md`](../requirements/user-stories.md); tiêu chí nào chưa có thì thêm vào đó trước rồi mới ghi vào spec.
 
 ### Bước 2: Tách nhánh & Triển khai theo `tasks.md`
 1. Luôn kéo `main` mới nhất và tạo nhánh riêng (tuyệt đối không code trực tiếp lên `main`):
@@ -45,11 +45,12 @@ Tài liệu này mô tả quy trình làm việc chuẩn hiện tại của nhó
 ### Bước 3: Viết Test & Cập nhật Traceability *(Bắt buộc theo Testing Guide)*
 Chi tiết mẫu code và lệnh chạy xem tại **[`testing-guide.md`](testing-guide.md)**. Tóm tắt quy trình bắt buộc trong PR:
 1. **Viết test đúng nơi:**
-   - Backend (`Vitest + Supertest`): `backend/src/modules/<module>/__tests__/*.test.ts` *(bắt buộc cho mọi task Backend; coverage phần nghiệp vụ `>= 60%`)*.
-   - Frontend (`Vitest + Testing Library`): `frontend/src/features/<feature>/__tests__/*.test.tsx`.
-   - E2E (`Playwright`, `1280×720`): `e2e/tests/*.spec.ts`.
-2. **Gắn tag truy vết:** Mọi test kiểm chứng cho `TC-xxx` trong [`testing-and-quality.md`](testing-and-quality.md) phải đặt tag `[FR-*][TC-xxx]` (hoặc `[NFR-*][TC-xxx]`) trong tên `describe` / `test` và **không dùng `.skip()`, `.only()`, `.fixme()`**.
-3. **Cập nhật [`traceability.json`](traceability.json):** Đổi `status` của `TC-xxx` từ `"pending"` → `"implemented"` và điền đường dẫn file test vào `"tests"`.
+   - Backend (`Vitest + Supertest`): `backend/src/modules/<module>/__tests__/UC-<nn>-<mô-tả>/US-<MODULE>-<nn>-<mô-tả>.test.ts` *(bắt buộc cho mọi task Backend; coverage phần nghiệp vụ `>= 60%`)*.
+   - Frontend (`Vitest + Testing Library`): cùng cách chia trong `frontend/src/features/<feature>/__tests__/`.
+   - E2E (`Playwright`, `1280×720`): `e2e/tests/UC-<nn>-<mô-tả>.spec.ts`.
+   - Test kỹ thuật dùng chung cho nhiều US nằm ngay trong `__tests__/`, đặt tên theo file code.
+2. **Gắn tag truy vết:** `describe` ghi `[UC][US][FR]`, từng `it`/`test` ghi `[TC-xxx][AC<n>-<US>]`, ví dụ `[TC-005][AC2-US-CLS-01] còn bài đang mở: không cho lưu trữ`. Test không thuộc TC nào thì chỉ ghi AC. **Không dùng `.skip()`, `.only()`, `.fixme()`**.
+3. **Cập nhật [`traceability.json`](traceability.json):** Đổi `status` của `TC-xxx` từ `"pending"` → `"implemented"` và điền đường dẫn file test vào `"tests"` và các AC được kiểm chứng vào `"acs"`.
 4. **Chạy kiểm tra toàn bộ ở máy trước khi push:**
    ```bash
    npm --prefix backend run lint && npm --prefix backend run build && npm --prefix backend run test:coverage

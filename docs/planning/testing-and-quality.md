@@ -8,6 +8,8 @@
 
 > CR-12 ngày 31/12/2026: thêm TC-067 đến TC-069 (SHOULD) cho trang giới thiệu (`FR-AUTH-04`, `T-082`), Not Run.
 
+> CR-13 ngày 31/12/2026: file test được chia lại theo UC và US, mã AC đổi sang dạng `AC<n>-<US>`. Tên file test ghi ở dưới là tên tại thời điểm chạy; vị trí hiện tại của từng TC xem [`traceability.json`](traceability.json).
+
 | Test Case ID | Related Requirement | Feature | Test Type | Test Scenario | Expected Result | Planned Sprint | Test Status | Actual Result | Bug ID | Severity | Tester | Fix Owner | Found in Sprint | Retest Status | Regression Required | Acceptance Status | Source |  | Tổng số test case | 69 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | TC-001 | FR-AUTH-01 | F01 | Integration | Đăng ký với email đã tồn tại hoặc mật khẩu dưới 8 ký tự | Bị từ chối kèm thông báo lỗi; email hợp lệ đăng ký được với vai trò đã chọn | S1 | Pass | Vitest pass (auth.test.ts); CI main 68716cf xanh; PR #9 |  |  | Vũ |  |  |  |  | Pending | FR-AUTH-01 |  | Pass | 21 |

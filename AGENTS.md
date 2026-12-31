@@ -32,6 +32,7 @@ This file is the entry point for AI coding agents working on this repository. Re
 | Sprint plan & task list (`T-001`..`T-082`) | [`docs/planning/sprint-plan.md`](docs/planning/sprint-plan.md) |
 | Development process & testing guide | [`docs/planning/development-process.md`](docs/planning/development-process.md), [`docs/planning/testing-guide.md`](docs/planning/testing-guide.md) |
 | QA test cases & traceability | [`docs/planning/testing-and-quality.md`](docs/planning/testing-and-quality.md), [`docs/planning/traceability-matrix.md`](docs/planning/traceability-matrix.md), [`docs/planning/traceability.json`](docs/planning/traceability.json) |
+| Old → new acceptance criteria codes (CR-13) | [`docs/planning/ac-code-mapping.md`](docs/planning/ac-code-mapping.md) |
 | Backend modules | [`backend/README.md`](backend/README.md) |
 | Frontend features | [`frontend/README.md`](frontend/README.md) |
 | E2E tests | [`e2e/README.md`](e2e/README.md) |
@@ -44,7 +45,11 @@ This file is the entry point for AI coding agents working on this repository. Re
 4. **Prisma & Supabase:** Put `schema.prisma` and migrations in `backend/prisma/`. Support `DATABASE_URL` (Supabase pooler) and `DIRECT_URL` (direct Postgres for migrations). Local dev runs PostgreSQL via Docker Compose.
 5. **Exam room UI:** Desktop-only (`>= 1280 x 720`), split-screen layout with independent scrolling, local auto-save (`<= 1s`, IndexedDB) and background sync (`<= 10s`).
 6. **Git workflow:** Never commit directly to `main`. Work on feature branches (`feat/...`, `fix/...`, `chore/...`), include tests (business logic coverage target `>= 60%`), and open a PR referencing the task/FR ID.
-7. **Test traceability (MANDATORY):** When implementing tests for any `TC-xxx` from `docs/planning/testing-and-quality.md`, include the tag `[FR-*][TC-xxx]` (e.g. `[FR-AUTH-01][TC-001]`) in the Vitest/Playwright `describe` or `test` title, update `docs/planning/traceability.json` (`status: "implemented"`, `tests: [...]`) in the same PR, and verify before opening the PR:
+7. **Test traceability (MANDATORY):** Follow `docs/planning/testing-guide.md` section 2. In short:
+   - Acceptance criteria are coded `AC<n>-<US>` (e.g. `AC2-US-CLS-01`) and issued only in `docs/requirements/user-stories.md`; specs and tests reuse the same code. Old `AC-NNN-XX` codes are listed in `docs/planning/ac-code-mapping.md`; never use them in new work.
+   - Backend/frontend story tests live at `__tests__/UC-<nn>-<desc>/US-<MODULE>-<nn>-<desc>.test.ts(x)`; technical tests stay directly in `__tests__/`, named after the code; E2E files are `e2e/tests/UC-<nn>-<desc>.spec.ts`.
+   - `describe` titles carry `[UC-xx][US-*][FR-*]`; every `it`/`test` title carries `[TC-xxx][AC<n>-<US>]` (AC only when no TC applies), e.g. `[TC-005][AC2-US-CLS-01] ...`. Never put TC or AC tags on `describe`.
+   - Update `docs/planning/traceability.json` (`status: "implemented"`, `tests: [...]`, `acs: [...]`) in the same PR, and verify before opening the PR:
    ```sh
    node scripts/check-traceability.mjs
    ```

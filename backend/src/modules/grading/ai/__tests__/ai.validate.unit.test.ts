@@ -8,22 +8,22 @@ const issue = { type: "GRAMMAR", quote: "people believes", explanation: "believe
 const valid = { scores: { TR: item, CC: item, LR: item, GRA: item }, issues: [issue] };
 const parse = (value: unknown) => parseSuggestion(JSON.stringify(value), essay);
 
-describe("[NFR-SEC-04][TC-036] AI result validation", () => {
-  it("maps a valid result to AISuggestionView", () => {
+describe("[NFR-SEC-04] AI result validation", () => {
+  it("[TC-036] maps a valid result to AISuggestionView", () => {
     expect(parse(valid)).toEqual({
       scores: ["TR", "CC", "LR", "GRA"].map((criterion) => ({ criterion, ...item })), issues: [issue],
     });
   });
 
-  it.each([0, 0.5, 9])("accepts band %s", (score) => {
+  it.each([0, 0.5, 9])("[TC-036] accepts band %s", (score) => {
     expect(parse({ ...valid, scores: { ...valid.scores, TR: { ...item, score } } })).not.toBeNull();
   });
 
-  it.each([-0.5, 6.25, 9.5, 10, "6.5", null])("rejects band %s", (score) => {
+  it.each([-0.5, 6.25, 9.5, 10, "6.5", null])("[TC-036] rejects band %s", (score) => {
     expect(parse({ ...valid, scores: { ...valid.scores, TR: { ...item, score } } })).toBeNull();
   });
 
-  it("rejects broken JSON, missing or unknown fields and empty text", () => {
+  it("[TC-036] rejects broken JSON, missing or unknown fields and empty text", () => {
     expect(parseSuggestion("{\"scores\":", essay)).toBeNull();
     expect(parseSuggestion("", essay)).toBeNull();
     const { TR, CC, LR } = valid.scores;
@@ -38,18 +38,18 @@ describe("[NFR-SEC-04][TC-036] AI result validation", () => {
     ]) expect(parse(bad)).toBeNull();
   });
 
-  it("requires every quote to exist in the essay, ignoring whitespace and quote style", () => {
+  it("[TC-036] requires every quote to exist in the essay, ignoring whitespace and quote style", () => {
     expect(parse({ ...valid, issues: [{ ...issue, quote: "that cars" }, { ...issue, quote: "It's a big" }] })).not.toBeNull();
     expect(parse({ ...valid, issues: [issue, { ...issue, quote: "never written" }] })).toBeNull();
   });
 
-  it("hashes prompt version and essay", () => {
+  it("[TC-036] hashes prompt version and essay", () => {
     expect(hashInput("v1", essay)).toBe(hashInput("v1", essay));
     expect(hashInput("v2", essay)).not.toBe(hashInput("v1", essay));
     expect(hashInput("v1", `${essay} `)).not.toBe(hashInput("v1", essay));
   });
 
-  it("keeps the mock provider output valid", async () => {
+  it("[TC-036] keeps the mock provider output valid", async () => {
     expect(parseSuggestion((await new MockAiProvider().suggest()).text, essay)).not.toBeNull();
   });
 });

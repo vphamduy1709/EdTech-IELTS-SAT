@@ -50,6 +50,7 @@ Thư mục `docs/` là **Single Source of Truth** cho toàn bộ nền tảng lu
 | [testing-and-quality.md](planning/testing-and-quality.md) | Kế hoạch kiểm thử và danh sách Test Cases (`TC-001`..`TC-069`) |
 | [testing-guide.md](planning/testing-guide.md) | Hướng dẫn viết, chạy và truy vết test (Vitest, Playwright, CI) |
 | [traceability.json](planning/traceability.json) | Registry ánh xạ `TC-001`..`TC-069` với code test thật |
+| [ac-code-mapping.md](planning/ac-code-mapping.md) | Bảng tra mã AC cũ (`AC-002-01`) sang mã mới (`AC1-US-CLS-01`), theo CR-13 |
 | [change-decision-log.md](planning/change-decision-log.md) | Nhật ký thay đổi phạm vi và các quyết định kỹ thuật (`CR-*`) |
 | [development-process.md](planning/development-process.md) | Quy trình phát triển 5 bước (Spec Kit → Code → Test → CI/PR → Nghiệm thu) |
 | [how-to-use-planning.md](planning/how-to-use-planning.md) | Hướng dẫn đọc và cập nhật bộ tài liệu lập kế hoạch |

@@ -21,7 +21,8 @@ The desktop-only exam room (`>= 1280 x 720`, `NFR-USA-01`) MUST persist answers 
 ### V. Automated Testing & Traceability Gate
 - Backend and frontend business logic MUST have unit and integration tests using **Vitest** with a minimum business-logic coverage target of **60%** (`NFR-MNT-01`, `T-024`).
 - Critical user flows (auth, authoring/publishing guard, offline exam taking & recovery, grading) MUST be covered by **Playwright** E2E tests in `e2e/`.
-- Traced test cases (`TC-001`..`TC-037`) MUST tag `[TC-xxx]` in their test title, be registered in `docs/planning/traceability.json`, and pass `node scripts/check-traceability.mjs` in CI without `.skip`/`.only`.
+- Acceptance criteria MUST use the code `AC<n>-<US>` (e.g. `AC2-US-CLS-01`), issued only in `docs/requirements/user-stories.md` and reused unchanged in `specs/*/spec.md` and tests.
+- Tests MUST be organized by use case and user story (`UC-<nn>-*/US-*-<nn>-*`), and every traced `it`/`test` title MUST carry its `[TC-xxx]` and `[AC<n>-<US>]` tags. Test cases MUST be registered in `docs/planning/traceability.json`, and pass `node scripts/check-traceability.mjs` in CI without `.skip`/`.only`.
 - No PR may weaken CI gates or bypass secret scanning (`gitleaks`).
 
 ## Confirmed Tech Stack & Constraints
@@ -40,10 +41,11 @@ The desktop-only exam room (`>= 1280 x 720`, `NFR-USA-01`) MUST persist answers 
 - When `docs/` or code changes affect requirements, update `docs/planning/traceability-matrix.md` and `specs/<NNN-feature>/` accordingly.
 - Whenever `docs/requirements/business-rules.md` (BR), `docs/requirements/use-case-specification.md` (UC), `docs/requirements/user-stories.md` (US), or any `specs/<NNN-feature>/spec.md` is modified, record the change in **two places**: (1) an inline `History` note directly underneath the modified item/section (using `<br>` inside Markdown tables so rows stay valid), and (2) a summary `## History` table at the end of the file, referencing the `CR-xx` / `D-xx` ID for business-rule changes.
 
-**Version**: 1.2.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-12-31
+**Version**: 1.3.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-12-31
 
 ## History
 
 - **1.0.0** (2026-11-29): Initial constitution ratified.
 - **1.1.0** (2026-12-30, PO Vũ): Amended Principle III per `CR-11` / `D-18` — Reading answer keys and per-question correctness are available to the attempt owner immediately after submission and grading (`submitted` + `graded`); safe exam payloads and `in_progress` attempts remain strictly key-free, and Listening stays gated until `due_at + 30s`.
 - **1.2.0** (2026-12-31, PO Vũ): Added dual-layer History rule (inline under modified item + summary table at end of file) for BR, UC, US, and feature specs.
+- **1.3.0** (2026-12-31, Quang): Amended Principle V per `CR-13` / `D-20` — acceptance criteria share one code across user stories, specs, and tests; tests are organized by use case and user story. Pending PO confirmation in the PR.

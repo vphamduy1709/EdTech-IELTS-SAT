@@ -32,7 +32,7 @@ function outcome(record: LocalDraftRecord, patch: Partial<ChangeOutcome> = {}): 
 }
 
 describe("localDraftStore (T-023 spike)", () => {
-  it("[NFR-REL-01][AC-005-07] writes five answers to IndexedDB within one second and restores them after a reload", async () => {
+  it("[AC1-US-TAKE-05][NFR-REL-01] writes five answers to IndexedDB within one second and restores them after a reload", async () => {
     const factory = new IDBFactory();
     const store = await IndexedDbDraftStore.open({ factory });
     const started = performance.now();

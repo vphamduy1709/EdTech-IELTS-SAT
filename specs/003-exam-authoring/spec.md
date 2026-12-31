@@ -8,7 +8,7 @@
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - Reading Exam Authoring with Dynamic Question Forms (Priority: P1)
+### User Story 1 (US-EXM-01, US-EXM-02, US-EXM-03) - Reading Exam Authoring with Dynamic Question Forms (Priority: P1)
 
 Là một Teacher, tôi muốn soạn đề Reading gồm 1–3 passage, mỗi passage có các nhóm câu hỏi kèm hướng dẫn, và form nhập tự thay đổi theo 3 dạng câu hỏi (`Multiple Choice`, `True/False/Not Given` hoặc `Yes/No/Not Given`, `Điền từ`).
 
@@ -18,13 +18,18 @@ Là một Teacher, tôi muốn soạn đề Reading gồm 1–3 passage, mỗi p
 
 **Acceptance Scenarios**:
 
-1. **[AC-003-01]** **Given** Teacher đang soạn đề Reading, **When** dán nội dung passage (1–3 passages), **Then** hệ thống giữ nguyên định dạng xuống dòng và chia đoạn (`BR-EXM-01`).
-2. **[AC-003-02]** **Given** Teacher thêm câu hỏi mới sau câu 5 dạng `TFNG`, **When** bấm Thêm câu, **Then** câu 6 mặc định chọn dạng `TFNG`; nếu đổi dạng câu đã có dữ liệu sang dạng khác thì hệ thống hỏi xác nhận trước khi xóa trường không tương thích (`BR-EXM-03`).
-3. **[AC-003-03]** **Given** Teacher thêm/xóa/đổi thứ tự câu hỏi hoặc nhóm câu trên đề chưa giao, **When** lưu đề, **Then** số thứ tự câu (`questions.number`) được đánh lại liên tục từ 1 đến hết đề (`FR-EXM-05`, `TC-011`).
+1. **[AC1-US-EXM-01]** **Given** Teacher đang soạn đề Reading, **When** dán nội dung passage (1–3 passages), **Then** hệ thống giữ nguyên định dạng xuống dòng và chia đoạn (`BR-EXM-01`).
+2. **[AC2-US-EXM-02]** **Given** Teacher thêm câu hỏi mới sau câu 5 dạng `TFNG`, **When** bấm Thêm câu, **Then** câu 6 mặc định chọn dạng `TFNG`; nếu đổi dạng câu đã có dữ liệu sang dạng khác thì hệ thống hỏi xác nhận trước khi xóa trường không tương thích (`BR-EXM-03`).
+3. **[AC1-US-EXM-03]** **Given** Teacher thêm/xóa/đổi thứ tự câu hỏi hoặc nhóm câu trên đề chưa giao, **When** lưu đề, **Then** số thứ tự câu (`questions.number`) được đánh lại liên tục từ 1 đến hết đề (`FR-EXM-05`, `TC-011`).
+4. **[AC1-US-EXM-02]** **Given** Teacher đang thêm câu hỏi, **When** chọn dạng True/False/Not Given, **Then** form chỉ còn ô nhận định, lựa chọn biến thể TFNG/YNNG và 3 nút đáp án; không còn ô nhập lựa chọn A–D (`FR-EXM-02`).
+
+**History (US1):**
+- v1 (2026-11-29, Team (Spec Kit)): Khởi tạo.
+- v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề; thêm kịch bản `AC1-US-EXM-02` (đã có trong `user-stories.md` nhưng spec chưa ghi).
 
 ---
 
-### User Story 2 - Writing Task 2 Authoring (Priority: P1)
+### User Story 2 (US-EXM-04) - Writing Task 2 Authoring (Priority: P1)
 
 Là một Teacher, tôi muốn tạo đề Writing Task 2 với đề bài và số từ tối thiểu (mặc định 250 từ) để giao bài viết cho học sinh.
 
@@ -34,11 +39,15 @@ Là một Teacher, tôi muốn tạo đề Writing Task 2 với đề bài và s
 
 **Acceptance Scenarios**:
 
-1. **[AC-003-04]** **Given** Teacher chọn tạo đề Writing, **When** không nhập số từ tối thiểu, **Then** hệ thống gán mặc định `250` (`FR-EXM-03`).
+1. **[AC1-US-EXM-04]** **Given** Teacher chọn tạo đề Writing, **When** không nhập số từ tối thiểu, **Then** hệ thống gán mặc định `250` (`FR-EXM-03`).
+
+**History (US2):**
+- v1 (2026-11-29, Team (Spec Kit)): Khởi tạo.
+- v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề.
 
 ---
 
-### User Story 3 - Draft, Publish Guard & Lock After Assignment (Priority: P1)
+### User Story 3 (US-EXM-04, US-EXM-05) - Draft, Publish Guard & Lock After Assignment (Priority: P1)
 
 Là một Teacher, tôi có thể lưu Nháp bất kỳ lúc nào; nhưng chỉ xuất bản được khi mọi câu đã đủ trường bắt buộc và có đáp án, và đề đã giao thì bị khóa nội dung/đáp án.
 
@@ -48,9 +57,14 @@ Là một Teacher, tôi có thể lưu Nháp bất kỳ lúc nào; nhưng chỉ 
 
 **Acceptance Scenarios**:
 
-1. **[AC-003-05]** **Given** đề Reading còn câu thiếu trường bắt buộc hoặc thiếu đáp án trong `question_keys`, **When** Teacher bấm Xuất bản (`POST /api/v1/exams/{examId}/publish`), **Then** server từ chối (`422 EXAM_INVALID`, `details[].path` trỏ tới câu lỗi), đề giữ trạng thái `draft`, giao diện đánh dấu câu lỗi và cuộn tới câu lỗi đầu tiên (`BR-EXM-06`).
-2. **[AC-003-06]** **Given** đề Writing có đề bài rỗng, **When** bấm Xuất bản, **Then** bị từ chối và giữ `draft`.
-3. **[AC-003-07]** **Given** đề đã được giao (`exams.locked_at IS NOT NULL`), **When** Teacher gửi yêu cầu sửa nội dung/câu hỏi/đáp án, **Then** server từ chối (`409 EXAM_LOCKED`); chỉ cho phép sửa tiêu đề (`PATCH /api/v1/exams/{examId}/title`) (`BR-EXM-07`).
+1. **[AC1-US-EXM-05]** **Given** đề Reading còn câu thiếu trường bắt buộc hoặc thiếu đáp án trong `question_keys`, **When** Teacher bấm Xuất bản (`POST /api/v1/exams/{examId}/publish`), **Then** server từ chối (`422 EXAM_INVALID`, `details[].path` trỏ tới câu lỗi), đề giữ trạng thái `draft`, giao diện đánh dấu câu lỗi và cuộn tới câu lỗi đầu tiên (`BR-EXM-06`).
+2. **[AC2-US-EXM-04]** **Given** đề Writing có đề bài rỗng, **When** bấm Xuất bản, **Then** bị từ chối và giữ `draft`.
+3. **[AC3-US-EXM-05]** **Given** đề đã được giao (`exams.locked_at IS NOT NULL`), **When** Teacher gửi yêu cầu sửa nội dung/câu hỏi/đáp án, **Then** server từ chối (`409 EXAM_LOCKED`); chỉ cho phép sửa tiêu đề (`PATCH /api/v1/exams/{examId}/title`) (`BR-EXM-07`).
+4. **[AC2-US-EXM-05]** **Given** đề còn thiếu đề bài, câu hỏi hoặc đáp án, **When** Teacher lưu nháp, **Then** server lưu thành công, đề giữ `draft` và đáp án đã xóa không còn trong dữ liệu (`FR-EXM-04`).
+
+**History (US3):**
+- v1 (2026-11-29, Team (Spec Kit)): Khởi tạo.
+- v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề; thêm kịch bản `AC2-US-EXM-05` (đã có trong `user-stories.md` nhưng spec chưa ghi).
 
 ---
 
@@ -94,3 +108,4 @@ Là một Teacher, tôi có thể lưu Nháp bất kỳ lúc nào; nhưng chỉ 
 | --- | --- | --- | --- |
 | 1.0 | 2026-11-29 | Team (Spec Kit) | Khởi tạo và phê duyệt đặc tả `003-exam-authoring` cho Sprint 1 (`FR-EXM-01..05`, `UC-04`). |
 | 1.1 | 2026-12-29 | Vũ | Bổ sung mã truy vết `AC-003-01..07` cho 7 kịch bản nghiệm thu và thêm mục History. |
+| 1.2 | 2026-12-31 | Quang | Áp dụng `CR-13` / `D-20`: dùng mã AC của `user-stories.md` (`AC<n>-<US>`) thay mã riêng `AC-003-xx`; ghi mã US ở tiêu đề User Story. Bảng mã cũ – mới: `docs/planning/ac-code-mapping.md`. Hành vi không đổi. |

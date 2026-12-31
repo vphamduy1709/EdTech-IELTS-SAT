@@ -4,6 +4,7 @@ import path from "node:path";
 const repoRoot = path.resolve(import.meta.dirname, "..");
 const qaDocPath = path.join(repoRoot, "docs/planning/testing-and-quality.md");
 const registryPath = path.join(repoRoot, "docs/planning/traceability.json");
+const userStoriesPath = path.join(repoRoot, "docs/requirements/user-stories.md");
 const specsDir = path.join(repoRoot, "specs");
 
 const CODE_TEST_DIRS = [
@@ -12,11 +13,21 @@ const CODE_TEST_DIRS = [
   "e2e/tests",
 ];
 const CODE_TEST_EXT_RE = /\.(test|spec)\.(ts|tsx|js|jsx)$/;
-const TC_TAG_RE = /\[(TC-\d{3})\]/g;
-const AC_TAG_RE = /\[(AC-\d{3}-\d{2})\]/g;
+const TC_ID_RE = /^TC-\d{3}$/;
+// Mã AC do user-stories.md cấp: AC<n>-US-<MODULE>-<STT>.
+const AC_ID_RE = /^AC\d+-(US-[A-Z]+-\d{2})$/;
+const OLD_AC_TAG_RE = /\[AC-\d{3}-\d{2}\]/g;
+// Chuỗi tiêu đề bắt đầu bằng một dãy tag, ví dụ "[TC-005][AC2-US-CLS-01] ...".
+const TAGGED_TITLE_RE = /(["'`])((?:\[[A-Za-z][\w-]*\])+)/g;
 const SPEC_DIR_RE = /^(\d{3})-/;
 // Dòng có mã AC, hoặc dòng "**Given**" chưa gắn mã (spec 007 có tiêu chí không viết theo Given/When/Then).
-const SCENARIO_LINE_RE = /^\s*\d+\.\s+(?:\*\*\[(AC-\d{3}-\d{2})\]\*\*\s|\*\*Given\*\*)/;
+const SCENARIO_LINE_RE = /^\s*\d+\.\s+(?:\*\*\[([^\]]+)\]\*\*\s|\*\*Given\*\*)/;
+// Test của một User Story nằm ở UC-<nn>-<mô-tả>/US-<MODULE>-<nn>-<mô-tả>.test.ts(x).
+const US_FILE_RE = /^(US-[A-Z]+-\d{2})-[a-z0-9-]+\.test\.tsx?$/;
+const UC_DIR_RE = /^(UC-\d{2})-[a-z0-9-]+$/;
+const E2E_FILE_RE = /^UC-\d{2}-[a-z0-9-]+\.spec\.ts$/;
+// smoke không thuộc Use Case nào; student-home thuộc UC-09, chưa đổi tên (CR-13).
+const E2E_NAME_EXCEPTIONS = new Set(["smoke.spec.ts", "student-home.spec.ts"]);
 const FORBIDDEN_SKIP_OR_ONLY_RE =
   /\b(it|test|describe)\.(skip|only|fixme)\s*\(|\b(xit|xtest|xdescribe|fit|fdescribe)\s*\(/;
 
@@ -62,7 +73,64 @@ function collectTestFiles(dirRel) {
   return results.sort();
 }
 
-function parseSpecAcceptanceCriteria(errors) {
+/** Đọc các User Story và mã AC đã cấp trong user-stories.md. */
+function parseUserStories(errors) {
+  const stories = new Map();
+  const issued = new Set();
+  let current = null;
+  fs.readFileSync(userStoriesPath, "utf8").split(/\r?\n/).forEach((line, i) => {
+    const heading = line.match(/^\*\*(US-[A-Z]+-\d{2}) – /);
+    if (heading) {
+      current = heading[1];
+      stories.set(current, new Set(line.match(/UC-\d{2}/g) ?? []));
+      return;
+    }
+    const ac = line.match(/^- \*\*(AC\d+-US-[A-Z]+-\d{2})\b/);
+    if (!ac) return;
+    if (ac[1].match(AC_ID_RE)[1] !== current) {
+      errors.push(`user-stories.md:${i + 1} defines ${ac[1]} under ${current}.`);
+    }
+    if (issued.has(ac[1])) errors.push(`user-stories.md:${i + 1} defines ${ac[1]} twice.`);
+    issued.add(ac[1]);
+  });
+  return { stories, issued };
+}
+
+/** Các tiêu đề describe/it/test có tag trong một file test. */
+function parseTaggedTitles(content) {
+  return [...content.matchAll(TAGGED_TITLE_RE)].map((m) => ({
+    line: content.slice(0, m.index).split("\n").length,
+    isDescribe: /\bdescribe(?:\.\w+)*\(\s*$/.test(content.slice(0, m.index)),
+    tags: [...m[2].matchAll(/\[([^\]]+)\]/g)].map((t) => t[1]),
+  }));
+}
+
+/** Kiểm tra tên file test; trả về mã US nếu file thuộc riêng một User Story. */
+function checkTestFileName(relTest, stories, errors) {
+  const parts = relTest.split("/");
+  const name = parts.at(-1);
+  if (relTest.startsWith("e2e/")) {
+    if (!E2E_FILE_RE.test(name) && !E2E_NAME_EXCEPTIONS.has(name)) {
+      errors.push(`${relTest}: E2E files must be named UC-<nn>-<description>.spec.ts.`);
+    }
+    return null;
+  }
+  const uc = parts.at(-2).match(UC_DIR_RE)?.[1];
+  const us = name.match(US_FILE_RE)?.[1];
+  if (!uc && !us && !/^U[CS]-/.test(name) && !/^UC-/.test(parts.at(-2))) return null;
+  if (!uc || !us) {
+    errors.push(`${relTest}: user story tests must be at UC-<nn>-<description>/US-<MODULE>-<nn>-<description>.test.ts(x).`);
+    return null;
+  }
+  if (!stories.has(us)) {
+    errors.push(`${relTest}: ${us} is not defined in user-stories.md.`);
+  } else if (!stories.get(us).has(uc)) {
+    errors.push(`${relTest}: ${us} belongs to ${[...stories.get(us)].join(", ")}, not ${uc}.`);
+  }
+  return us;
+}
+
+function parseSpecAcceptanceCriteria(issued, errors) {
   const specs = [];
   const acById = new Map();
   if (!fs.existsSync(specsDir)) {
@@ -73,7 +141,6 @@ function parseSpecAcceptanceCriteria(errors) {
     if (!entry.isDirectory()) continue;
     const dirMatch = entry.name.match(SPEC_DIR_RE);
     if (!dirMatch) continue;
-    const specNum = dirMatch[1];
     const specPath = path.join(specsDir, entry.name, "spec.md");
     if (!fs.existsSync(specPath)) continue;
 
@@ -97,20 +164,20 @@ function parseSpecAcceptanceCriteria(errors) {
         untaggedScenarios += 1;
         continue;
       }
-      if (!acId.startsWith(`AC-${specNum}-`)) {
-        errors.push(`${relSpec}:${i + 1} uses [${acId}] which does not match spec prefix AC-${specNum}-xx.`);
+      if (!issued.has(acId)) {
+        errors.push(`${relSpec}:${i + 1} uses [${acId}], which is not defined in user-stories.md.`);
+        continue;
       }
-      if (acById.has(acId)) {
-        errors.push(`Duplicate AC ID [${acId}] in ${relSpec}:${i + 1} (already defined in ${acById.get(acId).spec}).`);
-      } else {
-        acById.set(acId, { id: acId, spec: relSpec, specDir: entry.name, line: i + 1, tests: new Set() });
+      // Một AC được có nhiều kịch bản, kể cả ở nhiều spec; giữ vị trí đầu tiên để báo lỗi.
+      if (!acById.has(acId)) {
+        acById.set(acId, { id: acId, spec: relSpec, line: i + 1, tests: new Set() });
       }
-      acIds.push(acId);
+      if (!acIds.includes(acId)) acIds.push(acId);
     }
 
     const adopted = acIds.length > 0;
     if (adopted && untaggedScenarios > 0) {
-      errors.push(`${relSpec} has ${acIds.length} tagged AC(s) but ${untaggedScenarios} scenario(s) are still missing [AC-${specNum}-xx].`);
+      errors.push(`${relSpec} has ${acIds.length} tagged AC(s) but ${untaggedScenarios} scenario(s) are still missing [AC<n>-US-<MODULE>-<nn>].`);
     }
 
     specs.push({ specDir: entry.name, relSpec, totalScenarios, acIds, adopted });
@@ -127,6 +194,9 @@ function main() {
   }
   if (!fs.existsSync(registryPath)) {
     fail([`Missing traceability registry: ${registryPath}`]);
+  }
+  if (!fs.existsSync(userStoriesPath)) {
+    fail([`Missing user stories: ${userStoriesPath}`]);
   }
 
   const sourceIds = parseSourceTestCaseIds();
@@ -169,9 +239,6 @@ function main() {
           if (!content.includes(`[${entry.id}]`) && !content.includes(entry.id)) {
             errors.push(`${entry.id} is mapped to ${relTest}, but ${relTest} does not reference [${entry.id}].`);
           }
-          if (FORBIDDEN_SKIP_OR_ONLY_RE.test(content)) {
-            errors.push(`${relTest} contains .skip/.only/.fixme which is disallowed for traced tests.`);
-          }
         }
       }
     }
@@ -183,18 +250,58 @@ function main() {
     }
   }
 
-  // Scan specs/*/spec.md for Acceptance Criteria ([AC-NNN-XX])
-  const { specs, acById } = parseSpecAcceptanceCriteria(errors);
+  const { stories, issued } = parseUserStories(errors);
+  const { specs, acById } = parseSpecAcceptanceCriteria(issued, errors);
 
-  // Scan code test files for [TC-xxx] and [AC-xxx-yy] tags and ensure they are registered cleanly
+  // Đọc tag trên tiêu đề test: [TC-xxx] và [AC<n>-US-...] phải nằm ở it/test, không ở describe.
   const testFiles = CODE_TEST_DIRS.flatMap(collectTestFiles);
+  // TC -> AC đứng cùng tiêu đề; exact là các AC ở test chỉ gắn một TC nên chắc chắn thuộc TC đó.
+  const tcAcs = new Map();
   for (const relTest of testFiles) {
     const content = fs.readFileSync(path.join(repoRoot, relTest), "utf8");
-    const tags = new Set();
-    for (const m of content.matchAll(TC_TAG_RE)) {
-      tags.add(m[1]);
+    const fileUs = checkTestFileName(relTest, stories, errors);
+    const fileTcs = new Set();
+    let traced = false;
+
+    for (const old of new Set(content.match(OLD_AC_TAG_RE) ?? [])) {
+      errors.push(`${relTest} still uses the old code ${old}; see docs/planning/ac-code-mapping.md.`);
     }
-    for (const tag of tags) {
+
+    for (const { line, isDescribe, tags } of parseTaggedTitles(content)) {
+      const tcs = tags.filter((t) => TC_ID_RE.test(t));
+      const acs = tags.filter((t) => AC_ID_RE.test(t));
+      const malformed = tags.filter((t) => /^(TC|AC)/.test(t) && !TC_ID_RE.test(t) && !AC_ID_RE.test(t) && !/^AC-\d{3}-\d{2}$/.test(t));
+      for (const t of malformed) errors.push(`${relTest}:${line} has a malformed tag [${t}].`);
+      if (tcs.length + acs.length === 0) continue;
+      traced = true;
+      if (isDescribe) {
+        errors.push(`${relTest}:${line} puts ${[...tcs, ...acs].join(", ")} on a describe; put them on each it/test.`);
+        continue;
+      }
+      if (!E2E_NAME_EXCEPTIONS.has(path.basename(relTest)) && tags.slice(0, tcs.length + acs.length).join() !== [...tcs, ...acs].join()) {
+        errors.push(`${relTest}:${line} must start with [TC-xxx] tags, then [AC<n>-US-...] tags.`);
+      }
+      if (fileUs && acs.length > 0 && !acs[0].endsWith(`-${fileUs}`)) {
+        errors.push(`${relTest}:${line} starts with ${acs[0]}, but the file belongs to ${fileUs}.`);
+      }
+      for (const ac of acs) {
+        if (acById.has(ac)) acById.get(ac).tests.add(relTest);
+        else errors.push(`${relTest}:${line} tags [${ac}], which is not defined in ${issued.has(ac) ? "any specs/*/spec.md" : "user-stories.md"}.`);
+      }
+      for (const tc of tcs) {
+        fileTcs.add(tc);
+        if (!tcAcs.has(tc)) tcAcs.set(tc, { all: new Set(), exact: new Set() });
+        for (const ac of acs) {
+          tcAcs.get(tc).all.add(ac);
+          if (tcs.length === 1) tcAcs.get(tc).exact.add(ac);
+        }
+      }
+    }
+
+    if (traced && FORBIDDEN_SKIP_OR_ONLY_RE.test(content)) {
+      errors.push(`${relTest} contains .skip/.only/.fixme which is disallowed for traced tests.`);
+    }
+    for (const tag of fileTcs) {
       const entry = byId.get(tag);
       if (!entry) {
         errors.push(`${relTest} tags [${tag}], which is not defined in traceability.json.`);
@@ -204,21 +311,20 @@ function main() {
         );
       }
     }
+  }
 
-    const acTags = new Set();
-    for (const m of content.matchAll(AC_TAG_RE)) {
-      acTags.add(m[1]);
+  // `acs` của mỗi TC trong traceability.json phải khớp với tag trên tiêu đề test.
+  for (const entry of byId.values()) {
+    const found = tcAcs.get(entry.id) ?? { all: new Set(), exact: new Set() };
+    if (entry.status === "implemented" && !Array.isArray(entry.acs)) {
+      errors.push(`${entry.id} is implemented but has no \`acs\` list (use [] when it covers no acceptance criterion).`);
     }
-    if (acTags.size > 0 && FORBIDDEN_SKIP_OR_ONLY_RE.test(content)) {
-      errors.push(`${relTest} contains .skip/.only/.fixme which is disallowed for AC-traced tests.`);
+    const acs = entry.acs ?? [];
+    for (const ac of acs) {
+      if (!found.all.has(ac)) errors.push(`${entry.id} lists ${ac} in \`acs\`, but no test title has both tags.`);
     }
-    for (const acTag of acTags) {
-      const acEntry = acById.get(acTag);
-      if (!acEntry) {
-        errors.push(`${relTest} tags [${acTag}], which is not defined in any specs/*/spec.md.`);
-      } else {
-        acEntry.tests.add(relTest);
-      }
+    for (const ac of found.exact) {
+      if (!acs.includes(ac)) errors.push(`A test is tagged [${entry.id}][${ac}], but \`acs\` of ${entry.id} does not list ${ac}.`);
     }
   }
 
@@ -253,7 +359,7 @@ function main() {
   for (const ac of acById.values()) {
     const override = acStatusById.get(ac.id);
     if (ac.tests.size === 0 && !override) {
-      errors.push(`${ac.id} (${ac.spec}:${ac.line}) has no test referencing [${ac.id}] and is not declared in \`acStatus\`.`);
+      errors.push(`${ac.id} (${ac.spec}:${ac.line}) has no test tagged [${ac.id}] and is not declared in \`acStatus\`.`);
     } else if (ac.tests.size > 0 && override && override.status === "pending") {
       errors.push(`${ac.id} is marked "pending" in \`acStatus\` but is already covered by ${[...ac.tests].join(", ")}. Remove it from \`acStatus\`.`);
     }
@@ -281,10 +387,6 @@ function main() {
   const adoptedSpecs = specs.filter((s) => s.adopted);
   const pendingSpecs = specs.filter((s) => !s.adopted && s.totalScenarios > 0);
   if (adoptedSpecs.length > 0 || pendingSpecs.length > 0) {
-    let totalAutomated = 0;
-    let totalManual = 0;
-    let totalPending = 0;
-    const pendingList = [];
 
     console.log(`\nAC traceability (${adoptedSpecs.length}/${adoptedSpecs.length + pendingSpecs.length} specs with scenarios adopted):`);
     for (const s of adoptedSpecs) {
@@ -300,19 +402,23 @@ function main() {
           manual += 1;
         } else if (override?.status === "pending") {
           pending += 1;
-          pendingList.push(`${id} (${s.relSpec}:${ac.line}) — ${override.reason}`);
         }
       }
-      totalAutomated += automated;
-      totalManual += manual;
-      totalPending += pending;
       const parts = [`${automated} automated`];
       if (manual > 0) parts.push(`${manual} manual`);
       if (pending > 0) parts.push(`${pending} pending`);
       console.log(`  ${s.specDir}: ${parts.join(", ")} (total ${s.acIds.length})`);
     }
-    const totalAcs = totalAutomated + totalManual + totalPending;
-    console.log(`  Total: ${totalAutomated} automated, ${totalManual} manual, ${totalPending} pending (total ${totalAcs})`);
+    // Một AC có thể nằm ở nhiều spec nên tổng được đếm theo mã, không cộng các dòng trên.
+    const totalAcs = acById.size;
+    const uncovered = [...acById.values()].filter((ac) => ac.tests.size === 0);
+    const totalManual = uncovered.filter((ac) => acStatusById.get(ac.id).status === "manual").length;
+    const totalPending = uncovered.length - totalManual;
+    const totalAutomated = totalAcs - uncovered.length;
+    const pendingList = uncovered
+      .filter((ac) => acStatusById.get(ac.id).status === "pending")
+      .map((ac) => `${ac.id} (${ac.spec}:${ac.line}) — ${acStatusById.get(ac.id).reason}`);
+    console.log(`  Unique ACs: ${totalAutomated} automated, ${totalManual} manual, ${totalPending} pending (total ${totalAcs})`);
     if (pendingList.length > 0) {
       console.log("  Pending ACs (gaps to test):");
       for (const line of pendingList) {
