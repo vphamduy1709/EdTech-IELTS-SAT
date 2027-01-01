@@ -163,9 +163,9 @@ Bốn tiêu chí này đã có trong `user-stories.md` nhưng trước đây spe
 
 `CR-14` ngày 01/01/2027 tách các tiêu chí gộp nhiều kết quả và cấp thêm 17 mã mới, chủ yếu là luồng lỗi: `AC3`, `AC4`, `AC5-US-CLS-01`; `AC2-US-EXM-01`; `AC3-US-EXM-04`; `AC4`, `AC5-US-EXM-05`; `AC3`, `AC4-US-ASG-01`; `AC7`, `AC8-US-TAKE-05`; `AC6-US-TAKE-07`; `AC3-US-GRD-03`; `AC3-US-GRD-04`; `AC2-US-DSH-01`; `AC2-US-DSH-02`; `AC2-US-DSH-03`. Năm tiêu chí cũ dạng `AC1`, `AC2` của US-GRD-09, US-DSH-01, US-DSH-02 và US-DSH-03 được cấp mã đầy đủ.
 
-## Chưa đổi mã
+## Story chưa làm (CR-15)
 
-US-DSH-04, US-NTF, US-CLS-07 và các story còn lại của Sprint 3 (mới), Backlog vẫn ghi `AC1`, `AC2`. Đổi sang mã đầy đủ khi viết spec hoặc test cho story đó.
+Trước `CR-15`, 20 story của Listening, Speaking, Sprint 3 (mới) và Backlog ghi `AC1`, `AC2`. Nay `AC<n>` của story đó thành `AC<n>-<US>`, số giữ nguyên; phần AC gộp được tách ra hoặc thêm với số tiếp theo. Ví dụ `AC1` của US-CLS-07 tách thành `AC1-US-CLS-07` và `AC2-US-CLS-07`.
 
 ## TC cũ và phần đã tách ra (CR-14)
 
@@ -197,3 +197,36 @@ Trước `CR-14`, một TC có thể kiểm nhiều tiêu chí. Mã TC cũ đư�
 | `TC-056` | `AC1-US-GRD-09` | `TC-220` (AC2-US-GRD-09) |
 | `TC-067` | `AC1-US-AUTH-04` | `TC-083` (AC2-US-AUTH-04), `TC-084` (AC3-US-AUTH-04), `TC-085` (AC6-US-AUTH-04), `TC-086` (AC7-US-AUTH-04) |
 | `TC-069` | `AC5-US-AUTH-04` | `TC-087` (AC8-US-AUTH-04), `TC-088` (AC9-US-AUTH-04) |
+
+## TC của story chưa làm (CR-15)
+
+Các TC này chưa có test vì chưa có code. TC cũ thu hẹp còn một AC; phần còn lại chuyển sang mã mới.
+
+| TC cũ | AC còn lại của TC cũ | TC tách ra (AC) |
+| --- | --- | --- |
+| `TC-038` | `AC6-US-ASG-05` | — |
+| `TC-039` | `AC3-US-EXM-07` | `TC-241` (AC4-US-EXM-07) |
+| `TC-040` | `AC1-US-EXM-07` | `TC-238` (AC2-US-EXM-07), `TC-239` (AC2-US-EXM-07) |
+| `TC-041` | `AC3-US-AUTH-03` | `TC-236` (AC3-US-AUTH-03) |
+| `TC-042` | `AC1-US-EXM-08` | `TC-243` (AC2-US-EXM-08) |
+| `TC-043` | `AC1-US-ASG-05` | `TC-249` (AC3-US-ASG-05), `TC-250` (AC4-US-ASG-05), `TC-251` (AC5-US-ASG-05) |
+| `TC-044` | `AC1-US-TAKE-09` | `TC-252` (AC2-US-TAKE-09) |
+| `TC-045` | `AC2-US-TAKE-10` | `TC-254` (AC1-US-TAKE-10) |
+| `TC-046` | `AC2-US-TAKE-10` | — |
+| `TC-047` | `AC2-US-GRD-06` | — |
+| `TC-048` | `AC1-US-GRD-06` | — |
+| `TC-049` | `AC3-US-GRD-06` | — |
+| `TC-050` | `AC3-US-TAKE-11` | `TC-256` (AC1-US-TAKE-11), `TC-257` (AC2-US-TAKE-11) |
+| `TC-051` | `AC1-US-TAKE-12` | `TC-258` (AC2-US-TAKE-12) |
+| `TC-052` | `AC1-US-TAKE-13` | `TC-262` (AC3-US-TAKE-13) |
+| `TC-053` | `AC2-US-TAKE-13` | `TC-263` (AC4-US-TAKE-13), `TC-264` (AC4-US-TAKE-13) |
+| `TC-054` | `AC1-US-GRD-07` | `TC-266` (AC2-US-GRD-07), `TC-267` (AC3-US-GRD-07) |
+| `TC-055` | `AC2-US-GRD-08` | `TC-268` (AC1-US-GRD-08), `TC-269` (AC3-US-GRD-08) |
+| `TC-060` | `AC1-US-EXM-09` | — |
+| `TC-061` | `AC1-US-GRD-10` | — |
+| `TC-062` | `AC1-US-EXM-06` | `TC-140` (AC2-US-EXM-10), `TC-142` (AC4-US-EXM-10), `TC-143` (AC4-US-EXM-10) |
+| `TC-063` | `AC1-US-EXM-10` | `TC-139` (AC1-US-EXM-10), `TC-141` (AC3-US-EXM-10) |
+| `TC-064` | `AC5-US-EXM-10` | — |
+| `TC-065` | `AC1-US-GRD-11` | `TC-224` (AC2-US-GRD-11) |
+
+TC mới hoàn toàn: `TC-111` (AC1-US-CLS-07), `TC-112` (AC2-US-CLS-07), `TC-113` (AC3-US-CLS-07), `TC-133` (AC2-US-EXM-06), `TC-134` (AC2-US-EXM-09), `TC-135` (AC2-US-EXM-09), `TC-136` (AC3-US-EXM-09), `TC-137` (AC4-US-EXM-09), `TC-138` (AC5-US-EXM-09), `TC-221` (AC1-US-GRD-10), `TC-222` (AC2-US-GRD-10), `TC-223` (AC1-US-GRD-11), `TC-230` (AC1-US-DSH-04), `TC-231` (AC2-US-DSH-04), `TC-232` (AC1-US-NTF-01), `TC-233` (AC1-US-NTF-01), `TC-234` (AC1-US-NTF-02), `TC-235` (AC1-US-NTF-02), `TC-237` (AC3-US-EXM-05), `TC-240` (AC3-US-EXM-07), `TC-242` (AC5-US-EXM-07), `TC-244` (AC2-US-EXM-08), `TC-245` (AC3-US-EXM-08), `TC-246` (AC1-US-ASG-05), `TC-247` (AC2-US-ASG-05), `TC-248` (AC2-US-ASG-05), `TC-253` (AC3-US-TAKE-09), `TC-255` (AC3-US-TAKE-10), `TC-259` (AC3-US-TAKE-12), `TC-260` (AC3-US-TAKE-12), `TC-261` (AC4-US-TAKE-12), `TC-265` (AC5-US-TAKE-13), `TC-270` (AC3-US-GRD-08), `TC-271` (AC4-US-GRD-08), `TC-272` (AC5-US-GRD-08). `TC-274` (NFR-PERF-03) và `TC-275` (NFR-USA-02) là TC phi chức năng, không thuộc AC nào.

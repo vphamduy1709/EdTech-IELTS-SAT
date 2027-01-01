@@ -22,8 +22,6 @@ const CODE_EXT_RE = /\.(ts|tsx|css)$/;
 const TC_ID_RE = /^TC-\d{3}$/;
 // Mã AC do user-stories.md cấp: AC<n>-US-<MODULE>-<STT>.
 const AC_ID_RE = /^AC\d+-(US-[A-Z]+-\d{2})$/;
-// AC của story chưa được cấp mã mới, chỉ dùng trong cột Related AC, ví dụ US-TAKE-10/AC2*.
-const UNCODED_AC_RE = /^(US-[A-Z]+-\d{2})\/AC(\d+)\*$/;
 const OLD_AC_TAG_RE = /\[AC-\d{3}-\d{2}\]/g;
 // Chuỗi tiêu đề bắt đầu bằng một dãy tag, ví dụ "[TC-005][AC2-US-CLS-01] ...".
 const TAGGED_TITLE_RE = /(["'`])((?:\[[A-Za-z][\w-]*\])+)/g;
@@ -71,9 +69,9 @@ const sameSet = (a, b) => a.length === b.length && new Set([...a, ...b]).size ==
 
 /**
  * Cột Related AC của bảng test case phải khớp `ac` trong traceability.json và mã trong user-stories.md.
- * Một TC có tối đa một AC (CR-14); TC của story chưa cấp mã được ghi nhiều AC khi còn pending.
+ * Một TC có tối đa một AC (CR-14), kể cả TC của story chưa làm (CR-15).
  */
-function checkRelatedAcColumn(byId, issued, uncoded, errors) {
+function checkRelatedAcColumn(byId, issued, errors) {
   const rows = fs.readFileSync(qaDocPath, "utf8").split(/\r?\n/).filter((l) => l.startsWith("|")).map(splitRow);
   const col = rows.find((r) => r[0] === "Test Case ID")?.indexOf("Related AC") ?? -1;
   if (col < 0) {
@@ -85,17 +83,12 @@ function checkRelatedAcColumn(byId, issued, uncoded, errors) {
     if (!row[col]) errors.push(`testing-and-quality.md: ${tc} has an empty Related AC cell (use — when no AC applies).`);
     const items = listCell(row[col]);
     for (const item of items) {
-      const old = item.match(UNCODED_AC_RE);
-      if (!(old ? uncoded.get(old[1])?.has(old[2]) : issued.has(item))) {
+      if (!issued.has(item)) {
         errors.push(`testing-and-quality.md: ${tc} lists "${item}" in Related AC, which is not defined in user-stories.md.`);
       }
     }
     const entry = byId.get(tc);
     if (!entry) continue;
-    if (entry.status === "pending" && entry.ac === undefined) {
-      if (items.some((item) => AC_ID_RE.test(item))) errors.push(`${tc} has a coded AC in Related AC, so traceability.json needs \`ac\`.`);
-      continue;
-    }
     if (items.length > 1) errors.push(`testing-and-quality.md: ${tc} lists ${items.length} ACs; one test case checks at most one AC, so split it.`);
     if ((items[0] ?? null) !== (entry.ac ?? null)) {
       errors.push(`testing-and-quality.md: Related AC of ${tc} is ${items[0] ?? "—"}, but \`ac\` in traceability.json is ${entry.ac ?? "null"}.`);
@@ -136,7 +129,9 @@ function checkBrUcMapping(stories, errors) {
 
   const brToUc = new Map();
   const ucToBr = new Map();
-  for (const line of fs.readFileSync(matrixPath, "utf8").split(/\r?\n/)) {
+  // Phần AC-TC sinh tự động ở cuối file không thuộc hai bảng UC ↔ BR.
+  const manual = fs.readFileSync(matrixPath, "utf8").split("<!-- BEGIN AC-TC")[0];
+  for (const line of manual.split(/\r?\n/)) {
     if (!/^\| (BR-[A-Z]+-\d{2}|UC-\d{2}) \|/.test(line)) continue;
     const row = splitRow(line);
     const table = row[0].startsWith("BR") ? brToUc : ucToBr;
@@ -168,7 +163,35 @@ function checkBrUcMapping(stories, errors) {
       if (!brToUc.get(br)?.includes(uc)) errors.push(`${doc}: UC → BR maps ${uc} to ${br}, but BR → UC does not.`);
     }
   }
-  return brToUc.size;
+  return { mappedBrs: brToUc.size, brStories: new Map([...cited.keys()].map((br) => [br, brStories.get(br) ?? []])) };
+}
+
+/**
+ * `businessRules` trong traceability.json: mỗi BR phải có TC kiểm nó, hoặc ghi rõ phần còn thiếu ở `gap`.
+ * TC được chọn theo nội dung kiểm, không suy từ User Story; ít nhất một AC phải thuộc US có dẫn BR.
+ */
+function checkBrTestCases(rules, brStories, byId, errors) {
+  const seen = new Set();
+  for (const { id, testCases = [], gap } of rules) {
+    if (!brStories.has(id)) errors.push(`traceability.json: ${id} in \`businessRules\` is not defined in business-rules.md.`);
+    if (seen.has(id)) errors.push(`traceability.json: ${id} is listed twice in \`businessRules\`.`);
+    seen.add(id);
+    for (const tc of testCases) {
+      if (!byId.has(tc)) errors.push(`traceability.json: ${id} lists ${tc}, which does not exist.`);
+    }
+    if (testCases.length === 0) {
+      if (!gap) errors.push(`${id} has no test case; add one or explain what is missing in \`gap\`.`);
+      continue;
+    }
+    const acs = testCases.map((tc) => byId.get(tc)?.ac).filter(Boolean);
+    const us = brStories.get(id) ?? [];
+    if (!acs.some((ac) => us.some((story) => ac.endsWith(`-${story}`)))) {
+      errors.push(`${id}: none of its test cases belongs to a user story that cites it in user-stories.md ([${us.join(", ")}]).`);
+    }
+  }
+  for (const br of brStories.keys()) {
+    if (!seen.has(br)) errors.push(`${br} is missing from \`businessRules\` in traceability.json.`);
+  }
 }
 
 function collectFiles(dirRel, matches) {
@@ -225,7 +248,6 @@ function checkCodeAcComments(issued, acById, errors) {
 function parseUserStories(errors) {
   const stories = new Map();
   const issued = new Set();
-  const uncoded = new Map(); // US -> số AC, với story chưa cấp mã mới
   let current = null;
   fs.readFileSync(userStoriesPath, "utf8").split(/\r?\n/).forEach((line, i) => {
     const heading = line.match(/^\*\*(US-[A-Z]+-\d{2}) – /);
@@ -234,8 +256,8 @@ function parseUserStories(errors) {
       stories.set(current, new Set(line.match(/UC-\d{2}/g) ?? []));
       return;
     }
-    const plain = line.match(/^- \*\*AC(\d+)\b(?!-)/);
-    if (plain) uncoded.set(current, (uncoded.get(current) ?? new Set()).add(plain[1]));
+    const plain = line.match(/^- \*\*(AC\d+)\b(?!-)/);
+    if (plain) errors.push(`user-stories.md:${i + 1} must write ${plain[1]} as ${plain[1]}-${current}.`);
     const ac = line.match(/^- \*\*(AC\d+-US-[A-Z]+-\d{2})\b/);
     if (!ac) return;
     if (ac[1].match(AC_ID_RE)[1] !== current) {
@@ -244,7 +266,7 @@ function parseUserStories(errors) {
     if (issued.has(ac[1])) errors.push(`user-stories.md:${i + 1} defines ${ac[1]} twice.`);
     issued.add(ac[1]);
   });
-  return { stories, issued, uncoded };
+  return { stories, issued };
 }
 
 /** Các tiêu đề describe/it/test có tag trong một file test. */
@@ -401,9 +423,10 @@ function main() {
     }
   }
 
-  const { stories, issued, uncoded } = parseUserStories(errors);
-  checkRelatedAcColumn(byId, issued, uncoded, errors);
-  const mappedBrs = checkBrUcMapping(stories, errors);
+  const { stories, issued } = parseUserStories(errors);
+  checkRelatedAcColumn(byId, issued, errors);
+  const { mappedBrs, brStories } = checkBrUcMapping(stories, errors);
+  checkBrTestCases(registry.businessRules ?? [], brStories, byId, errors);
   const { specs, acById } = parseSpecAcceptanceCriteria(issued, errors);
 
   // Đọc tag trên tiêu đề test: [TC-xxx] và [AC<n>-US-...] phải nằm ở it/test, không ở describe.
@@ -485,7 +508,7 @@ function main() {
   for (const entry of byId.values()) {
     if (entry.acs !== undefined) errors.push(`${entry.id} uses \`acs\`; write \`ac\` with one code or null (CR-14).`);
     if (entry.ac === undefined) {
-      if (entry.status !== "pending") errors.push(`${entry.id} is ${entry.status} but has no \`ac\` (use null when it covers no acceptance criterion).`);
+      errors.push(`${entry.id} has no \`ac\` (use null when it covers no acceptance criterion).`);
       continue;
     }
     if (entry.ac === null) continue;
@@ -537,7 +560,7 @@ function main() {
 
   // Bảng tra AC → TC được sinh tự động, phải khớp với các file nguồn.
   if (!isAcTcTableCurrent()) {
-    errors.push("traceability-matrix.md: the US → AC → TC section is out of date. Run: node scripts/generate-ac-tc-table.mjs");
+    errors.push("traceability-matrix.md: the generated US/BR → AC → TC section is out of date. Run: node scripts/generate-ac-tc-table.mjs");
   }
 
   if (errors.length > 0) {

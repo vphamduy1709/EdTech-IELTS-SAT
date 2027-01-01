@@ -39,7 +39,9 @@ Quan hệ giữa các mã (`CR-14`): **một US có nhiều AC, một AC có nhi
 - Mỗi AC có ít nhất một TC cho kết quả chính, thêm TC cho từng nguyên nhân lỗi hoặc kết quả khác nhau.
 - Cùng nguyên nhân, chỉ khác giá trị nhập thì dùng một TC với `it.each`, gồm cả giá trị biên.
 - TC phi chức năng hoặc nghiệm thu chung (ví dụ TC-031, TC-035) được để trống AC.
-- Mã TC mới lấy số tiếp theo sau `TC-273`. Các số còn trống trong dải `TC-070..TC-273` đã giữ cho Listening, Speaking và story chưa làm.
+- Mã TC mới lấy số tiếp theo sau `TC-276`.
+- Story chưa làm cũng đã có AC và TC (`CR-15`), trạng thái `pending`. Khi viết test thì dùng lại các mã đó.
+- Business Rule cũng phải có TC: ghi TC kiểm BR đó vào `businessRules` trong `traceability.json`; phần nào của BR chưa có TC thì ghi ở `gap`.
 
 Ví dụ với `AC3-US-CLS-01` (chặn lưu trữ khi còn bài mở): `TC-092` là còn lượt làm chưa đóng, `TC-093` là còn bài chưa qua deadline.
 
@@ -96,7 +98,7 @@ Với mỗi TC đã có test, đổi `status` thành `"implemented"`, ghi đư�
 }
 ```
 
-Ghi cùng AC đó vào cột `Related AC` của TC trong [`testing-and-quality.md`](testing-and-quality.md), `—` nếu không có. TC của story chưa được cấp mã AC thì ghi dạng `US-TAKE-10/AC2*`; khi viết test cho story đó phải cấp mã và tách TC theo mục 2.2.
+Ghi cùng AC đó vào cột `Related AC` của TC trong [`testing-and-quality.md`](testing-and-quality.md), `—` nếu không có.
 
 AC đã có trong spec mà chưa có test thì khai trong `acStatus` với `status` là `pending` (hoặc `manual`) và `reason`. Có test rồi thì xóa dòng đó.
 
@@ -117,7 +119,7 @@ export async function archiveClass(...) {
 
 ### 2.7 Tra từ AC sang code, test và ngược lại
 
-Muốn biết một AC có những TC nào và nằm ở file test nào, xem mục "Ánh xạ User Story, AC và TC" ở cuối [`traceability-matrix.md`](traceability-matrix.md). Phần này sinh tự động: sau khi sửa `user-stories.md`, `testing-and-quality.md` hoặc `traceability.json`, chạy `node scripts/generate-ac-tc-table.mjs` rồi commit cùng.
+Muốn biết một AC có những TC nào và nằm ở file test nào, xem mục "Ánh xạ User Story, AC và TC" ở cuối [`traceability-matrix.md`](traceability-matrix.md). Muốn biết một BR được kiểm bằng TC nào, xem mục "Ánh xạ Business Rule, AC và TC" ngay sau đó. Hai bảng này sinh tự động: sau khi sửa `user-stories.md`, `testing-and-quality.md` hoặc `traceability.json`, chạy `node scripts/generate-ac-tc-table.mjs` rồi commit cùng.
 
 ```bash
 # AC này được xử lý ở đâu trong code?
@@ -147,7 +149,8 @@ Ngược lại, khi một test đỏ: AC trong tên test → tiêu chí cùng m�
 - test unit, integration có hơn một TC hoặc AC, hoặc có AC mà thiếu TC;
 - AC trên test khác với `ac` của TC, hoặc tập AC của test E2E khác với AC của các TC được khai;
 - test trong file của US hoặc E2E không có TC và không có `[TECH]`;
-- TC có hơn một AC (TC của story chưa cấp mã được miễn khi còn `pending`), hoặc AC có mã mà không có TC nào;
+- TC có hơn một AC, hoặc AC không có TC nào;
+- BR không có TC mà cũng không ghi `gap`, hoặc không TC nào của BR thuộc User Story có dẫn BR đó;
 - file của một US nằm sai thư mục UC, hoặc AC không thuộc US của file;
 - AC có trong spec nhưng không có test và không khai trong `acStatus`;
 - `tests` trong `traceability.json` lệch với tag thật;

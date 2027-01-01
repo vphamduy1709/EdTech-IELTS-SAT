@@ -576,14 +576,14 @@
     {
       "id": "TC-038",
       "requirements": [
-        "FR-ASG-05",
-        "FR-AUTH-03"
+        "FR-ASG-05"
       ],
       "feature": "F04",
       "testType": "Integration",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC6-US-ASG-05"
     },
     {
       "id": "TC-039",
@@ -595,19 +595,20 @@
       "testType": "Integration",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC3-US-EXM-07"
     },
     {
       "id": "TC-040",
       "requirements": [
-        "FR-EXM-08",
-        "NFR-SEC-06"
+        "FR-EXM-08"
       ],
       "feature": "F03",
       "testType": "Integration",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC1-US-EXM-07"
     },
     {
       "id": "TC-041",
@@ -619,7 +620,8 @@
       "testType": "Security",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC6-US-GRD-08"
     },
     {
       "id": "TC-042",
@@ -631,7 +633,8 @@
       "testType": "Integration",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC1-US-EXM-08"
     },
     {
       "id": "TC-043",
@@ -642,19 +645,20 @@
       "testType": "Integration",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC1-US-ASG-05"
     },
     {
       "id": "TC-044",
       "requirements": [
-        "FR-TAKE-11",
-        "NFR-REL-05"
+        "FR-TAKE-11"
       ],
       "feature": "F05",
       "testType": "E2E",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC1-US-TAKE-09"
     },
     {
       "id": "TC-045",
@@ -665,7 +669,8 @@
       "testType": "E2E",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC2-US-TAKE-10"
     },
     {
       "id": "TC-046",
@@ -676,18 +681,21 @@
       "testType": "Integration",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC2-US-TAKE-10"
     },
     {
       "id": "TC-047",
       "requirements": [
+        "FR-GRD-09",
         "NFR-SEC-02"
       ],
       "feature": "F06",
       "testType": "Security",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC2-US-GRD-06"
     },
     {
       "id": "TC-048",
@@ -698,7 +706,8 @@
       "testType": "Unit",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC1-US-GRD-06"
     },
     {
       "id": "TC-049",
@@ -709,7 +718,8 @@
       "testType": "Integration",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC3-US-GRD-06"
     },
     {
       "id": "TC-050",
@@ -721,7 +731,8 @@
       "testType": "E2E",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC3-US-TAKE-11"
     },
     {
       "id": "TC-051",
@@ -732,19 +743,20 @@
       "testType": "E2E",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC1-US-TAKE-12"
     },
     {
       "id": "TC-052",
       "requirements": [
-        "FR-TAKE-15",
-        "NFR-REL-04"
+        "FR-TAKE-15"
       ],
       "feature": "F05",
       "testType": "E2E",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC1-US-TAKE-13"
     },
     {
       "id": "TC-053",
@@ -756,7 +768,8 @@
       "testType": "Integration",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC2-US-TAKE-13"
     },
     {
       "id": "TC-054",
@@ -767,7 +780,8 @@
       "testType": "E2E",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC1-US-GRD-07"
     },
     {
       "id": "TC-055",
@@ -778,7 +792,8 @@
       "testType": "Integration",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC2-US-GRD-08"
     },
     {
       "id": "TC-056",
@@ -806,7 +821,8 @@
       "testType": "E2E",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": null
     },
     {
       "id": "TC-058",
@@ -817,7 +833,8 @@
       "testType": "Review",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": null
     },
     {
       "id": "TC-059",
@@ -828,19 +845,21 @@
       "testType": "Performance",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": null
     },
     {
       "id": "TC-060",
       "requirements": [
-        "FR-EXM-11",
-        "FR-TAKE-16"
+        "FR-TAKE-16",
+        "FR-EXM-11"
       ],
       "feature": "F03",
       "testType": "E2E",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC1-US-EXM-09"
     },
     {
       "id": "TC-061",
@@ -851,19 +870,20 @@
       "testType": "Unit",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC1-US-GRD-10"
     },
     {
       "id": "TC-062",
       "requirements": [
-        "FR-EXM-06",
-        "FR-EXM-12"
+        "FR-EXM-06"
       ],
       "feature": "F03",
       "testType": "Unit",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC1-US-EXM-06"
     },
     {
       "id": "TC-063",
@@ -874,7 +894,8 @@
       "testType": "Unit",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC1-US-EXM-10"
     },
     {
       "id": "TC-064",
@@ -885,7 +906,8 @@
       "testType": "E2E",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC5-US-EXM-10"
     },
     {
       "id": "TC-065",
@@ -896,7 +918,8 @@
       "testType": "Integration",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC1-US-GRD-11"
     },
     {
       "id": "TC-066",
@@ -907,7 +930,8 @@
       "testType": "Integration",
       "plannedSprint": "S3M",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": null
     },
     {
       "id": "TC-067",
@@ -1570,6 +1594,42 @@
       "ac": "AC1-US-CLS-06"
     },
     {
+      "id": "TC-111",
+      "requirements": [
+        "FR-CLS-07"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "Backlog",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC1-US-CLS-07"
+    },
+    {
+      "id": "TC-112",
+      "requirements": [
+        "FR-CLS-07"
+      ],
+      "feature": "F02",
+      "testType": "Security",
+      "plannedSprint": "Backlog",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC2-US-CLS-07"
+    },
+    {
+      "id": "TC-113",
+      "requirements": [
+        "FR-CLS-07"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "Backlog",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC3-US-CLS-07"
+    },
+    {
       "id": "TC-114",
       "requirements": [
         "FR-EXM-01"
@@ -1849,6 +1909,139 @@
         "frontend/src/features/exam/__tests__/UC-04-author-exam/US-EXM-05-publish-exam.test.tsx"
       ],
       "ac": "AC5-US-EXM-05"
+    },
+    {
+      "id": "TC-133",
+      "requirements": [
+        "FR-EXM-06"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "Backlog",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC2-US-EXM-06"
+    },
+    {
+      "id": "TC-134",
+      "requirements": [
+        "FR-EXM-11"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC2-US-EXM-09"
+    },
+    {
+      "id": "TC-135",
+      "requirements": [
+        "FR-EXM-11"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC2-US-EXM-09"
+    },
+    {
+      "id": "TC-136",
+      "requirements": [
+        "FR-EXM-11",
+        "FR-TAKE-16"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC3-US-EXM-09"
+    },
+    {
+      "id": "TC-137",
+      "requirements": [
+        "FR-EXM-11"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC4-US-EXM-09"
+    },
+    {
+      "id": "TC-138",
+      "requirements": [
+        "FR-EXM-11"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC5-US-EXM-09"
+    },
+    {
+      "id": "TC-139",
+      "requirements": [
+        "FR-EXM-13"
+      ],
+      "feature": "F03",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC1-US-EXM-10"
+    },
+    {
+      "id": "TC-140",
+      "requirements": [
+        "FR-EXM-12"
+      ],
+      "feature": "F03",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC2-US-EXM-10"
+    },
+    {
+      "id": "TC-141",
+      "requirements": [
+        "FR-EXM-13"
+      ],
+      "feature": "F03",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC3-US-EXM-10"
+    },
+    {
+      "id": "TC-142",
+      "requirements": [
+        "FR-EXM-12"
+      ],
+      "feature": "F03",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC4-US-EXM-10"
+    },
+    {
+      "id": "TC-143",
+      "requirements": [
+        "FR-EXM-12"
+      ],
+      "feature": "F03",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC4-US-EXM-10"
     },
     {
       "id": "TC-144",
@@ -2968,6 +3161,55 @@
       "ac": "AC2-US-GRD-09"
     },
     {
+      "id": "TC-221",
+      "requirements": [
+        "FR-GRD-13"
+      ],
+      "feature": "F06",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC1-US-GRD-10"
+    },
+    {
+      "id": "TC-222",
+      "requirements": [
+        "FR-GRD-13"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC2-US-GRD-10"
+    },
+    {
+      "id": "TC-223",
+      "requirements": [
+        "FR-GRD-14"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC1-US-GRD-11"
+    },
+    {
+      "id": "TC-224",
+      "requirements": [
+        "FR-GRD-14",
+        "NFR-SEC-02"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC2-US-GRD-11"
+    },
+    {
       "id": "TC-225",
       "requirements": [
         "FR-DSH-01"
@@ -3038,6 +3280,531 @@
       "ac": "AC2-US-DSH-03"
     },
     {
+      "id": "TC-230",
+      "requirements": [
+        "FR-DSH-03",
+        "NFR-PERF-04"
+      ],
+      "feature": "F07",
+      "testType": "Integration",
+      "plannedSprint": "Backlog",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC1-US-DSH-04"
+    },
+    {
+      "id": "TC-231",
+      "requirements": [
+        "FR-DSH-03"
+      ],
+      "feature": "F07",
+      "testType": "Security",
+      "plannedSprint": "Backlog",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC2-US-DSH-04"
+    },
+    {
+      "id": "TC-232",
+      "requirements": [
+        "FR-NTF-01"
+      ],
+      "feature": "F08",
+      "testType": "Integration",
+      "plannedSprint": "Backlog",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC1-US-NTF-01"
+    },
+    {
+      "id": "TC-233",
+      "requirements": [
+        "FR-NTF-01"
+      ],
+      "feature": "F08",
+      "testType": "Integration",
+      "plannedSprint": "Backlog",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC1-US-NTF-01"
+    },
+    {
+      "id": "TC-234",
+      "requirements": [
+        "FR-NTF-02"
+      ],
+      "feature": "F08",
+      "testType": "Integration",
+      "plannedSprint": "Backlog",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC1-US-NTF-02"
+    },
+    {
+      "id": "TC-235",
+      "requirements": [
+        "FR-NTF-02"
+      ],
+      "feature": "F08",
+      "testType": "Integration",
+      "plannedSprint": "Backlog",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC1-US-NTF-02"
+    },
+    {
+      "id": "TC-236",
+      "requirements": [
+        "NFR-SEC-05"
+      ],
+      "feature": "F06",
+      "testType": "Security",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC6-US-GRD-08"
+    },
+    {
+      "id": "TC-237",
+      "requirements": [
+        "FR-EXM-04"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC3-US-EXM-05"
+    },
+    {
+      "id": "TC-238",
+      "requirements": [
+        "FR-EXM-08",
+        "NFR-SEC-06"
+      ],
+      "feature": "F03",
+      "testType": "Security",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC2-US-EXM-07"
+    },
+    {
+      "id": "TC-239",
+      "requirements": [
+        "FR-EXM-08"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC2-US-EXM-07"
+    },
+    {
+      "id": "TC-240",
+      "requirements": [
+        "FR-EXM-10"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC3-US-EXM-07"
+    },
+    {
+      "id": "TC-241",
+      "requirements": [
+        "FR-EXM-07",
+        "FR-EXM-10"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC4-US-EXM-07"
+    },
+    {
+      "id": "TC-242",
+      "requirements": [
+        "FR-EXM-07"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC5-US-EXM-07"
+    },
+    {
+      "id": "TC-243",
+      "requirements": [
+        "FR-EXM-10"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC2-US-EXM-08"
+    },
+    {
+      "id": "TC-244",
+      "requirements": [
+        "FR-EXM-10"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC2-US-EXM-08"
+    },
+    {
+      "id": "TC-245",
+      "requirements": [
+        "FR-EXM-09"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC3-US-EXM-08"
+    },
+    {
+      "id": "TC-246",
+      "requirements": [
+        "FR-ASG-05"
+      ],
+      "feature": "F04",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC1-US-ASG-05"
+    },
+    {
+      "id": "TC-247",
+      "requirements": [
+        "FR-ASG-05"
+      ],
+      "feature": "F04",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC2-US-ASG-05"
+    },
+    {
+      "id": "TC-248",
+      "requirements": [
+        "FR-ASG-05"
+      ],
+      "feature": "F04",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC2-US-ASG-05"
+    },
+    {
+      "id": "TC-249",
+      "requirements": [
+        "FR-ASG-05"
+      ],
+      "feature": "F04",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC3-US-ASG-05"
+    },
+    {
+      "id": "TC-250",
+      "requirements": [
+        "FR-ASG-05"
+      ],
+      "feature": "F04",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC4-US-ASG-05"
+    },
+    {
+      "id": "TC-251",
+      "requirements": [
+        "FR-ASG-05"
+      ],
+      "feature": "F04",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC5-US-ASG-05"
+    },
+    {
+      "id": "TC-252",
+      "requirements": [
+        "FR-TAKE-11",
+        "NFR-REL-05"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC2-US-TAKE-09"
+    },
+    {
+      "id": "TC-253",
+      "requirements": [
+        "FR-TAKE-11"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC3-US-TAKE-09"
+    },
+    {
+      "id": "TC-254",
+      "requirements": [
+        "FR-TAKE-12"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC1-US-TAKE-10"
+    },
+    {
+      "id": "TC-255",
+      "requirements": [
+        "FR-TAKE-12"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC3-US-TAKE-10"
+    },
+    {
+      "id": "TC-256",
+      "requirements": [
+        "FR-TAKE-13",
+        "NFR-USA-03"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC1-US-TAKE-11"
+    },
+    {
+      "id": "TC-257",
+      "requirements": [
+        "FR-TAKE-13"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC2-US-TAKE-11"
+    },
+    {
+      "id": "TC-258",
+      "requirements": [
+        "FR-TAKE-14"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC2-US-TAKE-12"
+    },
+    {
+      "id": "TC-259",
+      "requirements": [
+        "FR-TAKE-14"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC3-US-TAKE-12"
+    },
+    {
+      "id": "TC-260",
+      "requirements": [
+        "FR-TAKE-14"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC3-US-TAKE-12"
+    },
+    {
+      "id": "TC-261",
+      "requirements": [
+        "FR-TAKE-14",
+        "NFR-TIME-03"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC4-US-TAKE-12"
+    },
+    {
+      "id": "TC-262",
+      "requirements": [
+        "FR-TAKE-15",
+        "NFR-REL-04"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC3-US-TAKE-13"
+    },
+    {
+      "id": "TC-263",
+      "requirements": [
+        "FR-TAKE-15",
+        "NFR-TIME-03"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC4-US-TAKE-13"
+    },
+    {
+      "id": "TC-264",
+      "requirements": [
+        "FR-TAKE-15",
+        "NFR-TIME-03"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC4-US-TAKE-13"
+    },
+    {
+      "id": "TC-265",
+      "requirements": [
+        "FR-TAKE-15"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC5-US-TAKE-13"
+    },
+    {
+      "id": "TC-266",
+      "requirements": [
+        "FR-GRD-10"
+      ],
+      "feature": "F06",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC2-US-GRD-07"
+    },
+    {
+      "id": "TC-267",
+      "requirements": [
+        "FR-GRD-10"
+      ],
+      "feature": "F06",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC3-US-GRD-07"
+    },
+    {
+      "id": "TC-268",
+      "requirements": [
+        "FR-GRD-11"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC1-US-GRD-08"
+    },
+    {
+      "id": "TC-269",
+      "requirements": [
+        "FR-GRD-11"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC3-US-GRD-08"
+    },
+    {
+      "id": "TC-270",
+      "requirements": [
+        "FR-GRD-11"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC3-US-GRD-08"
+    },
+    {
+      "id": "TC-271",
+      "requirements": [
+        "FR-GRD-11"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC4-US-GRD-08"
+    },
+    {
+      "id": "TC-272",
+      "requirements": [
+        "FR-GRD-11"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC5-US-GRD-08"
+    },
+    {
       "id": "TC-273",
       "requirements": [
         "FR-CLS-01"
@@ -3050,6 +3817,675 @@
         "backend/src/modules/attempt/__tests__/UC-02-manage-class/US-CLS-01-archived-class.test.ts"
       ],
       "ac": "AC4-US-CLS-01"
+    },
+    {
+      "id": "TC-274",
+      "requirements": [
+        "NFR-PERF-03"
+      ],
+      "feature": "F05",
+      "testType": "Performance",
+      "plannedSprint": "Backlog",
+      "status": "pending",
+      "tests": [],
+      "ac": null
+    },
+    {
+      "id": "TC-275",
+      "requirements": [
+        "NFR-USA-02"
+      ],
+      "feature": "F09",
+      "testType": "Review",
+      "plannedSprint": "Backlog",
+      "status": "pending",
+      "tests": [],
+      "ac": null
+    },
+    {
+      "id": "TC-276",
+      "requirements": [
+        "NFR-SEC-05"
+      ],
+      "feature": "F03",
+      "testType": "Security",
+      "plannedSprint": "S3M",
+      "status": "pending",
+      "tests": [],
+      "ac": "AC6-US-EXM-07"
+    }
+  ],
+  "businessRules": [
+    {
+      "id": "BR-AUTH-01",
+      "testCases": [
+        "TC-001",
+        "TC-070",
+        "TC-071",
+        "TC-072",
+        "TC-073"
+      ]
+    },
+    {
+      "id": "BR-AUTH-02",
+      "testCases": [
+        "TC-001",
+        "TC-070"
+      ]
+    },
+    {
+      "id": "BR-AUTH-03",
+      "testCases": [
+        "TC-071",
+        "TC-072"
+      ]
+    },
+    {
+      "id": "BR-AUTH-04",
+      "testCases": [
+        "TC-004"
+      ],
+      "gap": "Việc không ghi mật khẩu vào log mới được kiểm tra bằng tay (T-037), chưa có test tự động."
+    },
+    {
+      "id": "BR-AUTH-05",
+      "testCases": [
+        "TC-002",
+        "TC-003",
+        "TC-076",
+        "TC-161"
+      ]
+    },
+    {
+      "id": "BR-AUTH-06",
+      "testCases": [
+        "TC-075"
+      ]
+    },
+    {
+      "id": "BR-AUTH-07",
+      "testCases": [
+        "TC-079",
+        "TC-080",
+        "TC-081",
+        "TC-082",
+        "TC-209",
+        "TC-227",
+        "TC-229"
+      ]
+    },
+    {
+      "id": "BR-AUTH-08",
+      "testCases": [
+        "TC-214",
+        "TC-218"
+      ]
+    },
+    {
+      "id": "BR-CLS-01",
+      "testCases": [
+        "TC-005",
+        "TC-090",
+        "TC-096"
+      ]
+    },
+    {
+      "id": "BR-CLS-02",
+      "testCases": [
+        "TC-091",
+        "TC-092",
+        "TC-093",
+        "TC-094",
+        "TC-095",
+        "TC-148",
+        "TC-273"
+      ]
+    },
+    {
+      "id": "BR-CLS-03",
+      "testCases": [
+        "TC-005",
+        "TC-097",
+        "TC-101"
+      ]
+    },
+    {
+      "id": "BR-CLS-04",
+      "testCases": [
+        "TC-006",
+        "TC-098"
+      ]
+    },
+    {
+      "id": "BR-CLS-05",
+      "testCases": [
+        "TC-100",
+        "TC-101",
+        "TC-102"
+      ]
+    },
+    {
+      "id": "BR-CLS-06",
+      "testCases": [
+        "TC-099",
+        "TC-103",
+        "TC-104",
+        "TC-105",
+        "TC-106"
+      ]
+    },
+    {
+      "id": "BR-CLS-07",
+      "testCases": [
+        "TC-007",
+        "TC-107",
+        "TC-108"
+      ]
+    },
+    {
+      "id": "BR-CLS-08",
+      "testCases": [
+        "TC-109",
+        "TC-110"
+      ]
+    },
+    {
+      "id": "BR-CLS-09",
+      "testCases": [
+        "TC-111",
+        "TC-112",
+        "TC-113"
+      ]
+    },
+    {
+      "id": "BR-EXM-01",
+      "testCases": [
+        "TC-114",
+        "TC-115"
+      ]
+    },
+    {
+      "id": "BR-EXM-02",
+      "testCases": [
+        "TC-011",
+        "TC-120"
+      ]
+    },
+    {
+      "id": "BR-EXM-03",
+      "testCases": [
+        "TC-118",
+        "TC-119"
+      ]
+    },
+    {
+      "id": "BR-EXM-04",
+      "testCases": [
+        "TC-008",
+        "TC-062",
+        "TC-116",
+        "TC-117",
+        "TC-124",
+        "TC-126",
+        "TC-140",
+        "TC-203"
+      ],
+      "gap": "Chưa có test cho giới hạn 2–6 lựa chọn của Multiple Choice."
+    },
+    {
+      "id": "BR-EXM-05",
+      "testCases": [
+        "TC-009",
+        "TC-121",
+        "TC-123"
+      ]
+    },
+    {
+      "id": "BR-EXM-06",
+      "testCases": [
+        "TC-010",
+        "TC-122",
+        "TC-124",
+        "TC-125",
+        "TC-127",
+        "TC-130",
+        "TC-131"
+      ]
+    },
+    {
+      "id": "BR-EXM-07",
+      "testCases": [
+        "TC-128",
+        "TC-129",
+        "TC-237"
+      ]
+    },
+    {
+      "id": "BR-EXM-08",
+      "testCases": [
+        "TC-241",
+        "TC-242"
+      ]
+    },
+    {
+      "id": "BR-EXM-09",
+      "testCases": [
+        "TC-040",
+        "TC-238",
+        "TC-239"
+      ]
+    },
+    {
+      "id": "BR-EXM-10",
+      "testCases": [
+        "TC-042",
+        "TC-245"
+      ]
+    },
+    {
+      "id": "BR-EXM-11",
+      "testCases": [
+        "TC-039",
+        "TC-042",
+        "TC-240",
+        "TC-241",
+        "TC-243",
+        "TC-244"
+      ]
+    },
+    {
+      "id": "BR-EXM-12",
+      "testCases": [
+        "TC-060",
+        "TC-134",
+        "TC-135",
+        "TC-136",
+        "TC-137",
+        "TC-138"
+      ]
+    },
+    {
+      "id": "BR-EXM-13",
+      "testCases": [
+        "TC-062",
+        "TC-063",
+        "TC-064",
+        "TC-139",
+        "TC-141",
+        "TC-142",
+        "TC-143"
+      ]
+    },
+    {
+      "id": "BR-ASG-01",
+      "testCases": [
+        "TC-012",
+        "TC-082",
+        "TC-144",
+        "TC-147",
+        "TC-250"
+      ]
+    },
+    {
+      "id": "BR-ASG-02",
+      "testCases": [
+        "TC-145",
+        "TC-146"
+      ]
+    },
+    {
+      "id": "BR-ASG-03",
+      "testCases": [
+        "TC-159",
+        "TC-160",
+        "TC-167"
+      ]
+    },
+    {
+      "id": "BR-ASG-04",
+      "testCases": [
+        "TC-149",
+        "TC-150",
+        "TC-152"
+      ]
+    },
+    {
+      "id": "BR-ASG-05",
+      "testCases": [
+        "TC-153",
+        "TC-154"
+      ]
+    },
+    {
+      "id": "BR-ASG-06",
+      "testCases": [
+        "TC-013",
+        "TC-152",
+        "TC-247",
+        "TC-248"
+      ]
+    },
+    {
+      "id": "BR-ASG-07",
+      "testCases": [
+        "TC-151"
+      ]
+    },
+    {
+      "id": "BR-ASG-08",
+      "testCases": [
+        "TC-014"
+      ]
+    },
+    {
+      "id": "BR-ASG-09",
+      "testCases": [
+        "TC-043",
+        "TC-246",
+        "TC-249"
+      ]
+    },
+    {
+      "id": "BR-ASG-10",
+      "testCases": [
+        "TC-247",
+        "TC-248"
+      ]
+    },
+    {
+      "id": "BR-ASG-11",
+      "testCases": [
+        "TC-251"
+      ]
+    },
+    {
+      "id": "BR-TAKE-01",
+      "testCases": [
+        "TC-016",
+        "TC-017",
+        "TC-018",
+        "TC-024",
+        "TC-156",
+        "TC-157",
+        "TC-168",
+        "TC-169"
+      ]
+    },
+    {
+      "id": "BR-TAKE-02",
+      "testCases": [
+        "TC-015",
+        "TC-021",
+        "TC-158"
+      ]
+    },
+    {
+      "id": "BR-TAKE-03",
+      "testCases": [
+        "TC-019",
+        "TC-020",
+        "TC-178",
+        "TC-194",
+        "TC-195"
+      ]
+    },
+    {
+      "id": "BR-TAKE-04",
+      "testCases": [
+        "TC-021",
+        "TC-180",
+        "TC-181",
+        "TC-182",
+        "TC-183"
+      ]
+    },
+    {
+      "id": "BR-TAKE-05",
+      "testCases": [
+        "TC-022",
+        "TC-185",
+        "TC-186"
+      ]
+    },
+    {
+      "id": "BR-TAKE-06",
+      "testCases": [
+        "TC-015",
+        "TC-023",
+        "TC-194",
+        "TC-195",
+        "TC-199",
+        "TC-200"
+      ]
+    },
+    {
+      "id": "BR-TAKE-07",
+      "testCases": [
+        "TC-047",
+        "TC-155",
+        "TC-174",
+        "TC-208"
+      ]
+    },
+    {
+      "id": "BR-TAKE-08",
+      "testCases": [
+        "TC-044",
+        "TC-252",
+        "TC-253"
+      ]
+    },
+    {
+      "id": "BR-TAKE-09",
+      "testCases": [
+        "TC-254",
+        "TC-255"
+      ]
+    },
+    {
+      "id": "BR-TAKE-10",
+      "testCases": [
+        "TC-045",
+        "TC-046"
+      ]
+    },
+    {
+      "id": "BR-TAKE-11",
+      "testCases": [
+        "TC-050",
+        "TC-256"
+      ]
+    },
+    {
+      "id": "BR-TAKE-12",
+      "testCases": [
+        "TC-051",
+        "TC-258",
+        "TC-259",
+        "TC-260"
+      ]
+    },
+    {
+      "id": "BR-TAKE-13",
+      "testCases": [
+        "TC-052",
+        "TC-262"
+      ]
+    },
+    {
+      "id": "BR-TAKE-14",
+      "testCases": [
+        "TC-053",
+        "TC-261",
+        "TC-263",
+        "TC-264"
+      ]
+    },
+    {
+      "id": "BR-TAKE-15",
+      "testCases": [
+        "TC-265",
+        "TC-266",
+        "TC-272"
+      ]
+    },
+    {
+      "id": "BR-GRD-01",
+      "testCases": [
+        "TC-025",
+        "TC-187",
+        "TC-203",
+        "TC-204",
+        "TC-205"
+      ]
+    },
+    {
+      "id": "BR-GRD-02",
+      "testCases": [
+        "TC-026",
+        "TC-155",
+        "TC-208",
+        "TC-209",
+        "TC-220"
+      ]
+    },
+    {
+      "id": "BR-GRD-03",
+      "testCases": [
+        "TC-027",
+        "TC-029",
+        "TC-210"
+      ]
+    },
+    {
+      "id": "BR-GRD-04",
+      "testCases": [
+        "TC-028"
+      ]
+    },
+    {
+      "id": "BR-GRD-05",
+      "testCases": [
+        "TC-029",
+        "TC-211",
+        "TC-212"
+      ]
+    },
+    {
+      "id": "BR-GRD-06",
+      "testCases": [
+        "TC-036",
+        "TC-214",
+        "TC-215",
+        "TC-216",
+        "TC-217",
+        "TC-218",
+        "TC-219"
+      ]
+    },
+    {
+      "id": "BR-GRD-07",
+      "testCases": [
+        "TC-048",
+        "TC-250"
+      ]
+    },
+    {
+      "id": "BR-GRD-08",
+      "testCases": [
+        "TC-047",
+        "TC-049"
+      ]
+    },
+    {
+      "id": "BR-GRD-09",
+      "testCases": [
+        "TC-054",
+        "TC-267"
+      ]
+    },
+    {
+      "id": "BR-GRD-10",
+      "testCases": [
+        "TC-055"
+      ]
+    },
+    {
+      "id": "BR-GRD-11",
+      "testCases": [
+        "TC-055",
+        "TC-268",
+        "TC-269",
+        "TC-270",
+        "TC-271"
+      ]
+    },
+    {
+      "id": "BR-GRD-12",
+      "testCases": [
+        "TC-061",
+        "TC-221",
+        "TC-222"
+      ]
+    },
+    {
+      "id": "BR-DSH-01",
+      "testCases": [
+        "TC-030",
+        "TC-225"
+      ]
+    },
+    {
+      "id": "BR-DSH-02",
+      "testCases": [
+        "TC-226",
+        "TC-227",
+        "TC-228",
+        "TC-229"
+      ]
+    },
+    {
+      "id": "BR-DSH-03",
+      "testCases": [
+        "TC-230",
+        "TC-231"
+      ]
+    },
+    {
+      "id": "BR-DSH-04",
+      "testCases": [
+        "TC-037"
+      ]
+    },
+    {
+      "id": "BR-NTF-01",
+      "testCases": [
+        "TC-232",
+        "TC-233",
+        "TC-234",
+        "TC-235"
+      ]
+    },
+    {
+      "id": "BR-MED-01",
+      "testCases": [
+        "TC-041",
+        "TC-236",
+        "TC-276"
+      ]
+    },
+    {
+      "id": "BR-MED-02",
+      "testCases": [
+        "TC-041"
+      ]
+    },
+    {
+      "id": "BR-MED-03",
+      "testCases": [
+        "TC-066",
+        "TC-257"
+      ]
     }
   ]
 }

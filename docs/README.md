@@ -46,10 +46,10 @@ Thư mục `docs/` là **Single Source of Truth** cho toàn bộ nền tảng lu
 | Tài liệu | Nội dung chính |
 |---|---|
 | [sprint-plan.md](planning/sprint-plan.md) | Phân công nhân sự, Sprint Goals, DoD và danh sách Task (`T-001`..`T-083`) |
-| [traceability-matrix.md](planning/traceability-matrix.md) | Ma trận truy vết `FR/NFR ↔ Use Case ↔ Task ↔ Test Case` hai bảng `UC → BR`, `BR → UC`, và bảng `US → AC → TC → file test` (sinh tự động) |
-| [testing-and-quality.md](planning/testing-and-quality.md) | Kế hoạch kiểm thử và danh sách Test Cases (212 TC, mã `TC-001`..`TC-273`) |
+| [traceability-matrix.md](planning/traceability-matrix.md) | Ma trận truy vết `FR/NFR ↔ Use Case ↔ Task ↔ Test Case` hai bảng `UC → BR`, `BR → UC`, bảng `US → AC → TC → file test` và bảng `BR → AC → TC` (sinh tự động) |
+| [testing-and-quality.md](planning/testing-and-quality.md) | Kế hoạch kiểm thử và danh sách Test Cases (276 TC, mã `TC-001`..`TC-276`) |
 | [testing-guide.md](planning/testing-guide.md) | Hướng dẫn viết, chạy và truy vết test (Vitest, Playwright, CI) |
-| [traceability.json](planning/traceability.json) | Registry ánh xạ 212 TC với AC và code test thật |
+| [traceability.json](planning/traceability.json) | Registry ánh xạ 276 TC với AC và code test thật, và 76 BR với TC |
 | [ac-code-mapping.md](planning/ac-code-mapping.md) | Bảng tra mã AC cũ (`AC-002-01`) sang mã mới (`AC1-US-CLS-01`), theo CR-13 |
 | [change-decision-log.md](planning/change-decision-log.md) | Nhật ký thay đổi phạm vi và các quyết định kỹ thuật (`CR-*`) |
 | [development-process.md](planning/development-process.md) | Quy trình phát triển 5 bước (Spec Kit → Code → Test → CI/PR → Nghiệm thu) |
