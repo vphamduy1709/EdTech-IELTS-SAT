@@ -25,7 +25,7 @@ Là một Guest (Teacher hoặc Student), tôi muốn đăng ký tài khoản b�
 - v1 (2026-11-29, Team): Khởi tạo.
 - v2 (2026-12-31, PO Vũ): `CR-12` / `D-19` — `AC-001-01` đổi tên nút "Đăng ký" thành "Tạo tài khoản"; hành vi giữ nguyên.
 - v3 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề.
-- v4 (2027-01-01, Quang): `CR-14` / `D-21` — `AC2-US-AUTH-01` thêm trường hợp bỏ trống ô bắt buộc.
+- v4 (2027-01-01, Quang): `CR-13` / `D-20` — `AC2-US-AUTH-01` thêm trường hợp bỏ trống ô bắt buộc.
 
 ---
 
@@ -67,7 +67,7 @@ Là hệ thống, mọi API nghiệp vụ phải kiểm tra xác thực, vai tr�
 **History (US3):**
 - v1 (2026-11-29, Team (Spec Kit)): Khởi tạo.
 - v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề; thêm kịch bản `AC2-US-AUTH-03` (đã có trong `user-stories.md` nhưng spec chưa ghi).
-- v3 (2027-01-01, Quang): `CR-14` / `D-21` — `AC1-US-AUTH-03` ghi rõ lớp không ghi danh trả `404` như hệ thống đang làm.
+- v3 (2027-01-01, Quang): `CR-13` / `D-20` — `AC1-US-AUTH-03` ghi rõ lớp không ghi danh trả `404` như hệ thống đang làm.
 
 ---
 
@@ -111,4 +111,4 @@ Là hệ thống, mọi API nghiệp vụ phải kiểm tra xác thực, vai tr�
 | 1.1 | 2026-12-28 | Vũ | Bổ sung mã truy vết `AC-001-01..08` cho 8 kịch bản nghiệm thu và thêm mục History. |
 | 1.2 | 2026-12-31 | Vũ | Áp dụng `CR-12` / `D-19`: `AC-001-01` đổi tên nút thành "Tạo tài khoản"; trang giới thiệu và cách mở form đặc tả ở `specs/015-landing-login`. |
 | 1.3 | 2026-12-31 | Quang | Áp dụng `CR-13` / `D-20`: dùng mã AC của `user-stories.md` (`AC<n>-<US>`) thay mã riêng `AC-001-xx`; ghi mã US ở tiêu đề User Story. Bảng mã cũ – mới: `docs/planning/ac-code-mapping.md`. Hành vi không đổi. |
-| 1.4 | 2027-01-01 | Quang | Áp dụng `CR-14` / `D-21`: `AC2-US-AUTH-01` thêm trường hợp bỏ trống ô bắt buộc; `AC1-US-AUTH-03` ghi rõ lớp không ghi danh trả `404`. Hành vi không đổi. |
+| 1.4 | 2027-01-01 | Quang | Áp dụng `CR-13` / `D-20`: `AC2-US-AUTH-01` thêm trường hợp bỏ trống ô bắt buộc; `AC1-US-AUTH-03` ghi rõ lớp không ghi danh trả `404`. Hành vi không đổi. |

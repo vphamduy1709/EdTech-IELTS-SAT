@@ -26,7 +26,7 @@ Là một Teacher, tôi muốn giao một đề thi đã xuất bản cho lớp 
 **History (US1):**
 - v1 (2026-11-29, Team (Spec Kit)): Khởi tạo.
 - v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề.
-- v3 (2027-01-01, Quang): `CR-14` / `D-21` — tách ý chưa có bảng quy đổi của `AC2-US-ASG-01` thành `AC3-US-ASG-01`; thêm `AC4-US-ASG-01`.
+- v3 (2027-01-01, Quang): `CR-13` / `D-20` — tách ý chưa có bảng quy đổi của `AC2-US-ASG-01` thành `AC3-US-ASG-01`; thêm `AC4-US-ASG-01`.
 
 ---
 
@@ -107,4 +107,4 @@ Là một Teacher, tôi muốn xem danh sách nộp bài của từng Assignment
 | 1.0 | 2026-11-29 | Team (Spec Kit) | Khởi tạo và phê duyệt đặc tả `004-assignment` cho Sprint 1 (`FR-ASG-01..04`, `UC-05`). |
 | 1.1 | 2026-12-29 | Vũ | Bổ sung mã truy vết `AC-004-01..05` cho 5 kịch bản nghiệm thu và thêm mục History. |
 | 1.2 | 2026-12-31 | Quang | Áp dụng `CR-13` / `D-20`: dùng mã AC của `user-stories.md` (`AC<n>-<US>`) thay mã riêng `AC-004-xx`; ghi mã US ở tiêu đề User Story. Bảng mã cũ – mới: `docs/planning/ac-code-mapping.md`. Hành vi không đổi. |
-| 1.3 | 2027-01-01 | Quang | Áp dụng `CR-14` / `D-21`: tách `503 READING_CONFIG_UNAVAILABLE` khỏi `AC2-US-ASG-01` thành `AC3-US-ASG-01`; thêm `AC4-US-ASG-01` cho lớp đã lưu trữ. Hành vi không đổi. |
+| 1.3 | 2027-01-01 | Quang | Áp dụng `CR-13` / `D-20`: tách `503 READING_CONFIG_UNAVAILABLE` khỏi `AC2-US-ASG-01` thành `AC3-US-ASG-01`; thêm `AC4-US-ASG-01` cho lớp đã lưu trữ. Hành vi không đổi. |

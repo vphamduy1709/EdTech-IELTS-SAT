@@ -23,8 +23,8 @@ Dựa trên Stakeholder Analysis (SH-01, SH-02) và SRS mục 2.2, hệ thống 
 
 - **Cấu trúc mã:** US-<MODULE>-<STT> (ví dụ US-TAKE-05). Mỗi story viết theo mẫu: "Là một \[Vai trò\], tôi muốn \[Hành động\], để \[Giá trị\]".
 - **Mã tiêu chí nghiệm thu (AC):** `AC<n>-US-<MODULE>-<STT>`, ví dụ `AC2-US-CLS-01` là tiêu chí số 2 của US-CLS-01. File này là nơi duy nhất cấp mã AC; `specs/*/spec.md` và tên test dùng lại đúng mã đó. Mỗi AC thuộc đúng một US. Bỏ một AC thì bỏ luôn số của nó, không dùng lại cho AC khác.
-- **Một AC có thể có nhiều TC, một TC thuộc tối đa một AC** (`CR-14`). Luồng lỗi có quy tắc nghiệp vụ hoặc kết quả người dùng thấy khác thì là AC riêng.
-- **Mọi AC đều có mã đầy đủ** (`CR-15`), kể cả story chưa làm; TC của các story đó ghi trong [`testing-and-quality.md`](../planning/testing-and-quality.md) và chưa có test. Bảng mã cũ – mới nằm ở [`ac-code-mapping.md`](../planning/ac-code-mapping.md).
+- **Một AC có thể có nhiều TC, một TC thuộc tối đa một AC** (`CR-13`). Luồng lỗi có quy tắc nghiệp vụ hoặc kết quả người dùng thấy khác thì là AC riêng.
+- **Mọi AC đều có mã đầy đủ** (`CR-13`), kể cả story chưa làm; TC của các story đó ghi trong [`testing-and-quality.md`](../planning/testing-and-quality.md) và chưa có test. Bảng mã cũ – mới nằm ở [`ac-code-mapping.md`](../planning/ac-code-mapping.md).
 - **Phân loại MoSCoW:** MUST (story của MVP bắt buộc xong trước mốc chốt tính năng 18/12/2026; story của Sprint 3 (mới) theo mốc riêng trong `sprint-plan.md`); SHOULD (chỉ kéo vào Sprint 2 hoặc sau khi MUST của module liên quan đạt DoD và Sprint 1 đạt ≥ 100% kế hoạch; ưu tiên P1-1 Gợi ý AI và P1-2 Dashboard lớp).
 - **Quy tắc đề xuất \[Đề xuất\]:** Các điểm gắn nhãn \[Đề xuất\] được kế thừa từ Use Case Specification & Business Rules mục 10.2, cần nhóm xác nhận trước khi khóa bộ test tự động.
 
@@ -52,7 +52,7 @@ Epic AUTH thiết lập cổng vào an toàn cho Guest trở thành Teacher ho�
 
 - **AC1-US-AUTH-01 (Đăng ký hợp lệ): Given** Guest ở trang Đăng ký với email chua@example.com chưa tồn tại; **When** Guest nhập đủ họ tên, email, mật khẩu ≥ 8 ký tự, chọn vai trò Teacher hoặc Student và bấm Tạo tài khoản; **Then** hệ thống tạo tài khoản (lưu mật khẩu dạng băm có salt), tự động đăng nhập tạo phiên 24 giờ và chuyển tới trang chủ tương ứng vai trò.
 - **AC2-US-AUTH-01 (Thông tin đăng ký không hợp lệ): Given** đã có tài khoản email lan@example.com; **When** Guest đăng ký bằng email lan@example.com, mật khẩu 7 ký tự hoặc bỏ trống ô bắt buộc; **Then** hệ thống từ chối tạo tài khoản, báo lỗi tại ô tương ứng và giữ nguyên các giá trị đã nhập trừ mật khẩu.
-- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, PO Vũ): `CR-12` / `D-19` — AC1 đổi tên nút "Đăng ký" thành "Tạo tài khoản". · v3 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-AUTH-01`. · v4 (2027-01-01, Quang): `CR-14` / `D-21` — AC2 thêm trường hợp bỏ trống ô bắt buộc (đã có trong app).
+- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, PO Vũ): `CR-12` / `D-19` — AC1 đổi tên nút "Đăng ký" thành "Tạo tài khoản". · v3 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-AUTH-01`. · v4 (2027-01-01, Quang): `CR-13` / `D-20` — AC2 thêm trường hợp bỏ trống ô bắt buộc (đã có trong app).
 
 **US-AUTH-02 – Đăng nhập, đăng xuất và hết hạn phiên 24 giờ  \[MUST\]**  •  Sprint: Sprint 1  •  UC-01  •  FR-AUTH-02
 
@@ -74,7 +74,7 @@ Epic AUTH thiết lập cổng vào an toàn cho Guest trở thành Teacher ho�
 
 - **AC1-US-AUTH-03 (Student gọi API trái phép): Given** Student A không thuộc lớp IELTS-7.0; **When** Student A gọi trực tiếp API lấy danh sách học sinh hoặc bài tập của lớp IELTS-7.0, hoặc gọi API tạo lớp của Teacher; **Then** server không trả dữ liệu: lớp chưa tham gia trả lỗi không tìm thấy (404), API dành cho Teacher trả lỗi không có quyền (403).
 - **AC2-US-AUTH-03 (Teacher truy cập lớp của Teacher khác): Given** Teacher A sở hữu lớp A, Teacher B sở hữu lớp B; **When** Teacher A gửi yêu cầu sửa hoặc xem bài nộp của lớp B; **Then** server từ chối truy cập vì không phải chủ sở hữu lớp B.
-- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-AUTH-03`. · v3 (2027-01-01, Quang): `CR-14` / `D-21` — AC1 sửa theo hệ thống: dữ liệu của lớp chưa tham gia trả 404, chỉ API dành cho Teacher trả 403.
+- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-AUTH-03`. · v3 (2027-01-01, Quang): `CR-13` / `D-20` — AC1 sửa theo hệ thống: dữ liệu của lớp chưa tham gia trả 404, chỉ API dành cho Teacher trả 403.
 
 **US-AUTH-04 – Xem trang giới thiệu rồi đăng ký hoặc đăng nhập  \[SHOULD\]**  •  Sprint: Sprint 3 (mới)  •  UC-01  •  FR-AUTH-04
 
@@ -109,7 +109,7 @@ Epic CLS thay thế nhóm chat Zalo và lịch gửi tay rời rạc: giáo viê
 - **AC3-US-CLS-01 (Chặn lưu trữ khi còn bài mở): Given** lớp còn lượt làm bài chưa đóng hoặc còn bài được giao chưa qua deadline; **When** Teacher chọn Lưu trữ lớp; **Then** hệ thống từ chối, nêu lý do và lớp vẫn đang hoạt động.
 - **AC4-US-CLS-01 (Lớp đã lưu trữ chỉ đọc): Given** lớp đã lưu trữ; **When** Teacher sửa thông tin hoặc tạo buổi học, hoặc Student bấm Bắt đầu làm bài của lớp đó; **Then** hệ thống từ chối và dữ liệu của lớp không thay đổi.
 - **AC5-US-CLS-01 (Dữ liệu lớp không hợp lệ): Given** Teacher đang tạo hoặc sửa lớp; **When** bỏ trống tên lớp hoặc nhập band mục tiêu ngoài khoảng 0–9 bước 0,5 (ví dụ 6.3); **Then** hệ thống không lưu, báo lỗi tại ô tương ứng và giữ dữ liệu đã nhập.
-- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-CLS-01`. · v3 (2027-01-01, Quang): `CR-14` / `D-21` — thêm AC3–AC5 cho luồng lỗi theo BR-CLS-02 và kiểm tra dữ liệu lớp (đã có trong hệ thống).
+- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-CLS-01`. · v3 (2027-01-01, Quang): `CR-13` / `D-20` — thêm AC3–AC5 cho luồng lỗi theo BR-CLS-02 và kiểm tra dữ liệu lớp (đã có trong hệ thống).
 
 **US-CLS-02 – Quản lý và tạo lại mã tham gia 6 ký tự  \[MUST\]**  •  Sprint: Sprint 1  •  UC-02  •  FR-CLS-02
 
@@ -169,7 +169,7 @@ Epic CLS thay thế nhóm chat Zalo và lịch gửi tay rời rạc: giáo viê
 - **AC1-US-CLS-07 (Ghi nhận xét buổi học): Given** buổi học của lớp IELTS-7.0 đã kết thúc và có Student A; **When** Teacher viết nhận xét riêng cho Student A; **Then** nhận xét được lưu và Student A xem được.
 - **AC2-US-CLS-07 (Giữ riêng tư nhận xét): Given** Teacher đã viết nhận xét cho Student A; Student B học cùng lớp; **When** Student B mở buổi học hoặc gọi API xem nhận xét của Student A; **Then** hệ thống từ chối và không trả nội dung nhận xét.
 - **AC3-US-CLS-07 (Buổi học chưa kết thúc): Given** buổi học chưa tới giờ kết thúc; **When** Teacher viết nhận xét; **Then** hệ thống không cho lưu và báo chỉ viết được sau khi buổi học kết thúc.
-- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-CLS-07`, thêm hoặc tách ra 2 AC, viết lại câu chữ cho rõ từng kết quả.
+- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-CLS-07`, thêm hoặc tách ra 2 AC, viết lại câu chữ cho rõ từng kết quả.
 
 ## **4. Epic F03: Soạn đề (EXM)**
 
@@ -183,7 +183,7 @@ Epic EXM là một trong hai điểm nhấn kỹ thuật của buổi demo (UC-0
 
 - **AC1-US-EXM-01 (Dán passage và tạo nhóm câu): Given** Teacher chọn "Tạo đề Reading"; **When** Teacher nhập tiêu đề, dán nội dung bài đọc nhiều đoạn cho Passage 1 và thêm nhóm câu "Questions 1–5: Do the following statements agree..."; **Then** nội dung passage giữ nguyên ngắt dòng/chia đoạn và nhóm câu hiển thị đúng thứ tự dưới passage.
 - **AC2-US-EXM-01 (Quá 3 passage): Given** đề Reading đã có 3 passage; **When** Teacher thêm passage thứ 4; **Then** hệ thống không cho thêm và giữ nguyên nội dung đã nhập.
-- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-EXM-01`. · v3 (2027-01-01, Quang): `CR-14` / `D-21` — thêm AC2 cho giới hạn 3 passage theo BR-EXM-01.
+- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-EXM-01`. · v3 (2027-01-01, Quang): `CR-13` / `D-20` — thêm AC2 cho giới hạn 3 passage theo BR-EXM-01.
 
 **US-EXM-02 – Soạn câu hỏi Reading với form động theo 3 dạng câu  \[MUST\]**  •  Sprint: Sprint 1  •  UC-04  •  FR-EXM-02
 
@@ -213,7 +213,7 @@ Epic EXM là một trong hai điểm nhấn kỹ thuật của buổi demo (UC-0
 - **AC1-US-EXM-04 (Tạo đề Writing Task 2): Given** Teacher chọn "Tạo đề Writing"; **When** Teacher nhập tiêu đề, đề bài Task 2 và giữ nguyên số từ tối thiểu mặc định; **Then** hệ thống lưu đề Writing với ngưỡng tối thiểu 250 từ.
 - **AC2-US-EXM-04 (Đề bài rỗng): Given** đề Writing chưa có đề bài; **When** Teacher bấm Xuất bản; **Then** hệ thống từ chối và giữ trạng thái Nháp.
 - **AC3-US-EXM-04 (Số từ tối thiểu không hợp lệ): Given** Teacher đang soạn đề Writing; **When** nhập số từ tối thiểu bằng 0 hoặc không phải số nguyên dương rồi lưu; **Then** hệ thống không lưu và báo lỗi tại ô số từ tối thiểu.
-- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-EXM-04`; thêm AC2 chuyển từ `specs/`. · v3 (2027-01-01, Quang): `CR-14` / `D-21` — thêm AC3 cho số từ tối thiểu không hợp lệ (đã có trong hệ thống).
+- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-EXM-04`; thêm AC2 chuyển từ `specs/`. · v3 (2027-01-01, Quang): `CR-13` / `D-20` — thêm AC3 cho số từ tối thiểu không hợp lệ (đã có trong hệ thống).
 
 **US-EXM-05 – Lưu nháp, kiểm tra khi xuất bản và khóa sửa đáp án đề đã giao  \[MUST\]**  •  Sprint: Sprint 1  •  UC-04  •  FR-EXM-04
 
@@ -226,7 +226,7 @@ Epic EXM là một trong hai điểm nhấn kỹ thuật của buổi demo (UC-0
 - **AC3-US-EXM-05 (Khóa sửa sau khi giao): Given** đề đã được giao cho lớp; **When** Teacher mở đề để sửa nội dung, câu hỏi hoặc đáp án; **Then** hệ thống từ chối; chỉ cho sửa tiêu đề.
 - **AC4-US-EXM-05 (Xuất bản thành công): Given** đề có đủ nội dung, câu hỏi và đáp án bắt buộc; **When** Teacher bấm Xuất bản; **Then** đề chuyển sang Đã xuất bản và giao được cho lớp.
 - **AC5-US-EXM-05 (Sửa đề đã xuất bản nhưng chưa giao): Given** đề Đã xuất bản và chưa giao cho lớp nào; **When** Teacher lưu nội dung mới và đồng ý ở hộp thoại xác nhận; **Then** hệ thống lưu nội dung mới và đề quay về Nháp; không đồng ý thì giữ nguyên đề đã xuất bản.
-- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-EXM-05`; tách ý "khóa sửa sau khi giao" của AC2 thành AC3. · v3 (2027-01-01, Quang): `CR-14` / `D-21` — thêm AC4 (xuất bản thành công) và AC5 (sửa đề đã xuất bản, chưa giao), cả hai đã có trong hệ thống.
+- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-EXM-05`; tách ý "khóa sửa sau khi giao" của AC2 thành AC3. · v3 (2027-01-01, Quang): `CR-13` / `D-20` — thêm AC4 (xuất bản thành công) và AC5 (sửa đề đã xuất bản, chưa giao), cả hai đã có trong hệ thống.
 
 **US-EXM-06 – Hỗ trợ soạn dạng câu Matching Headings  \[SHOULD\]**  •  Sprint: Backlog (P1-6)  •  UC-04  •  FR-EXM-06
 
@@ -236,7 +236,7 @@ Epic EXM là một trong hai điểm nhấn kỹ thuật của buổi demo (UC-0
 
 - **AC1-US-EXM-06 (Soạn Matching Headings): Given** Teacher đang soạn đề Reading; **When** Teacher tạo nhóm câu Matching Headings với danh sách tiêu đề và đáp án từng đoạn rồi xuất bản; **Then** đề lưu và xuất bản được, mỗi đoạn được chấm theo đúng đáp án đã nhập.
 - **AC2-US-EXM-06 (Thiếu tiêu đề hoặc đáp án): Given** nhóm Matching Headings có một đoạn chưa có đáp án, hoặc danh sách tiêu đề còn trống; **When** Teacher bấm Xuất bản; **Then** hệ thống từ chối, giữ Nháp và đánh dấu đúng câu hoặc ô còn thiếu.
-- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-EXM-06`, thêm hoặc tách ra 1 AC, viết lại câu chữ cho rõ từng kết quả.
+- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-EXM-06`, thêm hoặc tách ra 1 AC, viết lại câu chữ cho rõ từng kết quả.
 
 ### Bổ sung Sprint 3 (mới) – EXM, theo CR-10
 
@@ -252,7 +252,7 @@ Epic EXM là một trong hai điểm nhấn kỹ thuật của buổi demo (UC-0
 - **AC4-US-EXM-07 (Xuất bản đề Listening): Given** mọi part đã có audio và mọi câu đã có đáp án; **When** Teacher bấm Xuất bản; **Then** đề chuyển sang Đã xuất bản và giao được cho lớp.
 - **AC5-US-EXM-07 (Vượt giới hạn cấu trúc): Given** đề đã có 4 part, hoặc một part đã có 10 câu; **When** Teacher thêm part hoặc thêm câu vào part đó; **Then** hệ thống không cho thêm và dữ liệu đã nhập giữ nguyên.
 - **AC6-US-EXM-07 (Audio và hình không mở công khai): Given** đề có audio hoặc hình đã được giao cho lớp; **When** người không thuộc lớp và không phải chủ đề xin link file; **Then** hệ thống từ chối; người có quyền chỉ nhận link có thời hạn.
-- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-EXM-07`, thêm hoặc tách ra 3 AC, viết lại câu chữ cho rõ từng kết quả.
+- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-EXM-07`, thêm hoặc tách ra 3 AC, viết lại câu chữ cho rõ từng kết quả.
 
 **US-EXM-08 – Soạn đề Speaking 3 part  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-04  •  FR-EXM-09, 10
 
@@ -263,7 +263,7 @@ Epic EXM là một trong hai điểm nhấn kỹ thuật của buổi demo (UC-0
 - **AC1-US-EXM-08 (Soạn đủ 3 part): Given** Teacher tạo đề Speaking; **When** nhập 8 câu Part 1, một thẻ đề có 4 gợi ý và 5 câu Part 3; **Then** hệ thống hiện tổng thời gian làm bài tối thiểu là 14 phút và cho xuất bản.
 - **AC2-US-EXM-08 (Thiếu nội dung): Given** thẻ đề Part 2 chưa có chủ đề, hoặc một part chưa có câu hỏi; **When** Teacher bấm Xuất bản; **Then** đề vẫn ở Nháp và part đó được đánh dấu lỗi.
 - **AC3-US-EXM-08 (Vượt giới hạn cấu trúc): Given** Part 1 đã có 12 câu, thẻ đề đã có 4 gợi ý hoặc Part 3 đã có 8 câu; **When** Teacher thêm câu hoặc gợi ý vào phần đó; **Then** hệ thống không cho thêm và dữ liệu đã nhập giữ nguyên.
-- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-EXM-08`, thêm hoặc tách ra 1 AC, viết lại câu chữ cho rõ từng kết quả.
+- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-EXM-08`, thêm hoặc tách ra 1 AC, viết lại câu chữ cho rõ từng kết quả.
 
 **US-EXM-09 – Soạn đề Writing có Task 1 và Task 2  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-04, UC-06  •  FR-EXM-11, FR-TAKE-16
 
@@ -276,7 +276,7 @@ Epic EXM là một trong hai điểm nhấn kỹ thuật của buổi demo (UC-0
 - **AC3-US-EXM-09 (Đề cũ chỉ có Task 2): Given** đề chỉ có Task 2 đã giao trước đây; **When** bản mới được triển khai; **Then** Student làm và Teacher chấm như trước.
 - **AC4-US-EXM-09 (Soạn và xuất bản đề hai task): Given** Teacher tạo đề Writing; **When** nhập Task 1 kèm hình PNG hoặc JPG và Task 2 rồi bấm Xuất bản; **Then** đề chuyển sang Đã xuất bản; số từ tối thiểu mặc định là 150 cho Task 1 và 250 cho Task 2.
 - **AC5-US-EXM-09 (Hình không hợp lệ): Given** Teacher đang soạn Task 1; **When** tải lên file không phải PNG hay JPG; **Then** hệ thống từ chối, báo lỗi tại ô hình và giữ nguyên nội dung đã nhập.
-- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-EXM-09`, thêm hoặc tách ra 2 AC, viết lại câu chữ cho rõ từng kết quả.
+- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-EXM-09`, thêm hoặc tách ra 2 AC, viết lại câu chữ cho rõ từng kết quả.
 
 **US-EXM-10 – Thêm dạng câu cho Reading và Listening  \[SHOULD\]**  •  Sprint: Hàng đợi Sprint 3 (mới)  •  UC-04  •  FR-EXM-12, 13, 14
 
@@ -289,7 +289,7 @@ Epic EXM là một trong hai điểm nhấn kỹ thuật của buổi demo (UC-0
 - **AC3-US-EXM-10 (Chọn quá số lượng): Given** nhóm câu “Choose TWO letters”; **When** Student chọn thêm lựa chọn thứ 3; **Then** hệ thống không nhận lựa chọn thứ 3.
 - **AC4-US-EXM-10 (Matching Information và Matching Features): Given** đề có nhóm câu Matching Information hoặc Matching Features; **When** Student nối đáp án và nộp bài; **Then** từng câu được chấm theo đúng đáp án đã nhập.
 - **AC5-US-EXM-10 (Gắn nhãn hình): Given** Teacher đã đặt các ô nhãn trên một bản đồ hoặc sơ đồ; **When** Student mở câu đó trong phòng thi; **Then** nhãn hiện đúng vị trí ở 1280 × 720 và Student điền được đáp án cho từng nhãn.
-- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-14` / `D-21` — Matching Headings chỉ đặc tả ở US-EXM-06; story này gồm matching thông tin và đặc điểm, chọn nhiều đáp án, gắn nhãn hình. · v3 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-EXM-10`, thêm hoặc tách ra 3 AC, viết lại câu chữ cho rõ từng kết quả.
+- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — Matching Headings chỉ đặc tả ở US-EXM-06; story này gồm matching thông tin và đặc điểm, chọn nhiều đáp án, gắn nhãn hình. · v3 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-EXM-10`, thêm hoặc tách ra 3 AC, viết lại câu chữ cho rõ từng kết quả.
 
 ## **5. Epic F04: Giao bài & Theo dõi Nộp bài (ASG)**
 
@@ -305,7 +305,7 @@ Epic ASG kết nối đề đã xuất bản với lớp học qua khung thời 
 - **AC2-US-ASG-01 (Chặn đề Nháp hoặc sai thời gian): Given** đề đang ở trạng thái Nháp hoặc Teacher nhập deadline ≤ thời điểm mở / thời lượng ≤ 0; **When** Teacher bấm Giao bài; **Then** hệ thống từ chối tạo Assignment, nhắc xuất bản đề trước hoặc báo lỗi tại ô nhập tương ứng.
 - **AC3-US-ASG-01 (Chưa có bảng band đúng số câu): Given** đề Reading đã xuất bản nhưng hệ thống chưa có bảng quy đổi band cho đúng số câu của đề; **When** Teacher bấm Giao bài; **Then** hệ thống từ chối và đề không bị khóa.
 - **AC4-US-ASG-01 (Lớp đã lưu trữ): Given** lớp đã lưu trữ; **When** Teacher giao bài cho lớp đó; **Then** hệ thống từ chối và không tạo Assignment.
-- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-ASG-01`. · v3 (2027-01-01, Quang): `CR-14` / `D-21` — thêm AC3 (chưa có bảng band, BR-ASG-01) và AC4 (lớp đã lưu trữ, BR-CLS-02).
+- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-ASG-01`. · v3 (2027-01-01, Quang): `CR-13` / `D-20` — thêm AC3 (chưa có bảng band, BR-ASG-01) và AC4 (lớp đã lưu trữ, BR-CLS-02).
 
 **US-ASG-02 – Đóng/mở cổng làm bài tự động theo khoảng \[mở, deadline\]  \[MUST\]**  •  Sprint: Sprint 1  •  UC-05  •  FR-ASG-02
 
@@ -349,7 +349,7 @@ Epic ASG kết nối đề đã xuất bản với lớp học qua khung thời 
 - **AC4-US-ASG-05 (Đề Listening chưa có bảng band): Given** đề Listening có số câu chưa có bảng quy đổi band; **When** Teacher giao bài; **Then** hệ thống từ chối và nêu rõ thiếu bảng band.
 - **AC5-US-ASG-05 (Bắt đầu sát deadline): Given** thời gian tới deadline ngắn hơn thời lượng tối thiểu của đề; **When** Student bấm Bắt đầu; **Then** hệ thống cảnh báo bài sẽ bị cắt giờ và chỉ tạo lượt làm khi Student xác nhận.
 - **AC6-US-ASG-05 (Kỹ năng chưa bật): Given** Listening hoặc Speaking đang tắt; **When** Teacher tạo đề của kỹ năng đó; **Then** hệ thống từ chối và nêu rõ kỹ năng chưa bật; Reading và Writing vẫn chạy như trước.
-- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-ASG-05`, thêm hoặc tách ra 4 AC, viết lại câu chữ cho rõ từng kết quả; dẫn thêm BR-ASG-11.
+- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-ASG-05`, thêm hoặc tách ra 4 AC, viết lại câu chữ cho rõ từng kết quả; dẫn thêm BR-ASG-11.
 
 ## **6. Epic F05: Phòng thi Mô phỏng IELTS on Computer (TAKE)**
 
@@ -368,7 +368,7 @@ Epic TAKE là trái tim kỹ thuật của sản phẩm (UC-06), giải quyết 
 - **AC5-US-TAKE-01 (Phiên đăng nhập không đủ thời gian): Given** phiên đăng nhập còn ngắn hơn thời lượng bài cộng 30 giây; **When** Student bấm Bắt đầu lượt mới; **Then** hệ thống yêu cầu đăng nhập lại và chưa tạo lượt làm bài.
 - **AC6-US-TAKE-01 (Thông báo khi không vào được): Given** bài chưa mở, đã đóng, đã hết giờ, lớp đã lưu trữ hoặc phiên cần đăng nhập lại; **When** Student mở phòng thi; **Then** quay về trang chi tiết bài với thông báo đúng lý do; nếu cần đăng nhập lại thì nút đổi thành Đăng nhập lại.
 - **AC7-US-TAKE-01 (Không kết nối được máy chủ): Given** mạng hoặc máy chủ lỗi; **When** Student mở phòng thi; **Then** thấy màn "Chưa kết nối được máy chủ" kèm nút Thử lại; thử lại không tạo lượt thứ hai.
-- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-TAKE-01`; thêm AC3–AC7 chuyển từ `specs/`. · v3 (2027-01-01, Quang): `CR-15` / `D-22` — dẫn thêm BR-ASG-03.
+- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-TAKE-01`; thêm AC3–AC7 chuyển từ `specs/`. · v3 (2027-01-01, Quang): `CR-13` / `D-20` — dẫn thêm BR-ASG-03.
 
 **US-TAKE-02 – Làm bài Reading trên giao diện chia đôi và thanh điều hướng câu  \[MUST\]**  •  Sprint: Sprint 2  •  UC-06  •  FR-TAKE-02, FR-TAKE-03, FR-TAKE-10
 
@@ -378,7 +378,7 @@ Epic TAKE là trái tim kỹ thuật của sản phẩm (UC-06), giải quyết 
 
 - **AC1-US-TAKE-02 (Bố cục IELTS Reading on Computer): Given** Student đang trong phòng thi Reading trên trình duyệt ≥ 1280×720; **When** Student kéo thanh chia giữa passage và câu hỏi, và cuộn riêng từng khung; **Then** độ rộng hai khung thay đổi mượt, hai khung cuộn độc lập, thanh trên cùng có tên thí sinh và đồng hồ, thanh điều hướng câu ở chân trang.
 - **AC2-US-TAKE-02 (Ba trạng thái câu): Given** Student trả lời câu 1, đánh dấu Xem lại câu 2 và bỏ trống câu 3; **When** nhìn thanh điều hướng câu; **Then** ba câu hiện ba trạng thái khác nhau và bấm vào số câu thì nhảy tới đúng câu.
-- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-TAKE-02`; thêm AC2 chuyển từ `specs/`. · v3 (2027-01-01, Quang): `CR-14` / `D-21` — AC1 bỏ phần ba trạng thái câu và nhảy tới câu vì đã có ở AC2.
+- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-TAKE-02`; thêm AC2 chuyển từ `specs/`. · v3 (2027-01-01, Quang): `CR-13` / `D-20` — AC1 bỏ phần ba trạng thái câu và nhảy tới câu vì đã có ở AC2.
 
 **US-TAKE-03 – Làm bài Writing Task 2 với đề bài chia đôi và bộ đếm từ  \[MUST\]**  •  Sprint: Sprint 2  •  UC-06  •  FR-TAKE-05
 
@@ -412,7 +412,7 @@ Epic TAKE là trái tim kỹ thuật của sản phẩm (UC-06), giải quyết 
 - **AC6-US-TAKE-05 (Xin giữ dữ liệu trên máy): Given** Student mở phòng thi; **When** trang tải xong; **Then** app xin trình duyệt không tự xóa bản lưu trên máy; bị từ chối thì vẫn làm bài bình thường.
 - **AC7-US-TAKE-05 (Offline khi còn dưới 5 phút): Given** Student đang offline; **When** thời gian còn lại dưới 5 phút; **Then** thanh thông báo đổi thành cảnh báo cần kết nối lại trước khi hết giờ để bài làm được tính.
 - **AC8-US-TAKE-05 (Không lưu được trên máy): Given** trình duyệt không ghi được bản lưu (ví dụ hết dung lượng); **When** Student sửa câu trả lời; **Then** phòng thi báo chưa lưu được trên máy; cảnh báo tự hết khi lưu lại được.
-- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-TAKE-05`; thêm AC3–AC6 chuyển từ `specs/`. · v3 (2027-01-01, Quang): `CR-14` / `D-21` — thêm AC7 (offline khi còn dưới 5 phút, BR-TAKE-03) và AC8 (không lưu được trên máy, đã có trong app).
+- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-TAKE-05`; thêm AC3–AC6 chuyển từ `specs/`. · v3 (2027-01-01, Quang): `CR-13` / `D-20` — thêm AC7 (offline khi còn dưới 5 phút, BR-TAKE-03) và AC8 (không lưu được trên máy, đã có trong app).
 
 **US-TAKE-06 – Đồng bộ trước khi rời trang và khôi phục Attempt còn hạn  \[MUST\]**  •  Sprint: Sprint 2  •  UC-06  •  FR-TAKE-07
 
@@ -438,7 +438,7 @@ Epic TAKE là trái tim kỹ thuật của sản phẩm (UC-06), giải quyết 
 - **AC4-US-TAKE-07 (Vẫn nhận bài chưa đủ): Given** bài Writing thiếu từ hoặc bài Reading còn câu trống; **When** Student xác nhận nộp; **Then** server vẫn nhận bài và tự tính lại số từ.
 - **AC5-US-TAKE-07 (Dọn bản nháp sau khi nộp): Given** bài đã nộp thành công hoặc đã đóng; **When** phòng thi nhận phản hồi; **Then** bản nháp trên máy được xóa và màn kết thúc có đường dẫn về trang bài.
 - **AC6-US-TAKE-07 (Nộp khi không tới được máy chủ): Given** Student đang ở hộp thoại xác nhận và mất kết nối tới máy chủ; **When** bấm Xác nhận nộp; **Then** hộp thoại vẫn mở với nút Thử nộp lại và bài làm còn nguyên.
-- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-TAKE-07`; thêm AC2–AC5 chuyển từ `specs/`. · v3 (2027-01-01, Quang): `CR-14` / `D-21` — thêm AC6 cho trường hợp nộp khi không tới được máy chủ (đã có trong app).
+- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-TAKE-07`; thêm AC2–AC5 chuyển từ `specs/`. · v3 (2027-01-01, Quang): `CR-13` / `D-20` — thêm AC6 cho trường hợp nộp khi không tới được máy chủ (đã có trong app).
 
 **US-TAKE-08 – Tự động nộp khi hết giờ và tự đóng sau 30 giây ân hạn  \[MUST\]**  •  Sprint: Sprint 2  •  UC-06  •  FR-TAKE-09
 
@@ -466,7 +466,7 @@ Epic TAKE là trái tim kỹ thuật của sản phẩm (UC-06), giải quyết 
 - **AC1-US-TAKE-09 (Thử loa): Given** Student ở màn chuẩn bị; **When** bấm Thử loa; **Then** một đoạn âm thanh mẫu được phát và lượt làm bài chưa bắt đầu.
 - **AC2-US-TAKE-09 (Mất mạng khi đang nghe): Given** audio đã tải xong; **When** mất mạng giữa part 2; **Then** audio vẫn phát tiếp và câu trả lời được lưu trên máy.
 - **AC3-US-TAKE-09 (Audio chưa tải xong): Given** Student đã bắt đầu nhưng audio chưa tải xong hoặc tải lỗi; **When** Student ở phòng thi; **Then** hệ thống chưa cho phát; nếu tải lỗi thì có nút tải lại.
-- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-TAKE-09`, thêm hoặc tách ra 1 AC, viết lại câu chữ cho rõ từng kết quả.
+- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-TAKE-09`, thêm hoặc tách ra 1 AC, viết lại câu chữ cho rõ từng kết quả.
 
 **US-TAKE-10 – Nghe đúng một lần  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-06  •  FR-TAKE-12
 
@@ -477,7 +477,7 @@ Epic TAKE là trái tim kỹ thuật của sản phẩm (UC-06), giải quyết 
 - **AC1-US-TAKE-10 (Quay lại part đã nghe): Given** part 1 đã phát xong; **When** Student quay lại part 1; **Then** Student sửa được câu trả lời nhưng không phát lại được audio.
 - **AC2-US-TAKE-10 (Tải lại trang khi đang nghe): Given** part 2 đã phát đến phút thứ 3; **When** Student tải lại trang hoặc mở thêm tab; **Then** audio tiếp tục từ vị trí xa nhất đã ghi nhận (lệch tối đa 5 giây), không phát lại từ đầu.
 - **AC3-US-TAKE-10 (Phát lần lượt các part): Given** Student đang làm bài Listening nhiều part; **When** một part phát xong; **Then** part kế tiếp tự phát; không có nút tạm dừng, tua hay phát lại.
-- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-TAKE-10`, thêm hoặc tách ra 1 AC, viết lại câu chữ cho rõ từng kết quả.
+- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-TAKE-10`, thêm hoặc tách ra 1 AC, viết lại câu chữ cho rõ từng kết quả.
 
 **US-TAKE-11 – Kiểm tra micro trước khi nói  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-06  •  FR-TAKE-13
 
@@ -488,7 +488,7 @@ Epic TAKE là trái tim kỹ thuật của sản phẩm (UC-06), giải quyết 
 - **AC1-US-TAKE-11 (Từ chối quyền micro): Given** Student từ chối quyền micro; **When** ở màn chuẩn bị; **Then** nút Bắt đầu bị khóa, màn hình hướng dẫn cách bật micro và lượt làm bài chưa được tạo.
 - **AC2-US-TAKE-11 (Chưa đồng ý lưu bản ghi): Given** micro hoạt động; **When** Student chưa đánh dấu đã đọc thông báo về bản ghi giọng nói; **Then** nút Bắt đầu vẫn bị khóa.
 - **AC3-US-TAKE-11 (Chuẩn bị đủ): Given** Student đã cấp quyền micro; **When** Student thu thử, nghe lại và đánh dấu đã đọc thông báo; **Then** nút Bắt đầu mở.
-- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-TAKE-11`, thêm hoặc tách ra 1 AC, viết lại câu chữ cho rõ từng kết quả.
+- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-TAKE-11`, thêm hoặc tách ra 1 AC, viết lại câu chữ cho rõ từng kết quả.
 
 **US-TAKE-12 – Thu âm bài nói theo từng phần  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-06  •  FR-TAKE-14
 
@@ -500,7 +500,7 @@ Epic TAKE là trái tim kỹ thuật của sản phẩm (UC-06), giải quyết 
 - **AC2-US-TAKE-12 (Kết thúc sớm một câu): Given** Student nói xong sớm; **When** bấm Xong câu này; **Then** bản ghi được lưu và hệ thống sang câu kế tiếp, không cho thu lại.
 - **AC3-US-TAKE-12 (Hết giờ nói của một câu): Given** Student đang trả lời Part 1 (tối đa 45 giây mỗi câu) hoặc Part 3 (tối đa 60 giây mỗi câu); **When** hết thời gian của câu; **Then** hệ thống tự dừng thu, lưu bản ghi và sang câu kế tiếp.
 - **AC4-US-TAKE-12 (Hết giờ làm bài khi đang thu): Given** Student đang thu một câu; **When** tới giờ kết thúc bài; **Then** hệ thống dừng thu và phần thu sau giờ kết thúc không được tính.
-- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-TAKE-12`, thêm hoặc tách ra 2 AC, viết lại câu chữ cho rõ từng kết quả.
+- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-TAKE-12`, thêm hoặc tách ra 2 AC, viết lại câu chữ cho rõ từng kết quả.
 
 **US-TAKE-13 – Không mất bản ghi khi mất mạng  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-06  •  FR-TAKE-15
 
@@ -513,7 +513,7 @@ Epic TAKE là trái tim kỹ thuật của sản phẩm (UC-06), giải quyết 
 - **AC3-US-TAKE-13 (Tải lại trang khi đang thu): Given** Student đã thu được 20 giây của một câu; **When** tải lại trang; **Then** phần đã thu được khôi phục, mất tối đa 5 giây cuối.
 - **AC4-US-TAKE-13 (Bản ghi quá hạn): Given** bài đã hết giờ; **When** thông tin bản ghi tới server sau giờ kết thúc hơn 30 giây, hoặc file tới sau hơn 15 phút; **Then** bản ghi không được tính và bài vẫn đóng đúng.
 - **AC5-US-TAKE-13 (Nộp khi thiếu bản ghi): Given** còn câu chưa có bản ghi; **When** Student nộp bài hoặc hết giờ; **Then** bài vẫn được nộp hoặc tự đóng và câu đó ghi Không có bản ghi.
-- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-TAKE-13`, thêm hoặc tách ra 3 AC, viết lại câu chữ cho rõ từng kết quả; dẫn thêm BR-TAKE-15.
+- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-TAKE-13`, thêm hoặc tách ra 3 AC, viết lại câu chữ cho rõ từng kết quả; dẫn thêm BR-TAKE-15.
 
 ## **7. Epic F06: Chấm bài & Kết quả (GRD)**
 
@@ -548,7 +548,7 @@ Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy
 - **AC1-US-GRD-03 (Tính và làm tròn band tổng IELTS): Given** Teacher đang chấm bài Writing trên màn hình chia đôi; **When** Teacher nhập TR=6.5, CC=6.5, LR=6.0, GRA=6.0 (trung bình 6.25) hoặc 7, 7, 6.5, 6.5 (trung bình 6.75); **Then** hệ thống tự động tính band tổng lần lượt là 6.5 và 7.0 và ghi nhận thông tin người chấm.
 - **AC2-US-GRD-03 (Màn chấm đủ thông tin): Given** bài Writing đã nộp; **When** Teacher sở hữu lớp mở màn chấm; **Then** thấy bài làm không sửa được, số từ và bốn tiêu chí TR, CC, LR, GRA.
 - **AC3-US-GRD-03 (Điểm không hợp lệ): Given** Teacher đang chấm bài Writing; **When** gửi điểm ngoài khoảng 0–9 hoặc không theo bước 0,5 (ví dụ 9.5, 6.25); **Then** hệ thống từ chối và không lưu điểm đó.
-- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-GRD-03`; thêm AC2 chuyển từ `specs/`. · v3 (2027-01-01, Quang): `CR-14` / `D-21` — thêm AC3 cho điểm không hợp lệ theo BR-GRD-03.
+- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-GRD-03`; thêm AC2 chuyển từ `specs/`. · v3 (2027-01-01, Quang): `CR-13` / `D-20` — thêm AC3 cho điểm không hợp lệ theo BR-GRD-03.
 
 **US-GRD-04 – Lưu nháp và công bố điểm Writing cho học sinh  \[MUST\]**  •  Sprint: Sprint 2  •  UC-07  •  FR-GRD-05
 
@@ -559,7 +559,7 @@ Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy
 - **AC1-US-GRD-04 (Ẩn điểm khi lưu nháp và hiện sau công bố (Scenario UC-07)): Given** Teacher chấm bài Writing của Student C với đủ 4 tiêu chí (band tổng 7.0) và bấm Lưu nháp; **When** Student C mở bài Writing, sau đó Teacher bấm Công bố; **Then** khi còn Nháp, Student C chỉ thấy trạng thái Đã nộp và không thấy điểm; sau khi Công bố, Student C thấy điểm 4 tiêu chí, nhận xét và band tổng 7.0.
 - **AC2-US-GRD-04 (Chặn công bố khi thiếu tiêu chí): Given** Teacher mới nhập 3/4 tiêu chí; **When** Teacher bấm Công bố; **Then** hệ thống từ chối công bố và đánh dấu tiêu chí còn thiếu điểm.
 - **AC3-US-GRD-04 (Không sửa sau khi công bố): Given** điểm Writing đã công bố; **When** Teacher gửi điểm hoặc nhận xét mới; **Then** hệ thống từ chối và điểm Student đang thấy giữ nguyên.
-- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-GRD-04`. · v3 (2027-01-01, Quang): `CR-14` / `D-21` — thêm AC3: không sửa điểm sau khi công bố (đã chốt trong API contract v1.1).
+- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-GRD-04`. · v3 (2027-01-01, Quang): `CR-13` / `D-20` — thêm AC3: không sửa điểm sau khi công bố (đã chốt trong API contract v1.1).
 
 **US-GRD-05 – Gợi ý chấm Writing bằng AI chạy nền không chặn chấm tay  \[SHOULD\]**  •  Sprint: Sprint 2 (P1-1)  •  UC-07  •  FR-GRD-07
 
@@ -571,7 +571,7 @@ Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy
 - **AC2-US-GRD-05 (AI lỗi hoặc quá 90 giây (Scenario UC-07)): Given** dịch vụ AI không phản hồi hoặc trả kết quả sai định dạng quá 2 lần thử lại; **When** Teacher bấm "Gợi ý AI" và nhập điểm tay trong lúc chờ; **Then** sau tối đa 90 giây hệ thống báo thất bại kèm nút Thử lại và toàn bộ điểm Teacher đã nhập tay vẫn còn nguyên.
 - **AC3-US-GRD-05 (AI không tự quyết định điểm): Given** AI đã trả kết quả; **When** hệ thống lưu kết quả đó; **Then** chỉ lưu dưới dạng gợi ý; không ghi vào điểm hay trạng thái công bố của bài.
 - **AC4-US-GRD-05 (Tắt gợi ý AI): Given** gợi ý AI đang tắt; **When** có yêu cầu gợi ý AI; **Then** hệ thống báo tính năng đang tắt và mọi luồng chấm tay vẫn chạy.
-- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-GRD-05`; thêm AC3–AC4 chuyển từ `specs/`. · v3 (2027-01-01, Quang): `CR-15` / `D-22` — dẫn thêm BR-AUTH-08.
+- **History:** v1 (2026-11-28, Team): khởi tạo · v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-US-GRD-05`; thêm AC3–AC4 chuyển từ `specs/`. · v3 (2027-01-01, Quang): `CR-13` / `D-20` — dẫn thêm BR-AUTH-08.
 
 ### Bổ sung Sprint 3 (mới) – GRD, theo CR-10
 
@@ -584,7 +584,7 @@ Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy
 - **AC1-US-GRD-06 (Chấm và quy đổi band): Given** đề 40 câu; **When** Student nộp với 30 câu đúng; **Then** Student thấy 30/40 và band 7.0.
 - **AC2-US-GRD-06 (Chưa tới mốc mở đáp án): Given** chưa qua deadline + 30 giây; **When** Student mở kết quả; **Then** không có đáp án và transcript, kể cả trong dữ liệu trả về.
 - **AC3-US-GRD-06 (Xem lại sau mốc mở): Given** đã qua deadline + 30 giây; **When** Student mở kết quả; **Then** Student thấy đáp án, transcript và nghe lại được audio.
-- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-GRD-06`, thêm hoặc tách ra 1 AC, viết lại câu chữ cho rõ từng kết quả.
+- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-GRD-06`, thêm hoặc tách ra 1 AC, viết lại câu chữ cho rõ từng kết quả.
 
 **US-GRD-07 – Nghe và chấm Speaking  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-07  •  FR-GRD-10
 
@@ -595,7 +595,7 @@ Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy
 - **AC1-US-GRD-07 (Màn chấm Speaking): Given** Student đã nộp đủ 3 part; **When** Teacher mở bài; **Then** câu hỏi và trình phát nằm bên trái, form 4 tiêu chí nằm bên phải, và Teacher nghe lại được nhiều lần.
 - **AC2-US-GRD-07 (Thiếu bản ghi): Given** thiếu bản ghi câu 4; **When** Teacher mở bài; **Then** câu 4 hiện Không có bản ghi, các câu khác vẫn nghe và chấm được.
 - **AC3-US-GRD-07 (Điểm không hợp lệ): Given** Teacher đang chấm Speaking; **When** nhập điểm ngoài khoảng 0–9 hoặc không theo bước 0,5; **Then** hệ thống từ chối và báo lỗi tại tiêu chí đó.
-- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-GRD-07`, thêm hoặc tách ra 1 AC, viết lại câu chữ cho rõ từng kết quả; dẫn thêm BR-TAKE-15.
+- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-GRD-07`, thêm hoặc tách ra 1 AC, viết lại câu chữ cho rõ từng kết quả; dẫn thêm BR-TAKE-15.
 
 **US-GRD-08 – Xem điểm Speaking sau khi công bố  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-07, UC-08  •  FR-GRD-11
 
@@ -609,7 +609,7 @@ Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy
 - **AC4-US-GRD-08 (Không sửa sau khi công bố): Given** điểm Speaking đã công bố; **When** Teacher sửa điểm; **Then** hệ thống từ chối và điểm giữ nguyên.
 - **AC5-US-GRD-08 (Xem lại bài thiếu bản ghi): Given** bài đã công bố và có câu thiếu bản ghi; **When** Student mở kết quả; **Then** câu đó hiện Không có bản ghi, các câu khác nghe lại được.
 - **AC6-US-GRD-08 (Người khác mở bản ghi): Given** Student A đã nộp bài Speaking; **When** Student khác hoặc Teacher không sở hữu lớp xin link bản ghi, hoặc ai đó mở link đã hết hạn; **Then** hệ thống từ chối; chỉ Student A và Teacher của lớp nhận được link có thời hạn.
-- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-GRD-08`, thêm hoặc tách ra 4 AC, viết lại câu chữ cho rõ từng kết quả; dẫn thêm BR-TAKE-15, BR-MED-01, BR-MED-02.
+- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-GRD-08`, thêm hoặc tách ra 4 AC, viết lại câu chữ cho rõ từng kết quả; dẫn thêm BR-TAKE-15, BR-MED-01, BR-MED-02.
 
 **US-GRD-09 – Hiện đủ ngữ cảnh khi chấm và xem lại  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-07, UC-08  •  FR-GRD-06, 12
 
@@ -617,7 +617,7 @@ Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy
 
 - **AC1-US-GRD-09 (Đề bài cạnh bài làm): Given** bài Writing đã nộp; **When** Teacher mở màn chấm; **Then** đề bài và số từ tối thiểu hiện cùng bài làm.
 - **AC2-US-GRD-09 (Đáp án theo nhãn): Given** đã qua mốc mở đáp án; **When** Student xem câu Multiple Choice; **Then** câu trả lời và đáp án hiện dạng “B. nội dung lựa chọn”, không hiện mã nội bộ.
-- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-14` / `D-21` — cấp mã AC.
+- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã AC.
 
 **US-GRD-10 – Chấm Writing hai task  \[MUST\]**  •  Sprint: Sprint 3 (mới)  •  UC-07  •  FR-GRD-13
 
@@ -627,7 +627,7 @@ Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy
 
 - **AC1-US-GRD-10 (Tính band chung): Given** Task 1 có trung bình 6.0 và Task 2 có trung bình 7.0; **When** Teacher công bố; **Then** band chung là 6.5 (Task 2 tính gấp đôi, làm tròn một lần ở cuối); đề chỉ có một task thì band chung là band của task đó.
 - **AC2-US-GRD-10 (Thiếu điểm một task): Given** Teacher mới chấm Task 2; **When** bấm Công bố; **Then** hệ thống chặn và chỉ rõ Task 1 còn thiếu tiêu chí.
-- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-GRD-10`; dẫn BR-GRD-12.
+- **History:** v1 (2026-12-27, PO Vũ): khởi tạo theo `CR-10`. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-GRD-10`; dẫn BR-GRD-12.
 
 **US-GRD-11 – Xem lại bài kèm đề và giải thích  \[SHOULD\]**  •  Sprint: Hàng đợi Sprint 3 (mới)  •  UC-08  •  FR-GRD-14
 
@@ -635,7 +635,7 @@ Epic GRD tự động hóa hoàn toàn khâu chấm Reading và chuẩn hóa quy
 
 - **AC1-US-GRD-11 (Xem lại từng câu): Given** bài Reading đã nộp và chấm (`CR-11`), hoặc bài Listening đã qua deadline + 30 giây; **When** Student chọn câu 7; **Then** màn hình hiện passage hoặc transcript, câu hỏi, câu trả lời, đáp án và giải thích nếu Teacher đã nhập.
 - **AC2-US-GRD-11 (Chưa tới mốc mở đáp án): Given** bài Reading đang làm, hoặc bài Listening chưa qua deadline + 30 giây; **When** Student mở màn xem lại; **Then** không có đáp án và giải thích, kể cả trong dữ liệu trả về.
-- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-14` / `D-21` — AC1 đổi mốc mở theo CR-11: bài Reading mở ngay sau khi nộp và chấm, Listening vẫn sau deadline + 30 giây. · v3 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-GRD-11`, thêm hoặc tách ra 1 AC, viết lại câu chữ cho rõ từng kết quả.
+- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — AC1 đổi mốc mở theo CR-11: bài Reading mở ngay sau khi nộp và chấm, Listening vẫn sau deadline + 30 giây. · v3 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-GRD-11`, thêm hoặc tách ra 1 AC, viết lại câu chữ cho rõ từng kết quả.
 
 ## **8. Epic F07: Trang chủ Học sinh & Thống kê (DSH)**
 
@@ -649,7 +649,7 @@ Epic DSH giúp học sinh không bỏ lỡ lịch học hay hạn nộp bài nga
 
 - **AC1-US-DSH-01 (Hiển thị trang chủ học sinh): Given** Student tham gia 2 lớp có 2 bài Đang mở sắp hết hạn và 1 buổi học vào tối nay; **When** Student đăng nhập và vào Trang chủ; **Then** trang chủ hiển thị đầy đủ các bài sắp đến hạn (kèm deadline và trạng thái) cùng lịch buổi học sắp tới kèm link phòng học.
 - **AC2-US-DSH-01 (Chỉ dữ liệu của lớp mình): Given** có lớp khác mà Student không tham gia hoặc đã bị xóa khỏi lớp; **When** Student mở Trang chủ; **Then** không thấy bài và buổi học của lớp đó.
-- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-14` / `D-21` — cấp mã AC; thêm AC2 về phạm vi dữ liệu (đã có trong spec 009).
+- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã AC; thêm AC2 về phạm vi dữ liệu (đã có trong spec 009).
 
 **US-DSH-02 – Xem Dashboard tỷ lệ nộp và band trung bình của lớp  \[SHOULD\]**  •  Sprint: Sprint 2 (P1-2)  •  UC-09 (đề xuất)  •  FR-DSH-02
 
@@ -659,7 +659,7 @@ Epic DSH giúp học sinh không bỏ lỡ lịch học hay hạn nộp bài nga
 
 - **AC1-US-DSH-02 (Tải dashboard lớp nhanh và chính xác): Given** lớp thuộc sở hữu của Teacher có dữ liệu nộp bài và điểm đã công bố/tự chấm; **When** Teacher mở Dashboard lớp; **Then** tỷ lệ % đã nộp và band trung bình từng Assignment hiển thị chính xác trong < 1 giây (trên tải mẫu 50 HS × 20 bài).
 - **AC2-US-DSH-02 (Không phải chủ lớp): Given** người gọi là Student hoặc Teacher không sở hữu lớp; **When** mở Dashboard của lớp; **Then** hệ thống từ chối và không trả số liệu của lớp.
-- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-14` / `D-21` — cấp mã AC; thêm AC2 về quyền truy cập theo BR-DSH-02. · v3 (2027-01-01, Quang): `CR-15` / `D-22` — dẫn thêm BR-DSH-04.
+- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã AC; thêm AC2 về quyền truy cập theo BR-DSH-02. · v3 (2027-01-01, Quang): `CR-13` / `D-20` — dẫn thêm BR-DSH-04.
 
 **US-DSH-03 – Xuất bảng điểm cả lớp ra file CSV  \[SHOULD\]**  •  Sprint: Sprint 2 (P1-3)  •  UC-09 (đề xuất)  •  FR-DSH-04
 
@@ -669,7 +669,7 @@ Epic DSH giúp học sinh không bỏ lỡ lịch học hay hạn nộp bài nga
 
 - **AC1-US-DSH-03 (Xuất bảng điểm CSV): Given** Teacher mở bảng điểm của lớp mình sở hữu; **When** Teacher bấm "Xuất CSV"; **Then** trình duyệt tải về file CSV chứa danh sách học sinh và điểm các Assignment tương ứng của lớp đó.
 - **AC2-US-DSH-03 (Không phải chủ lớp): Given** người gọi là Student hoặc Teacher không sở hữu lớp; **When** xuất CSV của lớp; **Then** hệ thống từ chối và không trả file.
-- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-14` / `D-21` — cấp mã AC; thêm AC2 về quyền truy cập theo BR-DSH-02.
+- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã AC; thêm AC2 về quyền truy cập theo BR-DSH-02.
 
 **US-DSH-04 – Xem biểu đồ tiến bộ band Reading và Writing theo thời gian  \[SHOULD\]**  •  Sprint: Backlog (P1-7)  •  UC-09 (đề xuất)  •  FR-DSH-03
 
@@ -679,7 +679,7 @@ Epic DSH giúp học sinh không bỏ lỡ lịch học hay hạn nộp bài nga
 
 - **AC1-US-DSH-04 (Hiển thị biểu đồ tiến bộ): Given** Student A đã hoàn thành 3 bài Reading và 2 bài Writing đã công bố; **When** Student A hoặc Teacher của lớp mở biểu đồ tiến bộ của Student A; **Then** biểu đồ hiển thị 2 đường band Reading và Writing theo thời gian trong < 1 giây.
 - **AC2-US-DSH-04 (Không có quyền xem): Given** người gọi là Student khác hoặc Teacher không sở hữu lớp; **When** mở biểu đồ tiến bộ của Student A; **Then** hệ thống từ chối và không trả số liệu.
-- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-DSH-04`, thêm hoặc tách ra 1 AC, viết lại câu chữ cho rõ từng kết quả.
+- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-DSH-04`, thêm hoặc tách ra 1 AC, viết lại câu chữ cho rõ từng kết quả.
 
 ## **9. Epic F08: Thông báo trong Ứng dụng (NTF)**
 
@@ -692,7 +692,7 @@ Epic NTF (SHOULD, P1-4) bổ sung biểu tượng chuông thông báo ngay trong
 **Ràng buộc & Truy vết:** BR: BR-NTF-01 | Chỉ thông báo trong ứng dụng (in-app), không gửi Email/Zalo
 
 - **AC1-US-NTF-01 (Thông báo bài mới và điểm Writing): Given** Student thuộc lớp IELTS-7.0; **When** Teacher giao Assignment mới hoặc bấm Công bố điểm bài Writing của Student đó; **Then** biểu tượng chuông của Student hiển thị thông báo mới chưa đọc kèm liên kết tới bài tương ứng.
-- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-NTF-01`.
+- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-NTF-01`.
 
 **US-NTF-02 – Nhận nhắc hạn trong ứng dụng trước deadline 24 giờ  \[SHOULD\]**  •  Sprint: Backlog (P1-4)  •  Mở rộng UC-05  •  FR-NTF-02
 
@@ -701,7 +701,7 @@ Epic NTF (SHOULD, P1-4) bổ sung biểu tượng chuông thông báo ngay trong
 **Ràng buộc & Truy vết:** BR: BR-NTF-01 | Không gửi nhắc hạn cho học sinh đã nộp bài
 
 - **AC1-US-NTF-02 (Nhắc hạn dưới 24 giờ): Given** Assignment còn 18 giờ đến deadline, Student A chưa nộp và Student B đã nộp; **When** hệ thống kiểm tra nhắc hạn; **Then** Student A nhận được thông báo nhắc hạn trong ứng dụng còn Student B không nhận thông báo này.
-- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-15` / `D-22` — cấp mã `AC<n>-US-NTF-02`.
+- **History:** v1 (2026-11-28, Team): khởi tạo. · v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC<n>-US-NTF-02`.
 
 ## **10. Ma trận Truy vết & Phạm vi ngoài MVP**
 
@@ -777,8 +777,8 @@ Bảng dưới đây đối chiếu toàn bộ 56 User Story (45 MUST, 11 SHOULD
 | 1.2 | 2026-12-30 | PO (Vũ) | Áp dụng `CR-11` / `D-18`: cập nhật `US-GRD-02` mở đáp án từng câu Reading ngay sau khi nộp & chấm (`submitted` + `graded`), giữ chặn khi `in_progress`; bổ sung 2 tầng History theo quy ước mới. |
 | 1.3 | 2026-12-31 | PO (Vũ) | Áp dụng `CR-12` / `D-19`: thêm `US-AUTH-04` (trang giới thiệu, form mở ngay trên trang); `US-AUTH-01` đổi tên nút trong AC1 thành "Tạo tài khoản". |
 | 1.4 | 2026-12-31 | Quang | Áp dụng `CR-13` / `D-20`: đổi mã AC của 32 User Story (US-AUTH-01..04, US-CLS-01..06, US-EXM-01..05, US-ASG-01..04, US-TAKE-01..08, US-GRD-01..05) sang dạng `AC<n>-<US>`; đưa các tiêu chí chỉ có trong `specs/` vào story; tách AC gộp hai ý ở US-CLS-03, US-EXM-05, US-GRD-02. Hành vi hệ thống không đổi. |
-| 1.5 | 2027-01-01 | Quang | Áp dụng `CR-14` / `D-21`: thêm 17 AC cho US-CLS-01, US-EXM-01/04/05, US-ASG-01, US-TAKE-05/07, US-GRD-03/04, US-DSH-01..03; cấp mã cho 5 AC cũ của US-GRD-09, US-DSH-01..03; sửa câu chữ AC2-US-AUTH-01, AC1-US-AUTH-03, AC1-US-TAKE-02, US-EXM-10, US-GRD-11. Hành vi hệ thống không đổi. |
-| 1.6 | 2027-01-01 | Quang | Áp dụng `CR-15` / `D-22`: cấp mã AC cho 20 story chưa làm (US-CLS-07, US-EXM-06..10, US-ASG-05, US-TAKE-09..13, US-GRD-06..08, 10, 11, US-DSH-04, US-NTF-01, 02), thêm 32 AC theo FR và BR đã có; US-GRD-05, US-DSH-02, US-ASG-05, US-TAKE-01, 13, US-GRD-07, 08, 10 dẫn thêm BR còn thiếu. Phạm vi và hành vi hệ thống không đổi. |
+| 1.5 | 2027-01-01 | Quang | Áp dụng `CR-13` / `D-20`: thêm 17 AC cho US-CLS-01, US-EXM-01/04/05, US-ASG-01, US-TAKE-05/07, US-GRD-03/04, US-DSH-01..03; cấp mã cho 5 AC cũ của US-GRD-09, US-DSH-01..03; sửa câu chữ AC2-US-AUTH-01, AC1-US-AUTH-03, AC1-US-TAKE-02, US-EXM-10, US-GRD-11. Hành vi hệ thống không đổi. |
+| 1.6 | 2027-01-01 | Quang | Áp dụng `CR-13` / `D-20`: cấp mã AC cho 20 story chưa làm (US-CLS-07, US-EXM-06..10, US-ASG-05, US-TAKE-09..13, US-GRD-06..08, 10, 11, US-DSH-04, US-NTF-01, 02), thêm 32 AC theo FR và BR đã có; US-GRD-05, US-DSH-02, US-ASG-05, US-TAKE-01, 13, US-GRD-07, 08, 10 dẫn thêm BR còn thiếu. Phạm vi và hành vi hệ thống không đổi. |
 
 ---
 

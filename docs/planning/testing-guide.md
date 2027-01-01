@@ -23,7 +23,7 @@ Hướng dẫn viết, chạy và truy vết test cho toàn bộ thành viên nh
 
 Nhóm làm việc theo chuỗi **UC → US → AC → TC → test**. Tên thư mục cho biết Use Case, tên file cho biết User Story, tên từng test cho biết TC và AC. Nhờ vậy khi một test đỏ, chỉ cần đọc tên là biết tiêu chí nào hỏng.
 
-Quan hệ giữa các mã (`CR-14`): **một US có nhiều AC, một AC có nhiều TC, một TC thuộc tối đa một AC, một TC có thể có nhiều test.**
+Quan hệ giữa các mã (`CR-13`): **một US có nhiều AC, một AC có nhiều TC, một TC thuộc tối đa một AC, một TC có thể có nhiều test.**
 
 ### 2.1 Mã AC
 
@@ -40,7 +40,7 @@ Quan hệ giữa các mã (`CR-14`): **một US có nhiều AC, một AC có nhi
 - Cùng nguyên nhân, chỉ khác giá trị nhập thì dùng một TC với `it.each`, gồm cả giá trị biên.
 - TC phi chức năng hoặc nghiệm thu chung (ví dụ TC-031, TC-035) được để trống AC.
 - Mã TC mới lấy số tiếp theo sau `TC-276`.
-- Story chưa làm cũng đã có AC và TC (`CR-15`), trạng thái `pending`. Khi viết test thì dùng lại các mã đó.
+- Story chưa làm cũng đã có AC và TC (`CR-13`), trạng thái `pending`. Khi viết test thì dùng lại các mã đó.
 - Business Rule cũng phải có TC: ghi TC kiểm BR đó vào `businessRules` trong `traceability.json`; phần nào của BR chưa có TC thì ghi ở `gap`.
 
 Ví dụ với `AC3-US-CLS-01` (chặn lưu trữ khi còn bài mở): `TC-092` là còn lượt làm chưa đóng, `TC-093` là còn bài chưa qua deadline.

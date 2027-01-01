@@ -41,7 +41,7 @@ Học sinh xem ngay điểm và đáp án từng câu Reading sau khi nộp và 
 - v2 (2026-12-29, Vũ): PR #53 (`T-031`) — `AC-008-05` bổ sung hiển thị nhãn đáp án thay UUID, bộ lọc `Tất cả` / `Sai` và badge `Đúng` / `Sai`.
 - v3 (2026-12-30, PO Vũ): `CR-11` / `D-18` — cập nhật `AC-008-04`, `AC-008-05`: mở đáp án Reading ngay sau `submitted` + `graded` (kể cả trước deadline), giữ chặn khi `in_progress` và người ngoài.
 - v4 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề.
-- v5 (2027-01-01, Quang): `CR-14` / `D-21` — thêm `AC2-US-GRD-09` (đáp án theo nhãn).
+- v5 (2027-01-01, Quang): `CR-13` / `D-20` — thêm `AC2-US-GRD-09` (đáp án theo nhãn).
 
 ### User Story 3 (US-GRD-03, US-GRD-04, US-GRD-09) - Giáo viên chấm Writing (Priority: P1, MUST)
 
@@ -63,7 +63,7 @@ Giáo viên sở hữu lớp mở bài Writing đã nộp, đọc bài và số 
 **History (US3):**
 - v1 (2026-12-07, Khánh): Khởi tạo.
 - v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề; thêm kịch bản `AC1-US-GRD-03` (đã có trong `user-stories.md` nhưng spec chưa ghi).
-- v3 (2027-01-01, Quang): `CR-14` / `D-21` — thêm `AC3-US-GRD-03` tách từ `AC2-US-GRD-04`, `AC3-US-GRD-04` tách từ `AC1-US-GRD-04`, và `AC1-US-GRD-09`.
+- v3 (2027-01-01, Quang): `CR-13` / `D-20` — thêm `AC3-US-GRD-03` tách từ `AC2-US-GRD-04`, `AC3-US-GRD-04` tách từ `AC1-US-GRD-04`, và `AC1-US-GRD-09`.
 
 ### User Story 4 (US-GRD-05) - Gợi ý AI cho giáo viên (Priority: P2, SHOULD)
 
@@ -144,4 +144,4 @@ Giáo viên có thể yêu cầu và xem trạng thái gợi ý AI trên màn ch
 | 1.3 | 2026-12-30 | Vũ | Áp dụng `CR-11` / `D-18`: cập nhật `AC-008-04`, `AC-008-05`, `FR-GRD-06`, `NFR-SEC-02`, `SC-002` — mở đáp án Reading ngay sau khi `submitted` + `graded` (thay thế khóa `deadline + 30s` cũ), giữ chặn khi `in_progress` và kiểm tra chủ bài. |
 | 1.4 | 2026-12-31 | Vũ | Hoàn tất triển khai code & test cho `CR-11` (`UC-08`); chuyển trạng thái đặc tả từ `Draft for PO review` sang `Implemented`. |
 | 1.5 | 2026-12-31 | Quang | Áp dụng `CR-13` / `D-20`: dùng mã AC của `user-stories.md` (`AC<n>-<US>`) thay mã riêng `AC-008-xx`; ghi mã US ở tiêu đề User Story. Bảng mã cũ – mới: `docs/planning/ac-code-mapping.md`. Hành vi không đổi. |
-| 1.6 | 2027-01-01 | Quang | Áp dụng `CR-14` / `D-21`: thêm `AC3-US-GRD-03` (điểm không hợp lệ), `AC3-US-GRD-04` (không sửa sau công bố), `AC1-US-GRD-09`, `AC2-US-GRD-09` (ngữ cảnh khi chấm và xem lại). Hành vi không đổi. |
+| 1.6 | 2027-01-01 | Quang | Áp dụng `CR-13` / `D-20`: thêm `AC3-US-GRD-03` (điểm không hợp lệ), `AC3-US-GRD-04` (không sửa sau công bố), `AC1-US-GRD-09`, `AC2-US-GRD-09` (ngữ cảnh khi chấm và xem lại). Hành vi không đổi. |

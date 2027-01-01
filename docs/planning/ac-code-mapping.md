@@ -161,15 +161,15 @@ Bốn tiêu chí này đã có trong `user-stories.md` nhưng trước đây spe
 | `AC2-US-EXM-05` | Lưu nháp đề chưa đủ |
 | `AC1-US-GRD-03` | Tính và làm tròn band tổng IELTS |
 
-`CR-14` ngày 01/01/2027 tách các tiêu chí gộp nhiều kết quả và cấp thêm 17 mã mới, chủ yếu là luồng lỗi: `AC3`, `AC4`, `AC5-US-CLS-01`; `AC2-US-EXM-01`; `AC3-US-EXM-04`; `AC4`, `AC5-US-EXM-05`; `AC3`, `AC4-US-ASG-01`; `AC7`, `AC8-US-TAKE-05`; `AC6-US-TAKE-07`; `AC3-US-GRD-03`; `AC3-US-GRD-04`; `AC2-US-DSH-01`; `AC2-US-DSH-02`; `AC2-US-DSH-03`. Năm tiêu chí cũ dạng `AC1`, `AC2` của US-GRD-09, US-DSH-01, US-DSH-02 và US-DSH-03 được cấp mã đầy đủ.
+Ngày 01/01/2027, `CR-13` tách tiếp các tiêu chí gộp nhiều kết quả và cấp thêm 17 mã mới, chủ yếu là luồng lỗi: `AC3`, `AC4`, `AC5-US-CLS-01`; `AC2-US-EXM-01`; `AC3-US-EXM-04`; `AC4`, `AC5-US-EXM-05`; `AC3`, `AC4-US-ASG-01`; `AC7`, `AC8-US-TAKE-05`; `AC6-US-TAKE-07`; `AC3-US-GRD-03`; `AC3-US-GRD-04`; `AC2-US-DSH-01`; `AC2-US-DSH-02`; `AC2-US-DSH-03`. Năm tiêu chí cũ dạng `AC1`, `AC2` của US-GRD-09, US-DSH-01, US-DSH-02 và US-DSH-03 được cấp mã đầy đủ.
 
-## Story chưa làm (CR-15)
+## Story chưa làm (CR-13)
 
-Trước `CR-15`, 20 story của Listening, Speaking, Sprint 3 (mới) và Backlog ghi `AC1`, `AC2`. Nay `AC<n>` của story đó thành `AC<n>-<US>`, số giữ nguyên; phần AC gộp được tách ra hoặc thêm với số tiếp theo. Ví dụ `AC1` của US-CLS-07 tách thành `AC1-US-CLS-07` và `AC2-US-CLS-07`.
+Trước `CR-13`, 20 story của Listening, Speaking, Sprint 3 (mới) và Backlog ghi `AC1`, `AC2`. Nay `AC<n>` của story đó thành `AC<n>-<US>`, số giữ nguyên; phần AC gộp được tách ra hoặc thêm với số tiếp theo. Ví dụ `AC1` của US-CLS-07 tách thành `AC1-US-CLS-07` và `AC2-US-CLS-07`.
 
-## TC cũ và phần đã tách ra (CR-14)
+## TC cũ và phần đã tách ra (CR-13)
 
-Trước `CR-14`, một TC có thể kiểm nhiều tiêu chí. Mã TC cũ được giữ và thu hẹp còn một AC; phần còn lại chuyển sang mã mới. Bảng chỉ ghi các mã mới tách ra từ test đã có; TC mới khác nằm trong [`testing-and-quality.md`](testing-and-quality.md).
+Trước `CR-13`, một TC có thể kiểm nhiều tiêu chí. Mã TC cũ được giữ và thu hẹp còn một AC; phần còn lại chuyển sang mã mới. Bảng chỉ ghi các mã mới tách ra từ test đã có; TC mới khác nằm trong [`testing-and-quality.md`](testing-and-quality.md).
 
 | TC cũ | AC còn lại của TC cũ | TC tách ra (AC) |
 | --- | --- | --- |
@@ -198,7 +198,7 @@ Trước `CR-14`, một TC có thể kiểm nhiều tiêu chí. Mã TC cũ đư�
 | `TC-067` | `AC1-US-AUTH-04` | `TC-083` (AC2-US-AUTH-04), `TC-084` (AC3-US-AUTH-04), `TC-085` (AC6-US-AUTH-04), `TC-086` (AC7-US-AUTH-04) |
 | `TC-069` | `AC5-US-AUTH-04` | `TC-087` (AC8-US-AUTH-04), `TC-088` (AC9-US-AUTH-04) |
 
-## TC của story chưa làm (CR-15)
+## TC của story chưa làm (CR-13)
 
 Các TC này chưa có test vì chưa có code. TC cũ thu hẹp còn một AC; phần còn lại chuyển sang mã mới.
 

@@ -48,7 +48,7 @@ This file is the entry point for AI coding agents working on this repository. Re
 7. **Test traceability (MANDATORY):** Follow `docs/planning/testing-guide.md` section 2. In short:
    - Acceptance criteria are coded `AC<n>-<US>` (e.g. `AC2-US-CLS-01`) and issued only in `docs/requirements/user-stories.md`; specs and tests reuse the same code. Old `AC-NNN-XX` codes are listed in `docs/planning/ac-code-mapping.md`; never use them in new work.
    - Backend/frontend story tests live at `__tests__/UC-<nn>-<desc>/US-<MODULE>-<nn>-<desc>.test.ts(x)`; technical tests stay directly in `__tests__/`, named after the code; E2E files are `e2e/tests/UC-<nn>-<desc>.spec.ts`.
-   - One AC can have many TCs; one TC belongs to at most one AC (`CR-14`). A different failure cause or a different result is a different TC; different inputs of the same cause share one TC (`it.each`).
+   - One AC can have many TCs; one TC belongs to at most one AC (`CR-13`). A different failure cause or a different result is a different TC; different inputs of the same cause share one TC (`it.each`).
    - `describe` titles carry `[UC-xx][US-*][FR-*]`; every unit/integration `it` title carries exactly one `[TC-xxx]` and that TC's `[AC<n>-<US>]`, e.g. `[TC-092][AC3-US-CLS-01] ...` (no AC for non-functional TCs). Only E2E tests may carry several TCs: all TCs first, then exactly the ACs of those TCs. Never put TC or AC tags on `describe`.
    - Technical or UI-auxiliary tests inside a US file or an E2E file start with `[TECH]`. Technical tests in technical files need no tag.
    - In product code, mark the main function/component/hook of each AC with a line comment right above it: `// AC: AC2-US-CLS-01` (testing guide section 2.6). Move the comment when the logic moves.

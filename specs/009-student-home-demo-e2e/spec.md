@@ -22,7 +22,7 @@
 
 **History (US-DSH-01):**
 - v1 (2026-12-07, Quân): Khởi tạo.
-- v2 (2027-01-01, Quang): `CR-14` / `D-21` — cấp mã `AC1-US-DSH-01`, `AC2-US-DSH-01` cho các ý đã có.
+- v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã `AC1-US-DSH-01`, `AC2-US-DSH-01` cho các ý đã có.
 
 ### 3. Nhóm tái hiện được các luồng quan trọng trước khi chốt Sprint (MUST · T-036, T-043)
 
@@ -47,7 +47,7 @@ Giáo viên xem tỷ lệ nộp và band trung bình từng bài được giao, 
 
 **History (US-DSH-02, US-DSH-03):**
 - v1 (2026-12-07, Quân): Khởi tạo.
-- v2 (2027-01-01, Quang): `CR-14` / `D-21` — cấp mã AC của `US-DSH-02`, `US-DSH-03` cho các ý đã có.
+- v2 (2027-01-01, Quang): `CR-13` / `D-20` — cấp mã AC của `US-DSH-02`, `US-DSH-03` cho các ý đã có.
 
 ## Nguồn đối chiếu
 
@@ -59,4 +59,4 @@ Giáo viên xem tỷ lệ nộp và band trung bình từng bài được giao, 
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-07 | Quân | Khởi tạo đặc tả `009-student-home-demo-e2e` cho Sprint 2 Cluster D (`T-032`, `T-036`, `T-038`, `T-041..043`). |
 | 1.1 | 2026-12-29 | Vũ | Bổ sung mục History để đồng bộ chuẩn tài liệu spec toàn dự án. |
-| 1.2 | 2027-01-01 | Quang | Áp dụng `CR-14` / `D-21`: thêm kịch bản có mã AC cho `US-DSH-01`, `US-DSH-02`, `US-DSH-03`. Hành vi không đổi. |
+| 1.2 | 2027-01-01 | Quang | Áp dụng `CR-13` / `D-20`: thêm kịch bản có mã AC cho `US-DSH-01`, `US-DSH-02`, `US-DSH-03`. Hành vi không đổi. |

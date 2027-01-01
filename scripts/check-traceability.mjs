@@ -69,7 +69,7 @@ const sameSet = (a, b) => a.length === b.length && new Set([...a, ...b]).size ==
 
 /**
  * Cột Related AC của bảng test case phải khớp `ac` trong traceability.json và mã trong user-stories.md.
- * Một TC có tối đa một AC (CR-14), kể cả TC của story chưa làm (CR-15).
+ * Một TC có tối đa một AC (CR-13), kể cả TC của story chưa làm.
  */
 function checkRelatedAcColumn(byId, issued, errors) {
   const rows = fs.readFileSync(qaDocPath, "utf8").split(/\r?\n/).filter((l) => l.startsWith("|")).map(splitRow);
@@ -506,7 +506,7 @@ function main() {
   // `ac` của mỗi TC là một mã đã cấp hoặc null; mỗi AC có mã phải có ít nhất một TC.
   const acsWithTc = new Set();
   for (const entry of byId.values()) {
-    if (entry.acs !== undefined) errors.push(`${entry.id} uses \`acs\`; write \`ac\` with one code or null (CR-14).`);
+    if (entry.acs !== undefined) errors.push(`${entry.id} uses \`acs\`; write \`ac\` with one code or null (CR-13).`);
     if (entry.ac === undefined) {
       errors.push(`${entry.id} has no \`ac\` (use null when it covers no acceptance criterion).`);
       continue;

@@ -27,7 +27,7 @@ Là một Teacher, tôi muốn soạn đề Reading gồm 1–3 passage, mỗi p
 **History (US1):**
 - v1 (2026-11-29, Team (Spec Kit)): Khởi tạo.
 - v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề; thêm kịch bản `AC1-US-EXM-02` (đã có trong `user-stories.md` nhưng spec chưa ghi).
-- v3 (2027-01-01, Quang): `CR-14` / `D-21` — thêm kịch bản `AC2-US-EXM-01` (giới hạn 3 passage).
+- v3 (2027-01-01, Quang): `CR-13` / `D-20` — thêm kịch bản `AC2-US-EXM-01` (giới hạn 3 passage).
 
 ---
 
@@ -47,7 +47,7 @@ Là một Teacher, tôi muốn tạo đề Writing Task 2 với đề bài và s
 **History (US2):**
 - v1 (2026-11-29, Team (Spec Kit)): Khởi tạo.
 - v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề.
-- v3 (2027-01-01, Quang): `CR-14` / `D-21` — thêm kịch bản `AC3-US-EXM-04` (số từ tối thiểu không hợp lệ).
+- v3 (2027-01-01, Quang): `CR-13` / `D-20` — thêm kịch bản `AC3-US-EXM-04` (số từ tối thiểu không hợp lệ).
 
 ---
 
@@ -71,7 +71,7 @@ Là một Teacher, tôi có thể lưu Nháp bất kỳ lúc nào; nhưng chỉ 
 **History (US3):**
 - v1 (2026-11-29, Team (Spec Kit)): Khởi tạo.
 - v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề; thêm kịch bản `AC2-US-EXM-05` (đã có trong `user-stories.md` nhưng spec chưa ghi).
-- v3 (2027-01-01, Quang): `CR-14` / `D-21` — thêm kịch bản `AC4-US-EXM-05` (xuất bản thành công) và `AC5-US-EXM-05` (sửa đề đã xuất bản, chưa giao).
+- v3 (2027-01-01, Quang): `CR-13` / `D-20` — thêm kịch bản `AC4-US-EXM-05` (xuất bản thành công) và `AC5-US-EXM-05` (sửa đề đã xuất bản, chưa giao).
 
 ---
 
@@ -116,4 +116,4 @@ Là một Teacher, tôi có thể lưu Nháp bất kỳ lúc nào; nhưng chỉ 
 | 1.0 | 2026-11-29 | Team (Spec Kit) | Khởi tạo và phê duyệt đặc tả `003-exam-authoring` cho Sprint 1 (`FR-EXM-01..05`, `UC-04`). |
 | 1.1 | 2026-12-29 | Vũ | Bổ sung mã truy vết `AC-003-01..07` cho 7 kịch bản nghiệm thu và thêm mục History. |
 | 1.2 | 2026-12-31 | Quang | Áp dụng `CR-13` / `D-20`: dùng mã AC của `user-stories.md` (`AC<n>-<US>`) thay mã riêng `AC-003-xx`; ghi mã US ở tiêu đề User Story. Bảng mã cũ – mới: `docs/planning/ac-code-mapping.md`. Hành vi không đổi. |
-| 1.3 | 2027-01-01 | Quang | Áp dụng `CR-14` / `D-21`: thêm kịch bản `AC2-US-EXM-01`, `AC3-US-EXM-04`, `AC4-US-EXM-05`, `AC5-US-EXM-05`. Hành vi không đổi. |
+| 1.3 | 2027-01-01 | Quang | Áp dụng `CR-13` / `D-20`: thêm kịch bản `AC2-US-EXM-01`, `AC3-US-EXM-04`, `AC4-US-EXM-05`, `AC5-US-EXM-05`. Hành vi không đổi. |

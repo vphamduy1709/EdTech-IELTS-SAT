@@ -157,4 +157,4 @@ Là một Guest mở trang từ link gửi qua điện thoại, tôi muốn đ�
 | 1.0 | 2026-12-31 | Vũ (Spec Kit) | Khởi tạo đặc tả trang giới thiệu và đăng nhập theo `CR-12` / `D-19`, task `T-082` (`AC-015-01..11`). |
 | 1.1 | 2026-12-31 | Vũ | Hoàn tất code và test của `T-082`; chuyển trạng thái đặc tả từ `Draft` sang `Implemented`. Tiêu chí nghiệm thu không đổi. |
 | 1.2 | 2026-12-31 | Quang | Áp dụng `CR-13` / `D-20`: dùng mã AC của `user-stories.md` (`AC<n>-<US>`) thay mã riêng `AC-015-xx`; ghi mã US ở tiêu đề User Story. Bảng mã cũ – mới: `docs/planning/ac-code-mapping.md`. Hành vi không đổi. |
-| 1.3 | 2027-01-01 | Quang | Áp dụng `CR-14` / `D-21`: mục Truy vết kiểm thử ghi mỗi TC một AC; `TC-067..069` thu hẹp, phần còn lại chuyển sang `TC-083..089`. Tiêu chí nghiệm thu không đổi. |
+| 1.3 | 2027-01-01 | Quang | Áp dụng `CR-13` / `D-20`: mục Truy vết kiểm thử ghi mỗi TC một AC; `TC-067..069` thu hẹp, phần còn lại chuyển sang `TC-083..089`. Tiêu chí nghiệm thu không đổi. |

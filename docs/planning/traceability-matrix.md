@@ -23,10 +23,10 @@
 > Ghi nhận T-023 ngày 06/12/2026: hoàn tất Spike tự lưu trên thiết bị (IndexedDB) & đồng bộ nền theo API-29/§7.2 với ADR đã PO duyệt tại `specs/005-exam-room-ui/spike-autosave-adr.md` và 36 Vitest test trong `frontend/src/features/exam-room/__tests__/`. Cập nhật `FR-TAKE-06`, `NFR-REL-01`, `NFR-REL-02`, `NFR-REL-03` sang `In Progress` (chờ tích hợp Attempt API thật ở Sprint 2 cho `TC-019`, `TC-020`, `TC-021`).
 
 > CR-13 ngày 31/12/2026: file test được chia lại theo UC và US, mã AC đổi sang dạng `AC<n>-<US>`. Tên file test trong các ghi nhận ở trên là tên tại thời điểm chạy; vị trí hiện tại của từng TC xem [`traceability.json`](traceability.json).
-
-> CR-14 ngày 01/01/2027: cột Linked Test Case IDs cập nhật theo 143 TC mới tách ra (mỗi TC tối đa một AC). Cột Testing Status là kết quả tại thời điểm chạy, chưa tính các TC mới. Bảng TC cũ – mới: [`ac-code-mapping.md`](ac-code-mapping.md).
-
-> CR-15 ngày 01/01/2027: cột Linked Test Case IDs thêm TC của Listening, Speaking và các story chưa làm. Cột Testing Status ghi `Pass` khi mọi TC liên kết đều `Pass` trong [`testing-and-quality.md`](testing-and-quality.md); cột Implementation Status và Acceptance Status vẫn theo Google Sheet.
+>
+> Cũng theo CR-13, từ ngày 01/01/2027 cột Linked Test Case IDs cập nhật theo các TC mới tách ra (mỗi TC tối đa một AC) và TC của Listening, Speaking, các story chưa làm. Bảng TC cũ – mới: [`ac-code-mapping.md`](ac-code-mapping.md).
+>
+> Cột Testing Status ghi `Pass` khi mọi TC liên kết đều `Pass` trong [`testing-and-quality.md`](testing-and-quality.md); cột Implementation Status và Acceptance Status vẫn theo Google Sheet.
 
 | Requirement ID | Type | Module | Requirement | Priority | Related Use Case | Feature ID | Owner | Acceptance Criteria | Acceptance Status | Notes | Linked Task IDs | Task Count | Linked SP | Linked Test Case IDs | Implementation Status | Testing Status | Coverage Flag | Latest Planned End | Delivery Forecast |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

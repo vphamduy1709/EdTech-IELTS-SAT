@@ -28,7 +28,7 @@ Là một Teacher, tôi muốn tạo, sửa và lưu trữ lớp học (gồm t�
 **History (US1):**
 - v1 (2026-11-29, Team (Spec Kit)): Khởi tạo.
 - v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề.
-- v3 (2027-01-01, Quang): `CR-14` / `D-21` — thêm kịch bản AC3–AC5 của `US-CLS-01`.
+- v3 (2027-01-01, Quang): `CR-13` / `D-20` — thêm kịch bản AC3–AC5 của `US-CLS-01`.
 
 ---
 
@@ -131,4 +131,4 @@ Là một Teacher, tôi muốn tạo lịch buổi học kèm link Google Meet/Z
 | 1.0 | 2026-11-29 | Team (Spec Kit) | Khởi tạo và phê duyệt đặc tả `002-classroom` cho Sprint 1 (`FR-CLS-01..06`, `UC-02`, `UC-03`). |
 | 1.1 | 2026-12-29 | Vũ | Bổ sung mã truy vết `AC-002-01..12` cho 12 kịch bản nghiệm thu và thêm mục History. |
 | 1.2 | 2026-12-31 | Quang | Áp dụng `CR-13` / `D-20`: dùng mã AC của `user-stories.md` (`AC<n>-<US>`) thay mã riêng `AC-002-xx`; ghi mã US ở tiêu đề User Story. Bảng mã cũ – mới: `docs/planning/ac-code-mapping.md`. Hành vi không đổi. |
-| 1.3 | 2027-01-01 | Quang | Áp dụng `CR-14` / `D-21`: thêm kịch bản `AC3-US-CLS-01`, `AC4-US-CLS-01`, `AC5-US-CLS-01` cho luồng lỗi của lớp. Hành vi không đổi. |
+| 1.3 | 2027-01-01 | Quang | Áp dụng `CR-13` / `D-20`: thêm kịch bản `AC3-US-CLS-01`, `AC4-US-CLS-01`, `AC5-US-CLS-01` cho luồng lỗi của lớp. Hành vi không đổi. |
