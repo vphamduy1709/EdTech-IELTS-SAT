@@ -24,11 +24,10 @@ const lockExam = (examId: string) => prisma.exam.update({ where: { id: examId },
 setupExamTest();
 
 describe("[UC-04][US-EXM-05][FR-EXM-04] lưu nháp, xuất bản và khóa đề đã giao", () => {
-  it("[TC-010][AC1-US-EXM-05] rejects publishing when question 9 of 13 has no accepted answer, then publishes once it is filled", async () => {
+  it("[TC-010][AC1-US-EXM-05] rejects publishing when question 9 of 13 has no accepted answer", async () => {
     const { examId } = await createExam("READING");
     const questions = Array.from({ length: 13 }, (_, i) => (i === 8 ? gap({ acceptedAnswers: [] }) : tfng()));
-    const draft = reading(...questions);
-    expect((await saveDraft(examId, draft)).status).toBe(200);
+    expect((await saveDraft(examId, reading(...questions))).status).toBe(200);
 
     const rejected = await publish(examId);
     expect(rejected.status).toBe(422);
@@ -41,6 +40,13 @@ describe("[UC-04][US-EXM-05][FR-EXM-04] lưu nháp, xuất bản và khóa đề
       },
     ]);
     expect((await get(`${EXAMS}/${examId}`)).body.data.status).toBe("DRAFT");
+  });
+
+  it("[TC-130][AC4-US-EXM-05] publishes a Reading draft once the missing answer is filled and keeps the first publish time", async () => {
+    const { examId } = await createExam("READING");
+    const questions = Array.from({ length: 13 }, (_, i) => (i === 8 ? gap({ acceptedAnswers: [] }) : tfng()));
+    await saveDraft(examId, reading(...questions));
+    await publish(examId);
 
     questions[8] = { ...questions[8], acceptedAnswers: ["bridge"] };
     await saveDraft(examId, reading(...questions));
@@ -56,7 +62,13 @@ describe("[UC-04][US-EXM-05][FR-EXM-04] lưu nháp, xuất bản và khóa đề
     expect(second.publishedAt).toEqual(first.publishedAt);
   });
 
-  it("[TC-010][AC3-US-EXM-05] keeps content and answers unchanged once the exam is assigned; only the title is editable", async () => {
+  it("[TC-131][AC4-US-EXM-05] publishes a Writing exam with a non-empty prompt", async () => {
+    const { examId } = await createExam("WRITING");
+    await saveDraft(examId, { prompt: "Discuss." });
+    expect((await publish(examId)).body.data).toMatchObject({ status: "PUBLISHED", prompt: "Discuss." });
+  });
+
+  it("[TC-128][AC3-US-EXM-05] keeps content and answers unchanged once the exam is assigned; only the title is editable", async () => {
     const { examId } = await createExam("READING");
     const question = tfng();
     const draft = reading(question);
@@ -77,7 +89,7 @@ describe("[UC-04][US-EXM-05][FR-EXM-04] lưu nháp, xuất bản và khóa đề
     expect((await publish(examId)).status).toBe(200);
   });
 
-  it("[TC-010][AC3-US-EXM-05] locks an assigned Writing exam too", async () => {
+  it("[TC-129][AC3-US-EXM-05] locks an assigned Writing exam too", async () => {
     const { examId } = await createExam("WRITING");
     await saveDraft(examId, { prompt: "Original" });
     await lockExam(examId);
@@ -85,7 +97,7 @@ describe("[UC-04][US-EXM-05][FR-EXM-04] lưu nháp, xuất bản và khóa đề
     expect((await get(`${EXAMS}/${examId}`)).body.data.prompt).toBe("Original");
   });
 
-  it("[TC-010] returns a published but unassigned exam to draft when its content is saved", async () => {
+  it("[TC-132][AC5-US-EXM-05] returns a published but unassigned exam to draft when its content is saved", async () => {
     const { examId } = await createExam("READING");
     const draft = reading(tfng());
     await saveDraft(examId, draft);
@@ -94,7 +106,7 @@ describe("[UC-04][US-EXM-05][FR-EXM-04] lưu nháp, xuất bản và khóa đề
     expect((await prisma.exam.findUniqueOrThrow({ where: { id: examId } })).publishedAt).toBeNull();
   });
 
-  it("[TC-010][AC1-US-EXM-05] reports every missing required field by type", async () => {
+  it("[TC-124][AC1-US-EXM-05] reports every missing required field by type", async () => {
     const q = "/passages/0/groups/0/questions";
     const bare = (type: string) => ({ id: randomUUID(), type });
     await expectPublishErrors(reading(bare("MULTIPLE_CHOICE"), bare("TRUE_FALSE_NOT_GIVEN"), bare("GAP_FILL")), [
@@ -116,7 +128,7 @@ describe("[UC-04][US-EXM-05][FR-EXM-04] lưu nháp, xuất bản và khóa đề
     await expectPublishErrors(reading(mcq({ options, correctOptionId: optionId })), [`${q}/0/options/1/text`]);
   });
 
-  it("[TC-010] reports missing passages, groups and questions", async () => {
+  it("[TC-125][AC1-US-EXM-05] reports missing passages, groups and questions", async () => {
     await expectPublishErrors({ passages: [] }, ["/passages"]);
     await expectPublishErrors({ passages: [{ id: randomUUID(), groups: [] }] }, [
       "/passages/0/title",
@@ -129,17 +141,22 @@ describe("[UC-04][US-EXM-05][FR-EXM-04] lưu nháp, xuất bản và khóa đề
     ]);
   });
 
-  it("[TC-010] requires exactly one blank per gap-fill question and answers within the word limit", async () => {
+  it("[TC-124][AC1-US-EXM-05] requires exactly one blank and non-empty answers per gap-fill question", async () => {
     const q = "/passages/0/groups/0/questions/0";
     await expectPublishErrors(reading(gap({ content: "No blank" })), [`${q}/content`]);
     await expectPublishErrors(reading(gap({ content: "___ and ___" })), [`${q}/content`]);
+    await expectPublishErrors(reading(gap({ acceptedAnswers: ["ok", " "] })), [`${q}/acceptedAnswers/1`]);
+  });
+
+  it("[TC-126][AC1-US-EXM-05] rejects gap-fill answers over the word limit", async () => {
+    const q = "/passages/0/groups/0/questions/0";
     await expectPublishErrors(reading(gap({ acceptedAnswers: ["ok", " ", "one two three"] })), [
       `${q}/acceptedAnswers/1`,
       `${q}/acceptedAnswers/2`,
     ]);
   });
 
-  it("[TC-010] accepts a sharedContent placeholder as the blank, only for a gap-fill question of the same group", async () => {
+  it("[TC-124][AC1-US-EXM-05] accepts a sharedContent placeholder as the blank, only for a gap-fill question of the same group", async () => {
     const question = gap({ content: "" });
     const withShared = (sharedContent: string) => ({ passages: [passage([group([question], { sharedContent })])] });
     const { examId } = await createExam("READING");
@@ -153,7 +170,7 @@ describe("[UC-04][US-EXM-05][FR-EXM-04] lưu nháp, xuất bản và khóa đề
     ]);
   });
 
-  it("[AC2-US-EXM-05] accepts an incomplete draft and removes an answer that was cleared", async () => {
+  it("[TC-127][AC2-US-EXM-05] accepts an incomplete draft and removes an answer that was cleared", async () => {
     const { examId } = await createExam("READING");
     const question = tfng();
     await saveDraft(examId, reading(question));

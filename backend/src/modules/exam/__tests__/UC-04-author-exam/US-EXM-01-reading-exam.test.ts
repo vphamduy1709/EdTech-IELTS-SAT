@@ -23,7 +23,7 @@ import {
 setupExamTest();
 
 describe("[UC-04][US-EXM-01][FR-EXM-01] tạo đề Reading", () => {
-  it("[AC1-US-EXM-01] round-trips the three question types, keeps passage whitespace and stores answers only in question_keys", async () => {
+  it("[TC-114][AC1-US-EXM-01] round-trips the three question types, keeps passage whitespace and stores answers only in question_keys", async () => {
     const { examId } = await createExam("READING");
     const questions = [mcq(), tfng({ variant: "YNNG", correctValue: "YES" }), gap()];
     const draft = reading(...questions);
@@ -47,7 +47,7 @@ describe("[UC-04][US-EXM-01][FR-EXM-01] tạo đề Reading", () => {
     expect(JSON.stringify(rows.map((r) => r.content))).not.toMatch(/correct|accepted/);
   });
 
-  it("accepts the API contract example, where IDs repeat across node kinds", async () => {
+  it("[TECH] accepts the API contract example, where IDs repeat across node kinds", async () => {
     const { examId } = await createExam("READING");
     const id = (n: number) => `10000000-0000-4000-8000-00000000000${n}`;
     const options = [
@@ -60,7 +60,7 @@ describe("[UC-04][US-EXM-01][FR-EXM-01] tạo đề Reading", () => {
     expect(res.status).toBe(200);
   });
 
-  it("rejects malformed bodies with VALIDATION_ERROR", async () => {
+  it("[TECH] rejects malformed bodies with VALIDATION_ERROR", async () => {
     const { examId } = await createExam("READING");
     const four = { passages: [1, 2, 3, 4].map(() => passage([])) };
     const oneOption = mcq({ options: [{ id: randomUUID(), text: "A" }], correctOptionId: null });
@@ -79,7 +79,7 @@ describe("[UC-04][US-EXM-01][FR-EXM-01] tạo đề Reading", () => {
     }
   });
 
-  it("rejects inconsistent trees with INVALID_DRAFT and keeps the saved draft", async () => {
+  it("[TECH] rejects inconsistent trees with INVALID_DRAFT and keeps the saved draft", async () => {
     const { examId } = await createExam("READING");
     const saved = tfng();
     await saveDraft(examId, reading(saved));
@@ -108,7 +108,7 @@ describe("[UC-04][US-EXM-01][FR-EXM-01] tạo đề Reading", () => {
     expect(await prisma.question.count({ where: { examId: other.examId } })).toBe(1);
   });
 
-  it("rejects Matching Headings while the type is disabled", async () => {
+  it("[TECH] rejects Matching Headings while the type is disabled", async () => {
     const { examId } = await createExam("READING");
     const heading = { id: randomUUID(), type: "MATCHING_HEADINGS" };
     const headingOptions = [{ id: randomUUID(), text: "i" }];
@@ -117,7 +117,7 @@ describe("[UC-04][US-EXM-01][FR-EXM-01] tạo đề Reading", () => {
     expect(res.body.error.code).toBe("QUESTION_TYPE_DISABLED");
   });
 
-  it("serializes concurrent saves into one complete tree", async () => {
+  it("[TECH] serializes concurrent saves into one complete tree", async () => {
     const { examId } = await createExam("READING");
     const [a, b] = [tfng(), gap()];
     const results = await Promise.all([saveDraft(examId, reading(a, b)), saveDraft(examId, reading(b, a))]);
@@ -127,7 +127,7 @@ describe("[UC-04][US-EXM-01][FR-EXM-01] tạo đề Reading", () => {
     expect(await prisma.examSection.count({ where: { examId } })).toBe(1);
   });
 
-  it("requires Idempotency-Key on API-18, replays the same payload and rejects a different one", async () => {
+  it("[TECH] requires Idempotency-Key on API-18, replays the same payload and rejects a different one", async () => {
     const body = { title: "Đề", skill: "READING" };
     expect((await send("post", EXAMS, body)).status).toBe(422);
     const key = randomUUID();
@@ -139,5 +139,15 @@ describe("[UC-04][US-EXM-01][FR-EXM-01] tạo đề Reading", () => {
     const conflict = await send("post", EXAMS).set("Idempotency-Key", key).send({ ...body, title: "Khác" });
     expect(conflict.body.error.code).toBe("IDEMPOTENCY_CONFLICT");
     expect(await prisma.exam.count()).toBe(1);
+  });
+
+  it("[TC-115][AC2-US-EXM-01] rejects a fourth passage and keeps the saved draft", async () => {
+    const { examId } = await createExam("READING");
+    const passages = [passage([group([tfng()])]), passage([]), passage([])];
+    expect((await saveDraft(examId, { passages })).status).toBe(200);
+    const before = (await get(`${EXAMS}/${examId}`)).body.data;
+    expect(before.passages).toHaveLength(3);
+    expect((await saveDraft(examId, { passages: [...passages, passage([])] })).status).toBe(422);
+    expect((await get(`${EXAMS}/${examId}`)).body.data).toEqual(before);
   });
 });

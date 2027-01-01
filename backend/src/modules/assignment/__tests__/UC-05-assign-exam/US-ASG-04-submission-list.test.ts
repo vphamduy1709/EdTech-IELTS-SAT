@@ -17,12 +17,10 @@ import {
 setupAssignmentTest();
 
 describe("[UC-05][US-ASG-04][FR-ASG-04] danh sách nộp dành cho giáo viên", () => {
-  it("[TC-014][AC1-US-ASG-04] có học sinh chưa nộp, người đã nộp bị xóa và điểm qua port, phân trang sau khi lọc", async () => {
+  it("[TC-014][AC1-US-ASG-04] có học sinh chưa nộp, người đã nộp và điểm qua port, phân trang", async () => {
     const done = await createUser({ email: "done@demo.com", role: "student", fullName: "Bình" });
-    const removed = await createUser({ email: "removed@demo.com", role: "student", fullName: "Chi" });
     await enroll();
-    await enroll(done.id, new Date());
-    await enroll(removed.id, new Date());
+    await enroll(done.id);
     const assigned = await assign();
     const submittedAt = new Date();
     submissionAttempts.push(

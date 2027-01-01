@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { prisma } from "../../../../shared/db/prisma.js";
-import { createExam, saveDraft, publish, errorPaths, expectPublishErrors, setupExamTest } from "../helpers.js";
+import { createExam, saveDraft, errorPaths, expectPublishErrors, setupExamTest } from "../helpers.js";
 
 setupExamTest();
 
@@ -18,9 +18,7 @@ describe("[UC-04][US-EXM-04][FR-EXM-03] tạo đề Writing Task 2", () => {
     });
 
     const essay = await prisma.question.findFirstOrThrow({ where: { examId: exam.examId } });
-    const custom = await saveDraft(exam.examId, { prompt: "Discuss.", minWords: 300 });
-    expect(custom.body.data).toMatchObject({ prompt: "Discuss.", minWords: 300 });
-
+    await saveDraft(exam.examId, { prompt: "Discuss.", minWords: 300 });
     const omitted = await saveDraft(exam.examId, { prompt: "Discuss both views." });
     expect(omitted.status).toBe(200);
     expect(omitted.body.data).toMatchObject({ prompt: "Discuss both views.", minWords: 250 });
@@ -30,17 +28,22 @@ describe("[UC-04][US-EXM-04][FR-EXM-03] tạo đề Writing Task 2", () => {
     expect(after[0]).toMatchObject({ id: essay.id, type: "essay", content: { min_words: 250 }, key: null });
   });
 
-  it("[TC-009] rejects a non-positive minWords", async () => {
+  it("[TC-121][AC1-US-EXM-04] saves a custom minWords of 300", async () => {
+    const { examId } = await createExam("WRITING");
+    const custom = await saveDraft(examId, { prompt: "Discuss.", minWords: 300 });
+    expect(custom.body.data).toMatchObject({ prompt: "Discuss.", minWords: 300 });
+    const essay = await prisma.question.findFirstOrThrow({ where: { examId } });
+    expect(essay.content).toMatchObject({ min_words: 300 });
+  });
+
+  it("[TC-123][AC3-US-EXM-04] rejects a non-positive minWords", async () => {
     const { examId } = await createExam("WRITING");
     const res = await saveDraft(examId, { prompt: "x", minWords: 0 });
     expect(res.status).toBe(422);
     expect(errorPaths(res)).toEqual(["/minWords"]);
   });
 
-  it("[TC-009][AC2-US-EXM-04] publishes only with a non-empty prompt", async () => {
+  it("[TC-122][AC2-US-EXM-04] rejects publishing with an empty prompt", async () => {
     await expectPublishErrors({ prompt: " \n " }, ["/prompt"], "WRITING");
-    const { examId } = await createExam("WRITING");
-    await saveDraft(examId, { prompt: "Discuss." });
-    expect((await publish(examId)).body.data).toMatchObject({ status: "PUBLISHED", prompt: "Discuss." });
   });
 });

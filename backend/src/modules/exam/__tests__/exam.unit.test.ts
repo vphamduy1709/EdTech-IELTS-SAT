@@ -42,26 +42,26 @@ const paths = (exam: TeacherExam) => findPublishErrors(exam).map((d) => d.path);
 describe("[FR-EXM-04] findPublishErrors", () => {
   const q = "/passages/0/groups/0/questions/0";
 
-  it("[TC-010] accepts a complete question and marks a missing answer", () => {
+  it("[TC-010][AC1-US-EXM-05] accepts a complete question and marks a missing answer", () => {
     expect(paths(examWith([gap()]))).toEqual([]);
     expect(paths(examWith([gap({ acceptedAnswers: [] })]))).toEqual([`${q}/acceptedAnswers`]);
   });
 
-  it("[TC-010] applies the word limit at its boundary, ignoring extra whitespace", () => {
+  it("[TC-126][AC1-US-EXM-05] applies the word limit at its boundary, ignoring extra whitespace", () => {
     expect(paths(examWith([gap({ wordLimit: 2, acceptedAnswers: ["  the   old "] })]))).toEqual([]);
     expect(paths(examWith([gap({ wordLimit: 2, acceptedAnswers: ["the old one"] })]))).toEqual([
       `${q}/acceptedAnswers/0`,
     ]);
   });
 
-  it("[TC-010] counts a long underscore run as one blank and rejects a blank given in both places", () => {
+  it("[TC-124][AC1-US-EXM-05] counts a long underscore run as one blank and rejects a blank given in both places", () => {
     expect(paths(examWith([gap({ content: "The ________ bridge" })]))).toEqual([]);
     expect(paths(examWith([gap()], "{{q:q1}}"))).toEqual([`${q}/content`]);
   });
 });
 
 describe("[FR-EXM-05] buildReadingRows", () => {
-  it("[TC-011] numbers questions 1..N across passages and restarts positions per parent", () => {
+  it("[TC-120][AC1-US-EXM-03] numbers questions 1..N across passages and restarts positions per parent", () => {
     const rows = buildReadingRows("e", draft([group(tfng(), tfng()), group()], [group(tfng())]));
     expect(rows.sections.map((r) => r.position)).toEqual([1, 2]);
     expect(rows.groups.map((r) => r.position)).toEqual([1, 2, 1]);
@@ -73,7 +73,7 @@ describe("[FR-EXM-05] buildReadingRows", () => {
     expect(rows.keys).toEqual([]);
   });
 
-  it("[TC-011] detects the same question placed in two groups", () => {
+  it("detects the same question placed in two groups", () => {
     const question = tfng();
     expect(findTreeErrors(draft([group(question)], [group(question)])).map((d) => d.path)).toEqual([
       "/passages/1/groups/0/questions/0/id",
@@ -116,7 +116,7 @@ describe("[FR-GRD-01] Academic Reading band scale seed", () => {
     [30, 7],
     [38, 8.5],
     [39, 9],
-  ])("40-question scale converts %d correct answers to band %d", (raw, band) => {
+  ])("[TC-205][AC1-US-GRD-01] 40-question scale converts %d correct answers to band %d", (raw, band) => {
     expect(ACADEMIC_READING_40.mapping.find((m) => m.min <= raw && raw <= m.max)?.band).toBe(band);
   });
 
@@ -130,7 +130,7 @@ describe("[FR-GRD-01] Academic Reading band scale seed", () => {
     [10, 7],
     [12, 8.5],
     [13, 9],
-  ])("13-question scale converts %d correct answers to band %d", (raw, band) => {
+  ])("[TC-205][AC1-US-GRD-01] 13-question scale converts %d correct answers to band %d", (raw, band) => {
     expect(ACADEMIC_READING_13.mapping.find((m) => m.min <= raw && raw <= m.max)?.band).toBe(band);
   });
 });

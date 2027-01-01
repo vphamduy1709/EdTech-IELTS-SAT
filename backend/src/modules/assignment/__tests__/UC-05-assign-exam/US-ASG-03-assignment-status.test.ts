@@ -18,7 +18,7 @@ import {
 setupAssignmentTest();
 
 describe("[UC-05][US-ASG-03][FR-ASG-03] năm trạng thái bài được giao", () => {
-  it("dùng biên giờ mở/deadline inclusive và không resume sau endsAt kể cả trong grace", () => {
+  it("[TC-152][AC1-US-ASG-03] dùng biên giờ mở/deadline inclusive và không resume sau endsAt kể cả trong grace", () => {
     const opensAt = new Date("2026-12-04T10:00:00Z");
     const dueAt = new Date("2026-12-04T11:00:00Z");
     const window = { opensAt, dueAt };
@@ -30,7 +30,7 @@ describe("[UC-05][US-ASG-03][FR-ASG-03] năm trạng thái bài được giao", 
     expect(assignmentState(window, new Date(+dueAt - 1), false, ongoing)).toMatchObject({ canStartOrResume: false });
   });
 
-  it("[AC1-US-ASG-03] đọc SUBMITTED/GRADED qua port, lớp archive chỉ còn bài đã nộp và xóa ghi danh mất quyền", async () => {
+  it("[TC-013][AC1-US-ASG-03] đọc SUBMITTED/GRADED qua port, lớp archive chỉ còn bài đã nộp và xóa ghi danh mất quyền", async () => {
     const submitted = await assign();
     const graded = await assign();
     await assign();

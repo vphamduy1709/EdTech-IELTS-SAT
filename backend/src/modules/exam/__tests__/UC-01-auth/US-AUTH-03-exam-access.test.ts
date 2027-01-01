@@ -21,30 +21,40 @@ import {
 setupExamTest();
 
 describe("[UC-01][US-AUTH-03][FR-AUTH-03] quyền truy cập đề", () => {
-  it("rejects guests, students, other teachers and untrusted origins on every endpoint", async () => {
+  /** Mọi endpoint của đề: [method, path, body]. */
+  const endpoints = (examId: string): Array<["get" | Method, string, object | undefined]> => [
+    ["post", EXAMS, { title: "x", skill: "READING" }],
+    ["get", EXAMS, undefined],
+    ["get", `${EXAMS}/${examId}`, undefined],
+    ["put", `${EXAMS}/${examId}/draft`, { passages: [] }],
+    ["post", `${EXAMS}/${examId}/publish`, undefined],
+    ["patch", `${EXAMS}/${examId}/title`, { title: "x" }],
+  ];
+
+  it("[TC-079][AC1-US-AUTH-03] rejects guests, students and untrusted origins on every endpoint", async () => {
     const { examId } = await createExam("READING");
-    const calls: Array<["get" | Method, string, object | undefined]> = [
-      ["post", EXAMS, { title: "x", skill: "READING" }],
-      ["get", EXAMS, undefined],
-      ["get", `${EXAMS}/${examId}`, undefined],
-      ["put", `${EXAMS}/${examId}/draft`, { passages: [] }],
-      ["post", `${EXAMS}/${examId}/publish`, undefined],
-      ["patch", `${EXAMS}/${examId}/title`, { title: "x" }],
-    ];
-    for (const [method, path, body] of calls) {
+    for (const [method, path, body] of endpoints(examId)) {
       const call = (cookie: string) => request(app)[method](path).set("Origin", ORIGIN).set("Cookie", cookie).send(body);
       expect((await call("")).status).toBe(401);
       expect((await call(student)).status).toBe(403);
-      if (path !== EXAMS) expect((await call(otherTeacher)).status).toBe(404);
       if (method !== "get") {
         const noOrigin = await request(app)[method](path).set("Cookie", teacher).send(body);
         expect(noOrigin.body.error.code).toBe("CSRF_REJECTED");
       }
     }
+  });
+
+  it("[TC-082][AC2-US-AUTH-03] rejects other teachers on every endpoint of an exam", async () => {
+    const { examId } = await createExam("READING");
+    for (const [method, path, body] of endpoints(examId)) {
+      if (path === EXAMS) continue;
+      const res = await request(app)[method](path).set("Origin", ORIGIN).set("Cookie", otherTeacher).send(body);
+      expect(res.status).toBe(404);
+    }
     expect((await get(`${EXAMS}/not-a-uuid`)).status).toBe(404);
   });
 
-  it("hides soft-deleted exams", async () => {
+  it("[TECH] hides soft-deleted exams", async () => {
     const { examId } = await createExam("READING");
     await prisma.exam.update({ where: { id: examId }, data: { deletedAt: new Date() } });
     expect((await get(`${EXAMS}/${examId}`)).status).toBe(404);
@@ -52,7 +62,7 @@ describe("[UC-01][US-AUTH-03][FR-AUTH-03] quyền truy cập đề", () => {
     expect((await get(EXAMS)).body.data).toEqual([]);
   });
 
-  it("lists only own exams as summaries without content or answers, filtered by status and paginated", async () => {
+  it("[TC-082][AC2-US-AUTH-03] lists only own exams as summaries without content or answers, filtered by status and paginated", async () => {
     const draft = await createExam("READING", teacher, "Nháp");
     const published = await createExam("READING", teacher, "Xuất bản");
     await createExam("WRITING", otherTeacher);

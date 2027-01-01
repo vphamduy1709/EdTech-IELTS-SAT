@@ -5,7 +5,7 @@ import { PATH, app, studentCookie, classId, assign, enroll, setupAssignmentTest 
 setupAssignmentTest();
 
 describe("[UC-05][US-ASG-02][FR-ASG-02] cổng làm bài theo giờ DB", () => {
-  it("[TC-012][AC2-US-ASG-02] trả đóng trước giờ mở và sau deadline, cho học sinh vào lớp muộn thấy bài đang mở", async () => {
+  it("[TC-151][AC2-US-ASG-02] trả đóng trước giờ mở và sau deadline, cho học sinh vào lớp muộn thấy bài đang mở", async () => {
     const time = Date.now();
     const future = await assign({ opensAt: new Date(time + 300_000), deadline: new Date(time + 900_000) });
     const open = await assign();

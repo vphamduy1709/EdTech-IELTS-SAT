@@ -17,6 +17,18 @@ import {
 
 setupAssignmentTest();
 
+/** Đổi đề mẫu thành đề Reading 40 câu. */
+async function makeReadingExam() {
+  await prisma.exam.update({ where: { id: examId }, data: { skill: "reading" } });
+  const section = await prisma.examSection.create({ data: { examId, kind: "reading_passage", position: 1 } });
+  const group = await prisma.questionGroup.create({ data: { sectionId: section.id, position: 1 } });
+  await prisma.question.createMany({
+    data: Array.from({ length: 40 }, (_, index) => ({
+      examId, groupId: group.id, position: index + 1, number: index + 1, type: "tfng", content: {},
+    })),
+  });
+}
+
 describe("[UC-05][US-ASG-01][FR-ASG-01] giao đề cho lớp", () => {
   it("[TC-012][AC1-US-ASG-01] tạo bài, khóa nội dung đề và chỉ thực hiện một lần khi gửi lặp", async () => {
     const key = randomUUID();
@@ -41,17 +53,29 @@ describe("[UC-05][US-ASG-01][FR-ASG-01] giao đề cho lớp", () => {
     expect(conflict.body.error.code).toBe("IDEMPOTENCY_CONFLICT");
   });
 
-  it("[TC-012][AC2-US-ASG-01] chặn nháp, thời gian sai, thời lượng sai và lớp lưu trữ", async () => {
-    const invalid = await assign({ deadline: windowInput.opensAt });
-    expect(invalid.status).toBe(422);
-    expect(invalid.body.error).toMatchObject({ code: "INVALID_ASSIGNMENT_WINDOW", details: [{ path: "/deadline" }] });
-    const duration = await assign({ durationMinutes: 0 });
-    expect(duration.status).toBe(422);
-    expect(duration.body.error.details[0].path).toBe("/durationMinutes");
+  it("[TC-144][AC2-US-ASG-01] chặn giao đề còn ở trạng thái nháp", async () => {
     await prisma.exam.update({ where: { id: examId }, data: { status: "draft" } });
     const draft = await assign();
     expect(draft.status).toBe(409);
     expect(draft.body.error.code).toBe("EXAM_NOT_PUBLISHED");
+    expect(await prisma.assignment.count()).toBe(0);
+  });
+
+  it("[TC-145][AC2-US-ASG-01] chặn deadline không sau giờ mở, lỗi ở ô deadline", async () => {
+    const invalid = await assign({ deadline: windowInput.opensAt });
+    expect(invalid.status).toBe(422);
+    expect(invalid.body.error).toMatchObject({ code: "INVALID_ASSIGNMENT_WINDOW", details: [{ path: "/deadline" }] });
+    expect(await prisma.assignment.count()).toBe(0);
+  });
+
+  it.each([0, 1.5])("[TC-146][AC2-US-ASG-01] chặn thời lượng %s phút, lỗi ở ô thời lượng", async (durationMinutes) => {
+    const duration = await assign({ durationMinutes });
+    expect(duration.status).toBe(422);
+    expect(duration.body.error.details[0].path).toBe("/durationMinutes");
+    expect(await prisma.assignment.count()).toBe(0);
+  });
+
+  it("[TC-148][AC4-US-ASG-01] chặn giao bài cho lớp đã lưu trữ", async () => {
     await prisma.class.update({ where: { id: classId }, data: { status: "archived" } });
     const archived = await assign();
     expect(archived.status).toBe(409);
@@ -59,19 +83,16 @@ describe("[UC-05][US-ASG-01][FR-ASG-01] giao đề cho lớp", () => {
     expect(await prisma.assignment.count()).toBe(0);
   });
 
-  it("[TC-012][AC1-US-ASG-01][AC2-US-ASG-01] chỉ giao Reading khi có bảng band đúng số câu và giữ bảng đã chọn khi giao thêm", async () => {
-    await prisma.exam.update({ where: { id: examId }, data: { skill: "reading" } });
-    const section = await prisma.examSection.create({ data: { examId, kind: "reading_passage", position: 1 } });
-    const group = await prisma.questionGroup.create({ data: { sectionId: section.id, position: 1 } });
-    await prisma.question.createMany({
-      data: Array.from({ length: 40 }, (_, index) => ({
-        examId, groupId: group.id, position: index + 1, number: index + 1, type: "tfng", content: {},
-      })),
-    });
+  it("[TC-147][AC3-US-ASG-01] chặn giao Reading khi chưa có bảng band đúng số câu, đề không bị khóa", async () => {
+    await makeReadingExam();
     const missing = await assign();
     expect(missing.status).toBe(503);
     expect(missing.body.error.code).toBe("READING_CONFIG_UNAVAILABLE");
     expect((await prisma.exam.findUniqueOrThrow({ where: { id: examId } })).lockedAt).toBeNull();
+  });
+
+  it("[TC-012][AC1-US-ASG-01] giao Reading khi có bảng band đúng số câu và giữ bảng đã chọn khi giao thêm", async () => {
+    await makeReadingExam();
     await prisma.bandScale.create({ data: ACADEMIC_READING_40 });
     expect((await assign()).status).toBe(201);
     const first = await prisma.exam.findUniqueOrThrow({ where: { id: examId } });
@@ -84,7 +105,7 @@ describe("[UC-05][US-ASG-01][FR-ASG-01] giao đề cho lớp", () => {
     expect(next.lockedAt).toEqual(first.lockedAt);
   });
 
-  it("giao bài và lưu trữ đồng thời chỉ một thao tác thành công", async () => {
+  it("[TECH] giao bài và lưu trữ đồng thời chỉ một thao tác thành công", async () => {
     const archive = request(app).post(`/api/v1/classes/${classId}/archive`).set("Origin", ORIGIN).set("Cookie", teacherCookie);
     const [created, archived] = await Promise.all([assign(), archive]);
     expect([201, 409]).toContain(created.status);
