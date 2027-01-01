@@ -19,12 +19,13 @@ Là một Guest (Teacher hoặc Student), tôi muốn đăng ký tài khoản b�
 **Acceptance Scenarios**:
 
 1. **[AC1-US-AUTH-01]** **Given** Guest đang ở trang `/register`, **When** nhập đầy đủ họ tên, email chưa tồn tại, mật khẩu `>= 8` ký tự, chọn `Teacher`, bấm Tạo tài khoản, **Then** hệ thống tạo `users` + `org_members(role='teacher')` + `auth_sessions`, set cookie `HttpOnly` 24h và chuyển hướng sang `/teacher`.
-2. **[AC2-US-AUTH-01]** **Given** Guest đang ở trang `/register`, **When** nhập email đã tồn tại (không phân biệt hoa/thường) hoặc mật khẩu `< 8` ký tự, **Then** server từ chối (`409` cho email trùng, `422` cho validation), giao diện báo lỗi ngay tại ô tương ứng và giữ lại họ tên, email, vai trò (chỉ xóa/giữ an toàn ô mật khẩu).
+2. **[AC2-US-AUTH-01]** **Given** Guest đang ở trang `/register`, **When** nhập email đã tồn tại (không phân biệt hoa/thường) mật khẩu `< 8` ký tự, hoặc bỏ trống ô bắt buộc, **Then** server từ chối (`409` cho email trùng, `422` cho validation), giao diện báo lỗi ngay tại ô tương ứng và giữ lại họ tên, email, vai trò (chỉ xóa/giữ an toàn ô mật khẩu).
 
 **History (US1):**
 - v1 (2026-11-29, Team): Khởi tạo.
 - v2 (2026-12-31, PO Vũ): `CR-12` / `D-19` — `AC-001-01` đổi tên nút "Đăng ký" thành "Tạo tài khoản"; hành vi giữ nguyên.
 - v3 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề.
+- v4 (2027-01-01, Quang): `CR-14` / `D-21` — `AC2-US-AUTH-01` thêm trường hợp bỏ trống ô bắt buộc.
 
 ---
 
@@ -60,12 +61,13 @@ Là hệ thống, mọi API nghiệp vụ phải kiểm tra xác thực, vai tr�
 
 1. **[AC3-US-AUTH-02]** **Given** Request không có session hoặc session đã hết hạn/revoked, **When** gọi API yêu cầu đăng nhập, **Then** server trả `401 Unauthorized`.
 2. **[AC1-US-AUTH-03]** **Given** tài khoản `Student`, **When** gọi API dành riêng cho `Teacher` (ví dụ `POST /api/v1/classes`), **Then** server trả `403 Forbidden`.
-3. **[AC1-US-AUTH-03]** **Given** tài khoản `Student` thuộc lớp A, **When** gọi API truy cập tài nguyên của lớp B mà mình không ghi danh, **Then** server từ chối (`403`/`404`) và không trả bất kỳ dữ liệu nào của lớp B.
+3. **[AC1-US-AUTH-03]** **Given** tài khoản `Student` thuộc lớp A, **When** gọi API truy cập tài nguyên của lớp B mà mình không ghi danh, **Then** server trả `404` và không trả bất kỳ dữ liệu nào của lớp B.
 4. **[AC2-US-AUTH-03]** **Given** Teacher A không sở hữu lớp B, **When** Teacher A gọi API sửa, lưu trữ, tạo lại mã hoặc xem danh sách nộp của lớp B, **Then** server trả `404` và không trả dữ liệu của lớp B.
 
 **History (US3):**
 - v1 (2026-11-29, Team (Spec Kit)): Khởi tạo.
 - v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề; thêm kịch bản `AC2-US-AUTH-03` (đã có trong `user-stories.md` nhưng spec chưa ghi).
+- v3 (2027-01-01, Quang): `CR-14` / `D-21` — `AC1-US-AUTH-03` ghi rõ lớp không ghi danh trả `404` như hệ thống đang làm.
 
 ---
 
@@ -109,3 +111,4 @@ Là hệ thống, mọi API nghiệp vụ phải kiểm tra xác thực, vai tr�
 | 1.1 | 2026-12-28 | Vũ | Bổ sung mã truy vết `AC-001-01..08` cho 8 kịch bản nghiệm thu và thêm mục History. |
 | 1.2 | 2026-12-31 | Vũ | Áp dụng `CR-12` / `D-19`: `AC-001-01` đổi tên nút thành "Tạo tài khoản"; trang giới thiệu và cách mở form đặc tả ở `specs/015-landing-login`. |
 | 1.3 | 2026-12-31 | Quang | Áp dụng `CR-13` / `D-20`: dùng mã AC của `user-stories.md` (`AC<n>-<US>`) thay mã riêng `AC-001-xx`; ghi mã US ở tiêu đề User Story. Bảng mã cũ – mới: `docs/planning/ac-code-mapping.md`. Hành vi không đổi. |
+| 1.4 | 2027-01-01 | Quang | Áp dụng `CR-14` / `D-21`: `AC2-US-AUTH-01` thêm trường hợp bỏ trống ô bắt buộc; `AC1-US-AUTH-03` ghi rõ lớp không ghi danh trả `404`. Hành vi không đổi. |

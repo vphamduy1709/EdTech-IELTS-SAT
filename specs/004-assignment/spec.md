@@ -19,11 +19,14 @@ Là một Teacher, tôi muốn giao một đề thi đã xuất bản cho lớp 
 **Acceptance Scenarios**:
 
 1. **[AC1-US-ASG-01]** **Given** Teacher chọn một lớp mình sở hữu và một đề ở trạng thái `published` (đề Reading phải có `band_scales` khớp tổng số câu), **When** nhập `opens_at`, `due_at > opens_at`, `duration_minutes > 0` và bấm Giao bài, **Then** server tạo `assignments`, set `exams.locked_at = now()` nếu chưa khóa (`BR-ASG-01`, `BR-ASG-02`).
-2. **[AC2-US-ASG-01]** **Given** đề đang ở trạng thái `draft`, `due_at <= opens_at`, hoặc `duration_minutes <= 0`, **When** Teacher gửi yêu cầu giao bài, **Then** server từ chối (`409 EXAM_NOT_PUBLISHED` cho đề Nháp; `422 INVALID_ASSIGNMENT_WINDOW` cho thời gian sai; `503 READING_CONFIG_UNAVAILABLE` khi đề Reading chưa có bảng quy đổi) và báo lỗi rõ ràng.
+2. **[AC2-US-ASG-01]** **Given** đề đang ở trạng thái `draft`, `due_at <= opens_at`, hoặc `duration_minutes <= 0`, **When** Teacher gửi yêu cầu giao bài, **Then** server từ chối (`409 EXAM_NOT_PUBLISHED` cho đề Nháp; `422 INVALID_ASSIGNMENT_WINDOW` cho thời gian sai) và báo lỗi rõ ràng.
+3. **[AC3-US-ASG-01]** **Given** đề Reading `published` nhưng không có `band_scales` khớp tổng số câu, **When** Teacher gửi yêu cầu giao bài, **Then** server từ chối (`503 READING_CONFIG_UNAVAILABLE`) và `exams.locked_at` vẫn rỗng (`BR-ASG-01`).
+4. **[AC4-US-ASG-01]** **Given** lớp đã `archived`, **When** Teacher gửi yêu cầu giao bài, **Then** server từ chối (`409 CLASS_ARCHIVED`) và không tạo `assignments` (`BR-CLS-02`).
 
 **History (US1):**
 - v1 (2026-11-29, Team (Spec Kit)): Khởi tạo.
 - v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề.
+- v3 (2027-01-01, Quang): `CR-14` / `D-21` — tách ý chưa có bảng quy đổi của `AC2-US-ASG-01` thành `AC3-US-ASG-01`; thêm `AC4-US-ASG-01`.
 
 ---
 
@@ -104,3 +107,4 @@ Là một Teacher, tôi muốn xem danh sách nộp bài của từng Assignment
 | 1.0 | 2026-11-29 | Team (Spec Kit) | Khởi tạo và phê duyệt đặc tả `004-assignment` cho Sprint 1 (`FR-ASG-01..04`, `UC-05`). |
 | 1.1 | 2026-12-29 | Vũ | Bổ sung mã truy vết `AC-004-01..05` cho 5 kịch bản nghiệm thu và thêm mục History. |
 | 1.2 | 2026-12-31 | Quang | Áp dụng `CR-13` / `D-20`: dùng mã AC của `user-stories.md` (`AC<n>-<US>`) thay mã riêng `AC-004-xx`; ghi mã US ở tiêu đề User Story. Bảng mã cũ – mới: `docs/planning/ac-code-mapping.md`. Hành vi không đổi. |
+| 1.3 | 2027-01-01 | Quang | Áp dụng `CR-14` / `D-21`: tách `503 READING_CONFIG_UNAVAILABLE` khỏi `AC2-US-ASG-01` thành `AC3-US-ASG-01`; thêm `AC4-US-ASG-01` cho lớp đã lưu trữ. Hành vi không đổi. |

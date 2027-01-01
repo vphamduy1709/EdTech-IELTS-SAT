@@ -29,12 +29,15 @@ Từ trang chi tiết bài (`hs-bat-dau`), học sinh bấm **Bắt đầu làm 
 ### US2 (US-TAKE-05, US-TAKE-06) — Tự lưu trên máy, đồng bộ nền, chịu mất mạng (P1)
 
 1. **[AC1-US-TAKE-05]** Mỗi thay đổi ghi IndexedDB ≤ 1 giây và gửi `API-29` ≤ 10 giây (`NFR-REL-01`); change chỉ mang `anchorToken` + `elapsedMs`, không có giờ máy.
-2. **[AC2-US-TAKE-05]** Mất mạng: banner "Đang offline – bài vẫn được lưu trên máy"; khi còn ≤ 5 phút đổi thành cảnh báo "Cần kết nối lại trước khi hết giờ để bài làm được tính" (`NFR-REL-02`).
+2. **[AC2-US-TAKE-05]** Mất mạng: banner "Đang offline – bài vẫn được lưu trên máy" và vẫn làm bài được; có mạng lại thì tự đồng bộ (`NFR-REL-02`).
 3. **[AC4-US-TAKE-06]** ACK `SUPERSEDED` (thiết bị khác ghi mới hơn) → áp bản canonical vào giao diện, trừ câu đang có lần ghi bài luận chờ.
+4. **[AC7-US-TAKE-05]** Đang offline và còn dưới 5 phút: banner đổi thành cảnh báo "Cần kết nối lại trước khi hết giờ để bài làm được tính" (`BR-TAKE-03`).
+5. **[AC8-US-TAKE-05]** Ghi IndexedDB lỗi: thanh đầu trang báo chưa lưu được trên máy; cảnh báo tự hết khi lưu lại được.
 
 **History (US2):**
 - v1 (2026-12-18, Vũ): Khởi tạo.
 - v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề.
+- v3 (2027-01-01, Quang): `CR-14` / `D-21` — tách `AC7-US-TAKE-05` khỏi `AC2-US-TAKE-05`; thêm `AC8-US-TAKE-05`.
 
 ### US3 (US-TAKE-06) — Khôi phục khi tải lại / đổi máy (P1)
 
@@ -47,13 +50,15 @@ Từ trang chi tiết bài (`hs-bat-dau`), học sinh bấm **Bắt đầu làm 
 
 ### US4 (US-TAKE-07, US-TAKE-08) — Nộp bài và tự nộp khi hết giờ (P1)
 
-1. **[AC1-US-TAKE-07]** **Nộp bài**: hộp thoại xác nhận → `API-30 MANUAL` kèm mọi change chưa xác nhận (ghi ngay lần ghi bài luận đang hẹn trước khi lấy). Lỗi mạng giữ hộp thoại, nút **Thử nộp lại** dùng lại `operationKey` khi nội dung không đổi.
+1. **[AC1-US-TAKE-07]** **Nộp bài**: hộp thoại xác nhận → `API-30 MANUAL` kèm mọi change chưa xác nhận (ghi ngay lần ghi bài luận đang hẹn trước khi lấy).
 2. **[AC6-US-TAKE-08]** **Hết giờ** theo đồng hồ server: khóa sửa bài, hiện "Đã hết giờ làm bài", sau 1,5 giây gửi `API-30 AUTO`, thử lại mỗi 2 giây tới hết 30 giây ân hạn; quá ân hạn → màn "Đã hết giờ" (job server đóng bài, `FR-TAKE-09`).
 3. **[AC5-US-TAKE-07]** Thành công hoặc `409 ATTEMPT_CLOSED/GRACE_EXPIRED` → xóa bản nháp trên máy, hiện màn kết thúc có liên kết về trang bài.
+4. **[AC6-US-TAKE-07]** Lỗi mạng khi nộp: giữ hộp thoại và bài làm, nút **Thử nộp lại** dùng lại `operationKey` khi nội dung không đổi.
 
 **History (US4):**
 - v1 (2026-12-18, Vũ): Khởi tạo.
 - v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề.
+- v3 (2027-01-01, Quang): `CR-14` / `D-21` — tách `AC6-US-TAKE-07` khỏi `AC1-US-TAKE-07`.
 
 ### US5 (US-AUTH-02, US-TAKE-05, US-TAKE-08) — Hết phiên, đăng xuất, bài đã đóng (P2)
 
@@ -85,3 +90,4 @@ Từ trang chi tiết bài (`hs-bat-dau`), học sinh bấm **Bắt đầu làm 
 | 1.0 | 2026-12-18 | Vũ | Khởi tạo đặc tả `007-exam-room-live` cho Sprint 2 Stream B (`T-028`). |
 | 1.1 | 2026-12-29 | Vũ | Bổ sung mã truy vết `AC-007-01..15` cho 15 tiêu chí nghiệm thu và thêm mục History; 6 tiêu chí chưa có test đủ được ghi `pending` trong `traceability.json`. |
 | 1.2 | 2026-12-31 | Quang | Áp dụng `CR-13` / `D-20`: dùng mã AC của `user-stories.md` (`AC<n>-<US>`) thay mã riêng `AC-007-xx`; ghi mã US ở tiêu đề User Story. Bảng mã cũ – mới: `docs/planning/ac-code-mapping.md`. Hành vi không đổi. |
+| 1.3 | 2027-01-01 | Quang | Áp dụng `CR-14` / `D-21`: tách cảnh báo offline dưới 5 phút thành `AC7-US-TAKE-05`, lỗi khi nộp thành `AC6-US-TAKE-07`; thêm `AC8-US-TAKE-05`. Hành vi không đổi. |
