@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { acTcTablePath, buildAcTcTable } from "./generate-ac-tc-table.mjs";
 
 const repoRoot = path.resolve(import.meta.dirname, "..");
 const qaDocPath = path.join(repoRoot, "docs/planning/testing-and-quality.md");
@@ -532,6 +533,12 @@ function main() {
     } else if (ac.tests.size > 0 && override && override.status === "pending") {
       errors.push(`${ac.id} is marked "pending" in \`acStatus\` but is already covered by ${[...ac.tests].join(", ")}. Remove it from \`acStatus\`.`);
     }
+  }
+
+  // Bảng tra AC → TC được sinh tự động, phải khớp với các file nguồn.
+  const table = fs.existsSync(acTcTablePath) ? fs.readFileSync(acTcTablePath, "utf8").replace(/\r\n/g, "\n") : "";
+  if (table !== buildAcTcTable()) {
+    errors.push("docs/planning/ac-tc-table.md is out of date. Run: node scripts/generate-ac-tc-table.mjs");
   }
 
   if (errors.length > 0) {

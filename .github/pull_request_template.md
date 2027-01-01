@@ -16,6 +16,6 @@
 - [ ] Đã link đúng Use Case (`UC-xx`), Task (`T-xxx`), `FR-*`/`TC-*` và AC
 - [ ] Backend/Frontend `lint`, `build`, `test:coverage` đều xanh
 - [ ] Test đặt đúng thư mục UC / file US, mỗi test unit, integration có đúng 1 TC và AC của TC đó (hoặc `[TECH]`); `traceability.json` đã cập nhật `tests`, `ac`
-- [ ] `node scripts/check-traceability.mjs` pass
+- [ ] Đã chạy `node scripts/generate-ac-tc-table.mjs`; `node scripts/check-traceability.mjs` pass
 - [ ] Đã đối chiếu UI thực tế với wireframe (nếu có thay đổi giao diện)
 - [ ] Nếu có sửa BR / UC / US / `specs/*/spec.md`: đã ghi đủ 2 tầng History (ngay dưới mục bị sửa + bảng `## History` cuối file)
