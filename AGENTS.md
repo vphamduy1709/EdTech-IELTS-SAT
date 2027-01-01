@@ -29,7 +29,7 @@ This file is the entry point for AI coding agents working on this repository. Re
 | Target API contract for Sprint 3 (new) (v1.2, 52 endpoints, OpenAPI; CR-10) | [`03-api-contract-v1.2.md`](<docs/architecture/Overall Design/API contract/03-api-contract-v1.2.md>), [`03-api-contract-v1.2.openapi.yaml`](<docs/architecture/Overall Design/API contract/03-api-contract-v1.2.openapi.yaml>) |
 | System architecture v1.3 (components, ADRs, flows) | [`01-system-architecture-v1.3.md`](<docs/architecture/Overall Design/system architecture/01-system-architecture-v1.3.md>) |
 | Database design (ERD v1: 24 tables + `idempotency_keys` added 2026-12-01; §12 is the Sprint 3 (new) extension, 26 tables) | [`docs/architecture/database-design.md`](docs/architecture/database-design.md) |
-| Sprint plan & task list (`T-001`..`T-082`) | [`docs/planning/sprint-plan.md`](docs/planning/sprint-plan.md) |
+| Sprint plan & task list (`T-001`..`T-083`) | [`docs/planning/sprint-plan.md`](docs/planning/sprint-plan.md) |
 | Development process & testing guide | [`docs/planning/development-process.md`](docs/planning/development-process.md), [`docs/planning/testing-guide.md`](docs/planning/testing-guide.md) |
 | QA test cases & traceability | [`docs/planning/testing-and-quality.md`](docs/planning/testing-and-quality.md), [`docs/planning/traceability-matrix.md`](docs/planning/traceability-matrix.md), [`docs/planning/traceability.json`](docs/planning/traceability.json) |
 | Old → new acceptance criteria codes (CR-13) | [`docs/planning/ac-code-mapping.md`](docs/planning/ac-code-mapping.md) |
@@ -48,9 +48,11 @@ This file is the entry point for AI coding agents working on this repository. Re
 7. **Test traceability (MANDATORY):** Follow `docs/planning/testing-guide.md` section 2. In short:
    - Acceptance criteria are coded `AC<n>-<US>` (e.g. `AC2-US-CLS-01`) and issued only in `docs/requirements/user-stories.md`; specs and tests reuse the same code. Old `AC-NNN-XX` codes are listed in `docs/planning/ac-code-mapping.md`; never use them in new work.
    - Backend/frontend story tests live at `__tests__/UC-<nn>-<desc>/US-<MODULE>-<nn>-<desc>.test.ts(x)`; technical tests stay directly in `__tests__/`, named after the code; E2E files are `e2e/tests/UC-<nn>-<desc>.spec.ts`.
-   - `describe` titles carry `[UC-xx][US-*][FR-*]`; every `it`/`test` title carries `[TC-xxx][AC<n>-<US>]` (AC only when no TC applies), e.g. `[TC-005][AC2-US-CLS-01] ...`. Never put TC or AC tags on `describe`.
-   - In product code, mark the main function/component/hook of each AC with a line comment right above it: `// AC: AC2-US-CLS-01` (testing guide section 2.5). Move the comment when the logic moves.
-   - Update `docs/planning/traceability.json` (`status: "implemented"`, `tests: [...]`, `acs: [...]`) and the `Related AC` column of `docs/planning/testing-and-quality.md` in the same PR. When a BR is added or remapped, update both UC ↔ BR tables in `docs/planning/traceability-matrix.md`. Verify before opening the PR:
+   - One AC can have many TCs; one TC belongs to at most one AC (`CR-14`). A different failure cause or a different result is a different TC; different inputs of the same cause share one TC (`it.each`).
+   - `describe` titles carry `[UC-xx][US-*][FR-*]`; every unit/integration `it` title carries exactly one `[TC-xxx]` and that TC's `[AC<n>-<US>]`, e.g. `[TC-092][AC3-US-CLS-01] ...` (no AC for non-functional TCs). Only E2E tests may carry several TCs: all TCs first, then exactly the ACs of those TCs. Never put TC or AC tags on `describe`.
+   - Technical or UI-auxiliary tests inside a US file or an E2E file start with `[TECH]`. Technical tests in technical files need no tag.
+   - In product code, mark the main function/component/hook of each AC with a line comment right above it: `// AC: AC2-US-CLS-01` (testing guide section 2.6). Move the comment when the logic moves.
+   - Update `docs/planning/traceability.json` (`status: "implemented"`, `tests: [...]`, `ac: "AC<n>-<US>"` or `null`) and the `Related AC` column of `docs/planning/testing-and-quality.md` in the same PR. When a BR is added or remapped, update both UC ↔ BR tables in `docs/planning/traceability-matrix.md`. Verify before opening the PR:
    ```sh
    node scripts/check-traceability.mjs
    ```

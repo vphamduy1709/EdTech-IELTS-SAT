@@ -22,7 +22,7 @@ The desktop-only exam room (`>= 1280 x 720`, `NFR-USA-01`) MUST persist answers 
 - Backend and frontend business logic MUST have unit and integration tests using **Vitest** with a minimum business-logic coverage target of **60%** (`NFR-MNT-01`, `T-024`).
 - Critical user flows (auth, authoring/publishing guard, offline exam taking & recovery, grading) MUST be covered by **Playwright** E2E tests in `e2e/`.
 - Acceptance criteria MUST use the code `AC<n>-<US>` (e.g. `AC2-US-CLS-01`), issued only in `docs/requirements/user-stories.md` and reused unchanged in `specs/*/spec.md` and tests.
-- Tests MUST be organized by use case and user story (`UC-<nn>-*/US-*-<nn>-*`), and every traced `it`/`test` title MUST carry its `[TC-xxx]` and `[AC<n>-<US>]` tags. Test cases MUST be registered in `docs/planning/traceability.json`, and pass `node scripts/check-traceability.mjs` in CI without `.skip`/`.only`.
+- Tests MUST be organized by use case and user story (`UC-<nn>-*/US-*-<nn>-*`), and every traced `it`/`test` title MUST carry its `[TC-xxx]` and `[AC<n>-<US>]` tags. A test case belongs to at most one acceptance criterion; only E2E tests may carry several test cases; technical tests inside a user story file are tagged `[TECH]` (`CR-14`). Test cases MUST be registered in `docs/planning/traceability.json`, and pass `node scripts/check-traceability.mjs` in CI without `.skip`/`.only`.
 - No PR may weaken CI gates or bypass secret scanning (`gitleaks`).
 
 ## Confirmed Tech Stack & Constraints

@@ -9,10 +9,10 @@ Tài liệu này mô tả quy trình làm việc chuẩn hiện tại của nhó
 | Thành phần | Vai trò | Đường dẫn |
 | --- | --- | --- |
 | **Hiến pháp & Tech Stack** | Quy ước bắt buộc cho toàn team & AI coding tools | [`.specify/memory/constitution.md`](../../.specify/memory/constitution.md), [`AGENTS.md`](../../AGENTS.md) |
-| **Kế hoạch Sprint & Task** | Danh sách `T-001..T-082`, phân công, lịch và DoD | [`sprint-plan.md`](sprint-plan.md) |
+| **Kế hoạch Sprint & Task** | Danh sách `T-001..T-083`, phân công, lịch và DoD | [`sprint-plan.md`](sprint-plan.md) |
 | **Đặc tả gốc (Docs)** | SRS, FRD, NFR, Business Rules, Use Cases, ERD, API Contract | [`docs/README.md`](../README.md) |
 | **Đặc tả theo Feature (`specs/`)** | `spec.md`, `plan.md`, `tasks.md` cho từng feature (Spec Kit) | [`specs/README.md`](../../specs/README.md) |
-| **Kiểm thử & Truy vết** | 69 test case (`TC-001..TC-069`), hướng dẫn test, registry tự động | [`testing-and-quality.md`](testing-and-quality.md), [`testing-guide.md`](testing-guide.md), [`traceability.json`](traceability.json) |
+| **Kiểm thử & Truy vết** | 212 test case (mã `TC-001..TC-273`, có chỗ trống theo `CR-14`), hướng dẫn test, registry tự động | [`testing-and-quality.md`](testing-and-quality.md), [`testing-guide.md`](testing-guide.md), [`traceability.json`](traceability.json) |
 
 **Tech stack đã chốt:**
 - **Backend:** Node.js + Express + TypeScript + Prisma + Vitest (deploy trên **Railway**).
@@ -49,8 +49,8 @@ Chi tiết mẫu code và lệnh chạy xem tại **[`testing-guide.md`](testing
    - Frontend (`Vitest + Testing Library`): cùng cách chia trong `frontend/src/features/<feature>/__tests__/`.
    - E2E (`Playwright`, `1280×720`): `e2e/tests/UC-<nn>-<mô-tả>.spec.ts`.
    - Test kỹ thuật dùng chung cho nhiều US nằm ngay trong `__tests__/`, đặt tên theo file code.
-2. **Gắn tag truy vết:** `describe` ghi `[UC][US][FR]`, từng `it`/`test` ghi `[TC-xxx][AC<n>-<US>]`, ví dụ `[TC-005][AC2-US-CLS-01] còn bài đang mở: không cho lưu trữ`. Test không thuộc TC nào thì chỉ ghi AC. **Không dùng `.skip()`, `.only()`, `.fixme()`**.
-3. **Cập nhật [`traceability.json`](traceability.json):** Đổi `status` của `TC-xxx` từ `"pending"` → `"implemented"` và điền đường dẫn file test vào `"tests"` và các AC được kiểm chứng vào `"acs"`; ghi cùng các AC đó vào cột `Related AC` trong [`testing-and-quality.md`](testing-and-quality.md).
+2. **Gắn tag truy vết:** `describe` ghi `[UC][US][FR]`, từng `it`/`test` ghi đúng một `[TC-xxx]` và `[AC<n>-<US>]` của TC đó, ví dụ `[TC-093][AC3-US-CLS-01] còn bài đang mở: không cho lưu trữ`. Chỉ test E2E được ghi nhiều TC. Test kỹ thuật trong file của US ghi `[TECH]`. **Không dùng `.skip()`, `.only()`, `.fixme()`**.
+3. **Cập nhật [`traceability.json`](traceability.json):** Đổi `status` của `TC-xxx` từ `"pending"` → `"implemented"` và điền đường dẫn file test vào `"tests"` và AC của TC vào `"ac"` (`null` nếu là TC phi chức năng); ghi cùng AC đó vào cột `Related AC` trong [`testing-and-quality.md`](testing-and-quality.md).
 4. **Chạy kiểm tra toàn bộ ở máy trước khi push:**
    ```bash
    npm --prefix backend run lint && npm --prefix backend run build && npm --prefix backend run test:coverage
