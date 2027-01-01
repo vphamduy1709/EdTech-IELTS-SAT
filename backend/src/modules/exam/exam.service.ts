@@ -116,7 +116,7 @@ async function updateWriting(examId: string, draft: DraftWriting, tx: Prisma.Tra
 }
 
 /** API-21: lưu cả cây nháp; đề đã xuất bản nhưng chưa giao quay về Nháp; đề đã giao → 409 EXAM_LOCKED. */
-// AC: AC2-US-EXM-05, AC3-US-EXM-05
+// AC: AC2-US-EXM-05, AC3-US-EXM-05, AC5-US-EXM-05
 export async function saveDraft(user: AuthUser, examId: string, input: SaveExamDraftInput) {
   try {
     return await prisma.$transaction(async (tx) => {
@@ -144,7 +144,7 @@ export async function saveDraft(user: AuthUser, examId: string, input: SaveExamD
 }
 
 /** API-22: chỉ xuất bản khi toàn đề hợp lệ; gọi lại trên đề đã xuất bản trả 200 như cũ. */
-// AC: AC1-US-EXM-05, AC2-US-EXM-04
+// AC: AC1-US-EXM-05, AC4-US-EXM-05, AC2-US-EXM-04
 export async function publishExam(user: AuthUser, examId: string) {
   return prisma.$transaction(async (tx) => {
     const { exam, now } = await lockOwnedExam(user, examId, tx);

@@ -11,6 +11,7 @@ const targetBand = z
 const name = z.string().trim().min(1).max(255);
 
 /** ClassInput (API contract v1.1): name, description, targetBand đều bắt buộc. */
+// AC: AC5-US-CLS-01
 export const createClassSchema = z
   .object({
     name,
@@ -20,6 +21,7 @@ export const createClassSchema = z
   .strict();
 
 /** ClassPatch: chỉ name/description/targetBand, đều tùy chọn và không nhận null. */
+// AC: AC5-US-CLS-01
 export const updateClassSchema = z
   .object({
     name: name.optional(),

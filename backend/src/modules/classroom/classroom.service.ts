@@ -109,7 +109,7 @@ export async function getClass(user: AuthUser, classId: string) {
 }
 
 /** API-07: lớp archived chỉ đọc → 409 CLASS_ARCHIVED. */
-// AC: AC1-US-CLS-01
+// AC: AC1-US-CLS-01, AC4-US-CLS-01
 export async function updateClass(user: AuthUser, classId: string, input: UpdateClassInput) {
   const cls = await loadOwnedClass(user, classId);
   if (cls.status === "archived") throw errors.classArchived("Lớp đã lưu trữ, không thể sửa.");
@@ -125,7 +125,7 @@ export async function updateClass(user: AuthUser, classId: string, input: Update
 }
 
 /** API-08: 204; archive lặp lại vẫn 204; còn bài chưa qua deadline/Attempt chưa đóng → 409 CLASS_BUSY. */
-// AC: AC2-US-CLS-01
+// AC: AC2-US-CLS-01, AC3-US-CLS-01
 export async function archiveClass(user: AuthUser, classId: string, ports: ClassroomPorts = defaultClassroomPorts) {
   await prisma.$transaction(async (tx) => {
     const { cls, now } = await lockOwnedClass(user, classId, tx);
@@ -268,7 +268,7 @@ export async function removeStudent(
 // ---------------------------------------------------------------- Buổi học
 
 /** API-14: lớp archived → 409 CLASS_ARCHIVED. Title không có trên wire nên để trống (ERD cho phép null). */
-// AC: AC1-US-CLS-05
+// AC: AC1-US-CLS-05, AC4-US-CLS-01
 export async function createSession(
   user: AuthUser,
   classId: string,

@@ -52,7 +52,7 @@ async function sessionBody(
  * API-28. 201 chỉ khi INSERT thật sự tạo Attempt; Attempt đang làm trước endsAt trả 200 với cùng giờ và đáp án.
  * Gửi lại cùng operationKey không tạo lần mới (UNIQUE assignment/student) và trả snapshot hiện tại, không phát lại giờ cũ.
  */
-// AC: AC1-US-TAKE-01, AC4-US-TAKE-01, AC5-US-TAKE-01, AC2-US-TAKE-06, AC1-US-ASG-02
+// AC: AC1-US-TAKE-01, AC4-US-TAKE-01, AC5-US-TAKE-01, AC2-US-TAKE-06, AC1-US-ASG-02, AC4-US-CLS-01
 export function startOrResume(user: AuthUser, assignmentId: string, deps: AttemptDeps) {
   return prisma.$transaction(async (tx) => {
     const access = await loadStudentAssignmentAccess(user, assignmentId, tx);

@@ -152,7 +152,7 @@ function LiveExamSession({ session, receivedAt, user, onFinished }: {
     onFinished(result, skill);
   }, [clear, onFinished, skill]);
 
-  // AC: AC1-US-TAKE-07, AC2-US-TAKE-07
+  // AC: AC1-US-TAKE-07, AC2-US-TAKE-07, AC6-US-TAKE-07
   const submit = useCallback((type: "MANUAL" | "AUTO"): Promise<void> => {
     if (inFlight.current) return inFlight.current;
     const run = (async () => {

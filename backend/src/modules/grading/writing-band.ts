@@ -10,7 +10,7 @@ const rubric = z.strictObject({
   })).max(4),
 });
 
-// AC: AC2-US-GRD-04
+// AC: AC3-US-GRD-03, AC2-US-GRD-04
 export function parseRubric(body: unknown, publish: boolean) {
   const input = rubric.safeParse(body);
   const scores = input.data?.scores;

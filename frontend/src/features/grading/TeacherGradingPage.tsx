@@ -20,7 +20,7 @@ export function TeacherGradingPage() {
   </div>;
 }
 
-// AC: AC2-US-GRD-03
+// AC: AC2-US-GRD-03, AC1-US-GRD-09
 function Submission({ id }: { id: string }) {
   const [revision, refresh] = useState(0);
   const load = useCallback(() => loadWork(id), [id]);
@@ -49,7 +49,7 @@ function valid(value: string) {
   return /^([0-8]([.,][05])?|9([.,]0)?)$/.test(value);
 }
 
-// AC: AC1-US-GRD-03, AC1-US-GRD-04, AC2-US-GRD-04
+// AC: AC1-US-GRD-03, AC3-US-GRD-03, AC1-US-GRD-04, AC2-US-GRD-04
 function Rubric({ work, reload }: { work: Work; reload: () => void }) {
   const [rows, setRows] = useState(() => fields(work.criteria));
   const [status, setStatus] = useState(work.gradeStatus);

@@ -5,7 +5,7 @@ export type SubmitDetails =
   | { skill: "Reading"; unanswered: number; flagged: number }
   | { skill: "Writing"; words: number; minWords: number };
 
-// AC: AC1-US-TAKE-07
+// AC: AC1-US-TAKE-07, AC6-US-TAKE-07
 export function SubmitConfirmModal({
   details, onCancel, onConfirm, live = false, busy = false, error = null,
 }: {

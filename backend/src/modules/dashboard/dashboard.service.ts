@@ -10,6 +10,7 @@ import { scoreNameCell } from "./score-csv.js";
 
 const READ_SNAPSHOT = { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead };
 
+// AC: AC1-US-DSH-01, AC2-US-DSH-01
 export function getStudentHome(user: AuthUser, attemptPort: AssignmentAttemptPort) {
   return prisma.$transaction(async (db) => {
     const [{ now }] = await db.$queryRaw<Array<{ now: Date }>>`SELECT now() AS now`;
@@ -19,6 +20,7 @@ export function getStudentHome(user: AuthUser, attemptPort: AssignmentAttemptPor
   }, READ_SNAPSHOT);
 }
 
+// AC: AC1-US-DSH-02, AC2-US-DSH-02
 export function getClassDashboard(user: AuthUser, classId: string) {
   return prisma.$transaction(async (db) => {
     await loadOwnedClass(user, classId, db);
@@ -42,6 +44,7 @@ export function getClassDashboard(user: AuthUser, classId: string) {
   }, READ_SNAPSHOT);
 }
 
+// AC: AC1-US-DSH-03, AC2-US-DSH-03
 export function exportClassScores(user: AuthUser, classId: string) {
   return prisma.$transaction(async (db) => {
     await loadOwnedClass(user, classId, db);

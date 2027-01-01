@@ -236,7 +236,7 @@ export function useAutosave({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scopeKey, transport]);
 
-  // AC: AC1-US-TAKE-05, AC2-US-TAKE-05
+  // AC: AC1-US-TAKE-05, AC2-US-TAKE-05, AC8-US-TAKE-05
   const write = useCallback((questionId: string, answer: DraftAnswer): Promise<void> => {
     const current = runtime.current;
     const stamp = current?.clock.stamp();

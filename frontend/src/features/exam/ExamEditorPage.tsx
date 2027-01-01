@@ -89,6 +89,7 @@ function ExamEditor({ examId }: { examId: string }) {
   const numbers = exam.skill === "READING" ? questionNumbers(passages) : new Map<string, number>();
   const questionLabel = (id: string | null | undefined) => (id && numbers.has(id) ? `câu ${numbers.get(id)}` : "chỗ lỗi đầu tiên");
 
+  // AC: AC3-US-EXM-04
   function draftBody(): SaveExamDraftInput | null {
     if (exam?.skill === "READING") return toReadingDraft(passages);
     const raw = writing.minWords.trim();
@@ -154,14 +155,14 @@ function ExamEditor({ examId }: { examId: string }) {
     }
   }
 
-  // AC: AC2-US-EXM-05
+  // AC: AC2-US-EXM-05, AC5-US-EXM-05
   const onSave = () => run("save", async () => {
     setBanner(null);
     const saved = await save();
     if (saved) setBanner({ kind: "success", title: "Đã lưu nháp" });
   });
 
-  // AC: AC1-US-EXM-05, AC2-US-EXM-04
+  // AC: AC1-US-EXM-05, AC4-US-EXM-05, AC2-US-EXM-04
   const onPublish = () => run("publish", async () => {
     setBanner(null);
     if (dirty && !(await save())) return;

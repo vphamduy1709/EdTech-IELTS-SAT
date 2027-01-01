@@ -27,7 +27,7 @@ export function getWritingWork(user: AuthUser, attemptId: string) {
   }, { isolationLevel: "RepeatableRead" });
 }
 
-// AC: AC1-US-GRD-03, AC1-US-GRD-04
+// AC: AC1-US-GRD-03, AC1-US-GRD-04, AC3-US-GRD-04
 async function saveGrade(
   tx: Prisma.TransactionClient, user: AuthUser, attemptId: string, body: unknown, publish: boolean,
 ) {

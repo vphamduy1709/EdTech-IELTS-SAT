@@ -13,7 +13,7 @@ describe("App", () => {
     ).toBeInTheDocument();
   });
 
-  it("[TC-069][AC9-US-AUTH-04][FR-AUTH-04] uses one product name on the landing page and in the app menu", () => {
+  it("[TC-088][AC9-US-AUTH-04][FR-AUTH-04] uses one product name on the landing page and in the app menu", () => {
     const { unmount } = render(<App />);
     expect(within(screen.getByRole("banner")).getByText("IELTS Prep")).toBeInTheDocument();
     unmount();

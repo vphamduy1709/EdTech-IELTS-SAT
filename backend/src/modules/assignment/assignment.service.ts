@@ -38,7 +38,7 @@ function toStudentAssignment(
   };
 }
 
-// AC: AC1-US-ASG-01, AC2-US-ASG-01
+// AC: AC1-US-ASG-01, AC2-US-ASG-01, AC3-US-ASG-01, AC4-US-ASG-01
 export async function createAssignment(user: AuthUser, input: AssignmentInput, tx: Prisma.TransactionClient) {
   const { cls } = await lockOwnedClass(user, input.classId, tx);
   if (cls.status !== "active") throw errors.classArchived("Lớp đã lưu trữ, không thể giao bài mới.");
