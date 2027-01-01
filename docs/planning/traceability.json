@@ -12,12 +12,10 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/auth/__tests__/UC-01-auth/US-AUTH-01-register.test.ts"
+        "backend/src/modules/auth/__tests__/UC-01-auth/US-AUTH-01-register.test.ts",
+        "e2e/tests/UC-01-auth.spec.ts"
       ],
-      "acs": [
-        "AC1-US-AUTH-01",
-        "AC2-US-AUTH-01"
-      ]
+      "ac": "AC1-US-AUTH-01"
     },
     {
       "id": "TC-002",
@@ -29,12 +27,11 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "e2e/tests/UC-01-auth.spec.ts"
+        "backend/src/modules/auth/__tests__/UC-01-auth/US-AUTH-02-login-logout.test.ts",
+        "e2e/tests/UC-01-auth.spec.ts",
+        "frontend/src/features/auth/__tests__/UC-01-auth/US-AUTH-02-login-logout.test.tsx"
       ],
-      "acs": [
-        "AC1-US-AUTH-02",
-        "AC2-US-AUTH-02"
-      ]
+      "ac": "AC1-US-AUTH-02"
     },
     {
       "id": "TC-003",
@@ -47,15 +44,9 @@
       "status": "implemented",
       "tests": [
         "backend/src/modules/auth/__tests__/UC-01-auth/US-AUTH-02-login-logout.test.ts",
-        "backend/src/modules/auth/__tests__/UC-01-auth/US-AUTH-03-role-check.test.ts",
-        "backend/src/modules/classroom/__tests__/UC-01-auth/US-AUTH-02-classroom-session.test.ts",
-        "backend/src/modules/classroom/__tests__/UC-01-auth/US-AUTH-03-classroom-access.test.ts"
+        "backend/src/modules/classroom/__tests__/UC-01-auth/US-AUTH-02-classroom-session.test.ts"
       ],
-      "acs": [
-        "AC3-US-AUTH-02",
-        "AC1-US-AUTH-03",
-        "AC2-US-AUTH-03"
-      ]
+      "ac": "AC3-US-AUTH-02"
     },
     {
       "id": "TC-004",
@@ -70,15 +61,12 @@
         "backend/src/modules/auth/__tests__/UC-01-auth/US-AUTH-01-register.test.ts",
         "backend/src/modules/grading/__tests__/grading-security.integration.test.ts"
       ],
-      "acs": [
-        "AC1-US-AUTH-01"
-      ]
+      "ac": "AC1-US-AUTH-01"
     },
     {
       "id": "TC-005",
       "requirements": [
-        "FR-CLS-01",
-        "FR-CLS-04"
+        "FR-CLS-01"
       ],
       "feature": "F02",
       "testType": "Integration",
@@ -86,21 +74,14 @@
       "status": "implemented",
       "tests": [
         "backend/src/modules/classroom/__tests__/UC-02-manage-class/US-CLS-01-manage-class.test.ts",
-        "backend/src/modules/classroom/__tests__/UC-02-manage-class/US-CLS-02-regenerate-code.test.ts",
-        "backend/src/modules/classroom/__tests__/UC-02-manage-class/US-CLS-04-remove-student.test.ts"
+        "backend/src/modules/classroom/__tests__/join-code.unit.test.ts",
+        "frontend/src/features/classroom/__tests__/UC-02-manage-class/US-CLS-01-class-pages.test.tsx"
       ],
-      "acs": [
-        "AC1-US-CLS-01",
-        "AC2-US-CLS-01",
-        "AC1-US-CLS-02",
-        "AC1-US-CLS-04",
-        "AC2-US-CLS-04"
-      ]
+      "ac": "AC1-US-CLS-01"
     },
     {
       "id": "TC-006",
       "requirements": [
-        "FR-CLS-02",
         "FR-CLS-03"
       ],
       "feature": "F02",
@@ -108,35 +89,31 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "e2e/tests/UC-03-join-class.spec.ts"
+        "backend/src/modules/classroom/__tests__/UC-03-join-class/US-CLS-03-join-class.test.ts",
+        "e2e/tests/UC-03-join-class.spec.ts",
+        "frontend/src/features/classroom/__tests__/UC-03-join-class/US-CLS-03-join-class.test.tsx"
       ],
-      "acs": [
-        "AC1-US-CLS-02",
-        "AC1-US-CLS-03"
-      ]
+      "ac": "AC1-US-CLS-03"
     },
     {
       "id": "TC-007",
       "requirements": [
-        "FR-CLS-05",
-        "FR-CLS-06"
+        "FR-CLS-05"
       ],
       "feature": "F02",
       "testType": "E2E",
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "e2e/tests/UC-02-class-sessions.spec.ts"
+        "backend/src/modules/classroom/__tests__/UC-02-manage-class/US-CLS-05-create-session.test.ts",
+        "e2e/tests/UC-02-class-sessions.spec.ts",
+        "frontend/src/features/classroom/__tests__/UC-02-manage-class/US-CLS-05-session-form.test.tsx"
       ],
-      "acs": [
-        "AC2-US-CLS-05",
-        "AC1-US-CLS-06"
-      ]
+      "ac": "AC2-US-CLS-05"
     },
     {
       "id": "TC-008",
       "requirements": [
-        "FR-EXM-01",
         "FR-EXM-02"
       ],
       "feature": "F03",
@@ -144,12 +121,10 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "e2e/tests/UC-04-author-exam.spec.ts"
+        "e2e/tests/UC-04-author-exam.spec.ts",
+        "frontend/src/features/exam/__tests__/UC-04-author-exam/US-EXM-02-question-form.test.tsx"
       ],
-      "acs": [
-        "AC1-US-EXM-02",
-        "AC2-US-EXM-02"
-      ]
+      "ac": "AC1-US-EXM-02"
     },
     {
       "id": "TC-009",
@@ -162,12 +137,10 @@
       "status": "implemented",
       "tests": [
         "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-04-writing-task-2.test.ts",
-        "e2e/tests/UC-04-author-exam.spec.ts"
+        "e2e/tests/UC-04-author-exam.spec.ts",
+        "frontend/src/features/exam/__tests__/UC-04-author-exam/US-EXM-04-writing-task-2.test.tsx"
       ],
-      "acs": [
-        "AC1-US-EXM-04",
-        "AC2-US-EXM-04"
-      ]
+      "ac": "AC1-US-EXM-04"
     },
     {
       "id": "TC-010",
@@ -185,10 +158,7 @@
         "frontend/src/features/exam/__tests__/UC-04-author-exam/US-EXM-05-publish-exam.test.tsx",
         "frontend/src/features/exam/__tests__/examDraft.test.ts"
       ],
-      "acs": [
-        "AC1-US-EXM-05",
-        "AC3-US-EXM-05"
-      ]
+      "ac": "AC1-US-EXM-05"
     },
     {
       "id": "TC-011",
@@ -200,18 +170,14 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-03-question-numbering.test.ts",
-        "backend/src/modules/exam/__tests__/exam.unit.test.ts"
+        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-03-question-numbering.test.ts"
       ],
-      "acs": [
-        "AC1-US-EXM-03"
-      ]
+      "ac": "AC1-US-EXM-03"
     },
     {
       "id": "TC-012",
       "requirements": [
-        "FR-ASG-01",
-        "FR-ASG-02"
+        "FR-ASG-01"
       ],
       "feature": "F04",
       "testType": "Integration",
@@ -219,13 +185,9 @@
       "status": "implemented",
       "tests": [
         "backend/src/modules/assignment/__tests__/UC-05-assign-exam/US-ASG-01-assign-exam.test.ts",
-        "backend/src/modules/assignment/__tests__/UC-05-assign-exam/US-ASG-02-open-gate.test.ts"
+        "e2e/tests/UC-05-assign-exam.spec.ts"
       ],
-      "acs": [
-        "AC1-US-ASG-01",
-        "AC2-US-ASG-01",
-        "AC2-US-ASG-02"
-      ]
+      "ac": "AC1-US-ASG-01"
     },
     {
       "id": "TC-013",
@@ -237,11 +199,10 @@
       "plannedSprint": "S1",
       "status": "implemented",
       "tests": [
+        "backend/src/modules/assignment/__tests__/UC-05-assign-exam/US-ASG-03-assignment-status.test.ts",
         "e2e/tests/UC-05-assign-exam.spec.ts"
       ],
-      "acs": [
-        "AC1-US-ASG-03"
-      ]
+      "ac": "AC1-US-ASG-03"
     },
     {
       "id": "TC-014",
@@ -254,12 +215,10 @@
       "status": "implemented",
       "tests": [
         "backend/src/modules/assignment/__tests__/UC-05-assign-exam/US-ASG-04-submission-list.test.ts",
-        "e2e/tests/UC-05-assign-exam.spec.ts"
+        "e2e/tests/UC-05-assign-exam.spec.ts",
+        "frontend/src/features/assignment/__tests__/UC-05-assign-exam/US-ASG-04-submission-list.test.tsx"
       ],
-      "acs": [
-        "AC1-US-ASG-01",
-        "AC1-US-ASG-04"
-      ]
+      "ac": "AC1-US-ASG-04"
     },
     {
       "id": "TC-015",
@@ -272,12 +231,10 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-01-end-time.test.ts"
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-01-end-time.test.ts",
+        "backend/src/modules/attempt/__tests__/attempt.sync.unit.test.ts"
       ],
-      "acs": [
-        "AC2-US-TAKE-01",
-        "AC2-US-TAKE-08"
-      ]
+      "ac": "AC2-US-TAKE-01"
     },
     {
       "id": "TC-016",
@@ -293,10 +250,7 @@
       "tests": [
         "e2e/tests/UC-06-mock-room.spec.ts"
       ],
-      "acs": [
-        "AC1-US-TAKE-02",
-        "AC2-US-TAKE-02"
-      ]
+      "ac": "AC1-US-TAKE-02"
     },
     {
       "id": "TC-017",
@@ -308,12 +262,10 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "e2e/tests/UC-06-live-room.spec.ts"
+        "e2e/tests/UC-06-live-room.spec.ts",
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-04-countdown.test.tsx"
       ],
-      "acs": [
-        "AC3-US-TAKE-01",
-        "AC2-US-TAKE-05"
-      ]
+      "ac": "AC1-US-TAKE-04"
     },
     {
       "id": "TC-018",
@@ -326,11 +278,10 @@
       "status": "implemented",
       "tests": [
         "e2e/tests/UC-06-mock-room.spec.ts",
-        "e2e/tests/UC-07-grade-writing.spec.ts"
+        "e2e/tests/UC-07-grade-writing.spec.ts",
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-03-writing-room.test.tsx"
       ],
-      "acs": [
-        "AC1-US-TAKE-03"
-      ]
+      "ac": "AC1-US-TAKE-03"
     },
     {
       "id": "TC-019",
@@ -343,11 +294,13 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "e2e/tests/UC-06-live-room.spec.ts"
+        "e2e/tests/UC-06-live-room.spec.ts",
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-05-live-sync.test.tsx",
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-05-mock-room-autosave.test.tsx",
+        "frontend/src/features/exam-room/__tests__/localDraftStore.test.ts",
+        "frontend/src/features/exam-room/__tests__/syncQueue.test.ts"
       ],
-      "acs": [
-        "AC1-US-TAKE-05"
-      ]
+      "ac": "AC1-US-TAKE-05"
     },
     {
       "id": "TC-020",
@@ -359,11 +312,12 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "e2e/tests/UC-06-live-room.spec.ts"
+        "e2e/tests/UC-06-live-room.spec.ts",
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-05-mock-room-autosave.test.tsx",
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-05-offline-banner.test.tsx",
+        "frontend/src/features/exam-room/__tests__/syncQueue.test.ts"
       ],
-      "acs": [
-        "AC2-US-TAKE-05"
-      ]
+      "ac": "AC2-US-TAKE-05"
     },
     {
       "id": "TC-021",
@@ -376,11 +330,13 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "e2e/tests/UC-06-live-room.spec.ts"
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-06-resume-attempt.test.ts",
+        "e2e/tests/UC-06-live-room.spec.ts",
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-06-restore-attempt.test.tsx",
+        "frontend/src/features/exam-room/__tests__/liveSession.test.ts",
+        "frontend/src/features/exam-room/__tests__/syncQueue.test.ts"
       ],
-      "acs": [
-        "AC1-US-TAKE-06"
-      ]
+      "ac": "AC1-US-TAKE-06"
     },
     {
       "id": "TC-022",
@@ -392,11 +348,10 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "e2e/tests/UC-06-live-room.spec.ts"
+        "e2e/tests/UC-06-live-room.spec.ts",
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-07-mock-submit.test.tsx"
       ],
-      "acs": [
-        "AC1-US-TAKE-07"
-      ]
+      "ac": "AC1-US-TAKE-07"
     },
     {
       "id": "TC-023",
@@ -409,13 +364,10 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-08-auto-close.test.ts"
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-08-auto-close.test.ts",
+        "backend/src/modules/grading/__tests__/UC-06-take-exam/US-TAKE-08-reading-auto-close.test.ts"
       ],
-      "acs": [
-        "AC1-US-TAKE-08",
-        "AC2-US-TAKE-08",
-        "AC5-US-TAKE-08"
-      ]
+      "ac": "AC1-US-TAKE-08"
     },
     {
       "id": "TC-024",
@@ -426,7 +378,8 @@
       "testType": "Review",
       "plannedSprint": "S2",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": "AC1-US-TAKE-02"
     },
     {
       "id": "TC-025",
@@ -438,17 +391,10 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/grading/__tests__/UC-06-take-exam/US-TAKE-08-reading-auto-close.test.ts",
         "backend/src/modules/grading/__tests__/UC-08-view-result/US-GRD-01-reading-score.test.ts",
         "backend/src/modules/grading/__tests__/reading-scorer.unit.test.ts"
       ],
-      "acs": [
-        "AC1-US-GRD-01",
-        "AC2-US-GRD-01",
-        "AC2-US-TAKE-07",
-        "AC4-US-TAKE-07",
-        "AC1-US-TAKE-08"
-      ]
+      "ac": "AC1-US-GRD-01"
     },
     {
       "id": "TC-026",
@@ -461,15 +407,12 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/grading/__tests__/UC-07-grade-writing/US-GRD-04-student-visibility.test.ts",
         "backend/src/modules/grading/__tests__/UC-08-view-result/US-GRD-02-result-security.test.ts",
-        "e2e/tests/UC-08-view-result.spec.ts"
+        "e2e/tests/UC-08-view-result.spec.ts",
+        "frontend/src/features/grading/__tests__/UC-08-view-result/US-GRD-02-result-page.test.tsx",
+        "frontend/src/features/grading/__tests__/UC-08-view-result/US-GRD-02-result-route.test.tsx"
       ],
-      "acs": [
-        "AC1-US-GRD-02",
-        "AC2-US-GRD-02",
-        "AC1-US-GRD-04"
-      ]
+      "ac": "AC1-US-GRD-02"
     },
     {
       "id": "TC-027",
@@ -482,11 +425,10 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
+        "backend/src/modules/grading/__tests__/UC-07-grade-writing/US-GRD-03-grading-work.test.ts",
         "e2e/tests/UC-07-grade-writing.spec.ts"
       ],
-      "acs": [
-        "AC2-US-GRD-03"
-      ]
+      "ac": "AC2-US-GRD-03"
     },
     {
       "id": "TC-028",
@@ -500,9 +442,7 @@
       "tests": [
         "backend/src/modules/grading/__tests__/writing-band.unit.test.ts"
       ],
-      "acs": [
-        "AC1-US-GRD-03"
-      ]
+      "ac": "AC1-US-GRD-03"
     },
     {
       "id": "TC-029",
@@ -515,13 +455,12 @@
       "status": "implemented",
       "tests": [
         "backend/src/modules/grading/__tests__/UC-07-grade-writing/US-GRD-04-publish-score.test.ts",
-        "e2e/tests/UC-07-grade-writing.spec.ts"
+        "backend/src/modules/grading/__tests__/UC-07-grade-writing/US-GRD-04-student-visibility.test.ts",
+        "e2e/tests/UC-07-grade-writing.spec.ts",
+        "frontend/src/features/grading/__tests__/UC-07-grade-writing/US-GRD-04-publish-score.test.tsx",
+        "frontend/src/features/grading/__tests__/UC-07-grade-writing/US-GRD-04-student-visibility.test.tsx"
       ],
-      "acs": [
-        "AC2-US-GRD-03",
-        "AC1-US-GRD-04",
-        "AC2-US-GRD-04"
-      ]
+      "ac": "AC1-US-GRD-04"
     },
     {
       "id": "TC-030",
@@ -533,9 +472,9 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "e2e/tests/student-home.spec.ts"
+        "e2e/tests/UC-09-student-home.spec.ts"
       ],
-      "acs": []
+      "ac": "AC1-US-DSH-01"
     },
     {
       "id": "TC-031",
@@ -549,7 +488,7 @@
       "tests": [
         "backend/perf/grading.spec.ts"
       ],
-      "acs": []
+      "ac": null
     },
     {
       "id": "TC-032",
@@ -563,7 +502,7 @@
       "tests": [
         ".github/workflows/secret-scan.yml"
       ],
-      "acs": []
+      "ac": null
     },
     {
       "id": "TC-033",
@@ -574,7 +513,8 @@
       "testType": "Review",
       "plannedSprint": "S2",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": null
     },
     {
       "id": "TC-034",
@@ -585,7 +525,8 @@
       "testType": "Review",
       "plannedSprint": "S3",
       "status": "pending",
-      "tests": []
+      "tests": [],
+      "ac": null
     },
     {
       "id": "TC-035",
@@ -599,7 +540,7 @@
       "tests": [
         "backend/src/shared/seed/__tests__/demo-seed.test.ts"
       ],
-      "acs": []
+      "ac": null
     },
     {
       "id": "TC-036",
@@ -613,28 +554,24 @@
       "plannedSprint": "S2",
       "status": "implemented",
       "tests": [
-        "backend/src/modules/grading/ai/__tests__/UC-07-grade-writing/US-GRD-05-ai-suggestion.test.ts",
-        "backend/src/modules/grading/ai/__tests__/ai.validate.unit.test.ts"
+        "backend/src/modules/grading/ai/__tests__/UC-07-grade-writing/US-GRD-05-ai-suggestion.test.ts"
       ],
-      "acs": [
-        "AC1-US-GRD-05",
-        "AC2-US-GRD-05",
-        "AC3-US-GRD-05",
-        "AC4-US-GRD-05"
-      ]
+      "ac": "AC1-US-GRD-05"
     },
     {
       "id": "TC-037",
       "requirements": [
         "FR-DSH-02",
-        "FR-DSH-04",
         "NFR-PERF-04"
       ],
       "feature": "F07",
       "testType": "Performance",
       "plannedSprint": "S2",
-      "status": "pending",
-      "tests": []
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/dashboard/__tests__/UC-09-dashboard/US-DSH-02-class-dashboard.test.ts"
+      ],
+      "ac": "AC1-US-DSH-02"
     },
     {
       "id": "TC-038",
@@ -846,7 +783,6 @@
     {
       "id": "TC-056",
       "requirements": [
-        "FR-GRD-06",
         "FR-GRD-12"
       ],
       "feature": "F06",
@@ -855,11 +791,9 @@
       "status": "implemented",
       "tests": [
         "e2e/tests/UC-07-grading-context.spec.ts",
-        "e2e/tests/UC-08-reading-review.spec.ts"
+        "frontend/src/features/grading/__tests__/UC-07-grade-writing/US-GRD-09-grading-context.test.tsx"
       ],
-      "acs": [
-        "AC1-US-GRD-02"
-      ]
+      "ac": "AC1-US-GRD-09"
     },
     {
       "id": "TC-057",
@@ -985,16 +919,9 @@
       "plannedSprint": "S3M",
       "status": "implemented",
       "tests": [
-        "e2e/tests/UC-01-auth.spec.ts",
         "frontend/src/features/landing/__tests__/UC-01-auth/US-AUTH-04-landing-page.test.tsx"
       ],
-      "acs": [
-        "AC1-US-AUTH-04",
-        "AC2-US-AUTH-04",
-        "AC3-US-AUTH-04",
-        "AC6-US-AUTH-04",
-        "AC7-US-AUTH-04"
-      ]
+      "ac": "AC1-US-AUTH-04"
     },
     {
       "id": "TC-068",
@@ -1007,11 +934,10 @@
       "status": "implemented",
       "tests": [
         "frontend/src/features/auth/__tests__/UC-01-auth/US-AUTH-04-return-to-exam.test.tsx",
+        "frontend/src/features/auth/__tests__/roleHome.test.ts",
         "frontend/src/features/landing/__tests__/UC-01-auth/US-AUTH-04-landing-page.test.tsx"
       ],
-      "acs": [
-        "AC4-US-AUTH-04"
-      ]
+      "ac": "AC4-US-AUTH-04"
     },
     {
       "id": "TC-069",
@@ -1023,51 +949,2107 @@
       "plannedSprint": "S3M",
       "status": "implemented",
       "tests": [
-        "frontend/src/App.test.tsx",
         "frontend/src/features/landing/__tests__/UC-01-auth/US-AUTH-04-landing-page.test.tsx"
       ],
-      "acs": [
-        "AC5-US-AUTH-04",
-        "AC8-US-AUTH-04",
-        "AC9-US-AUTH-04"
-      ]
-    }
-  ],
-  "acStatus": [
-    {
-      "id": "AC4-US-AUTH-02",
-      "status": "pending",
-      "reason": "Đã có test đồng bộ và xóa bản nháp (logoutDrafts); chưa có test hộp thoại xác nhận khi đăng xuất"
+      "ac": "AC5-US-AUTH-04"
     },
     {
-      "id": "AC6-US-TAKE-01",
-      "status": "pending",
-      "reason": "Mới có test cho REAUTH_REQUIRED; thiếu test thông báo cho ASSIGNMENT_NOT_OPEN, ATTEMPT_CLOSED, ATTEMPT_EXPIRED và CLASS_ARCHIVED"
+      "id": "TC-070",
+      "requirements": [
+        "FR-AUTH-01"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/UC-01-auth.spec.ts",
+        "frontend/src/features/auth/__tests__/UC-01-auth/US-AUTH-01-register-form.test.tsx"
+      ],
+      "ac": "AC1-US-AUTH-01"
     },
     {
-      "id": "AC7-US-TAKE-01",
-      "status": "pending",
-      "reason": "Chưa có test màn \"Chưa kết nối được máy chủ\" và nút Thử lại dùng cùng operationKey"
+      "id": "TC-071",
+      "requirements": [
+        "FR-AUTH-01"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/auth/__tests__/UC-01-auth/US-AUTH-01-register.test.ts",
+        "e2e/tests/UC-01-auth.spec.ts",
+        "frontend/src/features/auth/__tests__/UC-01-auth/US-AUTH-01-register-form.test.tsx"
+      ],
+      "ac": "AC2-US-AUTH-01"
     },
     {
-      "id": "AC6-US-TAKE-05",
-      "status": "pending",
-      "reason": "Chưa có test cho navigator.storage.persist()"
+      "id": "TC-072",
+      "requirements": [
+        "FR-AUTH-01"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/auth/__tests__/UC-01-auth/US-AUTH-01-register.test.ts",
+        "e2e/tests/UC-01-auth.spec.ts",
+        "frontend/src/features/auth/__tests__/UC-01-auth/US-AUTH-01-register-form.test.tsx"
+      ],
+      "ac": "AC2-US-AUTH-01"
     },
     {
-      "id": "AC4-US-TAKE-06",
-      "status": "pending",
-      "reason": "Mới có test ở tầng lưu trữ (localDraftStore); chưa có test áp bản canonical từ ACK SUPERSEDED vào giao diện phòng thi"
+      "id": "TC-073",
+      "requirements": [
+        "FR-AUTH-01"
+      ],
+      "feature": "F01",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/auth/__tests__/UC-01-auth/US-AUTH-01-register-form.test.tsx"
+      ],
+      "ac": "AC2-US-AUTH-01"
     },
     {
-      "id": "AC4-US-TAKE-08",
-      "status": "pending",
-      "reason": "Chưa có integration test cho race đồng thời giữa Student API-30 và autoclose job"
+      "id": "TC-074",
+      "requirements": [
+        "FR-AUTH-02"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/auth/__tests__/UC-01-auth/US-AUTH-02-login-logout.test.ts",
+        "e2e/tests/UC-01-auth.spec.ts",
+        "frontend/src/features/auth/__tests__/UC-01-auth/US-AUTH-02-login-logout.test.tsx"
+      ],
+      "ac": "AC1-US-AUTH-02"
     },
     {
-      "id": "AC6-US-TAKE-08",
-      "status": "pending",
-      "reason": "Đã có test khóa sửa và gửi AUTO; thiếu test thử lại mỗi 2 giây trong ân hạn và màn \"Đã hết giờ\" khi quá ân hạn"
+      "id": "TC-075",
+      "requirements": [
+        "FR-AUTH-02"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/auth/__tests__/UC-01-auth/US-AUTH-02-login-logout.test.ts",
+        "e2e/tests/UC-01-auth.spec.ts",
+        "frontend/src/features/auth/__tests__/UC-01-auth/US-AUTH-02-login-logout.test.tsx"
+      ],
+      "ac": "AC2-US-AUTH-02"
+    },
+    {
+      "id": "TC-076",
+      "requirements": [
+        "FR-AUTH-02"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-01-auth/US-AUTH-02-session-expired-in-exam.test.tsx",
+        "frontend/src/features/exam-room/__tests__/syncQueue.test.ts"
+      ],
+      "ac": "AC3-US-AUTH-02"
+    },
+    {
+      "id": "TC-077",
+      "requirements": [
+        "FR-AUTH-02"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-01-auth/US-AUTH-02-logout-drafts.test.tsx",
+        "frontend/src/features/exam-room/__tests__/logoutDrafts.test.ts"
+      ],
+      "ac": "AC4-US-AUTH-02"
+    },
+    {
+      "id": "TC-078",
+      "requirements": [
+        "FR-AUTH-02"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-01-auth/US-AUTH-02-logout-drafts.test.tsx"
+      ],
+      "ac": "AC4-US-AUTH-02"
+    },
+    {
+      "id": "TC-079",
+      "requirements": [
+        "FR-AUTH-03"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/auth/__tests__/UC-01-auth/US-AUTH-03-role-check.test.ts",
+        "backend/src/modules/classroom/__tests__/UC-01-auth/US-AUTH-03-classroom-access.test.ts",
+        "backend/src/modules/exam/__tests__/UC-01-auth/US-AUTH-03-exam-access.test.ts",
+        "frontend/src/features/auth/__tests__/UC-01-auth/US-AUTH-03-route-guard.test.tsx"
+      ],
+      "ac": "AC1-US-AUTH-03"
+    },
+    {
+      "id": "TC-080",
+      "requirements": [
+        "FR-AUTH-03"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/assignment/__tests__/UC-01-auth/US-AUTH-03-assignment-access.test.ts",
+        "backend/src/modules/attempt/__tests__/UC-01-auth/US-AUTH-03-attempt-access.test.ts",
+        "backend/src/modules/attempt/__tests__/UC-01-auth/US-AUTH-03-sync-access.test.ts",
+        "backend/src/modules/classroom/__tests__/UC-01-auth/US-AUTH-03-classroom-access.test.ts"
+      ],
+      "ac": "AC1-US-AUTH-03"
+    },
+    {
+      "id": "TC-081",
+      "requirements": [
+        "FR-AUTH-03"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/classroom/__tests__/UC-01-auth/US-AUTH-03-classroom-access.test.ts"
+      ],
+      "ac": "AC2-US-AUTH-03"
+    },
+    {
+      "id": "TC-082",
+      "requirements": [
+        "FR-AUTH-03"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/assignment/__tests__/UC-01-auth/US-AUTH-03-assignment-access.test.ts",
+        "backend/src/modules/exam/__tests__/UC-01-auth/US-AUTH-03-exam-access.test.ts",
+        "backend/src/modules/grading/__tests__/UC-01-auth/US-AUTH-03-grading-access.test.ts",
+        "backend/src/modules/grading/ai/__tests__/UC-01-auth/US-AUTH-03-ai-access.test.ts"
+      ],
+      "ac": "AC2-US-AUTH-03"
+    },
+    {
+      "id": "TC-083",
+      "requirements": [
+        "FR-AUTH-04"
+      ],
+      "feature": "F01",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/UC-01-auth.spec.ts",
+        "frontend/src/features/landing/__tests__/UC-01-auth/US-AUTH-04-landing-page.test.tsx"
+      ],
+      "ac": "AC2-US-AUTH-04"
+    },
+    {
+      "id": "TC-084",
+      "requirements": [
+        "FR-AUTH-04"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/landing/__tests__/UC-01-auth/US-AUTH-04-landing-page.test.tsx"
+      ],
+      "ac": "AC3-US-AUTH-04"
+    },
+    {
+      "id": "TC-085",
+      "requirements": [
+        "FR-AUTH-04"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/landing/__tests__/UC-01-auth/US-AUTH-04-landing-page.test.tsx"
+      ],
+      "ac": "AC6-US-AUTH-04"
+    },
+    {
+      "id": "TC-086",
+      "requirements": [
+        "FR-AUTH-04"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/landing/__tests__/UC-01-auth/US-AUTH-04-landing-page.test.tsx"
+      ],
+      "ac": "AC7-US-AUTH-04"
+    },
+    {
+      "id": "TC-087",
+      "requirements": [
+        "FR-AUTH-04"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/landing/__tests__/UC-01-auth/US-AUTH-04-landing-page.test.tsx"
+      ],
+      "ac": "AC8-US-AUTH-04"
+    },
+    {
+      "id": "TC-088",
+      "requirements": [
+        "FR-AUTH-04"
+      ],
+      "feature": "F01",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/App.test.tsx"
+      ],
+      "ac": "AC9-US-AUTH-04"
+    },
+    {
+      "id": "TC-089",
+      "requirements": [
+        "FR-AUTH-04"
+      ],
+      "feature": "F01",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/UC-01-auth.spec.ts"
+      ],
+      "ac": "AC10-US-AUTH-04"
+    },
+    {
+      "id": "TC-090",
+      "requirements": [
+        "FR-CLS-01"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/classroom/__tests__/UC-02-manage-class/US-CLS-01-manage-class.test.ts",
+        "frontend/src/features/classroom/__tests__/UC-02-manage-class/US-CLS-01-class-form.test.tsx"
+      ],
+      "ac": "AC1-US-CLS-01"
+    },
+    {
+      "id": "TC-091",
+      "requirements": [
+        "FR-CLS-01"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-02-manage-class/US-CLS-01-archived-class.test.ts",
+        "backend/src/modules/classroom/__tests__/UC-02-manage-class/US-CLS-01-manage-class.test.ts"
+      ],
+      "ac": "AC2-US-CLS-01"
+    },
+    {
+      "id": "TC-092",
+      "requirements": [
+        "FR-CLS-01"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-02-manage-class/US-CLS-01-archived-class.test.ts",
+        "backend/src/modules/classroom/__tests__/UC-02-manage-class/US-CLS-01-manage-class.test.ts"
+      ],
+      "ac": "AC3-US-CLS-01"
+    },
+    {
+      "id": "TC-093",
+      "requirements": [
+        "FR-CLS-01"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-02-manage-class/US-CLS-01-archived-class.test.ts"
+      ],
+      "ac": "AC3-US-CLS-01"
+    },
+    {
+      "id": "TC-094",
+      "requirements": [
+        "FR-CLS-01"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/classroom/__tests__/UC-02-manage-class/US-CLS-01-manage-class.test.ts",
+        "frontend/src/features/classroom/__tests__/UC-02-manage-class/US-CLS-01-class-pages.test.tsx"
+      ],
+      "ac": "AC4-US-CLS-01"
+    },
+    {
+      "id": "TC-095",
+      "requirements": [
+        "FR-CLS-01"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/classroom/__tests__/UC-02-manage-class/US-CLS-01-manage-class.test.ts"
+      ],
+      "ac": "AC4-US-CLS-01"
+    },
+    {
+      "id": "TC-096",
+      "requirements": [
+        "FR-CLS-01"
+      ],
+      "feature": "F02",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/classroom/__tests__/UC-02-manage-class/US-CLS-01-manage-class.test.ts",
+        "frontend/src/features/classroom/__tests__/UC-02-manage-class/US-CLS-01-class-form.test.tsx"
+      ],
+      "ac": "AC5-US-CLS-01"
+    },
+    {
+      "id": "TC-097",
+      "requirements": [
+        "FR-CLS-02"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/classroom/__tests__/UC-02-manage-class/US-CLS-02-regenerate-code.test.ts",
+        "e2e/tests/UC-03-join-class.spec.ts",
+        "frontend/src/features/classroom/__tests__/UC-02-manage-class/US-CLS-02-regenerate-code.test.tsx"
+      ],
+      "ac": "AC1-US-CLS-02"
+    },
+    {
+      "id": "TC-098",
+      "requirements": [
+        "FR-CLS-03"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/classroom/__tests__/UC-03-join-class/US-CLS-03-join-class.test.ts",
+        "e2e/tests/UC-03-join-class.spec.ts"
+      ],
+      "ac": "AC1-US-CLS-03"
+    },
+    {
+      "id": "TC-099",
+      "requirements": [
+        "FR-CLS-03"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/classroom/__tests__/UC-03-join-class/US-CLS-03-join-class.test.ts"
+      ],
+      "ac": "AC1-US-CLS-03"
+    },
+    {
+      "id": "TC-100",
+      "requirements": [
+        "FR-CLS-03"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/classroom/__tests__/UC-03-join-class/US-CLS-03-join-class.test.ts",
+        "frontend/src/features/classroom/__tests__/UC-03-join-class/US-CLS-03-join-class.test.tsx"
+      ],
+      "ac": "AC2-US-CLS-03"
+    },
+    {
+      "id": "TC-101",
+      "requirements": [
+        "FR-CLS-03"
+      ],
+      "feature": "F02",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/UC-03-join-class.spec.ts"
+      ],
+      "ac": "AC2-US-CLS-03"
+    },
+    {
+      "id": "TC-102",
+      "requirements": [
+        "FR-CLS-03"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/classroom/__tests__/UC-03-join-class/US-CLS-03-join-class.test.ts",
+        "frontend/src/features/classroom/__tests__/UC-03-join-class/US-CLS-03-join-class.test.tsx"
+      ],
+      "ac": "AC3-US-CLS-03"
+    },
+    {
+      "id": "TC-103",
+      "requirements": [
+        "FR-CLS-04"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-02-manage-class/US-CLS-04-enrollment-race.test.ts",
+        "backend/src/modules/classroom/__tests__/UC-02-manage-class/US-CLS-04-remove-student.test.ts",
+        "frontend/src/features/classroom/__tests__/UC-02-manage-class/US-CLS-04-remove-student.test.tsx"
+      ],
+      "ac": "AC1-US-CLS-04"
+    },
+    {
+      "id": "TC-104",
+      "requirements": [
+        "FR-CLS-04"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/classroom/__tests__/UC-02-manage-class/US-CLS-04-remove-student.test.ts"
+      ],
+      "ac": "AC1-US-CLS-04"
+    },
+    {
+      "id": "TC-105",
+      "requirements": [
+        "FR-CLS-04"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/assignment/__tests__/UC-02-manage-class/US-CLS-04-submission-history.test.ts"
+      ],
+      "ac": "AC1-US-CLS-04"
+    },
+    {
+      "id": "TC-106",
+      "requirements": [
+        "FR-CLS-04"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-02-manage-class/US-CLS-04-enrollment-race.test.ts",
+        "backend/src/modules/attempt/__tests__/UC-02-manage-class/US-CLS-04-open-attempt-guard.test.ts",
+        "backend/src/modules/classroom/__tests__/UC-02-manage-class/US-CLS-04-remove-student.test.ts",
+        "frontend/src/features/classroom/__tests__/UC-02-manage-class/US-CLS-04-remove-student.test.tsx"
+      ],
+      "ac": "AC2-US-CLS-04"
+    },
+    {
+      "id": "TC-107",
+      "requirements": [
+        "FR-CLS-05"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/classroom/__tests__/UC-02-manage-class/US-CLS-05-create-session.test.ts",
+        "frontend/src/features/classroom/__tests__/UC-02-manage-class/US-CLS-05-class-schedule.test.tsx"
+      ],
+      "ac": "AC1-US-CLS-05"
+    },
+    {
+      "id": "TC-108",
+      "requirements": [
+        "FR-CLS-05"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/classroom/__tests__/UC-02-manage-class/US-CLS-05-create-session.test.ts",
+        "frontend/src/features/classroom/__tests__/UC-02-manage-class/US-CLS-05-session-form.test.tsx"
+      ],
+      "ac": "AC2-US-CLS-05"
+    },
+    {
+      "id": "TC-109",
+      "requirements": [
+        "FR-CLS-06"
+      ],
+      "feature": "F02",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/classroom/__tests__/UC-03-join-class/US-CLS-06-upcoming-sessions.test.ts",
+        "e2e/tests/UC-02-class-sessions.spec.ts",
+        "frontend/src/features/classroom/__tests__/UC-03-join-class/US-CLS-06-schedule-page.test.tsx",
+        "frontend/src/features/classroom/__tests__/UC-03-join-class/US-CLS-06-upcoming-sessions.test.tsx"
+      ],
+      "ac": "AC1-US-CLS-06"
+    },
+    {
+      "id": "TC-110",
+      "requirements": [
+        "FR-CLS-06"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/UC-02-class-sessions.spec.ts",
+        "frontend/src/features/classroom/__tests__/UC-03-join-class/US-CLS-06-upcoming-sessions.test.tsx"
+      ],
+      "ac": "AC1-US-CLS-06"
+    },
+    {
+      "id": "TC-114",
+      "requirements": [
+        "FR-EXM-01"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-01-reading-exam.test.ts"
+      ],
+      "ac": "AC1-US-EXM-01"
+    },
+    {
+      "id": "TC-115",
+      "requirements": [
+        "FR-EXM-01"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-01-reading-exam.test.ts",
+        "frontend/src/features/exam/__tests__/UC-04-author-exam/US-EXM-01-passage-limit.test.tsx"
+      ],
+      "ac": "AC2-US-EXM-01"
+    },
+    {
+      "id": "TC-116",
+      "requirements": [
+        "FR-EXM-02"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam/__tests__/UC-04-author-exam/US-EXM-02-question-form.test.tsx"
+      ],
+      "ac": "AC1-US-EXM-02"
+    },
+    {
+      "id": "TC-117",
+      "requirements": [
+        "FR-EXM-02"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam/__tests__/UC-04-author-exam/US-EXM-02-question-form.test.tsx"
+      ],
+      "ac": "AC1-US-EXM-02"
+    },
+    {
+      "id": "TC-118",
+      "requirements": [
+        "FR-EXM-02"
+      ],
+      "feature": "F03",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/UC-04-author-exam.spec.ts",
+        "frontend/src/features/exam/__tests__/examDraft.test.ts"
+      ],
+      "ac": "AC2-US-EXM-02"
+    },
+    {
+      "id": "TC-119",
+      "requirements": [
+        "FR-EXM-02"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam/__tests__/UC-04-author-exam/US-EXM-02-question-form.test.tsx",
+        "frontend/src/features/exam/__tests__/examDraft.test.ts"
+      ],
+      "ac": "AC2-US-EXM-02"
+    },
+    {
+      "id": "TC-120",
+      "requirements": [
+        "FR-EXM-05"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-03-question-numbering.test.ts",
+        "backend/src/modules/exam/__tests__/exam.unit.test.ts",
+        "frontend/src/features/exam/__tests__/UC-04-author-exam/US-EXM-03-question-order.test.tsx",
+        "frontend/src/features/exam/__tests__/examDraft.test.ts"
+      ],
+      "ac": "AC1-US-EXM-03"
+    },
+    {
+      "id": "TC-121",
+      "requirements": [
+        "FR-EXM-03"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-04-writing-task-2.test.ts"
+      ],
+      "ac": "AC1-US-EXM-04"
+    },
+    {
+      "id": "TC-122",
+      "requirements": [
+        "FR-EXM-03"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-04-writing-task-2.test.ts",
+        "e2e/tests/UC-04-author-exam.spec.ts",
+        "frontend/src/features/exam/__tests__/UC-04-author-exam/US-EXM-04-writing-task-2.test.tsx"
+      ],
+      "ac": "AC2-US-EXM-04"
+    },
+    {
+      "id": "TC-123",
+      "requirements": [
+        "FR-EXM-03"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-04-writing-task-2.test.ts",
+        "frontend/src/features/exam/__tests__/UC-04-author-exam/US-EXM-04-writing-task-2.test.tsx"
+      ],
+      "ac": "AC3-US-EXM-04"
+    },
+    {
+      "id": "TC-124",
+      "requirements": [
+        "FR-EXM-04"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-05-publish-exam.test.ts",
+        "backend/src/modules/exam/__tests__/exam.unit.test.ts"
+      ],
+      "ac": "AC1-US-EXM-05"
+    },
+    {
+      "id": "TC-125",
+      "requirements": [
+        "FR-EXM-04"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-05-publish-exam.test.ts"
+      ],
+      "ac": "AC1-US-EXM-05"
+    },
+    {
+      "id": "TC-126",
+      "requirements": [
+        "FR-EXM-04"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-05-publish-exam.test.ts",
+        "backend/src/modules/exam/__tests__/exam.unit.test.ts"
+      ],
+      "ac": "AC1-US-EXM-05"
+    },
+    {
+      "id": "TC-127",
+      "requirements": [
+        "FR-EXM-04"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-05-publish-exam.test.ts"
+      ],
+      "ac": "AC2-US-EXM-05"
+    },
+    {
+      "id": "TC-128",
+      "requirements": [
+        "FR-EXM-04"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-05-publish-exam.test.ts",
+        "frontend/src/features/exam/__tests__/UC-04-author-exam/US-EXM-05-publish-exam.test.tsx"
+      ],
+      "ac": "AC3-US-EXM-05"
+    },
+    {
+      "id": "TC-129",
+      "requirements": [
+        "FR-EXM-04"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-05-publish-exam.test.ts"
+      ],
+      "ac": "AC3-US-EXM-05"
+    },
+    {
+      "id": "TC-130",
+      "requirements": [
+        "FR-EXM-04"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-05-publish-exam.test.ts",
+        "frontend/src/features/exam/__tests__/UC-04-author-exam/US-EXM-05-publish-exam.test.tsx"
+      ],
+      "ac": "AC4-US-EXM-05"
+    },
+    {
+      "id": "TC-131",
+      "requirements": [
+        "FR-EXM-04"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-05-publish-exam.test.ts",
+        "e2e/tests/UC-04-author-exam.spec.ts"
+      ],
+      "ac": "AC4-US-EXM-05"
+    },
+    {
+      "id": "TC-132",
+      "requirements": [
+        "FR-EXM-04"
+      ],
+      "feature": "F03",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/exam/__tests__/UC-04-author-exam/US-EXM-05-publish-exam.test.ts",
+        "frontend/src/features/exam/__tests__/UC-04-author-exam/US-EXM-05-publish-exam.test.tsx"
+      ],
+      "ac": "AC5-US-EXM-05"
+    },
+    {
+      "id": "TC-144",
+      "requirements": [
+        "FR-ASG-01"
+      ],
+      "feature": "F04",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/assignment/__tests__/UC-05-assign-exam/US-ASG-01-assign-exam.test.ts"
+      ],
+      "ac": "AC2-US-ASG-01"
+    },
+    {
+      "id": "TC-145",
+      "requirements": [
+        "FR-ASG-01"
+      ],
+      "feature": "F04",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/assignment/__tests__/UC-05-assign-exam/US-ASG-01-assign-exam.test.ts",
+        "frontend/src/features/assignment/__tests__/UC-05-assign-exam/US-ASG-01-assign-exam.test.tsx",
+        "frontend/src/features/assignment/__tests__/assignment.form.test.ts"
+      ],
+      "ac": "AC2-US-ASG-01"
+    },
+    {
+      "id": "TC-146",
+      "requirements": [
+        "FR-ASG-01"
+      ],
+      "feature": "F04",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/assignment/__tests__/UC-05-assign-exam/US-ASG-01-assign-exam.test.ts",
+        "frontend/src/features/assignment/__tests__/assignment.form.test.ts"
+      ],
+      "ac": "AC2-US-ASG-01"
+    },
+    {
+      "id": "TC-147",
+      "requirements": [
+        "FR-ASG-01"
+      ],
+      "feature": "F04",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/assignment/__tests__/UC-05-assign-exam/US-ASG-01-assign-exam.test.ts"
+      ],
+      "ac": "AC3-US-ASG-01"
+    },
+    {
+      "id": "TC-148",
+      "requirements": [
+        "FR-ASG-01"
+      ],
+      "feature": "F04",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/assignment/__tests__/UC-05-assign-exam/US-ASG-01-assign-exam.test.ts"
+      ],
+      "ac": "AC4-US-ASG-01"
+    },
+    {
+      "id": "TC-149",
+      "requirements": [
+        "FR-ASG-02"
+      ],
+      "feature": "F04",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-05-assign-exam/US-ASG-02-start-window.test.ts"
+      ],
+      "ac": "AC1-US-ASG-02"
+    },
+    {
+      "id": "TC-150",
+      "requirements": [
+        "FR-ASG-02"
+      ],
+      "feature": "F04",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-05-assign-exam/US-ASG-02-start-window.test.ts",
+        "frontend/src/features/assignment/__tests__/UC-05-assign-exam/US-ASG-02-open-gate.test.tsx"
+      ],
+      "ac": "AC1-US-ASG-02"
+    },
+    {
+      "id": "TC-151",
+      "requirements": [
+        "FR-ASG-02"
+      ],
+      "feature": "F04",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/assignment/__tests__/UC-05-assign-exam/US-ASG-02-open-gate.test.ts"
+      ],
+      "ac": "AC2-US-ASG-02"
+    },
+    {
+      "id": "TC-152",
+      "requirements": [
+        "FR-ASG-03"
+      ],
+      "feature": "F04",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/assignment/__tests__/UC-05-assign-exam/US-ASG-03-assignment-status.test.ts"
+      ],
+      "ac": "AC1-US-ASG-03"
+    },
+    {
+      "id": "TC-153",
+      "requirements": [
+        "FR-TAKE-01"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-01-end-time.test.ts",
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-01-start-attempt.test.ts"
+      ],
+      "ac": "AC1-US-TAKE-01"
+    },
+    {
+      "id": "TC-154",
+      "requirements": [
+        "FR-TAKE-01"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-01-start-attempt.test.ts"
+      ],
+      "ac": "AC1-US-TAKE-01"
+    },
+    {
+      "id": "TC-155",
+      "requirements": [
+        "FR-TAKE-01"
+      ],
+      "feature": "F05",
+      "testType": "Security",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-01-start-attempt.test.ts"
+      ],
+      "ac": "AC1-US-TAKE-01"
+    },
+    {
+      "id": "TC-156",
+      "requirements": [
+        "FR-TAKE-01"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/liveSession.test.ts"
+      ],
+      "ac": "AC3-US-TAKE-01"
+    },
+    {
+      "id": "TC-157",
+      "requirements": [
+        "FR-TAKE-01"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/liveSession.test.ts"
+      ],
+      "ac": "AC3-US-TAKE-01"
+    },
+    {
+      "id": "TC-158",
+      "requirements": [
+        "FR-TAKE-01"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/UC-06-live-room.spec.ts",
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-01-open-live-exam.test.tsx",
+        "frontend/src/features/exam-room/__tests__/liveSession.test.ts"
+      ],
+      "ac": "AC3-US-TAKE-01"
+    },
+    {
+      "id": "TC-159",
+      "requirements": [
+        "FR-TAKE-01"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-01-start-attempt.test.ts"
+      ],
+      "ac": "AC4-US-TAKE-01"
+    },
+    {
+      "id": "TC-160",
+      "requirements": [
+        "FR-TAKE-01"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-01-start-attempt.test.ts"
+      ],
+      "ac": "AC4-US-TAKE-01"
+    },
+    {
+      "id": "TC-161",
+      "requirements": [
+        "FR-TAKE-01"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-01-start-attempt.test.ts"
+      ],
+      "ac": "AC5-US-TAKE-01"
+    },
+    {
+      "id": "TC-162",
+      "requirements": [
+        "FR-TAKE-01"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-01-open-live-exam.test.tsx"
+      ],
+      "ac": "AC6-US-TAKE-01"
+    },
+    {
+      "id": "TC-163",
+      "requirements": [
+        "FR-TAKE-01"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-01-open-live-exam.test.tsx"
+      ],
+      "ac": "AC6-US-TAKE-01"
+    },
+    {
+      "id": "TC-164",
+      "requirements": [
+        "FR-TAKE-01"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-01-open-live-exam.test.tsx"
+      ],
+      "ac": "AC6-US-TAKE-01"
+    },
+    {
+      "id": "TC-165",
+      "requirements": [
+        "FR-TAKE-01"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-01-open-live-exam.test.tsx"
+      ],
+      "ac": "AC6-US-TAKE-01"
+    },
+    {
+      "id": "TC-166",
+      "requirements": [
+        "FR-TAKE-01"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-01-open-live-exam.test.tsx"
+      ],
+      "ac": "AC6-US-TAKE-01"
+    },
+    {
+      "id": "TC-167",
+      "requirements": [
+        "FR-TAKE-01"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-01-open-live-exam.test.tsx"
+      ],
+      "ac": "AC7-US-TAKE-01"
+    },
+    {
+      "id": "TC-168",
+      "requirements": [
+        "FR-TAKE-02",
+        "FR-TAKE-03",
+        "FR-TAKE-10"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/UC-06-mock-room.spec.ts",
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-02-reading-room.test.tsx"
+      ],
+      "ac": "AC2-US-TAKE-02"
+    },
+    {
+      "id": "TC-169",
+      "requirements": [
+        "FR-TAKE-02",
+        "FR-TAKE-03",
+        "FR-TAKE-10"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/UC-06-mock-room.spec.ts",
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-02-reading-room.test.tsx"
+      ],
+      "ac": "AC2-US-TAKE-02"
+    },
+    {
+      "id": "TC-170",
+      "requirements": [
+        "FR-TAKE-04"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-04-countdown.test.tsx"
+      ],
+      "ac": "AC1-US-TAKE-04"
+    },
+    {
+      "id": "TC-171",
+      "requirements": [
+        "FR-TAKE-06"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/attempt.sync.unit.test.ts"
+      ],
+      "ac": "AC3-US-TAKE-05"
+    },
+    {
+      "id": "TC-172",
+      "requirements": [
+        "FR-TAKE-06"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-05-sync-answers.test.ts",
+        "backend/src/modules/attempt/__tests__/attempt.sync.unit.test.ts"
+      ],
+      "ac": "AC3-US-TAKE-05"
+    },
+    {
+      "id": "TC-173",
+      "requirements": [
+        "FR-TAKE-06"
+      ],
+      "feature": "F05",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/attempt.sync.unit.test.ts"
+      ],
+      "ac": "AC3-US-TAKE-05"
+    },
+    {
+      "id": "TC-174",
+      "requirements": [
+        "FR-TAKE-06"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-05-sync-answers.test.ts",
+        "backend/src/modules/attempt/__tests__/attempt.sync.unit.test.ts"
+      ],
+      "ac": "AC4-US-TAKE-05"
+    },
+    {
+      "id": "TC-175",
+      "requirements": [
+        "FR-TAKE-06"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-05-sync-answers.test.ts"
+      ],
+      "ac": "AC5-US-TAKE-05"
+    },
+    {
+      "id": "TC-176",
+      "requirements": [
+        "FR-TAKE-06"
+      ],
+      "feature": "F05",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-05-persistent-storage.test.tsx"
+      ],
+      "ac": "AC6-US-TAKE-05"
+    },
+    {
+      "id": "TC-177",
+      "requirements": [
+        "FR-TAKE-06"
+      ],
+      "feature": "F05",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-05-persistent-storage.test.tsx"
+      ],
+      "ac": "AC6-US-TAKE-05"
+    },
+    {
+      "id": "TC-178",
+      "requirements": [
+        "FR-TAKE-06"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/UC-06-live-room.spec.ts",
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-05-live-sync.test.tsx"
+      ],
+      "ac": "AC7-US-TAKE-05"
+    },
+    {
+      "id": "TC-179",
+      "requirements": [
+        "FR-TAKE-06"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-05-mock-room-autosave.test.tsx"
+      ],
+      "ac": "AC8-US-TAKE-05"
+    },
+    {
+      "id": "TC-180",
+      "requirements": [
+        "FR-TAKE-07"
+      ],
+      "feature": "F05",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/syncQueue.test.ts"
+      ],
+      "ac": "AC1-US-TAKE-06"
+    },
+    {
+      "id": "TC-181",
+      "requirements": [
+        "FR-TAKE-07"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-06-resume-attempt.test.ts"
+      ],
+      "ac": "AC2-US-TAKE-06"
+    },
+    {
+      "id": "TC-182",
+      "requirements": [
+        "FR-TAKE-07"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-06-last-writer-wins.test.ts",
+        "backend/src/modules/attempt/__tests__/attempt.sync.unit.test.ts"
+      ],
+      "ac": "AC3-US-TAKE-06"
+    },
+    {
+      "id": "TC-183",
+      "requirements": [
+        "FR-TAKE-07"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-06-restore-attempt.test.tsx",
+        "frontend/src/features/exam-room/__tests__/localDraftStore.test.ts"
+      ],
+      "ac": "AC4-US-TAKE-06"
+    },
+    {
+      "id": "TC-184",
+      "requirements": [
+        "FR-TAKE-07"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-06-restore-attempt.test.tsx"
+      ],
+      "ac": "AC4-US-TAKE-06"
+    },
+    {
+      "id": "TC-185",
+      "requirements": [
+        "FR-TAKE-08"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/UC-06-mock-room.spec.ts",
+        "e2e/tests/UC-07-grade-writing.spec.ts"
+      ],
+      "ac": "AC1-US-TAKE-07"
+    },
+    {
+      "id": "TC-186",
+      "requirements": [
+        "FR-TAKE-08"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/UC-06-mock-room.spec.ts"
+      ],
+      "ac": "AC1-US-TAKE-07"
+    },
+    {
+      "id": "TC-187",
+      "requirements": [
+        "FR-TAKE-08"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-07-submit-attempt.test.ts",
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-07-submit-attempt.test.tsx"
+      ],
+      "ac": "AC2-US-TAKE-07"
+    },
+    {
+      "id": "TC-188",
+      "requirements": [
+        "FR-TAKE-08"
+      ],
+      "feature": "F05",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-07-submit-attempt.test.ts",
+        "e2e/tests/UC-07-grade-writing.spec.ts"
+      ],
+      "ac": "AC2-US-TAKE-07"
+    },
+    {
+      "id": "TC-189",
+      "requirements": [
+        "FR-TAKE-08"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-07-submit-attempt.test.ts",
+        "frontend/src/features/exam-room/__tests__/liveSession.test.ts"
+      ],
+      "ac": "AC3-US-TAKE-07"
+    },
+    {
+      "id": "TC-190",
+      "requirements": [
+        "FR-TAKE-08"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-07-submit-attempt.test.ts",
+        "backend/src/modules/attempt/__tests__/attempt.sync.unit.test.ts"
+      ],
+      "ac": "AC4-US-TAKE-07"
+    },
+    {
+      "id": "TC-191",
+      "requirements": [
+        "FR-TAKE-08"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/__tests__/UC-06-take-exam/US-TAKE-07-blank-answers.test.ts"
+      ],
+      "ac": "AC4-US-TAKE-07"
+    },
+    {
+      "id": "TC-192",
+      "requirements": [
+        "FR-TAKE-08"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-07-submit-attempt.test.tsx"
+      ],
+      "ac": "AC5-US-TAKE-07"
+    },
+    {
+      "id": "TC-193",
+      "requirements": [
+        "FR-TAKE-08"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-07-submit-attempt.test.tsx"
+      ],
+      "ac": "AC6-US-TAKE-07"
+    },
+    {
+      "id": "TC-194",
+      "requirements": [
+        "FR-TAKE-09"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-08-auto-close.test.ts",
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-08-grace-window.test.ts"
+      ],
+      "ac": "AC2-US-TAKE-08"
+    },
+    {
+      "id": "TC-195",
+      "requirements": [
+        "FR-TAKE-09"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-08-grace-window.test.ts"
+      ],
+      "ac": "AC3-US-TAKE-08"
+    },
+    {
+      "id": "TC-196",
+      "requirements": [
+        "FR-TAKE-09"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-08-grace-window.test.ts"
+      ],
+      "ac": "AC3-US-TAKE-08"
+    },
+    {
+      "id": "TC-197",
+      "requirements": [
+        "FR-TAKE-09"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-08-auto-close.test.ts"
+      ],
+      "ac": "AC4-US-TAKE-08"
+    },
+    {
+      "id": "TC-198",
+      "requirements": [
+        "FR-TAKE-09"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-06-take-exam/US-TAKE-08-auto-close.test.ts"
+      ],
+      "ac": "AC5-US-TAKE-08"
+    },
+    {
+      "id": "TC-199",
+      "requirements": [
+        "FR-TAKE-09"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-08-time-up.test.tsx"
+      ],
+      "ac": "AC6-US-TAKE-08"
+    },
+    {
+      "id": "TC-200",
+      "requirements": [
+        "FR-TAKE-09"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-08-time-up.test.tsx"
+      ],
+      "ac": "AC6-US-TAKE-08"
+    },
+    {
+      "id": "TC-201",
+      "requirements": [
+        "FR-TAKE-09"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-08-time-up.test.tsx"
+      ],
+      "ac": "AC6-US-TAKE-08"
+    },
+    {
+      "id": "TC-202",
+      "requirements": [
+        "FR-TAKE-09"
+      ],
+      "feature": "F05",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/exam-room/__tests__/UC-06-take-exam/US-TAKE-08-time-up.test.tsx"
+      ],
+      "ac": "AC7-US-TAKE-08"
+    },
+    {
+      "id": "TC-203",
+      "requirements": [
+        "FR-GRD-01"
+      ],
+      "feature": "F06",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/__tests__/reading-scorer.unit.test.ts"
+      ],
+      "ac": "AC1-US-GRD-01"
+    },
+    {
+      "id": "TC-204",
+      "requirements": [
+        "FR-GRD-01"
+      ],
+      "feature": "F06",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/__tests__/reading-scorer.unit.test.ts"
+      ],
+      "ac": "AC1-US-GRD-01"
+    },
+    {
+      "id": "TC-205",
+      "requirements": [
+        "FR-GRD-01"
+      ],
+      "feature": "F06",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/exam/__tests__/exam.unit.test.ts",
+        "backend/src/modules/grading/__tests__/reading-scorer.unit.test.ts"
+      ],
+      "ac": "AC1-US-GRD-01"
+    },
+    {
+      "id": "TC-206",
+      "requirements": [
+        "FR-GRD-01"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/__tests__/UC-08-view-result/US-GRD-01-reading-score.test.ts"
+      ],
+      "ac": "AC2-US-GRD-01"
+    },
+    {
+      "id": "TC-207",
+      "requirements": [
+        "FR-GRD-06"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/grading/__tests__/UC-08-view-result/US-GRD-02-result-route.test.tsx"
+      ],
+      "ac": "AC1-US-GRD-02"
+    },
+    {
+      "id": "TC-208",
+      "requirements": [
+        "FR-GRD-06"
+      ],
+      "feature": "F06",
+      "testType": "Security",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/__tests__/UC-08-view-result/US-GRD-02-result-security.test.ts",
+        "e2e/tests/UC-08-view-result.spec.ts",
+        "frontend/src/features/grading/__tests__/UC-08-view-result/US-GRD-02-result-page.test.tsx"
+      ],
+      "ac": "AC2-US-GRD-02"
+    },
+    {
+      "id": "TC-209",
+      "requirements": [
+        "FR-GRD-06"
+      ],
+      "feature": "F06",
+      "testType": "Security",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/__tests__/UC-08-view-result/US-GRD-02-result-security.test.ts",
+        "frontend/src/features/grading/__tests__/UC-08-view-result/US-GRD-02-result-route.test.tsx"
+      ],
+      "ac": "AC2-US-GRD-02"
+    },
+    {
+      "id": "TC-210",
+      "requirements": [
+        "FR-GRD-02",
+        "FR-GRD-03",
+        "FR-GRD-04"
+      ],
+      "feature": "F06",
+      "testType": "Unit",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/__tests__/writing-band.unit.test.ts",
+        "frontend/src/features/grading/__tests__/UC-07-grade-writing/US-GRD-03-grading-screen.test.tsx"
+      ],
+      "ac": "AC3-US-GRD-03"
+    },
+    {
+      "id": "TC-211",
+      "requirements": [
+        "FR-GRD-05"
+      ],
+      "feature": "F06",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/__tests__/UC-07-grade-writing/US-GRD-04-publish-score.test.ts",
+        "backend/src/modules/grading/__tests__/UC-07-grade-writing/US-GRD-04-student-visibility.test.ts",
+        "e2e/tests/UC-07-grade-writing.spec.ts",
+        "frontend/src/features/grading/__tests__/UC-07-grade-writing/US-GRD-04-publish-score.test.tsx",
+        "frontend/src/features/grading/__tests__/UC-07-grade-writing/US-GRD-04-student-visibility.test.tsx"
+      ],
+      "ac": "AC1-US-GRD-04"
+    },
+    {
+      "id": "TC-212",
+      "requirements": [
+        "FR-GRD-05"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/__tests__/UC-07-grade-writing/US-GRD-04-publish-score.test.ts",
+        "frontend/src/features/grading/__tests__/UC-07-grade-writing/US-GRD-04-publish-score.test.tsx"
+      ],
+      "ac": "AC2-US-GRD-04"
+    },
+    {
+      "id": "TC-213",
+      "requirements": [
+        "FR-GRD-05"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/__tests__/UC-07-grade-writing/US-GRD-04-publish-score.test.ts"
+      ],
+      "ac": "AC3-US-GRD-04"
+    },
+    {
+      "id": "TC-214",
+      "requirements": [
+        "FR-GRD-07"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "frontend/src/features/grading/__tests__/UC-07-grade-writing/US-GRD-05-ai-suggestion.test.tsx"
+      ],
+      "ac": "AC1-US-GRD-05"
+    },
+    {
+      "id": "TC-215",
+      "requirements": [
+        "FR-GRD-07"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/ai/__tests__/UC-07-grade-writing/US-GRD-05-ai-suggestion.test.ts"
+      ],
+      "ac": "AC2-US-GRD-05"
+    },
+    {
+      "id": "TC-216",
+      "requirements": [
+        "FR-GRD-07"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/ai/__tests__/UC-07-grade-writing/US-GRD-05-ai-suggestion.test.ts",
+        "backend/src/modules/grading/ai/__tests__/ai.validate.unit.test.ts"
+      ],
+      "ac": "AC2-US-GRD-05"
+    },
+    {
+      "id": "TC-217",
+      "requirements": [
+        "FR-GRD-07"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/ai/__tests__/UC-07-grade-writing/US-GRD-05-ai-suggestion.test.ts",
+        "frontend/src/features/grading/__tests__/UC-07-grade-writing/US-GRD-05-ai-suggestion.test.tsx"
+      ],
+      "ac": "AC2-US-GRD-05"
+    },
+    {
+      "id": "TC-218",
+      "requirements": [
+        "FR-GRD-07"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/ai/__tests__/UC-07-grade-writing/US-GRD-05-ai-suggestion.test.ts"
+      ],
+      "ac": "AC3-US-GRD-05"
+    },
+    {
+      "id": "TC-219",
+      "requirements": [
+        "FR-GRD-07"
+      ],
+      "feature": "F06",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/grading/ai/__tests__/UC-07-grade-writing/US-GRD-05-ai-suggestion.test.ts",
+        "frontend/src/features/grading/__tests__/UC-07-grade-writing/US-GRD-05-ai-suggestion.test.tsx"
+      ],
+      "ac": "AC4-US-GRD-05"
+    },
+    {
+      "id": "TC-220",
+      "requirements": [
+        "FR-GRD-06"
+      ],
+      "feature": "F06",
+      "testType": "E2E",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "e2e/tests/UC-08-reading-review.spec.ts"
+      ],
+      "ac": "AC2-US-GRD-09"
+    },
+    {
+      "id": "TC-225",
+      "requirements": [
+        "FR-DSH-01"
+      ],
+      "feature": "F07",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/dashboard/__tests__/UC-09-dashboard/US-DSH-01-student-home.test.ts"
+      ],
+      "ac": "AC2-US-DSH-01"
+    },
+    {
+      "id": "TC-226",
+      "requirements": [
+        "FR-DSH-02"
+      ],
+      "feature": "F07",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/dashboard/__tests__/UC-09-dashboard/US-DSH-02-class-dashboard.test.ts"
+      ],
+      "ac": "AC1-US-DSH-02"
+    },
+    {
+      "id": "TC-227",
+      "requirements": [
+        "FR-DSH-02"
+      ],
+      "feature": "F07",
+      "testType": "Security",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/dashboard/__tests__/UC-09-dashboard/US-DSH-02-class-dashboard.test.ts"
+      ],
+      "ac": "AC2-US-DSH-02"
+    },
+    {
+      "id": "TC-228",
+      "requirements": [
+        "FR-DSH-04"
+      ],
+      "feature": "F07",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/dashboard/__tests__/UC-09-dashboard/US-DSH-03-export-csv.test.ts"
+      ],
+      "ac": "AC1-US-DSH-03"
+    },
+    {
+      "id": "TC-229",
+      "requirements": [
+        "FR-DSH-04"
+      ],
+      "feature": "F07",
+      "testType": "Security",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/dashboard/__tests__/UC-09-dashboard/US-DSH-03-export-csv.test.ts"
+      ],
+      "ac": "AC2-US-DSH-03"
+    },
+    {
+      "id": "TC-273",
+      "requirements": [
+        "FR-CLS-01"
+      ],
+      "feature": "F02",
+      "testType": "Integration",
+      "plannedSprint": "S3M",
+      "status": "implemented",
+      "tests": [
+        "backend/src/modules/attempt/__tests__/UC-02-manage-class/US-CLS-01-archived-class.test.ts"
+      ],
+      "ac": "AC4-US-CLS-01"
     }
   ]
 }

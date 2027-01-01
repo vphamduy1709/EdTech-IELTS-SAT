@@ -139,10 +139,16 @@ Là một Guest mở trang từ link gửi qua điện thoại, tôi muốn đ�
 
 | Test case | Acceptance criteria |
 | --- | --- |
-| `TC-067` | `AC1-US-AUTH-04`, `AC2-US-AUTH-04`, `AC3-US-AUTH-04`, `AC6-US-AUTH-04`, `AC7-US-AUTH-04` |
+| `TC-067` | `AC1-US-AUTH-04` |
 | `TC-068` | `AC4-US-AUTH-04` |
-| `TC-069` | `AC5-US-AUTH-04`, `AC8-US-AUTH-04`, `AC9-US-AUTH-04` |
-| Test riêng, không thuộc TC nào | `AC10-US-AUTH-04` |
+| `TC-069` | `AC5-US-AUTH-04` |
+| `TC-083` | `AC2-US-AUTH-04` |
+| `TC-084` | `AC3-US-AUTH-04` |
+| `TC-085` | `AC6-US-AUTH-04` |
+| `TC-086` | `AC7-US-AUTH-04` |
+| `TC-087` | `AC8-US-AUTH-04` |
+| `TC-088` | `AC9-US-AUTH-04` |
+| `TC-089` | `AC10-US-AUTH-04` |
 
 ## History
 
@@ -151,3 +157,4 @@ Là một Guest mở trang từ link gửi qua điện thoại, tôi muốn đ�
 | 1.0 | 2026-12-31 | Vũ (Spec Kit) | Khởi tạo đặc tả trang giới thiệu và đăng nhập theo `CR-12` / `D-19`, task `T-082` (`AC-015-01..11`). |
 | 1.1 | 2026-12-31 | Vũ | Hoàn tất code và test của `T-082`; chuyển trạng thái đặc tả từ `Draft` sang `Implemented`. Tiêu chí nghiệm thu không đổi. |
 | 1.2 | 2026-12-31 | Quang | Áp dụng `CR-13` / `D-20`: dùng mã AC của `user-stories.md` (`AC<n>-<US>`) thay mã riêng `AC-015-xx`; ghi mã US ở tiêu đề User Story. Bảng mã cũ – mới: `docs/planning/ac-code-mapping.md`. Hành vi không đổi. |
+| 1.3 | 2027-01-01 | Quang | Áp dụng `CR-14` / `D-21`: mục Truy vết kiểm thử ghi mỗi TC một AC; `TC-067..069` thu hẹp, phần còn lại chuyển sang `TC-083..089`. Tiêu chí nghiệm thu không đổi. |

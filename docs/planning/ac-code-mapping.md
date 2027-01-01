@@ -152,7 +152,7 @@ Mỗi mã cũ ứng với đúng một mã mới. Một mã mới có thể nh�
 
 ## Mã mới không có mã cũ
 
-Bốn tiêu chí này đã có trong `user-stories.md` nhưng trước đây spec không ghi:
+Bốn tiêu chí này đã có trong `user-stories.md` nhưng trước đây spec không ghi (`CR-13`):
 
 | Mã mới | Tiêu chí |
 | --- | --- |
@@ -161,6 +161,39 @@ Bốn tiêu chí này đã có trong `user-stories.md` nhưng trước đây spe
 | `AC2-US-EXM-05` | Lưu nháp đề chưa đủ |
 | `AC1-US-GRD-03` | Tính và làm tròn band tổng IELTS |
 
+`CR-14` ngày 01/01/2027 tách các tiêu chí gộp nhiều kết quả và cấp thêm 17 mã mới, chủ yếu là luồng lỗi: `AC3`, `AC4`, `AC5-US-CLS-01`; `AC2-US-EXM-01`; `AC3-US-EXM-04`; `AC4`, `AC5-US-EXM-05`; `AC3`, `AC4-US-ASG-01`; `AC7`, `AC8-US-TAKE-05`; `AC6-US-TAKE-07`; `AC3-US-GRD-03`; `AC3-US-GRD-04`; `AC2-US-DSH-01`; `AC2-US-DSH-02`; `AC2-US-DSH-03`. Năm tiêu chí cũ dạng `AC1`, `AC2` của US-GRD-09, US-DSH-01, US-DSH-02 và US-DSH-03 được cấp mã đầy đủ.
+
 ## Chưa đổi mã
 
-US-DSH, US-NTF, US-CLS-07 và các story của Sprint 3 (mới), Backlog vẫn ghi `AC1`, `AC2`. Đổi sang mã đầy đủ khi viết spec hoặc test cho story đó.
+US-DSH-04, US-NTF, US-CLS-07 và các story còn lại của Sprint 3 (mới), Backlog vẫn ghi `AC1`, `AC2`. Đổi sang mã đầy đủ khi viết spec hoặc test cho story đó.
+
+## TC cũ và phần đã tách ra (CR-14)
+
+Trước `CR-14`, một TC có thể kiểm nhiều tiêu chí. Mã TC cũ được giữ và thu hẹp còn một AC; phần còn lại chuyển sang mã mới. Bảng chỉ ghi các mã mới tách ra từ test đã có; TC mới khác nằm trong [`testing-and-quality.md`](testing-and-quality.md).
+
+| TC cũ | AC còn lại của TC cũ | TC tách ra (AC) |
+| --- | --- | --- |
+| `TC-001` | `AC1-US-AUTH-01` | `TC-071` (AC2-US-AUTH-01), `TC-072` (AC2-US-AUTH-01) |
+| `TC-002` | `AC1-US-AUTH-02` | `TC-074` (AC1-US-AUTH-02), `TC-075` (AC2-US-AUTH-02) |
+| `TC-003` | `AC3-US-AUTH-02` | `TC-079` (AC1-US-AUTH-03), `TC-080` (AC1-US-AUTH-03), `TC-081` (AC2-US-AUTH-03) |
+| `TC-005` | `AC1-US-CLS-01` | `TC-090` (AC1-US-CLS-01), `TC-091` (AC2-US-CLS-01), `TC-092` (AC3-US-CLS-01), `TC-094` (AC4-US-CLS-01), `TC-097` (AC1-US-CLS-02), `TC-103` (AC1-US-CLS-04), `TC-104` (AC1-US-CLS-04), `TC-106` (AC2-US-CLS-04) |
+| `TC-006` | `AC1-US-CLS-03` | `TC-097` (AC1-US-CLS-02), `TC-098` (AC1-US-CLS-03), `TC-101` (AC2-US-CLS-03) |
+| `TC-007` | `AC2-US-CLS-05` | `TC-109` (AC1-US-CLS-06), `TC-110` (AC1-US-CLS-06) |
+| `TC-008` | `AC1-US-EXM-02` | `TC-118` (AC2-US-EXM-02) |
+| `TC-009` | `AC1-US-EXM-04` | `TC-121` (AC1-US-EXM-04), `TC-122` (AC2-US-EXM-04), `TC-123` (AC3-US-EXM-04), `TC-131` (AC4-US-EXM-05) |
+| `TC-010` | `AC1-US-EXM-05` | `TC-124` (AC1-US-EXM-05), `TC-125` (AC1-US-EXM-05), `TC-126` (AC1-US-EXM-05), `TC-128` (AC3-US-EXM-05), `TC-129` (AC3-US-EXM-05), `TC-130` (AC4-US-EXM-05), `TC-132` (AC5-US-EXM-05) |
+| `TC-011` | `AC1-US-EXM-03` | `TC-120` (AC1-US-EXM-03) |
+| `TC-012` | `AC1-US-ASG-01` | `TC-144` (AC2-US-ASG-01), `TC-145` (AC2-US-ASG-01), `TC-146` (AC2-US-ASG-01), `TC-147` (AC3-US-ASG-01), `TC-148` (AC4-US-ASG-01), `TC-151` (AC2-US-ASG-02) |
+| `TC-014` | `AC1-US-ASG-04` | `TC-105` (AC1-US-CLS-04) |
+| `TC-015` | `AC2-US-TAKE-01` | `TC-153` (AC1-US-TAKE-01), `TC-194` (AC2-US-TAKE-08) |
+| `TC-016` | `AC1-US-TAKE-02` | `TC-168` (AC2-US-TAKE-02), `TC-169` (AC2-US-TAKE-02) |
+| `TC-017` | `AC1-US-TAKE-04` | `TC-158` (AC3-US-TAKE-01), `TC-178` (AC7-US-TAKE-05) |
+| `TC-023` | `AC1-US-TAKE-08` | `TC-194` (AC2-US-TAKE-08), `TC-198` (AC5-US-TAKE-08) |
+| `TC-025` | `AC1-US-GRD-01` | `TC-191` (AC4-US-TAKE-07), `TC-203` (AC1-US-GRD-01), `TC-204` (AC1-US-GRD-01), `TC-205` (AC1-US-GRD-01), `TC-206` (AC2-US-GRD-01) |
+| `TC-026` | `AC1-US-GRD-02` | `TC-208` (AC2-US-GRD-02), `TC-209` (AC2-US-GRD-02), `TC-211` (AC1-US-GRD-04) |
+| `TC-028` | `AC1-US-GRD-03` | `TC-210` (AC3-US-GRD-03) |
+| `TC-029` | `AC1-US-GRD-04` | `TC-082` (AC2-US-AUTH-03), `TC-211` (AC1-US-GRD-04), `TC-212` (AC2-US-GRD-04), `TC-213` (AC3-US-GRD-04) |
+| `TC-036` | `AC1-US-GRD-05` | `TC-082` (AC2-US-AUTH-03), `TC-215` (AC2-US-GRD-05), `TC-216` (AC2-US-GRD-05), `TC-217` (AC2-US-GRD-05), `TC-218` (AC3-US-GRD-05), `TC-219` (AC4-US-GRD-05) |
+| `TC-056` | `AC1-US-GRD-09` | `TC-220` (AC2-US-GRD-09) |
+| `TC-067` | `AC1-US-AUTH-04` | `TC-083` (AC2-US-AUTH-04), `TC-084` (AC3-US-AUTH-04), `TC-085` (AC6-US-AUTH-04), `TC-086` (AC7-US-AUTH-04) |
+| `TC-069` | `AC5-US-AUTH-04` | `TC-087` (AC8-US-AUTH-04), `TC-088` (AC9-US-AUTH-04) |
