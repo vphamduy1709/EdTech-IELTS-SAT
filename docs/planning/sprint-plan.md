@@ -67,7 +67,7 @@ Các task phát hành T-045 đến T-050 (UAT, bản v1.0, video, báo cáo) v�
 
 **Definition of Done**
 
-- Mọi FR và NFR MUST mới đạt tiêu chí nghiệm thu; TC-038 đến TC-058, TC-060 và TC-061 đạt.
+- Mọi FR và NFR MUST mới đạt tiêu chí nghiệm thu; TC-038 đến TC-058, TC-060 và TC-061 đạt, cùng các TC tách ra hoặc thêm theo `CR-15` cho cùng User Story (xem [`ac-code-mapping.md`](ac-code-mapping.md)).
 - TC-017 và TC-019 đến TC-022 đạt trên phòng thi thật.
 - Không còn lỗi Critical hoặc High; coverage nghiệp vụ từ 60%.
 - Mỗi PR có 1 review, 5 job CI xanh và truy vết đầy đủ.
