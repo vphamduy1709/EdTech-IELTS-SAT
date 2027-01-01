@@ -6,7 +6,7 @@ import { baseTime, essayChange, ORIGIN, setupAssignment, start } from "../fixtur
 import { sync } from "../sync-helpers.js";
 
 describe("[UC-01][US-AUTH-03][FR-AUTH-03] quyền gọi API đồng bộ", () => {
-  it("requires a Student session, ownership, a trusted Origin and a valid body", async () => {
+  it("[TC-080][AC1-US-AUTH-03] requires a Student session, ownership, a trusted Origin and a valid body", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     const session = (await start(s)).body.data;
@@ -33,7 +33,7 @@ describe("[UC-01][US-AUTH-03][FR-AUTH-03] quyền gọi API đồng bộ", () =>
     expect(await prisma.idempotencyKey.count({ where: { operation: "API-29" } })).toBe(0);
   });
 
-  it("a student removed from the class can no longer sync (404)", async () => {
+  it("[TC-080][AC1-US-AUTH-03] a student removed from the class can no longer sync (404)", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     const session = (await start(s)).body.data;

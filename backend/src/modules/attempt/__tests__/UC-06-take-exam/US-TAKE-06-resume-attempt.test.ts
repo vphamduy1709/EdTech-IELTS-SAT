@@ -3,7 +3,7 @@ import { prisma } from "../../../../shared/db/prisma.js";
 import { at, baseTime, OPTION_A, setupAssignment, start, status } from "../fixtures.js";
 
 describe("[UC-06][US-TAKE-06][FR-TAKE-07] mở lại lượt đang làm (API-28, API-31)", () => {
-  it("[AC2-US-TAKE-06] resume returns 200 with the same attempt, original times, saved answers and a fresh anchor", async () => {
+  it("[TC-181][AC2-US-TAKE-06] resume returns 200 with the same attempt, original times, saved answers and a fresh anchor", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "reading", t0 });
     const first = (await start(s)).body.data;
@@ -28,7 +28,7 @@ describe("[UC-06][US-TAKE-06][FR-TAKE-07] mở lại lượt đang làm (API-28,
     expect(await prisma.attempt.count()).toBe(1);
   });
 
-  it("[AC2-US-TAKE-06] concurrent first starts create exactly one attempt (one 201, one 200)", async () => {
+  it("[TC-181][AC2-US-TAKE-06] concurrent first starts create exactly one attempt (one 201, one 200)", async () => {
     const s = await setupAssignment({ t0: baseTime() });
     const results = await Promise.all([start(s), start(s), start(s)]);
     expect(results.map((r) => r.status).sort()).toEqual([200, 200, 201]);
@@ -36,7 +36,7 @@ describe("[UC-06][US-TAKE-06][FR-TAKE-07] mở lại lượt đang làm (API-28,
     expect(await prisma.attempt.count()).toBe(1);
   });
 
-  it("[AC1-US-TAKE-06] in progress: answers, canEdit and anchor before endsAt; in grace: no edit, no anchor", async () => {
+  it("[TC-021][AC1-US-TAKE-06] in progress: answers, canEdit and anchor before endsAt; in grace: no edit, no anchor", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "reading", t0 });
     const session = (await start(s)).body.data;

@@ -4,7 +4,7 @@ import { prisma } from "../../../../shared/db/prisma.js";
 import { baseTime, ORIGIN, setupAssignment, start, status } from "../fixtures.js";
 
 describe("[UC-01][US-AUTH-03][FR-AUTH-03] quyền truy cập lượt làm bài", () => {
-  it("requires a Student session, enrollment, ownership and a trusted Origin", async () => {
+  it("[TC-080][AC1-US-AUTH-03] requires a Student session, enrollment, ownership and a trusted Origin", async () => {
     const s = await setupAssignment({ t0: baseTime() });
     const url = `/api/v1/assignments/${s.assignmentId}/attempts`;
     expect((await request(s.app).post(url).set("Origin", ORIGIN).send({ operationKey: "k" })).status).toBe(401);

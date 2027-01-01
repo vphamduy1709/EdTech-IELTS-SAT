@@ -4,7 +4,7 @@ import { at, baseTime, essayChange, MIN, setupAssignment, start } from "../fixtu
 import { sync, DEVICE_1, DEVICE_2 } from "../sync-helpers.js";
 
 describe("[UC-06][US-TAKE-06][FR-TAKE-07][NFR-REL-03] hai thiết bị cùng làm một bài", () => {
-  it("[AC3-US-TAKE-06] two devices: an older packet arriving later is SUPERSEDED and the newest row survives", async () => {
+  it("[TC-182][AC3-US-TAKE-06] two devices: an older packet arriving later is SUPERSEDED and the newest row survives", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     const first = (await start(s)).body.data;

@@ -72,7 +72,7 @@ const run = (changes: Parameters<typeof applyChanges>[1], fake = fakeTx(), now =
   applyChanges({ user, attempt, now: new Date(now), questions: specs }, changes, fake.tx);
 
 describe("[FR-TAKE-06][NFR-REL-03] applyChanges LWW per question", () => {
-  it("[AC2-US-TAKE-01] APPLIED: first write and newer clientTs overwrite; clientTs = anchor iat + elapsedMs, never device time", async () => {
+  it("[TC-015][AC2-US-TAKE-01] APPLIED: first write and newer clientTs overwrite; clientTs = anchor iat + elapsedMs, never device time", async () => {
     const fake = fakeTx();
     const out = await run([
       reading(Q.mcq, 5 * MIN, OPT_A, { clientSeq: 1 }),
@@ -85,7 +85,7 @@ describe("[FR-TAKE-06][NFR-REL-03] applyChanges LWW per question", () => {
     expect(fake.lastSyncedAt()).toEqual(new Date(T0 + 30 * MIN));
   });
 
-  it("[AC3-US-TAKE-06] SUPERSEDED: an older change arriving later keeps the committed row", async () => {
+  it("[TC-182][AC3-US-TAKE-06] SUPERSEDED: an older change arriving later keeps the committed row", async () => {
     const fake = fakeTx([row(Q.tfng, { choice: "TRUE" }, T0 + 10 * MIN)]);
     const [out] = await run([reading(Q.tfng, 9 * MIN, "FALSE")], fake);
     expect(out).toMatchObject({ status: "SUPERSEDED", code: null, canonical: { value: "TRUE" } });
@@ -93,7 +93,7 @@ describe("[FR-TAKE-06][NFR-REL-03] applyChanges LWW per question", () => {
     expect(fake.lastSyncedAt()).toBeNull();
   });
 
-  it("[AC3-US-TAKE-06] DUPLICATE for equal clientTs and payload; SUPERSEDED + TIMESTAMP_CONFLICT for equal clientTs, different payload", async () => {
+  it("[TC-182][AC3-US-TAKE-06] DUPLICATE for equal clientTs and payload; SUPERSEDED + TIMESTAMP_CONFLICT for equal clientTs, different payload", async () => {
     const fake = fakeTx([row(Q.tfng, { choice: "TRUE" }, T0 + 10 * MIN)]);
     const out = await run([
       reading(Q.tfng, 10 * MIN, "TRUE", { clientSeq: 1 }),
@@ -106,7 +106,7 @@ describe("[FR-TAKE-06][NFR-REL-03] applyChanges LWW per question", () => {
     expect(fake.rows.get(Q.tfng)?.response).toEqual({ choice: "TRUE" });
   });
 
-  it("does not compare clientSeq across clients: a newer clientTs from another device wins", async () => {
+  it("[TC-182][AC3-US-TAKE-06] does not compare clientSeq across clients: a newer clientTs from another device wins", async () => {
     const fake = fakeTx();
     const out = await run([
       reading(Q.gap, 8 * MIN, "bridge", { clientId: CLIENT_1, clientSeq: 50 }),
@@ -130,7 +130,7 @@ describe("[FR-TAKE-06][NFR-REL-03] applyChanges LWW per question", () => {
 });
 
 describe("[NFR-TIME-02][BR-TAKE-06] applyChanges cutoff and rejections", () => {
-  it("[AC3-US-TAKE-05] rejects clientTs = endsAt (strict cutoff) and accepts 1 ms before", async () => {
+  it("[TC-171][AC3-US-TAKE-05] rejects clientTs = endsAt (strict cutoff) and accepts 1 ms before", async () => {
     const out = await run([
       reading(Q.mcq, 40 * MIN, OPT_A, { clientSeq: 1 }),
       reading(Q.tfng, 40 * MIN - 1, "TRUE", { clientSeq: 2 }),
@@ -139,12 +139,12 @@ describe("[NFR-TIME-02][BR-TAKE-06] applyChanges cutoff and rejections", () => {
     expect(out[0].canonical).toBeNull();
   });
 
-  it("[AC3-US-TAKE-05] FUTURE_TIMESTAMP when clientTs is after the DB admission time", async () => {
+  it("[TC-015][AC2-US-TAKE-01] FUTURE_TIMESTAMP when clientTs is after the DB admission time", async () => {
     const [out] = await run([reading(Q.mcq, 31 * MIN, OPT_A)], fakeTx(), T0 + 30 * MIN);
     expect(out).toMatchObject({ status: "REJECTED", code: "FUTURE_TIMESTAMP" });
   });
 
-  it("[AC3-US-TAKE-05] INVALID_ANCHOR for a tampered token or one issued for another attempt, user, org or endsAt", async () => {
+  it("[TC-173][AC3-US-TAKE-05] INVALID_ANCHOR for a tampered token or one issued for another attempt, user, org or endsAt", async () => {
     const [v, payload, sig] = anchor().split(".");
     const claims = JSON.parse(Buffer.from(payload, "base64url").toString());
     const forged = `${v}.${Buffer.from(JSON.stringify({ ...claims, iat: T0 - 30 * MIN })).toString("base64url")}.${sig}`;
@@ -161,7 +161,7 @@ describe("[NFR-TIME-02][BR-TAKE-06] applyChanges cutoff and rejections", () => {
     expect(out.every((o) => o.status === "REJECTED" && o.code === "INVALID_ANCHOR")).toBe(true);
   });
 
-  it("[AC3-US-TAKE-05] INVALID_ANSWER for an unknown question, unknown option, wrong TFNG value or wrong change shape", async () => {
+  it("[TC-172][AC3-US-TAKE-05] INVALID_ANSWER for an unknown question, unknown option, wrong TFNG value or wrong change shape", async () => {
     const fake = fakeTx();
     const out = await run([
       reading(randomUUID(), MIN, OPT_A, { clientSeq: 1 }),
@@ -174,7 +174,7 @@ describe("[NFR-TIME-02][BR-TAKE-06] applyChanges cutoff and rejections", () => {
     expect(fake.writes).toEqual([]);
   });
 
-  it("INVALID_ANSWER for a Reading change on the essay question", async () => {
+  it("[TC-172][AC3-US-TAKE-05] INVALID_ANSWER for a Reading change on the essay question", async () => {
     const [out] = await run([reading(Q.essay, MIN, "text")], fakeTx(), T0 + 30 * MIN, essayQuestions);
     expect(out).toMatchObject({ status: "REJECTED", code: "INVALID_ANSWER" });
   });
@@ -193,7 +193,7 @@ describe("[NFR-TIME-02][BR-TAKE-06] applyChanges cutoff and rejections", () => {
     expect([...fake.rows.keys()].sort()).toEqual([Q.mcq, Q.gap].sort());
   });
 
-  it("[AC4-US-TAKE-05] returns one outcome per input in input order", async () => {
+  it("[TC-174][AC4-US-TAKE-05] returns one outcome per input in input order", async () => {
     const changes = [
       reading(Q.gap, 3 * MIN, "a", { clientSeq: 3 }),
       reading(Q.mcq, MIN, OPT_A, { clientSeq: 1 }),
@@ -203,7 +203,7 @@ describe("[NFR-TIME-02][BR-TAKE-06] applyChanges cutoff and rejections", () => {
     expect(out.map((o) => [o.questionId, o.clientSeq])).toEqual(changes.map((c) => [c.questionId, c.clientSeq]));
   });
 
-  it("[AC4-US-TAKE-07] essay is normalised CRLF → LF with a server word count", async () => {
+  it("[TC-190][AC4-US-TAKE-07] essay is normalised CRLF → LF with a server word count", async () => {
     const fake = fakeTx();
     const [out] = await run([{
       clientId: CLIENT_1, clientSeq: 1, anchorToken: anchor(), elapsedMs: MIN, questionId: Q.essay, essay: "One two\r\nthree",

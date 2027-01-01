@@ -64,7 +64,7 @@ describe("[UC-06][US-TAKE-08][FR-TAKE-09] job tự đóng bài sau 30 giây ân 
     expect(late.body.error.code).toBe("ATTEMPT_CLOSED");
   });
 
-  it("[TC-023][AC2-US-TAKE-08] a packet admitted exactly at closeAt still counts; after closeAt the client gets GRACE_EXPIRED", async () => {
+  it("[TC-194][AC2-US-TAKE-08] a packet admitted exactly at closeAt still counts; after closeAt the client gets GRACE_EXPIRED", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     const session = (await start(s)).body.data;
@@ -77,7 +77,7 @@ describe("[UC-06][US-TAKE-08][FR-TAKE-09] job tự đóng bài sau 30 giây ân 
     expect(ok.body.data.outcomes[0].status).toBe("APPLIED");
   });
 
-  it("[TC-023] leaves a Reading attempt open while it cannot be graded, and closes it once grading works", async () => {
+  it("[TECH] leaves a Reading attempt open while it cannot be graded, and closes it once grading works", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "reading", t0 });
     const session = (await start(s)).body.data;
@@ -101,7 +101,7 @@ describe("[UC-06][US-TAKE-08][FR-TAKE-09] job tự đóng bài sau 30 giây ân 
       .toMatchObject({ status: "submitted", submitSource: "server_close", resultStatus: "graded" });
   });
 
-  it("[TC-023][AC5-US-TAKE-08] concurrent job runs finalize the attempt exactly once", async () => {
+  it("[TC-198][AC5-US-TAKE-08] concurrent job runs finalize the attempt exactly once", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     await start(s);
@@ -110,5 +110,47 @@ describe("[UC-06][US-TAKE-08][FR-TAKE-09] job tự đóng bài sau 30 giây ân 
     const closed = await Promise.all([closeExpiredAttempts(deps), closeExpiredAttempts(deps), closeExpiredAttempts(deps)]);
     expect(closed.reduce((sum, n) => sum + n, 0)).toBe(1);
     expect(await prisma.attempt.count({ where: { status: "submitted" } })).toBe(1);
+  });
+
+  it.each([
+    { first: "the submission", status: 200, closed: 0, source: "client_timeout" },
+    { first: "the job", status: 409, closed: 1, source: "server_close" },
+  ])("[TC-197][AC4-US-TAKE-08] a submission racing the job is finalized and graded exactly once when $first locks first", async ({ first, status, closed, source }) => {
+    const t0 = baseTime();
+    // Bên vào trước dừng giữa lúc chấm (đang giữ khóa) cho tới khi bên kia đã chạy.
+    let entered = () => {};
+    const grading = new Promise<void>((resolve) => { entered = resolve; });
+    let release = () => {};
+    const released = new Promise<void>((resolve) => { release = resolve; });
+    const gradeSubmittedReading = vi.fn(async ({ attemptId }: { attemptId: string }, db: Parameters<typeof applyChanges>[2]) => {
+      if (gradeSubmittedReading.mock.calls.length === 1) {
+        entered();
+        await released;
+      }
+      await db.attempt.update({ where: { id: attemptId }, data: { rawScore: 0, maxScore: 3, band: 0, resultStatus: "graded" } });
+      return { rawCorrect: 0, totalQuestions: 3, band: 0 };
+    });
+    const readingGrader = { gradeSubmittedReading };
+    const s = await setupAssignment({ skill: "reading", t0, deps: { readingGrader } });
+    const { attemptId } = (await start(s)).body.data;
+    // Gói nộp được nhận đúng closeAt 10:40:30, job chạy 1 ms sau đó: cả hai đều đủ điều kiện đóng bài.
+    s.time.set(at(t0, 40, 30));
+    const send = () => submit(s, attemptId, { submissionType: "AUTO" }).then((res) => res);
+    const runJob = () => closeExpiredAttempts(withDefaults({ clock: { now: async () => at(t0, 40, 30, 1) }, readingGrader }));
+
+    const submissionFirst = first === "the submission";
+    const sending = submissionFirst ? send() : grading.then(send);
+    const closing = submissionFirst ? grading.then(runJob) : runJob();
+    await grading;
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    release();
+    const [sent, count] = await Promise.all([sending, closing]);
+
+    expect([sent.status, count]).toEqual([status, closed]);
+    if (closed === 1) expect(sent.body.error.code).toBe("ATTEMPT_CLOSED");
+    expect(gradeSubmittedReading).toHaveBeenCalledTimes(1);
+    expect(await prisma.attempt.findUniqueOrThrow({ where: { id: attemptId } })).toMatchObject({
+      status: "submitted", submitSource: source, resultStatus: "graded",
+    });
   });
 });

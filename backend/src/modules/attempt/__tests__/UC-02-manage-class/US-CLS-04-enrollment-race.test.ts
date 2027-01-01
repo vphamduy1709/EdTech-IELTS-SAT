@@ -29,7 +29,7 @@ const removeStudent = (s: Setup) => request(s.app).delete(`/api/v1/classes/${s.c
   .set("Origin", ORIGIN).set("Cookie", s.teacherCookie);
 
 describe("[UC-02][US-CLS-04][FR-CLS-04][BR-CLS-06] xóa học sinh cùng lúc với bắt đầu làm bài", () => {
-  it("[AC2-US-CLS-04] start holds the enrollment first: removal waits, then sees the new attempt and returns 409", async () => {
+  it("[TC-106][AC2-US-CLS-04] start holds the enrollment first: removal waits, then sees the new attempt and returns 409", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     const student: AuthUser = {
@@ -67,7 +67,7 @@ describe("[UC-02][US-CLS-04][FR-CLS-04][BR-CLS-06] xóa học sinh cùng lúc v�
     expect(enrollment.removedAt).toBeNull();
   });
 
-  it("removal holds the enrollment first: start waits, then finds no enrollment and creates no attempt (404)", async () => {
+  it("[TECH] removal holds the enrollment first: start waits, then finds no enrollment and creates no attempt (404)", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     const locked = deferred();
@@ -96,7 +96,7 @@ describe("[UC-02][US-CLS-04][FR-CLS-04][BR-CLS-06] xóa học sinh cùng lúc v�
     expect(await prisma.attempt.count()).toBe(0);
   });
 
-  it("removal without an open attempt still succeeds and uses the DB clock", async () => {
+  it("[TC-103][AC1-US-CLS-04] removal without an open attempt still succeeds and uses the DB clock", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     const before = new Date(Date.now() - 5_000);

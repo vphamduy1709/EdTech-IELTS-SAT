@@ -17,7 +17,7 @@ function assertNoAnswerKeys(value: unknown, path = "$"): void {
 }
 
 describe("[UC-06][US-TAKE-05][FR-TAKE-06][NFR-REL-03] đồng bộ câu trả lời (API-29)", () => {
-  it("[AC4-US-TAKE-05] applies a batch, returns the SyncAck after commit with a fresh anchor and persists the review flag", async () => {
+  it("[TC-174][AC4-US-TAKE-05] applies a batch, returns the SyncAck after commit with a fresh anchor and persists the review flag", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "reading", t0 });
     const session = (await start(s)).body.data;
@@ -66,7 +66,7 @@ describe("[UC-06][US-TAKE-05][FR-TAKE-06][NFR-REL-03] đồng bộ câu trả l�
       .toMatchObject({ value: "NOT_GIVEN", markedForReview: true });
   });
 
-  it("[AC3-US-TAKE-05] rejects invalid changes individually while valid changes in the same batch are written", async () => {
+  it("[TC-172][AC3-US-TAKE-05] rejects invalid changes individually while valid changes in the same batch are written", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "reading", t0 });
     const session = (await start(s)).body.data;
@@ -87,7 +87,7 @@ describe("[UC-06][US-TAKE-05][FR-TAKE-06][NFR-REL-03] đồng bộ câu trả l�
     expect(await prisma.attemptAnswer.count({ where: { attemptId: session.attemptId } })).toBe(1);
   });
 
-  it("an empty batch is valid and only returns a fresh anchor (contract SyncInput has no minItems)", async () => {
+  it("[TECH] an empty batch is valid and only returns a fresh anchor (contract SyncInput has no minItems)", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     const session = (await start(s)).body.data;
@@ -99,7 +99,7 @@ describe("[UC-06][US-TAKE-05][FR-TAKE-06][NFR-REL-03] đồng bộ câu trả l�
     expect(attempt.lastSyncedAt).toBeNull();
   });
 
-  it("[AC5-US-TAKE-05] retry with the same operationKey does not write again and returns the stored outcomes with the latest canonical", async () => {
+  it("[TC-175][AC5-US-TAKE-05] retry with the same operationKey does not write again and returns the stored outcomes with the latest canonical", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "reading", t0 });
     const session = (await start(s)).body.data;
@@ -131,7 +131,7 @@ describe("[UC-06][US-TAKE-05][FR-TAKE-06][NFR-REL-03] đồng bộ câu trả l�
     expect(conflict.body.error.code).toBe("IDEMPOTENCY_CONFLICT");
   });
 
-  it("replay after the attempt is closed returns 409 ATTEMPT_CLOSED", async () => {
+  it("[TECH] replay after the attempt is closed returns 409 ATTEMPT_CLOSED", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     const session = (await start(s)).body.data;
