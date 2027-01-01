@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { acTcTablePath, buildAcTcTable } from "./generate-ac-tc-table.mjs";
+import { isAcTcTableCurrent } from "./generate-ac-tc-table.mjs";
 
 const repoRoot = path.resolve(import.meta.dirname, "..");
 const qaDocPath = path.join(repoRoot, "docs/planning/testing-and-quality.md");
@@ -536,9 +536,8 @@ function main() {
   }
 
   // Bảng tra AC → TC được sinh tự động, phải khớp với các file nguồn.
-  const table = fs.existsSync(acTcTablePath) ? fs.readFileSync(acTcTablePath, "utf8").replace(/\r\n/g, "\n") : "";
-  if (table !== buildAcTcTable()) {
-    errors.push("docs/planning/ac-tc-table.md is out of date. Run: node scripts/generate-ac-tc-table.mjs");
+  if (!isAcTcTableCurrent()) {
+    errors.push("traceability-matrix.md: the US → AC → TC section is out of date. Run: node scripts/generate-ac-tc-table.mjs");
   }
 
   if (errors.length > 0) {

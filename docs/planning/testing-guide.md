@@ -117,7 +117,7 @@ export async function archiveClass(...) {
 
 ### 2.7 Tra từ AC sang code, test và ngược lại
 
-Muốn biết một AC có những TC nào và nằm ở file test nào, xem [`ac-tc-table.md`](ac-tc-table.md). Bảng này sinh tự động: sau khi sửa `user-stories.md`, `testing-and-quality.md` hoặc `traceability.json`, chạy `node scripts/generate-ac-tc-table.mjs` rồi commit cùng.
+Muốn biết một AC có những TC nào và nằm ở file test nào, xem mục "Ánh xạ User Story, AC và TC" ở cuối [`traceability-matrix.md`](traceability-matrix.md). Phần này sinh tự động: sau khi sửa `user-stories.md`, `testing-and-quality.md` hoặc `traceability.json`, chạy `node scripts/generate-ac-tc-table.mjs` rồi commit cùng.
 
 ```bash
 # AC này được xử lý ở đâu trong code?
@@ -136,7 +136,7 @@ npx vitest run -t "AC2-US-CLS-01"
 npx vitest run -t "TC-093"
 ```
 
-Tra từ Use Case hoặc Business Rule: xem hai bảng UC → BR và BR → UC ở cuối [`traceability-matrix.md`](traceability-matrix.md). Bảng BR → UC ghi luôn User Story, từ đó tìm AC và TC. Thêm hoặc đổi BR thì cập nhật cả hai bảng trong cùng Pull Request.
+Tra từ Use Case hoặc Business Rule: xem hai bảng UC → BR và BR → UC trong [`traceability-matrix.md`](traceability-matrix.md). Bảng BR → UC ghi luôn User Story, từ đó tìm AC và TC. Thêm hoặc đổi BR thì cập nhật cả hai bảng trong cùng Pull Request.
 
 Ngược lại, khi một test đỏ: AC trong tên test → tiêu chí cùng mã trong `user-stories.md` và `specs/` → comment `// AC:` cùng mã trong code để biết hàm cần xem.
 
@@ -153,7 +153,7 @@ Ngược lại, khi một test đỏ: AC trong tên test → tiêu chí cùng m�
 - `tests` trong `traceability.json` lệch với tag thật;
 - code sản phẩm ghi AC chưa được cấp hoặc mã cũ, hoặc AC đã có test mà chưa có comment `// AC:` trong code;
 - cột `Related AC` lệch với `ac`, để trống, hoặc ghi AC không có trong `user-stories.md`;
-- `ac-tc-table.md` chưa sinh lại sau khi các file nguồn đổi;
+- bảng US → AC → TC trong `traceability-matrix.md` chưa sinh lại sau khi các file nguồn đổi;
 - có BR chưa ánh xạ tới UC nào, thiếu UC hoặc User Story đã dẫn BR đó, hoặc hai bảng UC → BR và BR → UC không khớp nhau.
 
 ---
