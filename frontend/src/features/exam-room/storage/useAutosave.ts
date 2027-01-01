@@ -85,6 +85,7 @@ interface Runtime {
  * - change đã xác nhận hoặc bị từ chối nhường cho bản đã commit trên server (có thể mới hơn, từ máy khác);
  * - câu chỉ có trên server (làm ở máy khác) vẫn được khôi phục.
  */
+// AC: AC1-US-TAKE-06
 export function mergeRestored(
   server: ReadonlyMap<string, DraftAnswer> | undefined,
   local: readonly LocalDraftRecord[],
@@ -99,6 +100,7 @@ export function mergeRestored(
 let persistRequested = false;
 
 /** Xin trình duyệt không tự dọn IndexedDB (Safari xóa dữ liệu site sau 7 ngày không dùng). Best-effort. */
+// AC: AC6-US-TAKE-05
 function requestPersistentStorage() {
   if (persistRequested) return;
   persistRequested = true;
@@ -234,6 +236,7 @@ export function useAutosave({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scopeKey, transport]);
 
+  // AC: AC1-US-TAKE-05, AC2-US-TAKE-05, AC8-US-TAKE-05
   const write = useCallback((questionId: string, answer: DraftAnswer): Promise<void> => {
     const current = runtime.current;
     const stamp = current?.clock.stamp();
@@ -304,6 +307,7 @@ export function useAutosave({
     return (await current.store.listPending(current.scope)).map(toChange);
   }, [flushWrites]);
 
+  // AC: AC5-US-TAKE-07
   const clear = useCallback(async () => {
     for (const { timer } of scheduledWrites.current.values()) window.clearTimeout(timer);
     scheduledWrites.current.clear();

@@ -9,6 +9,7 @@ import type { Role } from "../modules/auth/auth.types.js";
  * Xác thực phiên từ cookie. Phiên phải chưa revoke và chưa hết hạn theo
  * đồng hồ server (NFR-SEC-01, BR-AUTH-05). Gán req.user cho các handler sau.
  */
+// AC: AC3-US-AUTH-02
 export const authenticate = asyncHandler(
   async (req: Request, _res: Response, next: NextFunction) => {
     const token = req.cookies?.[SESSION_COOKIE];

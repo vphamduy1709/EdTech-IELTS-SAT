@@ -42,6 +42,7 @@ function toAck(job: AiJob, now: Date) {
 }
 
 /** Kết thúc các job quá 90 giây, kể cả job mồ côi do server dừng giữa chừng. */
+// AC: AC2-US-GRD-05
 export function expireJobs(db: Prisma.TransactionClient, now: Date, targetId?: string) {
   return db.aiJob.updateMany({
     where: {
@@ -53,6 +54,7 @@ export function expireJobs(db: Prisma.TransactionClient, now: Date, targetId?: s
 }
 
 /** API-37: chỉ tạo hoặc dùng lại job; không gọi LLM trong request (NFR-PERF-02, SEQ-17). */
+// AC: AC1-US-GRD-05
 export async function requestSuggestion(user: AuthUser, attemptId: string, operationKey: string, deps: AiDeps) {
   await assertWritingOwner(user, attemptId, prisma); // Kiểm lại quyền cả khi replay operationKey.
   return runIdempotent({ user, operation: "API-37", resource: attemptId, key: operationKey, payload: { operationKey } },

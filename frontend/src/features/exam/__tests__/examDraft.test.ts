@@ -38,7 +38,7 @@ describe("[FR-EXM-02] Question form follows the question type", () => {
     expect(emptyQuestion("GAP_FILL")).toMatchObject({ wordLimit: null, acceptedAnswers: [] });
   });
 
-  it("[AC-003-02] gives a new question the type of the previous one, including the TFNG/YNNG variant (BR-EXM-03)", () => {
+  it("[TC-118][AC2-US-EXM-02] gives a new question the type of the previous one, including the TFNG/YNNG variant (BR-EXM-03)", () => {
     expect(questionAfter(undefined).type).toBe("MULTIPLE_CHOICE");
     expect(questionAfter(gap("q1")).type).toBe("GAP_FILL");
     const next = questionAfter(tfng("q1", { variant: "YNNG" }));
@@ -46,7 +46,7 @@ describe("[FR-EXM-02] Question form follows the question type", () => {
     expect(next.id).not.toBe("q1");
   });
 
-  it("[AC-003-02] asks for confirmation only when the question already has data", () => {
+  it("[TC-119][AC2-US-EXM-02] asks for confirmation only when the question already has data", () => {
     expect(hasData(mcq("q1"))).toBe(false);
     expect(hasData(mcq("q1", { content: "Stem" }))).toBe(true);
     expect(hasData(mcq("q1", { options: [{ id: "a", text: "Monday" }, { id: "b", text: "" }] }))).toBe(true);
@@ -56,7 +56,7 @@ describe("[FR-EXM-02] Question form follows the question type", () => {
     expect(hasData(gap("q1", { acceptedAnswers: ["bridge"] }))).toBe(true);
   });
 
-  it("keeps the id and clears incompatible fields when the type changes", () => {
+  it("[TC-119][AC2-US-EXM-02] keeps the id and clears incompatible fields when the type changes", () => {
     const before = tfng("q6", { content: "Statement", correctValue: "FALSE" });
     const after = changeType(before, "GAP_FILL");
     expect(after).toEqual({ id: "q6", type: "GAP_FILL", content: "", wordLimit: null, acceptedAnswers: [] });
@@ -86,7 +86,7 @@ describe("[FR-EXM-02] Question form follows the question type", () => {
 });
 
 describe("[FR-EXM-05] Continuous question numbering across the exam", () => {
-  it("[AC-003-03] numbers questions 1..N over passages and groups and renumbers after reorder", () => {
+  it("[TC-120][AC1-US-EXM-03] numbers questions 1..N over passages and groups and renumbers after reorder", () => {
     const passages = [passage("p1", [[mcq("a"), mcq("b")], [tfng("c")]]), passage("p2", [[gap("d")]])];
     expect([...questionNumbers(passages)]).toEqual([["a", 1], ["b", 2], ["c", 3], ["d", 4]]);
     expect(countQuestions(passages)).toBe(4);
@@ -117,10 +117,10 @@ describe("[FR-EXM-05] Continuous question numbering across the exam", () => {
   });
 });
 
-describe("[FR-EXM-04][TC-010] Publish errors point at the failing question", () => {
+describe("[FR-EXM-04] Publish errors point at the failing question", () => {
   const passages = [passage("p1", [[mcq("q1"), mcq("q2")], [gap("q3"), gap("q4")]])];
 
-  it("maps JSON Pointer paths to the nearest passage, group or question and keeps their order", () => {
+  it("[TC-010][AC1-US-EXM-05] maps JSON Pointer paths to the nearest passage, group or question and keeps their order", () => {
     const issues = issuesFromDetails(passages, {
       "passages/0/groups/1/questions/1/acceptedAnswers": "Câu 4: thiếu đáp án được chấp nhận.",
       "/passages/0/groups/1/questions/1/wordLimit": "Câu 4: thiếu giới hạn số từ.",

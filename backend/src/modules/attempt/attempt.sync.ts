@@ -49,6 +49,7 @@ export async function loadAnswerRows(attemptId: string, tx: Prisma.TransactionCl
   return new Map(rows.map((row) => [row.questionId, row]));
 }
 
+// AC: AC2-US-TAKE-01, AC3-US-TAKE-05, AC3-US-TAKE-06
 export async function applyChanges(ctx: SyncContext, changes: AnswerChange[], tx: Prisma.TransactionClient) {
   const { user, attempt, now, questions } = ctx;
   const rows = await loadAnswerRows(attempt.id, tx);

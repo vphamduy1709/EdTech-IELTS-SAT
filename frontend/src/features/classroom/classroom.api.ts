@@ -24,7 +24,7 @@ export interface SessionView {
   meetingUrl: string;
 }
 
-/** API-06 cho Teacher owner: thêm mọi buổi học của lớp (FR-CLS-05, US-CLS-05 AC1). */
+/** API-06 cho Teacher owner: thêm mọi buổi học của lớp (FR-CLS-05). */
 export interface TeacherClassDetail extends TeacherClass {
   sessions: SessionView[];
 }

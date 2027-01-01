@@ -13,6 +13,7 @@ export function assertCanFinalize(skill: "reading" | "writing", grader: ReadingG
   }
 }
 
+// AC: AC2-US-TAKE-07, AC1-US-TAKE-08
 export async function finalizeAttempt(
   attempt: Attempt,
   opts: { source: SubmitSource; now: Date; skill: "reading" | "writing"; examId: string; grader: ReadingGraderPort | null },

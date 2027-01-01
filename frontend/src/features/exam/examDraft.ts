@@ -45,6 +45,7 @@ export function emptyQuestion(type: QuestionType, id: string = newId()): Questio
 }
 
 /** Câu mới lấy dạng của câu liền trước; TFNG giữ luôn biến thể (BR-EXM-03). */
+// AC: AC2-US-EXM-02
 export function questionAfter(previous: Question | undefined): Question {
   const question = emptyQuestion(previous?.type ?? "MULTIPLE_CHOICE");
   if (previous?.type === "TRUE_FALSE_NOT_GIVEN" && question.type === "TRUE_FALSE_NOT_GIVEN") {
@@ -58,6 +59,7 @@ export const emptyGroup = (): QuestionGroup => ({ id: newId(), instructions: "",
 export const emptyPassage = (): Passage => ({ id: newId(), title: "", content: "", groups: [emptyGroup()] });
 
 /** Câu đã có dữ liệu thì đổi dạng phải hỏi xác nhận (BR-EXM-03, UC-04 luồng 4a). */
+// AC: AC2-US-EXM-02
 export function hasData(question: Question): boolean {
   if (question.content.trim() !== "") return true;
   switch (question.type) {
@@ -103,6 +105,7 @@ export function duplicateQuestion(question: Question): Question {
 }
 
 /** Số câu liên tục toàn đề theo thứ tự hiện tại (FR-EXM-05, BR-EXM-02). */
+// AC: AC1-US-EXM-03
 export function questionNumbers(passages: Passage[]): Map<string, number> {
   const numbers = new Map<string, number>();
   for (const passage of passages) {
@@ -152,6 +155,7 @@ const pointer = (path: string) => path.replace(/^\//, "").split("/").filter(Bool
  * Đổi details[].path (JSON Pointer trên TeacherExam, API-21/22) thành id node gần nhất.
  * Thứ tự key giữ theo thứ tự lỗi, nên key đầu tiên là câu lỗi đầu tiên để cuộn tới.
  */
+// AC: AC1-US-EXM-05
 export function issuesFromDetails(passages: Passage[], details: Record<string, string>): IssueMap {
   const issues: IssueMap = {};
   const add = (id: string, message: string) => {

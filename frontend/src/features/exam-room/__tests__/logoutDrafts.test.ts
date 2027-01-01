@@ -41,7 +41,7 @@ const ackAll = (attemptId: string, input: SyncInput): SyncAck => ({
 afterEach(() => vi.restoreAllMocks());
 
 describe("logout with exam drafts on the device (T-028)", () => {
-  it("[FR-TAKE-06] syncs the user's pending changes per attempt and ignores attempts that are already closed", async () => {
+  it("[TC-077][AC4-US-AUTH-02][FR-TAKE-06] syncs the user's pending changes per attempt and ignores attempts that are already closed", async () => {
     const store = await seededStore();
     const fake = transport((attemptId, input) => attemptId === "closed"
       ? new SyncTransportError("closed", "closed", 409, "ATTEMPT_CLOSED")

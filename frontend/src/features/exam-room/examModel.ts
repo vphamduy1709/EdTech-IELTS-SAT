@@ -117,6 +117,7 @@ function toQuestion(question: SafeReadingQuestion): ReadingQuestionModel {
   }
 }
 
+// AC: AC3-US-TAKE-01
 export function fromSafeExam(exam: SafeExamDto): ExamModel {
   if (exam.skill === "WRITING") {
     return {

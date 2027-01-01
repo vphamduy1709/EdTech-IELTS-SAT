@@ -32,6 +32,7 @@ interface PendingTypeChange {
 }
 
 /** Trình soạn đề Reading: 1–3 passage, nhóm câu có hướng dẫn, 3 dạng câu (FR-EXM-01, 02, 05). */
+// AC: AC1-US-EXM-01, AC2-US-EXM-01, AC1-US-EXM-03
 export function ReadingExamEditor({ passages, locked, issues, onChange }: Props) {
   const [pending, setPending] = useState<PendingTypeChange | null>(null);
   const numbers = questionNumbers(passages);
@@ -48,6 +49,7 @@ export function ReadingExamEditor({ passages, locked, issues, onChange }: Props)
       groups: p.groups.map((g) => ({ ...g, questions: g.questions.map((q) => (q.id === next.id ? next : q)) })),
     })));
 
+  // AC: AC1-US-EXM-02, AC2-US-EXM-02
   const requestType = (question: Question, type: QuestionType) => {
     if (question.type === type) return;
     if (hasData(question)) setPending({ question, number: numbers.get(question.id) ?? 0, type });

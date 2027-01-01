@@ -32,7 +32,7 @@ function outcome(record: LocalDraftRecord, patch: Partial<ChangeOutcome> = {}): 
 }
 
 describe("localDraftStore (T-023 spike)", () => {
-  it("[NFR-REL-01][AC-005-07] writes five answers to IndexedDB within one second and restores them after a reload", async () => {
+  it("[TC-019][AC1-US-TAKE-05][NFR-REL-01] writes five answers to IndexedDB within one second and restores them after a reload", async () => {
     const factory = new IDBFactory();
     const store = await IndexedDbDraftStore.open({ factory });
     const started = performance.now();
@@ -104,7 +104,7 @@ describe("localDraftStore (T-023 spike)", () => {
     expect(await store.listPending(scope)).toEqual([]);
   });
 
-  it("[NFR-REL-03] adopts the server canonical row on SUPERSEDED and flags REJECTED changes for the student", async () => {
+  it("[TC-183][AC4-US-TAKE-06][NFR-REL-03] adopts the server canonical row on SUPERSEDED and flags REJECTED changes for the student", async () => {
     const store = await IndexedDbDraftStore.open({ factory: new IDBFactory() });
     const q1 = await store.saveChange(scope, "q-1", reading("A"), stamp);
     const q2 = await store.saveChange(scope, "q-2", reading("C"), stamp);

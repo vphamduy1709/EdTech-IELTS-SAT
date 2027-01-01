@@ -10,6 +10,7 @@ const rubric = z.strictObject({
   })).max(4),
 });
 
+// AC: AC3-US-GRD-03, AC2-US-GRD-04
 export function parseRubric(body: unknown, publish: boolean) {
   const input = rubric.safeParse(body);
   const scores = input.data?.scores;
@@ -21,6 +22,7 @@ export function parseRubric(body: unknown, publish: boolean) {
 }
 
 // BR-GRD-04: sum integer half-bands and round the mean half-up using integer division.
+// AC: AC1-US-GRD-03
 export function writingBand(scores: readonly (number | null)[]) {
   if (scores.length !== 4) return null;
   let halves = 0;

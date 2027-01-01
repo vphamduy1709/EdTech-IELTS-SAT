@@ -21,9 +21,13 @@
   - Tested independently
   - Deployed independently
   - Demonstrated to users independently
+
+  ACCEPTANCE CRITERIA CODES: use the codes issued in docs/requirements/user-stories.md
+  (AC<n>-US-<MODULE>-<NN>). If a criterion does not exist there yet, add it there first.
+  One code may cover several scenario lines.
 -->
 
-### User Story 1 - [Brief Title] (Priority: P1)
+### User Story 1 (US-XXX-NN) - [Brief Title] (Priority: P1)
 
 [Describe this user journey in plain language]
 
@@ -33,12 +37,12 @@
 
 **Acceptance Scenarios**:
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
-2. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **[AC1-US-XXX-NN]** **Given** [initial state], **When** [action], **Then** [expected outcome]
+2. **[AC2-US-XXX-NN]** **Given** [initial state], **When** [action], **Then** [expected outcome]
 
 ---
 
-### User Story 2 - [Brief Title] (Priority: P2)
+### User Story 2 (US-XXX-NN) - [Brief Title] (Priority: P2)
 
 [Describe this user journey in plain language]
 
@@ -48,11 +52,11 @@
 
 **Acceptance Scenarios**:
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **[AC1-US-XXX-NN]** **Given** [initial state], **When** [action], **Then** [expected outcome]
 
 ---
 
-### User Story 3 - [Brief Title] (Priority: P3)
+### User Story 3 (US-XXX-NN) - [Brief Title] (Priority: P3)
 
 [Describe this user journey in plain language]
 
@@ -62,7 +66,7 @@
 
 **Acceptance Scenarios**:
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
+1. **[AC1-US-XXX-NN]** **Given** [initial state], **When** [action], **Then** [expected outcome]
 
 ---
 

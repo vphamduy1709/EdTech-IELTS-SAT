@@ -35,6 +35,7 @@ async function getDefaultOrg(db: Db) {
   return org;
 }
 
+// AC: AC1-US-AUTH-02, AC3-US-AUTH-02
 async function createSession(db: Db, userId: string, userAgent?: string) {
   const token = generateSessionToken();
   const expiresAt = new Date(Date.now() + SESSION_TTL_MS);
@@ -49,6 +50,7 @@ async function createSession(db: Db, userId: string, userAgent?: string) {
   return { token, expiresAt };
 }
 
+// AC: AC1-US-AUTH-01, AC2-US-AUTH-01
 export async function register(input: RegisterInput, userAgent?: string): Promise<AuthResult> {
   const org = await getDefaultOrg(prisma);
   const passwordHash = await hashPassword(input.password); // hash trước transaction để giữ transaction ngắn
@@ -84,6 +86,7 @@ export async function register(input: RegisterInput, userAgent?: string): Promis
   }
 }
 
+// AC: AC1-US-AUTH-02, AC2-US-AUTH-02
 export async function login(input: LoginInput, userAgent?: string): Promise<AuthResult> {
   const user = await prisma.user.findUnique({ where: { email: input.email } });
 
@@ -123,6 +126,7 @@ export async function login(input: LoginInput, userAgent?: string): Promise<Auth
 }
 
 /** Thu hồi phiên ngay lập tức (BR-AUTH-05). */
+// AC: AC1-US-AUTH-02
 export async function revokeSession(sessionId: string): Promise<void> {
   await prisma.authSession.updateMany({
     where: { id: sessionId, revokedAt: null },

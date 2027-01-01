@@ -9,6 +9,7 @@ import type { AuthUser } from "../auth/auth.types.js";
 import { criteria, parseRubric, writingBand } from "./writing-band.js";
 
 // specs/008-grading-results/data-model.md §Grade/GradeItem: one grade per attempt and essay.
+// AC: AC2-US-GRD-03
 export function getWritingWork(user: AuthUser, attemptId: string) {
   return prisma.$transaction(async tx => {
     const { questionId, prompt, minWords, essay, wordCount } = await loadWritingSubmission(user, attemptId, tx, false);
@@ -26,6 +27,7 @@ export function getWritingWork(user: AuthUser, attemptId: string) {
   }, { isolationLevel: "RepeatableRead" });
 }
 
+// AC: AC1-US-GRD-03, AC1-US-GRD-04, AC3-US-GRD-04
 async function saveGrade(
   tx: Prisma.TransactionClient, user: AuthUser, attemptId: string, body: unknown, publish: boolean,
 ) {

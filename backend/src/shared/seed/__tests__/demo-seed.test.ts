@@ -12,12 +12,12 @@ import {
   seedDemoData,
 } from "../demo-seed.js";
 
-describe("[NFR-DEP-01][TC-035] Demo data seed script", () => {
+describe("[NFR-DEP-01] Demo data seed script", () => {
   beforeEach(async () => {
     await resetDb();
   });
 
-  it("seeds 1 teacher, 2 classes, 15 students, and 3 valid exams idempotently on a fresh database", async () => {
+  it("[TC-035] seeds 1 teacher, 2 classes, 15 students, and 3 valid exams idempotently on a fresh database", async () => {
     const first = await seedDemoData(prisma);
     expect(first.teacherCount).toBe(1);
     expect(first.studentCount).toBe(15);
@@ -51,7 +51,7 @@ describe("[NFR-DEP-01][TC-035] Demo data seed script", () => {
     expect(distinctEnrolledStudents).toHaveLength(15);
   });
 
-  it("produces demo accounts and exams that work end-to-end through the HTTP API", async () => {
+  it("[TC-035] produces demo accounts and exams that work end-to-end through the HTTP API", async () => {
     await seedDemoData(prisma);
     const app = createApp();
 

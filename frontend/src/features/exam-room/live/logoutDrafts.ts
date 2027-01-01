@@ -14,6 +14,7 @@ interface Deps {
 }
 
 /** Đồng bộ các change đang chờ của người dùng; trả số change vẫn chưa lên được server (bài còn mở). */
+// AC: AC4-US-AUTH-02
 export async function flushUserDrafts(owner: DraftOwner, { transport = new HttpSyncTransport(), openStore = openDraftStore }: Deps = {}): Promise<number> {
   const store = await openStore();
   try {
@@ -47,6 +48,7 @@ export async function flushUserDrafts(owner: DraftOwner, { transport = new HttpS
   }
 }
 
+// AC: AC4-US-AUTH-02
 export async function clearUserDrafts(owner: DraftOwner, openStore: () => Promise<DraftStore> = openDraftStore): Promise<void> {
   const store = await openStore();
   try {

@@ -34,6 +34,7 @@ const FAQ = [
  * Trang giới thiệu kiêm đăng nhập. `/`, `/login` và `/register` dùng chung trang này;
  * hai route sau mở form trong hộp thoại nên trang phía sau giữ nguyên vị trí cuộn.
  */
+// AC: AC1-US-AUTH-04, AC5-US-AUTH-04, AC6-US-AUTH-04, AC7-US-AUTH-04, AC8-US-AUTH-04, AC9-US-AUTH-04
 export function LandingPage() {
   const { user } = useAuth();
   const { pathname, search } = useLocation();

@@ -26,6 +26,7 @@ function computeElapsedMinutes(startedAt: Date, submittedAt: Date | null): numbe
   return Math.max(1, Math.round(elapsedMs / 60_000));
 }
 
+// AC: AC2-US-GRD-02
 async function authorizedAttempt(user: AuthUser, attemptId: string, tx: Tx) {
   const attempt = await loadOwnedResultAttempt(user, attemptId, tx);
   if (!attempt) throw errors.notFound();
@@ -38,6 +39,7 @@ async function authorizedAttempt(user: AuthUser, attemptId: string, tx: Tx) {
 }
 
 /** API-35: allowlist only the aggregate Reading result or published Writing rubric. */
+// AC: AC1-US-GRD-02, AC1-US-GRD-04
 export function getStudentResult(user: AuthUser, attemptId: string) {
   return prisma.$transaction(async (tx) => {
     const { attempt, assignment, skill, examTitle } = await authorizedAttempt(user, attemptId, tx);
@@ -122,6 +124,7 @@ function reviewQuestionSpec(question: ReleasedQuestion): { spec: QuestionSpec; c
 }
 
 /** API-36 (CR-11): check owner, submitted & graded Reading before reading any key or per-question correctness. */
+// AC: AC1-US-GRD-02, AC2-US-GRD-02
 export function getReadingReview(user: AuthUser, attemptId: string) {
   return prisma.$transaction(async (tx) => {
     const { attempt, assignment, skill } = await authorizedAttempt(user, attemptId, tx);

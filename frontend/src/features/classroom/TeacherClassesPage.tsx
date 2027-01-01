@@ -18,6 +18,7 @@ function classInput(values: ClassFormValues): api.ClassInput {
 
 const isArchived = (cls: { archivedAt: string | null }) => cls.archivedAt !== null;
 
+// AC: AC1-US-CLS-01
 export function TeacherClassesPage() {
   const { classId } = useParams();
   const navigate = useNavigate();
@@ -76,6 +77,7 @@ export function TeacherClassesPage() {
   );
 }
 
+// AC: AC1-US-CLS-01, AC2-US-CLS-01, AC1-US-CLS-02, AC1-US-CLS-04, AC2-US-CLS-04, AC1-US-CLS-05
 function TeacherClassDetail({ classId }: { classId: string }) {
   const [revision, setRevision] = useState(0);
   const [rosterPage, setRosterPage] = useState(1);

@@ -19,6 +19,7 @@ const TX_OPTIONS = { timeout: 15_000 }; // cây đề tối đa 4 MiB
 const invalidDraft = (details: ErrorDetail[]) => errors.validation(details, "INVALID_DRAFT");
 
 /** API-18: đề Nháp. Writing có sẵn 1 section, 1 group, 1 câu essay với ID ổn định (API contract v1.1 §7.1). */
+// AC: AC1-US-EXM-04
 export async function createExam(user: AuthUser, input: CreateExamInput, tx: Prisma.TransactionClient) {
   const exam = await tx.exam.create({
     data: { orgId: user.orgId, ownerId: user.id, title: input.title, skill: input.skill.toLowerCase() },
@@ -92,6 +93,7 @@ async function assertIdsAvailable(draft: DraftReading, tx: Prisma.TransactionCli
   if (details.length > 0) throw invalidDraft(details);
 }
 
+// AC: AC1-US-EXM-01
 async function replaceReading(examId: string, draft: DraftReading, tx: Prisma.TransactionClient) {
   const disabled = findDisabledTypes(draft);
   if (disabled.length > 0) throw errors.validation(disabled, "QUESTION_TYPE_DISABLED");
@@ -114,6 +116,7 @@ async function updateWriting(examId: string, draft: DraftWriting, tx: Prisma.Tra
 }
 
 /** API-21: lưu cả cây nháp; đề đã xuất bản nhưng chưa giao quay về Nháp; đề đã giao → 409 EXAM_LOCKED. */
+// AC: AC2-US-EXM-05, AC3-US-EXM-05, AC5-US-EXM-05
 export async function saveDraft(user: AuthUser, examId: string, input: SaveExamDraftInput) {
   try {
     return await prisma.$transaction(async (tx) => {
@@ -141,6 +144,7 @@ export async function saveDraft(user: AuthUser, examId: string, input: SaveExamD
 }
 
 /** API-22: chỉ xuất bản khi toàn đề hợp lệ; gọi lại trên đề đã xuất bản trả 200 như cũ. */
+// AC: AC1-US-EXM-05, AC4-US-EXM-05, AC2-US-EXM-04
 export async function publishExam(user: AuthUser, examId: string) {
   return prisma.$transaction(async (tx) => {
     const { exam, now } = await lockOwnedExam(user, examId, tx);
@@ -155,6 +159,7 @@ export async function publishExam(user: AuthUser, examId: string) {
 }
 
 /** API-23: chỉ đổi tiêu đề, dùng được cả khi đề đã khóa; không đổi status hay nội dung. */
+// AC: AC3-US-EXM-05
 export async function updateTitle(user: AuthUser, examId: string, title: string) {
   return prisma.$transaction(async (tx) => {
     const { exam } = await lockOwnedExam(user, examId, tx);

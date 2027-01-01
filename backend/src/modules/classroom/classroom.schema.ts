@@ -11,6 +11,7 @@ const targetBand = z
 const name = z.string().trim().min(1).max(255);
 
 /** ClassInput (API contract v1.1): name, description, targetBand đều bắt buộc. */
+// AC: AC5-US-CLS-01
 export const createClassSchema = z
   .object({
     name,
@@ -20,6 +21,7 @@ export const createClassSchema = z
   .strict();
 
 /** ClassPatch: chỉ name/description/targetBand, đều tùy chọn và không nhận null. */
+// AC: AC5-US-CLS-01
 export const updateClassSchema = z
   .object({
     name: name.optional(),
@@ -41,6 +43,7 @@ export const MEETING_URL_MESSAGE = "Link phòng học phải là URL http hoặc
 export const SESSION_TIME_MESSAGE = "Giờ kết thúc phải sau giờ bắt đầu.";
 
 /** SessionInput (API contract v1.1): startsAt, endsAt, meetingUrl; không có title trên wire. */
+// AC: AC2-US-CLS-05
 export const createSessionSchema = z
   .object({
     startsAt: isoDateTime,

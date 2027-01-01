@@ -4,6 +4,7 @@ import { z } from "zod";
 const email = z.string().trim().toLowerCase().email().max(254);
 
 // Giới hạn theo API contract v1.1 §2 và schema RegisterInput/LoginInput: tên ≤ 255, mật khẩu 8–1024 khi đăng ký.
+// AC: AC2-US-AUTH-01
 export const registerSchema = z
   .object({
     fullName: z.string().trim().min(1).max(255),

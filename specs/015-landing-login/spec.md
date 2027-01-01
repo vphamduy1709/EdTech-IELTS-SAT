@@ -20,7 +20,7 @@ Người chưa có tài khoản mở địa chỉ gốc của sản phẩm và t
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 - Xem trang giới thiệu rồi đăng ký hoặc đăng nhập (Priority: P1)
+### User Story 1 (US-AUTH-04) - Xem trang giới thiệu rồi đăng ký hoặc đăng nhập (Priority: P1)
 
 Là một Guest, tôi muốn xem sản phẩm làm được gì và mở form đăng ký hoặc đăng nhập ngay trên trang đó, để biết sản phẩm có hợp với mình không trước khi tạo tài khoản.
 
@@ -30,18 +30,19 @@ Là một Guest, tôi muốn xem sản phẩm làm được gì và mở form đ
 
 **Acceptance Scenarios**:
 
-1. **[AC-015-01]** **Given** Guest đang ở `/`, **When** bấm Đăng nhập hoặc Tạo tài khoản, **Then** form tương ứng mở ngay trên trang, trang phía sau vẫn còn, và con trỏ nằm ở ô đầu tiên của form.
-2. **[AC-015-02]** **Given** form đang mở, **When** Guest bấm nút đóng hoặc phím Esc, **Then** form đóng và Guest ở `/`.
-3. **[AC-015-03]** **Given** Guest đang ở `/`, **When** bấm "Tạo tài khoản giáo viên", **Then** form đăng ký mở với vai trò Teacher được chọn sẵn, và Guest vẫn đổi được vai trò.
-4. **[AC-015-04]** **Given** Guest mở thẳng `/login` hoặc `/register`, **When** trang tải xong, **Then** form tương ứng hiện sẵn trên trang giới thiệu.
-5. **[AC-015-05]** **Given** người dùng đã đăng nhập, **When** mở `/`, **Then** được chuyển tới trang chủ theo vai trò của mình.
+1. **[AC1-US-AUTH-04]** **Given** Guest đang ở `/`, **When** bấm Đăng nhập hoặc Tạo tài khoản, **Then** form tương ứng mở ngay trên trang, trang phía sau vẫn còn, và con trỏ nằm ở ô đầu tiên của form.
+2. **[AC2-US-AUTH-04]** **Given** form đang mở, **When** Guest bấm nút đóng hoặc phím Esc, **Then** form đóng và Guest ở `/`.
+3. **[AC3-US-AUTH-04]** **Given** Guest đang ở `/`, **When** bấm "Tạo tài khoản giáo viên", **Then** form đăng ký mở với vai trò Teacher được chọn sẵn, và Guest vẫn đổi được vai trò.
+4. **[AC6-US-AUTH-04]** **Given** Guest mở thẳng `/login` hoặc `/register`, **When** trang tải xong, **Then** form tương ứng hiện sẵn trên trang giới thiệu.
+5. **[AC7-US-AUTH-04]** **Given** người dùng đã đăng nhập, **When** mở `/`, **Then** được chuyển tới trang chủ theo vai trò của mình.
 
 **History (US1):**
 - v1 (2026-12-31, Vũ): `CR-12` / `D-19` — khởi tạo.
+- v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề.
 
 ---
 
-### User Story 2 - Đăng nhập lại giữa giờ thi vẫn quay về đúng bài (Priority: P1)
+### User Story 2 (US-AUTH-04) - Đăng nhập lại giữa giờ thi vẫn quay về đúng bài (Priority: P1)
 
 Là một Student hết phiên khi đang thi, tôi muốn đăng nhập lại và quay về đúng bài đang làm, để không mất thời gian tìm lại bài.
 
@@ -51,15 +52,16 @@ Là một Student hết phiên khi đang thi, tôi muốn đăng nhập lại v�
 
 **Acceptance Scenarios**:
 
-1. **[AC-015-06]** **Given** Student được phòng thi đưa về form đăng nhập, **When** chuyển sang form Tạo tài khoản rồi quay lại, hoặc đóng form rồi mở lại, **Then** đường về bài thi vẫn được giữ.
-2. **[AC-015-07]** **Given** đường về bài thi đang được giữ, **When** Student đăng nhập đúng, **Then** vào thẳng bài đang thi, không về trang chủ.
+1. **[AC4-US-AUTH-04]** **Given** Student được phòng thi đưa về form đăng nhập, **When** chuyển sang form Tạo tài khoản rồi quay lại, hoặc đóng form rồi mở lại, **Then** đường về bài thi vẫn được giữ.
+2. **[AC4-US-AUTH-04]** **Given** đường về bài thi đang được giữ, **When** Student đăng nhập đúng, **Then** vào thẳng bài đang thi, không về trang chủ.
 
 **History (US2):**
 - v1 (2026-12-31, Vũ): `CR-12` / `D-19` — khởi tạo.
+- v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề.
 
 ---
 
-### User Story 3 - Trang chỉ hứa những gì sản phẩm làm được (Priority: P2)
+### User Story 3 (US-AUTH-04) - Trang chỉ hứa những gì sản phẩm làm được (Priority: P2)
 
 Là một Guest, tôi muốn phân biệt được tính năng đang có với tính năng sắp có, để không đăng ký vì một thứ chưa dùng được.
 
@@ -69,16 +71,17 @@ Là một Guest, tôi muốn phân biệt được tính năng đang có với t
 
 **Acceptance Scenarios**:
 
-1. **[AC-015-08]** **Given** một ảnh hoặc phần mô tả nói về tính năng chưa có trong app (màn Tổng quan của giáo viên, theo dõi từng học sinh, lời nhắc gửi tới học sinh), **When** Guest xem phần đó, **Then** thấy nhãn "Sắp có" ở chính phần đó, kể cả ảnh đầu trang.
-2. **[AC-015-09]** **Given** gợi ý AI đang tắt, **When** Guest đọc toàn bộ trang, **Then** không có nội dung nào nói tới gợi ý AI.
-3. **[AC-015-10]** **Given** người dùng xem trang giới thiệu rồi vào app, **When** đọc tên sản phẩm, **Then** ở cả hai nơi đều là "IELTS Prep".
+1. **[AC5-US-AUTH-04]** **Given** một ảnh hoặc phần mô tả nói về tính năng chưa có trong app (màn Tổng quan của giáo viên, theo dõi từng học sinh, lời nhắc gửi tới học sinh), **When** Guest xem phần đó, **Then** thấy nhãn "Sắp có" ở chính phần đó, kể cả ảnh đầu trang.
+2. **[AC8-US-AUTH-04]** **Given** gợi ý AI đang tắt, **When** Guest đọc toàn bộ trang, **Then** không có nội dung nào nói tới gợi ý AI.
+3. **[AC9-US-AUTH-04]** **Given** người dùng xem trang giới thiệu rồi vào app, **When** đọc tên sản phẩm, **Then** ở cả hai nơi đều là "IELTS Prep".
 
 **History (US3):**
 - v1 (2026-12-31, Vũ): `CR-12` / `D-19` — khởi tạo.
+- v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề.
 
 ---
 
-### User Story 4 - Xem trang trên điện thoại (Priority: P3)
+### User Story 4 (US-AUTH-04) - Xem trang trên điện thoại (Priority: P3)
 
 Là một Guest mở trang từ link gửi qua điện thoại, tôi muốn đọc trang và mở được form, để không phải đợi tới lúc ngồi vào máy tính.
 
@@ -88,17 +91,18 @@ Là một Guest mở trang từ link gửi qua điện thoại, tôi muốn đ�
 
 **Acceptance Scenarios**:
 
-1. **[AC-015-11]** **Given** màn hình rộng 375 px, **When** Guest cuộn hết trang và mở form đăng nhập, **Then** không phải cuộn ngang, và mọi ô, nút của form đều bấm được.
+1. **[AC10-US-AUTH-04]** **Given** màn hình rộng 375 px, **When** Guest cuộn hết trang và mở form đăng nhập, **Then** không phải cuộn ngang, và mọi ô, nút của form đều bấm được.
 
 **History (US4):**
 - v1 (2026-12-31, Vũ): `CR-12` / `D-19` — khởi tạo.
+- v2 (2026-12-31, Quang): `CR-13` / `D-20` — đổi mã AC sang dạng `AC<n>-<US>` theo `user-stories.md` và ghi mã US ở tiêu đề.
 
 ---
 
 ### Edge Cases
 
 - Người đã đăng nhập mở thẳng `/login`: giữ cách xử lý hiện có, gồm cả trường hợp phòng thi yêu cầu đăng nhập lại.
-- Sai mật khẩu, email trùng, mật khẩu ngắn: giữ nguyên thông báo và vị trí báo lỗi theo `specs/001-auth` (`AC-001-02`, `AC-001-04`).
+- Sai mật khẩu, email trùng, mật khẩu ngắn: giữ nguyên thông báo và vị trí báo lỗi theo `specs/001-auth` (`AC2-US-AUTH-01`, `AC2-US-AUTH-02`).
 - Người dùng bật chế độ giảm chuyển động: nội dung hiện đủ mà không cần hiệu ứng cuộn.
 - Chỉ dùng bàn phím: mở form, chuyển ô, đóng form và đổi tab tính năng đều làm được.
 - Bấm nút Back của trình duyệt khi form đang mở: quay về trang giới thiệu, không rời sản phẩm.
@@ -135,10 +139,16 @@ Là một Guest mở trang từ link gửi qua điện thoại, tôi muốn đ�
 
 | Test case | Acceptance criteria |
 | --- | --- |
-| `TC-067` | `AC-015-01` đến `AC-015-05` |
-| `TC-068` | `AC-015-06`, `AC-015-07` |
-| `TC-069` | `AC-015-08` đến `AC-015-10` |
-| Test riêng, không thuộc TC nào | `AC-015-11` |
+| `TC-067` | `AC1-US-AUTH-04` |
+| `TC-068` | `AC4-US-AUTH-04` |
+| `TC-069` | `AC5-US-AUTH-04` |
+| `TC-083` | `AC2-US-AUTH-04` |
+| `TC-084` | `AC3-US-AUTH-04` |
+| `TC-085` | `AC6-US-AUTH-04` |
+| `TC-086` | `AC7-US-AUTH-04` |
+| `TC-087` | `AC8-US-AUTH-04` |
+| `TC-088` | `AC9-US-AUTH-04` |
+| `TC-089` | `AC10-US-AUTH-04` |
 
 ## History
 
@@ -146,3 +156,5 @@ Là một Guest mở trang từ link gửi qua điện thoại, tôi muốn đ�
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-31 | Vũ (Spec Kit) | Khởi tạo đặc tả trang giới thiệu và đăng nhập theo `CR-12` / `D-19`, task `T-082` (`AC-015-01..11`). |
 | 1.1 | 2026-12-31 | Vũ | Hoàn tất code và test của `T-082`; chuyển trạng thái đặc tả từ `Draft` sang `Implemented`. Tiêu chí nghiệm thu không đổi. |
+| 1.2 | 2026-12-31 | Quang | Áp dụng `CR-13` / `D-20`: dùng mã AC của `user-stories.md` (`AC<n>-<US>`) thay mã riêng `AC-015-xx`; ghi mã US ở tiêu đề User Story. Bảng mã cũ – mới: `docs/planning/ac-code-mapping.md`. Hành vi không đổi. |
+| 1.3 | 2027-01-01 | Quang | Áp dụng `CR-13` / `D-20`: mục Truy vết kiểm thử ghi mỗi TC một AC; `TC-067..069` thu hẹp, phần còn lại chuyển sang `TC-083..089`. Tiêu chí nghiệm thu không đổi. |

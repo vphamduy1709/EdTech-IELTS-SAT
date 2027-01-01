@@ -10,6 +10,7 @@ import { login as loginApi } from "./auth.api.ts";
 import { roleHome, safeNextPath } from "./roleHome.ts";
 import { type LoginFormValues, loginFormSchema } from "./validation.ts";
 
+// AC: AC1-US-AUTH-02, AC2-US-AUTH-02, AC4-US-AUTH-04
 export function LoginPage() {
   const navigate = useNavigate();
   const [params] = useSearchParams();

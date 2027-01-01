@@ -47,6 +47,7 @@ export function StudentResultPage({ attemptId }: { attemptId: string }) {
   return <StudentResultContent key={attemptId} attemptId={attemptId} />;
 }
 
+// AC: AC1-US-GRD-02, AC2-US-GRD-02, AC1-US-GRD-04, AC2-US-GRD-09
 function StudentResultContent({ attemptId }: { attemptId: string }) {
   const inRouter = useInRouterContext();
   const [revision, setRevision] = useState(0);

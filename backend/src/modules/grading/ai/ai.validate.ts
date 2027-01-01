@@ -27,6 +27,7 @@ const normalize = (text: string) =>
   text.normalize("NFC").replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
 
 /** NFR-SEC-04: trả null khi sai JSON, sai định dạng, band ngoài miền, hoặc trích dẫn không có trong bài. */
+// AC: AC2-US-GRD-05
 export function parseSuggestion(output: string, essay: string): AiSuggestion | null {
   let raw: unknown;
   try {

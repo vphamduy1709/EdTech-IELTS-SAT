@@ -110,6 +110,7 @@ const TABS = [
   },
 ];
 
+// AC: AC5-US-AUTH-04, AC8-US-AUTH-04
 export function FeatureTabs() {
   const [active, setActive] = useState(0);
   const list = useRef<HTMLDivElement>(null);

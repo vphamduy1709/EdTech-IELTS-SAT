@@ -5,6 +5,7 @@ const utc = z.iso.datetime().transform((value) => new Date(value).toISOString())
 const uuid = z.uuid().transform((value) => value.toLowerCase());
 
 export const assignmentQuerySchema = z.object({ classId: uuid.optional() });
+// AC: AC2-US-ASG-01
 export const createAssignmentSchema = z.strictObject({
   classId: uuid,
   examId: uuid,

@@ -77,7 +77,7 @@ async function setup(options: Partial<SyncQueueOptions> & { store?: DraftStore }
 }
 
 describe("SyncQueue (T-023 spike)", () => {
-  it("[NFR-REL-01] sends locally saved answers to the server within 10 seconds", async () => {
+  it("[TC-019][AC1-US-TAKE-05][NFR-REL-01] sends locally saved answers to the server within 10 seconds", async () => {
     const env = await setup();
     for (const n of [1, 2, 3, 4, 5]) await env.answer(`q-${n}`, `answer-${n}`);
     expect(env.queue.snapshot).toMatchObject({ phase: "scheduled", pending: 5 });
@@ -90,7 +90,7 @@ describe("SyncQueue (T-023 spike)", () => {
     expect(env.transport.requests).toHaveLength(1);
   });
 
-  it("[NFR-REL-02][AC-005-08] keeps answers on the device while offline and syncs them within 10 seconds of reconnecting", async () => {
+  it("[TC-020][AC2-US-TAKE-05][NFR-REL-02] keeps answers on the device while offline and syncs them within 10 seconds of reconnecting", async () => {
     const env = await setup();
     await env.answer("q-1", "A");
     await env.time.advance(1000);
@@ -111,7 +111,7 @@ describe("SyncQueue (T-023 spike)", () => {
     expect(env.queue.snapshot).toMatchObject({ phase: "idle", pending: 0 });
   });
 
-  it("[NFR-REL-02] treats failed requests as offline even when the browser still reports a connection, and retries with the same operationKey", async () => {
+  it("[TC-020][AC2-US-TAKE-05][NFR-REL-02] treats failed requests as offline even when the browser still reports a connection, and retries with the same operationKey", async () => {
     const env = await setup();
     env.transport.failNext("network", "network");
     await env.answer("q-1", "A");
@@ -152,7 +152,7 @@ describe("SyncQueue (T-023 spike)", () => {
     expect(env.transport.requests.map((request) => request.input.changes.map((change) => change.clientSeq))).toEqual([[1], [2]]);
   });
 
-  it("[FR-TAKE-07][NFR-SEC-01] stops and keeps the draft when the session expires or the attempt is closed", async () => {
+  it("[TC-076][AC3-US-AUTH-02][FR-TAKE-07][NFR-SEC-01] stops and keeps the draft when the session expires or the attempt is closed", async () => {
     const env = await setup();
     env.transport.failNext({ status: 401, code: "UNAUTHENTICATED" });
     await env.answer("q-1", "A");
@@ -178,7 +178,7 @@ describe("SyncQueue (T-023 spike)", () => {
     expect(env.transport.requests.map((request) => request.input.changes.length)).toEqual([2, 2, 1]);
   });
 
-  it("[FR-TAKE-07][NFR-REL-03] resumes unsynced answers left by a previous page load", async () => {
+  it("[TC-021][AC1-US-TAKE-06][FR-TAKE-07][NFR-REL-03] resumes unsynced answers left by a previous page load", async () => {
     const env = await setup();
     await env.store.saveChange(scope, "q-1", reading("from last session"), env.clock.stamp()!);
     await env.queue.resume();
@@ -187,7 +187,7 @@ describe("SyncQueue (T-023 spike)", () => {
     expect(env.committed()).toEqual([["q-1", "from last session"]]);
   });
 
-  it("[NFR-REL-03] sends a best-effort keepalive request on pagehide within the 64 KB limit", async () => {
+  it("[TC-180][AC1-US-TAKE-06][NFR-REL-03] sends a best-effort keepalive request on pagehide within the 64 KB limit", async () => {
     const env = await setup();
     await env.answer("q-1", "A");
     const essay = await env.store.saveChange(scope, "essay", { kind: "writing", essay: "word ".repeat(20_000) }, env.clock.stamp()!);

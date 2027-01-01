@@ -72,7 +72,9 @@ const draftPassage = z
 
 export const DEFAULT_MIN_WORDS = 250; // FR-EXM-03, BR-EXM-05
 
+// AC: AC2-US-EXM-01
 export const draftReadingSchema = z.object({ passages: z.array(draftPassage).max(3) }).strict();
+// AC: AC3-US-EXM-04
 export const draftWritingSchema = z
   .object({ prompt: text, minWords: z.number().int().min(1).default(DEFAULT_MIN_WORDS) })
   .strict();

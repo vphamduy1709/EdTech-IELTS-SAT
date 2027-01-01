@@ -12,6 +12,7 @@ import { type AiDeps, getSuggestionStatus, requestSuggestion } from "./ai.servic
 const aiRequestSchema = z.strictObject({ operationKey: z.string().min(1).max(128) });
 
 /** API-37/38 (FR-GRD-07, SHOULD). Cờ tắt → 404 FEATURE_DISABLED, sau khi xác thực (API contract §2). */
+// AC: AC4-US-GRD-05
 export function createAiRouter(deps: AiDeps): Router {
   const router = Router();
   const featureGate = (_req: Request, _res: Response, next: NextFunction) => {

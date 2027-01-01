@@ -57,11 +57,11 @@ jobs:
             if (/\bT-XXX\b/.test(text)) {
               errors.push("Vẫn còn placeholder `T-XXX` chưa điền trong mô tả PR.");
             }
-            if (!/Acceptance Criteria|\bAC-\d+\b/i.test(body)) {
-              errors.push("Thiếu mục Acceptance Criteria (`AC-1`, `AC-2`, ...) trong mô tả PR.");
+            if (!/Acceptance Criteria|\bAC\d+-US-[A-Z]+-\d{2}\b/i.test(body)) {
+              errors.push("Thiếu mục Acceptance Criteria (mã như `AC2-US-CLS-01`) trong mô tả PR.");
             }
-            if (body.includes("<mô tả tiêu chí nghiệm thu")) {
-              errors.push("Vẫn còn placeholder `<mô tả tiêu chí nghiệm thu ...>` chưa điền trong mục AC.");
+            if (body.includes("US-XXX-NN")) {
+              errors.push("Vẫn còn placeholder `AC1-US-XXX-NN` chưa điền trong mục AC.");
             }
 
             if (errors.length > 0) {

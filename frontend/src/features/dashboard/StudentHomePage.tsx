@@ -15,6 +15,7 @@ const shortDate = new Intl.DateTimeFormat("vi-VN", { day: "2-digit", month: "2-d
 const timeOfDay = new Intl.DateTimeFormat("vi-VN", { timeStyle: "short" });
 const assignmentPath = (id: string) => `/student/assignments/${id}`;
 
+// AC: AC1-US-DSH-01
 export function StudentHomePage() {
   const { user } = useAuth();
   const [revision, setRevision] = useState(0);

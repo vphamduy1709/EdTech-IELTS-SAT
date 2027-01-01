@@ -57,6 +57,7 @@ async function callWithDeadline(
   }
 }
 
+// AC: AC2-US-GRD-05
 async function runJob(job: AiJob, deps: AiDeps): Promise<Outcome> {
   const { provider, clock } = deps;
   const input = await loadWritingInput(job.orgId, job.targetId, prisma);
@@ -96,6 +97,7 @@ async function runJob(job: AiJob, deps: AiDeps): Promise<Outcome> {
 }
 
 /** Xử lý tối đa một job; trả false khi hàng đợi trống. */
+// AC: AC3-US-GRD-05
 export async function processNextJob(deps: AiDeps): Promise<boolean> {
   const now = await deps.clock.now(prisma);
   await expireJobs(prisma, now);

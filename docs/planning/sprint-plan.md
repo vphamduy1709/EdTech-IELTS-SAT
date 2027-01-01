@@ -67,7 +67,7 @@ Các task phát hành T-045 đến T-050 (UAT, bản v1.0, video, báo cáo) v�
 
 **Definition of Done**
 
-- Mọi FR và NFR MUST mới đạt tiêu chí nghiệm thu; TC-038 đến TC-058, TC-060 và TC-061 đạt.
+- Mọi FR và NFR MUST mới đạt tiêu chí nghiệm thu; TC-038 đến TC-058, TC-060 và TC-061 đạt, cùng các TC tách ra hoặc thêm theo `CR-13` cho cùng User Story (xem [`ac-code-mapping.md`](ac-code-mapping.md)).
 - TC-017 và TC-019 đến TC-022 đạt trên phòng thi thật.
 - Không còn lỗi Critical hoặc High; coverage nghiệp vụ từ 60%.
 - Mỗi PR có 1 review, 5 job CI xanh và truy vết đầy đủ.
@@ -166,3 +166,4 @@ T-028 và T-036 giữ dòng cũ ở mục 3; phần còn lại (2 SP và 5 SP) d
 | T-080 | S3M |  |  | F03 | (SHOULD) Gắn nhãn bản đồ, sơ đồ | Sprint 3 (mới), hàng đợi SHOULD | FR-EXM-14 |  | SHOULD | Backend | Vũ |  | 3.0 | Low | Not Started |  |  |  | Đạt TC-064 | Merge qua Pull Request có 1 review, CI xanh; unit và integration test pass; tài liệu API cập nhật; quyền được kiểm tra phía server |
 | T-081 | S3M |  |  | F05 | (SHOULD) Tự xóa bản ghi sau 90 ngày | Sprint 3 (mới), hàng đợi SHOULD | N/A | NFR-SEC-07 | SHOULD | Backend | Vũ |  | 3.0 | Low | Not Started |  |  |  | Đạt TC-066 | Merge qua Pull Request có 1 review, CI xanh; unit và integration test pass; tài liệu API cập nhật; quyền được kiểm tra phía server |
 | T-082 | S3M |  |  | F01 | (SHOULD) Trang giới thiệu và đăng nhập mới | Sprint 3 (mới), hàng đợi SHOULD; trang giới thiệu ở `/`, form đăng nhập và đăng ký mở ngay trên trang | FR-AUTH-04 |  | SHOULD | Frontend | Vũ |  | 3.0 | Low | Done |  |  | T-014, T-015 | Đạt TC-067, TC-068, TC-069 | Merge qua Pull Request có review, CI xanh; giao diện khớp wireframe và nối API thật; chạy trên Chrome, Edge, Firefox từ 1280 × 720 |
+| T-083 | S3M |  |  | F11 | Tách AC, TC và test theo quy tắc 1 TC – 1 AC | `CR-13`: thêm AC luồng lỗi, tách TC, gắn lại mã trên test, siết script truy vết; không đổi tính năng | N/A | NFR-MNT-01 | SHOULD | QA/Testing | Quang |  | 0.0 | Medium | In Progress |  |  |  | Mỗi AC trong phạm vi có ít nhất 1 TC; mỗi TC có tối đa 1 AC; `check-traceability.mjs` đạt | Merge qua Pull Request có review, CI xanh; tài liệu và test khớp nhau |

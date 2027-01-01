@@ -13,6 +13,7 @@ export function AssignmentSubmissionsPage() {
   return <Submissions key={assignmentId} assignmentId={assignmentId} />;
 }
 
+// AC: AC1-US-ASG-04
 function Submissions({ assignmentId }: { assignmentId: string }) {
   const [page, setPage] = useState(1);
   const [revision, setRevision] = useState(0);

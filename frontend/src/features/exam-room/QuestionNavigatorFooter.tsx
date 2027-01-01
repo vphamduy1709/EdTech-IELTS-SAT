@@ -11,6 +11,7 @@ interface QuestionNavigatorFooterProps {
   onNavigate: (number: number) => void;
 }
 
+// AC: AC1-US-TAKE-02, AC2-US-TAKE-02
 export function QuestionNavigatorFooter({ numbers, answeredQuestions, flags, active, total, previous, next, onNavigate }: QuestionNavigatorFooterProps) {
   return (
     <nav className="exam-footer" aria-label="Điều hướng câu hỏi">

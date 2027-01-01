@@ -35,6 +35,7 @@ function validMapping(scale: ReadingBandScaleSnapshot): boolean {
 }
 
 /** Grade frozen answers only; caller owns authorization, persistence and release guarding. */
+// AC: AC1-US-GRD-01
 export function scoreReading(
   questions: readonly ReadingQuestionSnapshot[],
   answers: readonly ReadingAnswerSnapshot[],

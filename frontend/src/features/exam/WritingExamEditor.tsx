@@ -15,6 +15,7 @@ interface Props {
 }
 
 /** Đề Writing Task 2: đề bài + số từ tối thiểu, kèm khung "Học sinh sẽ thấy" (BR-EXM-05). */
+// AC: AC1-US-EXM-04
 export function WritingExamEditor({ value, locked, promptIssue, minWordsIssue, onChange }: Props) {
   const minWords = Number.parseInt(value.minWords, 10);
   const shownMin = Number.isInteger(minWords) && minWords > 0 ? minWords : DEFAULT_MIN_WORDS;

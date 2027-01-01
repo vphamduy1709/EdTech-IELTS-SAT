@@ -10,6 +10,7 @@ interface SplitPaneProps {
   rightLabel: string;
 }
 
+// AC: AC1-US-TAKE-02
 export function SplitPane({ left, right, leftLabel, rightLabel }: SplitPaneProps) {
   const container = useRef<HTMLDivElement>(null);
   const drag = useRef<{ pointerId: number; offset: number } | null>(null);

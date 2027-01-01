@@ -13,6 +13,7 @@ interface Props {
 const TRUTH_LABELS = { TRUE: "TRUE", FALSE: "FALSE", YES: "YES", NO: "NO", NOT_GIVEN: "NOT GIVEN" } as const;
 
 /** Form nhập theo dạng câu (FR-EXM-02, UC-04 bước 4). */
+// AC: AC1-US-EXM-02
 export function QuestionTypeEditor(props: Props) {
   switch (props.question.type) {
     case "MULTIPLE_CHOICE":

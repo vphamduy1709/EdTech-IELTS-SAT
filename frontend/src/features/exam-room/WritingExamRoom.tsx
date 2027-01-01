@@ -5,6 +5,7 @@ import { SplitPane } from "./SplitPane.tsx";
 import { writingExam } from "./mockData.ts";
 import { saveIndicatorOf, type AutosaveController } from "./storage/useAutosave.ts";
 
+// AC: AC1-US-TAKE-03
 export function WritingExamRoom({ candidateName, autosave, exam = mockWritingModel, durationSeconds = writingExam.durationSeconds, live }: {
   candidateName: string;
   autosave?: AutosaveController;
@@ -23,6 +24,7 @@ export function WritingExamRoom({ candidateName, autosave, exam = mockWritingMod
   const wordsRemaining = Math.max(0, minWords - words);
   const minutes = Math.round(durationSeconds / 60);
 
+  // AC: AC4-US-TAKE-06
   // Bản canonical mới hơn từ server (ví dụ học sinh viết tiếp ở máy khác): áp vào giao diện.
   const remote = autosave?.remote;
   useEffect(() => {

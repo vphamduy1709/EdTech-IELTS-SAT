@@ -11,6 +11,7 @@ interface AppLayoutProps {
   children: ReactNode;
 }
 
+// AC: AC9-US-AUTH-04
 export function AppLayout({ title, children }: AppLayoutProps) {
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
@@ -30,6 +31,7 @@ export function AppLayout({ title, children }: AppLayoutProps) {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [menuOpen]);
 
+  // AC: AC1-US-AUTH-02, AC4-US-AUTH-02
   const onLogout = async () => {
     if (user?.role === "STUDENT") {
       // Bài làm còn lưu trên máy: đồng bộ trước, cảnh báo nếu vẫn còn thay đổi chưa lên được, rồi xóa khỏi máy.

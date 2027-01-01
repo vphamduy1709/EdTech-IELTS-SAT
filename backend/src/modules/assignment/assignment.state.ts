@@ -1,10 +1,12 @@
 import type { StudentAttempt, SubmissionAttempt } from "./ports.js";
 
 /** Cổng tạo Attempt lần đầu, gồm cả đúng thời điểm mở và đúng deadline. */
+// AC: AC1-US-ASG-02
 export function isAssignmentStartOpen(opensAt: Date, deadline: Date, serverNow: Date) {
   return opensAt <= serverNow && serverNow <= deadline;
 }
 
+// AC: AC1-US-ASG-03
 export function assignmentState(
   window: { opensAt: Date; dueAt: Date },
   serverNow: Date,

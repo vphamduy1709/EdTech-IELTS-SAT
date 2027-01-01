@@ -38,6 +38,7 @@ function toStudentAssignment(
   };
 }
 
+// AC: AC1-US-ASG-01, AC2-US-ASG-01, AC3-US-ASG-01, AC4-US-ASG-01
 export async function createAssignment(user: AuthUser, input: AssignmentInput, tx: Prisma.TransactionClient) {
   const { cls } = await lockOwnedClass(user, input.classId, tx);
   if (cls.status !== "active") throw errors.classArchived("Lớp đã lưu trữ, không thể giao bài mới.");
@@ -106,6 +107,7 @@ export async function listClassDashboardAssignments(orgId: string, classId: stri
   });
 }
 
+// AC: AC1-US-ASG-03, AC2-US-ASG-02
 export function listAssignments(
   user: AuthUser, opts: Page & { classId?: string }, port: AssignmentAttemptPort,
 ) {
@@ -195,6 +197,7 @@ export function getAssignment(user: AuthUser, id: string, port: AssignmentAttemp
   }, READ_SNAPSHOT);
 }
 
+// AC: AC1-US-ASG-04
 export function listSubmissions(user: AuthUser, id: string, page: Page, port: AssignmentAttemptPort) {
   return prisma.$transaction(async (db) => {
     const { row } = await loadAssignment(user, id, db);

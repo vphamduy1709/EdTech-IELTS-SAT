@@ -11,6 +11,7 @@ type Db = Prisma.TransactionClient | typeof prisma;
  */
 
 /** Teacher sở hữu lớp này (classes.owner_id = me). */
+// AC: AC2-US-AUTH-03
 export async function loadOwnedClass(user: AuthUser, classId: string, db: Db = prisma): Promise<Class> {
   const cls = await db.class.findFirst({
     where: { id: classId, orgId: user.orgId, ownerId: user.id },
@@ -98,6 +99,7 @@ export async function listActiveClassStudents(classId: string, db: Prisma.Transa
 }
 
 /** Người xem lớp: owner, hoặc student đang ghi danh (removed_at IS NULL); lớp archived vẫn đọc được. */
+// AC: AC1-US-AUTH-03, AC1-US-CLS-04
 export async function loadViewableClass(user: AuthUser, classId: string): Promise<Class> {
   const cls = await prisma.class.findFirst({
     where: { id: classId, orgId: user.orgId },

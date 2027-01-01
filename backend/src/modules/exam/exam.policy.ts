@@ -58,6 +58,7 @@ export async function lockAssignmentExam(user: AuthUser, examId: string, tx: Pri
   return { ...exam, now, totalQuestions: exam._count.questions };
 }
 
+// AC: AC3-US-EXM-05
 export function lockAssignedContent(
   examId: string, now: Date, bandScaleId: string | null, tx: Prisma.TransactionClient,
 ) {

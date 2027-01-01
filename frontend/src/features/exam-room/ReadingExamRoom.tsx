@@ -55,6 +55,7 @@ function QuestionInput({ question, value, onChange }: {
   );
 }
 
+// AC: AC1-US-TAKE-02, AC2-US-TAKE-02
 export function ReadingExamRoom({ candidateName, autosave, exam = mockReadingModel, durationSeconds = readingExam.durationSeconds, live }: {
   candidateName: string;
   autosave?: AutosaveController;
@@ -91,6 +92,7 @@ export function ReadingExamRoom({ candidateName, autosave, exam = mockReadingMod
   const position = allQuestions.indexOf(active);
   const answeredQuestions = new Set(allQuestions.filter((number) => answers[number]?.trim()));
 
+  // AC: AC4-US-TAKE-06
   // Bản canonical mới hơn từ server (ví dụ học sinh sửa ở máy khác): áp vào giao diện.
   const remote = autosave?.remote;
   useEffect(() => {

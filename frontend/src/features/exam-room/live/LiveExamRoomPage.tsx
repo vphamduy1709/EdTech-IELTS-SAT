@@ -34,6 +34,7 @@ type PageState =
 /** Lỗi khi mở bài: quay về trang "Trước khi thi" với thông báo tương ứng. */
 export type StartErrorCode = "REAUTH_REQUIRED" | "ASSIGNMENT_NOT_OPEN" | "ATTEMPT_CLOSED" | "ATTEMPT_EXPIRED" | "CLASS_ARCHIVED" | "UNAVAILABLE";
 
+// AC: AC6-US-TAKE-01
 function startErrorOf(error: unknown): StartErrorCode {
   if (error instanceof SyncTransportError && error.code) {
     const known: StartErrorCode[] = ["REAUTH_REQUIRED", "ASSIGNMENT_NOT_OPEN", "ATTEMPT_CLOSED", "ATTEMPT_EXPIRED", "CLASS_ARCHIVED"];
@@ -49,6 +50,7 @@ export function LiveExamRoomPage() {
   return <LiveExamRoom key={`${user.id}:${assignmentId}`} assignmentId={assignmentId} user={user} />;
 }
 
+// AC: AC6-US-TAKE-01, AC7-US-TAKE-01
 function LiveExamRoom({ assignmentId, user }: { assignmentId: string; user: AuthUser }) {
   const navigate = useNavigate();
   const [state, setState] = useState<PageState>({ phase: "starting" });
@@ -113,6 +115,7 @@ function LiveExamRoom({ assignmentId, user }: { assignmentId: string; user: Auth
   return <LiveExamSession session={state.session} receivedAt={state.receivedAt} user={user} onFinished={finish} />;
 }
 
+// AC: AC3-US-TAKE-01
 function LiveExamSession({ session, receivedAt, user, onFinished }: {
   session: AttemptSession;
   receivedAt: number;
@@ -140,6 +143,7 @@ function LiveExamSession({ session, receivedAt, user, onFinished }: {
   const inFlight = useRef<Promise<void> | null>(null);
   const submitKey = useRef<{ key: string; signature: string } | null>(null);
 
+  // AC: AC5-US-TAKE-07
   const finishOnce = useCallback(async (result: Finished) => {
     if (finished.current) return;
     finished.current = true;
@@ -148,6 +152,7 @@ function LiveExamSession({ session, receivedAt, user, onFinished }: {
     onFinished(result, skill);
   }, [clear, onFinished, skill]);
 
+  // AC: AC1-US-TAKE-07, AC2-US-TAKE-07, AC6-US-TAKE-07
   const submit = useCallback((type: "MANUAL" | "AUTO"): Promise<void> => {
     if (inFlight.current) return inFlight.current;
     const run = (async () => {
@@ -179,6 +184,7 @@ function LiveExamSession({ session, receivedAt, user, onFinished }: {
     return inFlight.current;
   }, [attemptId, pendingChanges, finishOnce]);
 
+  // AC: AC6-US-TAKE-08
   // Hết giờ theo đồng hồ server: khóa bài và tự nộp bằng bản lưu cuối (FR-TAKE-09, NFR-TIME-02).
   // Thử lại tới hết 30 giây ân hạn; quá ân hạn thì job phía server đóng bài bằng bản đã đồng bộ.
   useEffect(() => {
@@ -204,6 +210,7 @@ function LiveExamSession({ session, receivedAt, user, onFinished }: {
     };
   }, [timeUp, autosave.status, deadline.closeAt, finishOnce, submit]);
 
+  // AC: AC7-US-TAKE-08
   // Server báo bài đã đóng (ví dụ đã nộp ở thiết bị khác): dừng phòng thi.
   useEffect(() => {
     if (autosave.blocked === "closed") void finishOnce({ kind: "closed", attemptId });
@@ -213,6 +220,7 @@ function LiveExamSession({ session, receivedAt, user, onFinished }: {
   const onTimeUp = useCallback(() => setTimeUp(true), []);
   const submitManual = useCallback(() => submit("MANUAL"), [submit]);
 
+  // AC: AC3-US-AUTH-02
   const relogin = useCallback(() => {
     // Không xóa bản nháp: đăng nhập lại đúng tài khoản thì phòng thi khôi phục và đồng bộ tiếp (ADR §5).
     navigate(`/login?reauth=1&next=${encodeURIComponent(location.pathname)}`, { replace: true });
@@ -252,6 +260,7 @@ function LiveExamSession({ session, receivedAt, user, onFinished }: {
 
 const timeFormat = new Intl.DateTimeFormat("vi-VN", { hour: "2-digit", minute: "2-digit" });
 
+// AC: AC5-US-TAKE-07, AC6-US-TAKE-08, AC7-US-TAKE-08
 function LiveExamFinished({ finished, skill, detailPath }: { finished: Finished; skill: "Reading" | "Writing"; detailPath: string }) {
   const closedAttemptId = finished.kind === "closed" ? finished.attemptId : null;
   const [closedResult, setClosedResult] = useState<StudentResult | null>(null);

@@ -52,6 +52,7 @@ function answerValue(question: ReadingQuestionSnapshot, response: Prisma.JsonVal
  * and AttemptAnswer.is_correct/score). Cluster A holds the attempt lock, freezes the
  * submitted answers and owns this transaction for both API-30 and auto-close.
  */
+// AC: AC1-US-GRD-01, AC2-US-GRD-01
 export const readingGrader: ReadingGraderPort = {
   async gradeSubmittedReading({ attemptId, orgId, examId }, tx) {
     const attempt = await tx.attempt.findFirst({

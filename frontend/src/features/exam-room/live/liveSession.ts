@@ -18,6 +18,7 @@ export interface LocalDeadline {
  * còn lại = endsAt − serverNow, tính từ lúc nhận phản hồi. Không dùng giờ máy nên chỉnh đồng hồ máy không đổi được
  * thời gian còn lại; trễ mạng chỉ làm đồng hồ về 0 sớm hơn một chút (an toàn với cutoff của server).
  */
+// AC: AC2-US-TAKE-01, AC3-US-TAKE-01
 export function localDeadlineOf(timing: AttemptTiming, receivedAt: number): LocalDeadline {
   const serverNow = Date.parse(timing.serverNow);
   return {
@@ -28,6 +29,7 @@ export function localDeadlineOf(timing: AttemptTiming, receivedAt: number): Loca
 }
 
 /** AnswerSnapshot (API-28/31) → DraftAnswer theo dạng đề. */
+// AC: AC1-US-TAKE-06, AC2-US-TAKE-06
 export function draftsFromSnapshots(exam: ExamModel, snapshots: readonly AnswerSnapshot[]): Map<string, DraftAnswer> {
   const drafts = new Map<string, DraftAnswer>();
   for (const snapshot of snapshots) {
@@ -39,5 +41,6 @@ export function draftsFromSnapshots(exam: ExamModel, snapshots: readonly AnswerS
 }
 
 /** Chữ ký của một lần nộp: giữ operationKey khi thử lại cùng nội dung (API contract §2), đổi key khi nội dung khác. */
+// AC: AC3-US-TAKE-07
 export const submitSignatureOf = (type: "MANUAL" | "AUTO", changes: readonly AnswerChange[]) =>
   `${type}|${changes.map((change) => `${change.clientId}:${change.clientSeq}`).join(",")}`;

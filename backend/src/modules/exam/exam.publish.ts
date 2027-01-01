@@ -76,6 +76,7 @@ function checkGroup(group: Group, path: string): ErrorDetail[] {
   return details;
 }
 
+// AC: AC1-US-EXM-05, AC2-US-EXM-04
 export function findPublishErrors(exam: TeacherExam): ErrorDetail[] {
   if (exam.skill === "WRITING") {
     return isBlank(exam.prompt) ? [{ path: "/prompt", code: "REQUIRED", message: "Đề bài không được rỗng." }] : [];
