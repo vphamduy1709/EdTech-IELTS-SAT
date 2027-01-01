@@ -33,8 +33,10 @@ const SCENARIO_LINE_RE = /^\s*\d+\.\s+(?:\*\*\[([^\]]+)\]\*\*\s|\*\*Given\*\*)/;
 const US_FILE_RE = /^(US-[A-Z]+-\d{2})-[a-z0-9-]+\.test\.tsx?$/;
 const UC_DIR_RE = /^(UC-\d{2})-[a-z0-9-]+$/;
 const E2E_FILE_RE = /^UC-\d{2}-[a-z0-9-]+\.spec\.ts$/;
-// smoke không thuộc Use Case nào; student-home thuộc UC-09, chưa đổi tên (CR-13).
-const E2E_NAME_EXCEPTIONS = new Set(["smoke.spec.ts", "student-home.spec.ts"]);
+// smoke không thuộc Use Case nào.
+const E2E_NAME_EXCEPTIONS = new Set(["smoke.spec.ts"]);
+// Lời gọi it/test kèm tiêu đề, gồm cả it.each([...])("...").
+const TEST_TITLE_RE = /^[ \t]*(?:it|test)(?:\(|\.each\b[\s\S]*?\)\()\s*(["'`])((?:\\.|(?!\1)[\s\S])*)\1/gm;
 const FORBIDDEN_SKIP_OR_ONLY_RE =
   /\b(it|test|describe)\.(skip|only|fixme)\s*\(|\b(xit|xtest|xdescribe|fit|fdescribe)\s*\(/;
 
@@ -66,7 +68,10 @@ function splitRow(line) {
 const listCell = (cell = "") => (cell === "—" ? [] : cell.split(",").map((item) => item.trim()).filter(Boolean));
 const sameSet = (a, b) => a.length === b.length && new Set([...a, ...b]).size === a.length;
 
-/** Cột Related AC của bảng test case phải khớp `acs` trong traceability.json và mã trong user-stories.md. */
+/**
+ * Cột Related AC của bảng test case phải khớp `ac` trong traceability.json và mã trong user-stories.md.
+ * Một TC có tối đa một AC (CR-14); TC của story chưa cấp mã được ghi nhiều AC khi còn pending.
+ */
 function checkRelatedAcColumn(byId, issued, uncoded, errors) {
   const rows = fs.readFileSync(qaDocPath, "utf8").split(/\r?\n/).filter((l) => l.startsWith("|")).map(splitRow);
   const col = rows.find((r) => r[0] === "Test Case ID")?.indexOf("Related AC") ?? -1;
@@ -78,7 +83,6 @@ function checkRelatedAcColumn(byId, issued, uncoded, errors) {
     const [tc] = row;
     if (!row[col]) errors.push(`testing-and-quality.md: ${tc} has an empty Related AC cell (use — when no AC applies).`);
     const items = listCell(row[col]);
-    const coded = items.filter((item) => AC_ID_RE.test(item));
     for (const item of items) {
       const old = item.match(UNCODED_AC_RE);
       if (!(old ? uncoded.get(old[1])?.has(old[2]) : issued.has(item))) {
@@ -86,8 +90,14 @@ function checkRelatedAcColumn(byId, issued, uncoded, errors) {
       }
     }
     const entry = byId.get(tc);
-    if (entry?.status === "implemented" && !sameSet(coded, entry.acs ?? [])) {
-      errors.push(`testing-and-quality.md: Related AC of ${tc} is [${coded.join(", ")}], but \`acs\` in traceability.json is [${(entry.acs ?? []).join(", ")}].`);
+    if (!entry) continue;
+    if (entry.status === "pending" && entry.ac === undefined) {
+      if (items.some((item) => AC_ID_RE.test(item))) errors.push(`${tc} has a coded AC in Related AC, so traceability.json needs \`ac\`.`);
+      continue;
+    }
+    if (items.length > 1) errors.push(`testing-and-quality.md: ${tc} lists ${items.length} ACs; one test case checks at most one AC, so split it.`);
+    if ((items[0] ?? null) !== (entry.ac ?? null)) {
+      errors.push(`testing-and-quality.md: Related AC of ${tc} is ${items[0] ?? "—"}, but \`ac\` in traceability.json is ${entry.ac ?? "null"}.`);
     }
   }
 }
@@ -397,8 +407,6 @@ function main() {
 
   // Đọc tag trên tiêu đề test: [TC-xxx] và [AC<n>-US-...] phải nằm ở it/test, không ở describe.
   const testFiles = CODE_TEST_DIRS.flatMap(collectTestFiles);
-  // TC -> AC đứng cùng tiêu đề; exact là các AC ở test chỉ gắn một TC nên chắc chắn thuộc TC đó.
-  const tcAcs = new Map();
   for (const relTest of testFiles) {
     const content = fs.readFileSync(path.join(repoRoot, relTest), "utf8");
     const fileUs = checkTestFileName(relTest, stories, errors);
@@ -407,6 +415,15 @@ function main() {
 
     for (const old of new Set(content.match(OLD_AC_TAG_RE) ?? [])) {
       errors.push(`${relTest} still uses the old code ${old}; see docs/planning/ac-code-mapping.md.`);
+    }
+
+    const isE2e = relTest.startsWith("e2e/");
+    if (isE2e || fileUs) {
+      for (const match of content.matchAll(TEST_TITLE_RE)) {
+        if (/^(\[TC-\d{3}\]|\[TECH\])/.test(match[2])) continue;
+        const line = content.slice(0, match.index).split("\n").length;
+        errors.push(`${relTest}:${line} must start with [TC-xxx], or [TECH] for a technical test.`);
+      }
     }
 
     for (const { line, isDescribe, tags } of parseTaggedTitles(content)) {
@@ -420,7 +437,17 @@ function main() {
         errors.push(`${relTest}:${line} puts ${[...tcs, ...acs].join(", ")} on a describe; put them on each it/test.`);
         continue;
       }
-      if (!E2E_NAME_EXCEPTIONS.has(path.basename(relTest)) && tags.slice(0, tcs.length + acs.length).join() !== [...tcs, ...acs].join()) {
+      if (tags.includes("TECH")) errors.push(`${relTest}:${line} is [TECH], so it must not carry TC or AC tags.`);
+      if (!isE2e && (tcs.length > 1 || acs.length > 1)) {
+        errors.push(`${relTest}:${line} carries ${[...tcs, ...acs].join(", ")}; a unit or integration test has one TC and its AC, so split it.`);
+      }
+      if (acs.length > 0 && tcs.length === 0) errors.push(`${relTest}:${line} tags ${acs.join(", ")} without a [TC-xxx].`);
+      // AC trên test phải đúng bằng AC của các TC được khai.
+      const expected = [...new Set(tcs.map((tc) => byId.get(tc)?.ac).filter(Boolean))];
+      if (tcs.length > 0 && !sameSet(acs, expected)) {
+        errors.push(`${relTest}:${line} tags [${acs.join(", ")}], but the ACs of ${tcs.join(", ")} are [${expected.join(", ")}].`);
+      }
+      if (tags.slice(0, tcs.length + acs.length).join() !== [...tcs, ...acs].join()) {
         errors.push(`${relTest}:${line} must start with [TC-xxx] tags, then [AC<n>-US-...] tags.`);
       }
       if (fileUs && acs.length > 0 && !acs[0].endsWith(`-${fileUs}`)) {
@@ -432,11 +459,6 @@ function main() {
       }
       for (const tc of tcs) {
         fileTcs.add(tc);
-        if (!tcAcs.has(tc)) tcAcs.set(tc, { all: new Set(), exact: new Set() });
-        for (const ac of acs) {
-          tcAcs.get(tc).all.add(ac);
-          if (tcs.length === 1) tcAcs.get(tc).exact.add(ac);
-        }
       }
     }
 
@@ -457,19 +479,22 @@ function main() {
 
   const codeAcs = checkCodeAcComments(issued, acById, errors);
 
-  // `acs` của mỗi TC trong traceability.json phải khớp với tag trên tiêu đề test.
+  // `ac` của mỗi TC là một mã đã cấp hoặc null; mỗi AC có mã phải có ít nhất một TC.
+  const acsWithTc = new Set();
   for (const entry of byId.values()) {
-    const found = tcAcs.get(entry.id) ?? { all: new Set(), exact: new Set() };
-    if (entry.status === "implemented" && !Array.isArray(entry.acs)) {
-      errors.push(`${entry.id} is implemented but has no \`acs\` list (use [] when it covers no acceptance criterion).`);
+    if (entry.acs !== undefined) errors.push(`${entry.id} uses \`acs\`; write \`ac\` with one code or null (CR-14).`);
+    if (entry.ac === undefined) {
+      if (entry.status !== "pending") errors.push(`${entry.id} is ${entry.status} but has no \`ac\` (use null when it covers no acceptance criterion).`);
+      continue;
     }
-    const acs = entry.acs ?? [];
-    for (const ac of acs) {
-      if (!found.all.has(ac)) errors.push(`${entry.id} lists ${ac} in \`acs\`, but no test title has both tags.`);
+    if (entry.ac === null) continue;
+    if (typeof entry.ac !== "string" || !issued.has(entry.ac)) {
+      errors.push(`${entry.id} has \`ac\` ${JSON.stringify(entry.ac)}, which is not one code defined in user-stories.md.`);
     }
-    for (const ac of found.exact) {
-      if (!acs.includes(ac)) errors.push(`A test is tagged [${entry.id}][${ac}], but \`acs\` of ${entry.id} does not list ${ac}.`);
-    }
+    acsWithTc.add(entry.ac);
+  }
+  for (const ac of issued) {
+    if (!acsWithTc.has(ac)) errors.push(`${ac} has no test case in traceability.json.`);
   }
 
   // Validate optional acStatus overrides (manual / pending) in traceability.json
