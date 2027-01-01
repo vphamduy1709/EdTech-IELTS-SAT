@@ -13,7 +13,7 @@ describe("[FR-GRD-04] BR-GRD-04 Writing", () => {
     expect(writingBand(scores)).toBe(expected);
   });
 
-  it.each([-0.5, 9.5, 6.25, "6", true])("[TC-028] rejects %j", (score) => {
+  it.each([-0.5, 9.5, 6.25, "6", true])("[TC-210][AC3-US-GRD-03] rejects %j", (score) => {
     expect(() => parseRubric({ scores: [{ criterion: "LR", score, comment: "" }] }, false)).toThrow();
   });
 });

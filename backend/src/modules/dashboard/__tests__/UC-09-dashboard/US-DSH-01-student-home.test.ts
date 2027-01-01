@@ -1,15 +1,15 @@
 import { randomUUID } from "node:crypto";
 import request from "supertest";
 import { describe, expect, it } from "vitest";
-import { createApp } from "../../../app.js";
-import { prisma } from "../../../shared/db/prisma.js";
-import { createUser, loginCookie, resetDb } from "../../../test/db.js";
-import { emptyAttemptPort, type StudentAttempt } from "../../assignment/ports.js";
+import { createApp } from "../../../../app.js";
+import { prisma } from "../../../../shared/db/prisma.js";
+import { createUser, loginCookie, resetDb } from "../../../../test/db.js";
+import { emptyAttemptPort, type StudentAttempt } from "../../../assignment/ports.js";
 
 const PATH = "/api/v1/dashboard/student-home";
 
-describe("[FR-DSH-01] API-39", () => {
-  it("kiểm tra phiên, vai trò và phạm vi ghi danh kể cả lớp đã lưu trữ", async () => {
+describe("[UC-09][US-DSH-01][FR-DSH-01] trang chủ học sinh (API-39)", () => {
+  it("[TC-225][AC2-US-DSH-01] kiểm tra phiên, vai trò và phạm vi ghi danh kể cả lớp đã lưu trữ", async () => {
     await resetDb();
     const attempts: StudentAttempt[] = [];
     const app = createApp({

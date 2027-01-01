@@ -7,7 +7,7 @@ import { readingGrader } from "../../reading-grade.service.js";
 import { setupReading } from "../reading-helpers.js";
 
 describe("[UC-06][US-TAKE-08][FR-TAKE-09] tự đóng bài Reading và chấm bằng cùng bộ chấm", () => {
-  it("[TC-025][AC1-US-TAKE-08][AC4-US-TAKE-07] auto-closes through the same adapter, counts missing answers, and does not invent answer rows", async () => {
+  it("[TC-023][AC1-US-TAKE-08] auto-closes through the same adapter, counts missing answers, and does not invent answer rows", async () => {
     const { s, t0, session } = await setupReading();
     await prisma.attemptAnswer.create({
       data: { attemptId: session.attemptId, questionId: s.questionIds.mcq, response: { choice: "A" },

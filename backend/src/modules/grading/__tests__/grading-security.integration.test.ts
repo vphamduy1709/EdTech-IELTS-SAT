@@ -7,7 +7,7 @@ import { prisma } from "../../../shared/db/prisma.js";
 import { TEST_PASSWORD } from "../../../test/db.js";
 import { at, baseTime, ORIGIN, setupAssignment, start, submit } from "../../attempt/__tests__/fixtures.js";
 
-it("[TC-004][NFR-SEC-01] protects login and grading logs and rejects expired sessions", async () => {
+it("[TC-004][AC1-US-AUTH-01][NFR-SEC-01] protects login and grading logs and rejects expired sessions", async () => {
   const spies = (["log", "info", "warn", "error", "debug"] as const)
     .map(method => vi.spyOn(console, method).mockImplementation(() => undefined));
   try {

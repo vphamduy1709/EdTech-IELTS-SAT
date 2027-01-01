@@ -4,7 +4,8 @@ import { at, baseTime, setupAssignment, start, submit } from "../../../attempt/_
 import { resultPath, get } from "../result-helpers.js";
 
 describe("[UC-07][US-GRD-04][FR-GRD-05][NFR-SEC-02] học sinh chỉ thấy điểm Writing sau khi công bố", () => {
-  it("[TC-026][AC1-US-GRD-04] shows Writing pending without draft values and published rubric only after publication", async () => {
+  /** Bài Writing đã nộp, giáo viên mới lưu nháp một tiêu chí. */
+  async function draftGraded() {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     const opened = await start(s);
@@ -15,9 +16,18 @@ describe("[UC-07][US-GRD-04][FR-GRD-05][NFR-SEC-02] học sinh chỉ thấy đi�
       data: { attemptId, questionId: s.questionIds.essay, graderId: s.teacher.id, status: "draft",
         items: { create: [{ criterion: "TR", band: 7, comment: "Draft secret" }] } },
     });
+    return { t0, s, attemptId, grade };
+  }
+
+  it("[TC-029][AC1-US-GRD-04] shows Writing pending without draft values", async () => {
+    const { s, attemptId } = await draftGraded();
     const pending = await get(s, resultPath(attemptId));
     expect(pending.body.data).toEqual({ attemptId, skill: "WRITING", status: "SUBMITTED" });
     expect(JSON.stringify(pending.body)).not.toContain("Draft secret");
+  });
+
+  it("[TC-211][AC1-US-GRD-04] shows the published rubric after publication", async () => {
+    const { t0, s, attemptId, grade } = await draftGraded();
     await prisma.grade.update({ where: { id: grade.id }, data: {
       status: "published", overallBand: 6.5, publishedAt: at(t0, 6),
       items: { create: [

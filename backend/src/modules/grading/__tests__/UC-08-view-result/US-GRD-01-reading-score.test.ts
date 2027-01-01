@@ -5,38 +5,54 @@ import { at, OPTION_A, readingChange, status, submit } from "../../../attempt/__
 import { seedScale, setupReading } from "../reading-helpers.js";
 
 describe("[UC-08][US-GRD-01][FR-GRD-01] chấm Reading ngay khi nộp", () => {
-  it("[TC-025][AC1-US-GRD-01][AC2-US-GRD-01][AC2-US-TAKE-07] grades a manual submission, exposes only the aggregate and replays without scoring twice", async () => {
+  /** Nộp tay 3 câu: trắc nghiệm đúng, TFNG sai, điền từ đúng. */
+  async function submitReading() {
     const { s, t0, session } = await setupReading();
     s.time.set(at(t0, 5));
-    const operationKey = randomUUID();
-    const changes = [
-      readingChange(session.anchorToken, s.questionIds.mcq, 60_000, OPTION_A, 1),
-      readingChange(session.anchorToken, s.questionIds.tfng, 60_000, "FALSE", 2),
-      readingChange(session.anchorToken, s.questionIds.gap, 60_000, "  ZEBRACROSSING  ", 3),
-    ];
-    const result = await submit(s, session.attemptId, { operationKey, changes });
+    const body = {
+      operationKey: randomUUID(),
+      changes: [
+        readingChange(session.anchorToken, s.questionIds.mcq, 60_000, OPTION_A, 1),
+        readingChange(session.anchorToken, s.questionIds.tfng, 60_000, "FALSE", 2),
+        readingChange(session.anchorToken, s.questionIds.gap, 60_000, "  ZEBRACROSSING  ", 3),
+      ],
+    };
+    const result = await submit(s, session.attemptId, body);
     expect(result.status).toBe(200);
+    return { s, attemptId: session.attemptId, body, result };
+  }
+
+  const findAttempt = (id: string) => prisma.attempt.findUniqueOrThrow({
+    where: { id }, include: { answers: { orderBy: { questionId: "asc" } } },
+  });
+
+  it("[TC-025][AC1-US-GRD-01] grades a manual submission and exposes only the aggregate", async () => {
+    const { s, attemptId, result } = await submitReading();
     expect(result.body.data.result).toEqual({
-      attemptId: session.attemptId, skill: "READING", status: "GRADED", rawCorrect: 2, totalQuestions: 3, band: 1,
+      attemptId, skill: "READING", status: "GRADED", rawCorrect: 2, totalQuestions: 3, band: 1,
     });
-    const duplicate = await submit(s, session.attemptId, { operationKey, changes });
-    expect(duplicate.status).toBe(200);
-    expect(duplicate.body).toEqual(result.body);
-    const attempt = await prisma.attempt.findUniqueOrThrow({
-      where: { id: session.attemptId }, include: { answers: true },
-    });
+    const attempt = await findAttempt(attemptId);
     expect(attempt).toMatchObject({ status: "submitted", resultStatus: "graded", rawScore: 2, maxScore: 3 });
     expect(attempt.answers).toEqual(expect.arrayContaining([
       expect.objectContaining({ questionId: s.questionIds.mcq, isCorrect: true, score: 1, response: { choice: "A" } }),
       expect.objectContaining({ questionId: s.questionIds.tfng, isCorrect: false, score: 0, response: { choice: "FALSE" } }),
       expect.objectContaining({ questionId: s.questionIds.gap, isCorrect: true, score: 1 }),
     ]));
-    const view = (await status(s, session.attemptId)).body.data;
+    const view = (await status(s, attemptId)).body.data;
     expect(view.result).toEqual(result.body.data.result);
     expect(view.answers).toEqual([]);
   });
 
-  it("[TC-025] rolls back submission, final changes and result when the pinned scale is invalid even if a fallback exists", async () => {
+  it("[TC-206][AC2-US-GRD-01] replays the same submission without scoring twice", async () => {
+    const { s, attemptId, body, result } = await submitReading();
+    const before = await findAttempt(attemptId);
+    const duplicate = await submit(s, attemptId, body);
+    expect(duplicate.status).toBe(200);
+    expect(duplicate.body).toEqual(result.body);
+    expect(await findAttempt(attemptId)).toEqual(before);
+  });
+
+  it("[TECH] rolls back submission, final changes and result when the pinned scale is invalid even if a fallback exists", async () => {
     const { s, t0, session } = await setupReading(2);
     await seedScale(s);
     s.time.set(at(t0, 5));

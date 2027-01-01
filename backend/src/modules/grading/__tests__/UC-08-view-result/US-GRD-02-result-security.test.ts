@@ -35,7 +35,7 @@ function containsSensitiveFields(value: unknown): boolean {
 }
 
 describe("[UC-08][US-GRD-02][FR-GRD-06][NFR-SEC-02] kết quả và đáp án Reading (CR-11)", () => {
-  it("[TC-026][AC2-US-GRD-02] blocks result and review while Reading attempt is in_progress and leaks no keys in safe exam/status responses", async () => {
+  it("[TC-208][AC2-US-GRD-02] blocks result and review while Reading attempt is in_progress and leaks no keys in safe exam/status responses", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "reading", t0 });
     const opened = await start(s);
@@ -104,7 +104,7 @@ describe("[UC-08][US-GRD-02][FR-GRD-06][NFR-SEC-02] kết quả và đáp án Re
     ]);
   });
 
-  it("[TC-026][AC2-US-GRD-02] rejects missing session, Teacher, foreign Student, and removed enrollment before disclosing results", async () => {
+  it("[TC-209][AC2-US-GRD-02] rejects missing session, Teacher, foreign Student, and removed enrollment before disclosing results", async () => {
     const { s, t0, attemptId } = await submittedReading();
     for (const path of [resultPath(attemptId), reviewPath(attemptId)]) {
       expect((await request(s.app).get(path)).status).toBe(401);
@@ -118,7 +118,7 @@ describe("[UC-08][US-GRD-02][FR-GRD-06][NFR-SEC-02] kết quả và đáp án Re
     }
   });
 
-  it("[TC-026][AC2-US-GRD-02] rejects an active Writing attempt and a Writing review without querying keys", async () => {
+  it("[TC-208][AC2-US-GRD-02] rejects an active Writing attempt and a Writing review without querying keys", async () => {
     const t0 = baseTime();
     const s = await setupAssignment({ skill: "writing", t0 });
     const opened = await start(s);
