@@ -14,7 +14,7 @@ import {
 setupClassroomTest();
 
 describe("[UC-03][US-CLS-06][FR-CLS-06] lịch buổi học sắp tới", () => {
-  it("[AC1-US-CLS-06] returns unfinished sessions (including in-progress) of enrolled classes, ordered and paginated", async () => {
+  it("[TC-109][AC1-US-CLS-06] returns unfinished sessions (including in-progress) of enrolled classes, ordered and paginated", async () => {
     const a = await createClassAs("Lớp A");
     const b = await createClassAs("Lớp B");
     await joinAs(studentCookie, a.joinCode);

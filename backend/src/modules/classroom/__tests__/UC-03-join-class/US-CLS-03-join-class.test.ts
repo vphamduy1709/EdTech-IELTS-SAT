@@ -17,7 +17,7 @@ import {
 setupClassroomTest();
 
 describe("[UC-03][US-CLS-03][FR-CLS-03] tham gia lớp bằng mã", () => {
-  it("[AC1-US-CLS-03] previews only class name and teacher name, ignoring code case", async () => {
+  it("[TC-006][AC1-US-CLS-03] previews only class name and teacher name, ignoring code case", async () => {
     const cls = await createClassAs("IELTS 7.0");
     const res = await post("/api/v1/classes/join-preview", studentCookie).send({ code: cls.joinCode.toLowerCase() });
 
@@ -25,7 +25,7 @@ describe("[UC-03][US-CLS-03][FR-CLS-03] tham gia lớp bằng mã", () => {
     expect(res.body.data).toEqual({ className: "IELTS 7.0", teacherName: "Cô Lan" });
   });
 
-  it("[AC3-US-CLS-03] returns 200 JoinResult; the second join reports alreadyJoined with one row", async () => {
+  it("[TC-102][AC3-US-CLS-03] returns 200 JoinResult; the second join reports alreadyJoined with one row", async () => {
     const cls = await createClassAs("IELTS 7.0");
     const first = await joinAs(studentCookie, cls.joinCode);
     expect(first.status).toBe(200);
@@ -46,7 +46,7 @@ describe("[UC-03][US-CLS-03][FR-CLS-03] tham gia lớp bằng mã", () => {
     expect(await prisma.enrollment.count({ where: { studentId } })).toBe(1);
   });
 
-  it("[AC1-US-CLS-03] lets a student join several classes without seeing join codes", async () => {
+  it("[TC-098][AC1-US-CLS-03] lets a student join several classes without seeing join codes", async () => {
     const a = await createClassAs("Lớp A");
     const b = await createClassAs("Lớp B");
     await joinAs(studentCookie, a.joinCode);
@@ -58,7 +58,7 @@ describe("[UC-03][US-CLS-03][FR-CLS-03] tham gia lớp bằng mã", () => {
     expect(list.body.data[0]).not.toHaveProperty("joinCode");
   });
 
-  it("[AC1-US-CLS-03] reactivates the old enrollment row after removal instead of creating a second one", async () => {
+  it("[TC-099][AC1-US-CLS-03] reactivates the old enrollment row after removal instead of creating a second one", async () => {
     const cls = await createClassAs("IELTS 7.0");
     const first = await joinAs(studentCookie, cls.joinCode);
     await request(app).delete(`/api/v1/classes/${cls.id}/students/${studentId}`).set("Origin", ORIGIN).set("Cookie", teacherCookie);
@@ -71,7 +71,7 @@ describe("[UC-03][US-CLS-03][FR-CLS-03] tham gia lớp bằng mã", () => {
     expect(row.removedAt).toBeNull();
   });
 
-  it("[AC2-US-CLS-03] returns 404 INVALID_JOIN_CODE for unknown codes and 422 for the old joinCode field", async () => {
+  it("[TC-100][AC2-US-CLS-03] returns 404 INVALID_JOIN_CODE for unknown codes and 422 for the old joinCode field", async () => {
     const res = await joinAs(studentCookie, "ZZZZZZ");
     expect(res.status).toBe(404);
     expect(res.body.error.code).toBe("INVALID_JOIN_CODE");

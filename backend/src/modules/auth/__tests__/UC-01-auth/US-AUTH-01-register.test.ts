@@ -41,14 +41,14 @@ describe("[UC-01][US-AUTH-01][FR-AUTH-01][NFR-SEC-01] đăng ký tài khoản", 
     expect(cookie).toMatch(/Max-Age=86400/i);
   });
 
-  it("[TC-001] stores the role in org_members as the ERD value", async () => {
+  it("[TECH] stores the role in org_members as the ERD value", async () => {
     const app = createApp();
     await request(app).post(REGISTER).set("Origin", ORIGIN).send({ ...validRegister, role: "STUDENT" });
     const member = await prisma.orgMember.findFirstOrThrow();
     expect(member.role).toBe("student");
   });
 
-  it("[TC-001][AC2-US-AUTH-01] rejects a duplicate email regardless of case with 409 EMAIL_IN_USE at /email", async () => {
+  it("[TC-071][AC2-US-AUTH-01] rejects a duplicate email regardless of case with 409 EMAIL_IN_USE at /email", async () => {
     const app = createApp();
     await request(app).post(REGISTER).set("Origin", ORIGIN).send(validRegister);
 
@@ -63,7 +63,7 @@ describe("[UC-01][US-AUTH-01][FR-AUTH-01][NFR-SEC-01] đăng ký tài khoản", 
     expect(await prisma.user.count()).toBe(1);
   });
 
-  it("[TC-001][AC2-US-AUTH-01] rejects a password shorter than 8 characters with 422 VALIDATION_ERROR at /password", async () => {
+  it("[TC-072][AC2-US-AUTH-01] rejects a password shorter than 8 characters with 422 VALIDATION_ERROR at /password", async () => {
     const app = createApp();
     const res = await request(app)
       .post(REGISTER)
@@ -76,7 +76,7 @@ describe("[UC-01][US-AUTH-01][FR-AUTH-01][NFR-SEC-01] đăng ký tài khoản", 
     expect(await prisma.user.count()).toBe(0);
   });
 
-  it("[TC-001] rejects unknown fields and lowercase roles with 422", async () => {
+  it("[TECH] rejects unknown fields and lowercase roles with 422", async () => {
     const app = createApp();
     const extra = await request(app)
       .post(REGISTER)
@@ -89,7 +89,7 @@ describe("[UC-01][US-AUTH-01][FR-AUTH-01][NFR-SEC-01] đăng ký tài khoản", 
     expect(lower.status).toBe(422);
   });
 
-  it("[TC-001] returns 400 MALFORMED_REQUEST for invalid JSON", async () => {
+  it("[TECH] returns 400 MALFORMED_REQUEST for invalid JSON", async () => {
     const app = createApp();
     const res = await request(app)
       .post(REGISTER)
@@ -100,7 +100,7 @@ describe("[UC-01][US-AUTH-01][FR-AUTH-01][NFR-SEC-01] đăng ký tài khoản", 
     expect(res.body.error.code).toBe("MALFORMED_REQUEST");
   });
 
-  it("[TC-004] stores an argon2id hash, never the plain password", async () => {
+  it("[TC-004][AC1-US-AUTH-01] stores an argon2id hash, never the plain password", async () => {
     const app = createApp();
     await request(app).post(REGISTER).set("Origin", ORIGIN).send(validRegister);
 

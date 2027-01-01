@@ -12,7 +12,7 @@ import { LOGIN, setupAuthTest } from "../helpers.js";
 setupAuthTest();
 
 describe("[UC-01][US-AUTH-03][FR-AUTH-03] kiểm tra vai trò tại server", () => {
-  it("[TC-003][AC1-US-AUTH-03] returns 403 when a student calls a teacher-only route", async () => {
+  it("[TC-079][AC1-US-AUTH-03] returns 403 when a student calls a teacher-only route", async () => {
     await createUser({ email: "student@demo.com", role: "student" });
     const app = express();
     app.use(cookieParser());
@@ -28,7 +28,7 @@ describe("[UC-01][US-AUTH-03][FR-AUTH-03] kiểm tra vai trò tại server", () 
     expect(res.body.error.code).toBe("FORBIDDEN");
   });
 
-  it("[TC-003] returns 403 CSRF_REJECTED for a mutation from a foreign or missing Origin", async () => {
+  it("[TECH] returns 403 CSRF_REJECTED for a mutation from a foreign or missing Origin", async () => {
     const app = createApp();
     const foreign = await request(app)
       .post(LOGIN)

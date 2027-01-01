@@ -10,7 +10,7 @@ const LOGOUT = "/api/v1/auth/logout";
 setupAuthTest();
 
 describe("[UC-01][US-AUTH-02][FR-AUTH-02] đăng nhập, đăng xuất và hết hạn phiên", () => {
-  it("[AC1-US-AUTH-02] logs in with correct credentials and returns the role from membership", async () => {
+  it("[TC-074][AC1-US-AUTH-02] logs in with correct credentials and returns the role from membership", async () => {
     await createUser({ email: "student@demo.com", role: "student" });
     const app = createApp();
 
@@ -25,7 +25,7 @@ describe("[UC-01][US-AUTH-02][FR-AUTH-02] đăng nhập, đăng xuất và hết
     expect(sessionCookie(res.headers["set-cookie"])).toBeDefined();
   });
 
-  it("[AC2-US-AUTH-02] returns the same generic 401 INVALID_CREDENTIALS for wrong password and unknown email", async () => {
+  it("[TC-075][AC2-US-AUTH-02] returns the same generic 401 INVALID_CREDENTIALS for wrong password and unknown email", async () => {
     await createUser({ email: "student@demo.com", role: "student" });
     const app = createApp();
 
@@ -44,7 +44,7 @@ describe("[UC-01][US-AUTH-02][FR-AUTH-02] đăng nhập, đăng xuất và hết
     expect(sessionCookie(wrongPassword.headers["set-cookie"])).toBeUndefined();
   });
 
-  it("[AC1-US-AUTH-02] revokes the session on logout so the old cookie no longer works", async () => {
+  it("[TC-002][AC1-US-AUTH-02] revokes the session on logout so the old cookie no longer works", async () => {
     await createUser({ email: "teacher@demo.com", role: "teacher" });
     const app = createApp();
     const cookie = await loginCookie(app, "teacher@demo.com");
@@ -56,7 +56,7 @@ describe("[UC-01][US-AUTH-02][FR-AUTH-02] đăng nhập, đăng xuất và hết
     expect(again.status).toBe(401);
   });
 
-  it("sends Cache-Control: no-store on API responses", async () => {
+  it("[TECH] sends Cache-Control: no-store on API responses", async () => {
     const app = createApp();
     const res = await request(app)
       .post(LOGIN)

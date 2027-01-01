@@ -7,7 +7,7 @@ import { ORIGIN, app, teacherCookie, studentCookie, post, createClassAs, setupCl
 setupClassroomTest();
 
 describe("[UC-01][US-AUTH-03][FR-AUTH-03] quyền truy cập lớp học", () => {
-  it("[TC-003][AC1-US-AUTH-03] returns 403 when a student calls teacher-only endpoints", async () => {
+  it("[TC-079][AC1-US-AUTH-03] returns 403 when a student calls teacher-only endpoints", async () => {
     const cls = await createClassAs("IELTS 7.0");
     const create = await post("/api/v1/classes", studentCookie)
       .set("Idempotency-Key", randomUUID())
@@ -25,7 +25,7 @@ describe("[UC-01][US-AUTH-03][FR-AUTH-03] quyền truy cập lớp học", () =>
     expect(roster.status).toBe(403);
   });
 
-  it("[TC-003][AC1-US-AUTH-03] returns 404 with no class data when a student reads a class they have not joined", async () => {
+  it("[TC-080][AC1-US-AUTH-03] returns 404 with no class data when a student reads a class they have not joined", async () => {
     const cls = await createClassAs("IELTS 7.0");
     const res = await request(app).get(`/api/v1/classes/${cls.id}`).set("Cookie", studentCookie);
 
@@ -33,7 +33,7 @@ describe("[UC-01][US-AUTH-03][FR-AUTH-03] quyền truy cập lớp học", () =>
     expect(JSON.stringify(res.body)).not.toContain("IELTS 7.0");
   });
 
-  it("[TC-003][AC2-US-AUTH-03] returns 404 when another teacher tries to edit, archive or regenerate the code", async () => {
+  it("[TC-081][AC2-US-AUTH-03] returns 404 when another teacher tries to edit, archive or regenerate the code", async () => {
     const cls = await createClassAs("IELTS 7.0");
     await createUser({ email: "other@demo.com", role: "teacher" });
     const otherCookie = await loginCookie(app, "other@demo.com");
@@ -50,12 +50,12 @@ describe("[UC-01][US-AUTH-03][FR-AUTH-03] quyền truy cập lớp học", () =>
     expect(regen.status).toBe(404);
   });
 
-  it("[TC-003] returns 404 for a malformed class id instead of a database error", async () => {
+  it("[TECH] returns 404 for a malformed class id instead of a database error", async () => {
     const res = await request(app).get("/api/v1/classes/not-a-uuid").set("Cookie", teacherCookie);
     expect(res.status).toBe(404);
   });
 
-  it("[TC-003] sends Cache-Control: no-store on classroom responses", async () => {
+  it("[TECH] sends Cache-Control: no-store on classroom responses", async () => {
     const res = await request(app).get("/api/v1/classes").set("Cookie", teacherCookie);
     expect(res.headers["cache-control"]).toBe("no-store");
   });

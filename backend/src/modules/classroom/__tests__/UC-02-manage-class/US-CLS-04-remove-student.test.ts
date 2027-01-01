@@ -16,7 +16,7 @@ import {
 setupClassroomTest();
 
 describe("[UC-02][US-CLS-04][FR-CLS-04] danh sách và xóa học sinh", () => {
-  it("[TC-005][AC1-US-CLS-04] removes a student by soft delete (204, repeat 204), hides email in the roster and audits", async () => {
+  it("[TC-103][AC1-US-CLS-04] removes a student by soft delete (204, repeat 204), hides email in the roster and audits", async () => {
     const cls = await createClassAs("IELTS 7.0");
     await joinAs(studentCookie, cls.joinCode);
 
@@ -36,7 +36,7 @@ describe("[UC-02][US-CLS-04][FR-CLS-04] danh sách và xóa học sinh", () => {
     expect(after.body.data).toHaveLength(0);
   });
 
-  it("[TC-005][AC1-US-CLS-04] hides the class from a removed student", async () => {
+  it("[TC-104][AC1-US-CLS-04] hides the class from a removed student", async () => {
     const cls = await createClassAs("IELTS 7.0");
     await joinAs(studentCookie, cls.joinCode);
     await request(app).delete(`/api/v1/classes/${cls.id}/students/${studentId}`).set("Origin", ORIGIN).set("Cookie", teacherCookie);
@@ -45,7 +45,7 @@ describe("[UC-02][US-CLS-04][FR-CLS-04] danh sách và xóa học sinh", () => {
     expect(get.status).toBe(404);
   });
 
-  it("[TC-005][AC2-US-CLS-04] returns 409 ACTIVE_ATTEMPT_EXISTS when the student still has an open attempt", async () => {
+  it("[TC-106][AC2-US-CLS-04] returns 409 ACTIVE_ATTEMPT_EXISTS when the student still has an open attempt", async () => {
     const cls = await createClassAs("IELTS 7.0");
     await joinAs(studentCookie, cls.joinCode);
     const res = await request(appWithPorts({ hasOpenWork: async () => false, hasOpenAttempt: async () => true }))

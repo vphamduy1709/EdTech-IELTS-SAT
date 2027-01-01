@@ -7,7 +7,7 @@ import { app, teacherCookie, studentCookie, post, createClassAs, joinAs, setupCl
 setupClassroomTest();
 
 describe("[UC-02][US-CLS-02][FR-CLS-02] tạo lại mã tham gia", () => {
-  it("[TC-005][AC1-US-CLS-02] regenerates the code ({ joinCode }), keeps students and writes an audit log", async () => {
+  it("[TC-097][AC1-US-CLS-02] regenerates the code ({ joinCode }), keeps students and writes an audit log", async () => {
     const cls = await createClassAs("IELTS 7.0");
     await joinAs(studentCookie, cls.joinCode);
 

@@ -5,21 +5,24 @@ import { prisma } from "../../../../shared/db/prisma.js";
 import { createClassSchema } from "../../classroom.schema.js";
 import {
   ORIGIN,
+  MEET,
   app,
   teacherCookie,
   studentCookie,
   teacherId,
   post,
   createClassAs,
+  createSessionAs,
   joinAs,
   appWithPorts,
+  hoursFromNow,
   setupClassroomTest,
 } from "../helpers.js";
 
 setupClassroomTest();
 
 describe("[UC-02][US-CLS-01][FR-CLS-01] tạo, sửa và lưu trữ lớp", () => {
-  it("requires name, description and a 0–9 step 0.5 targetBand, rejecting unknown fields", () => {
+  it("[TC-096][AC5-US-CLS-01] requires name, description and a 0–9 step 0.5 targetBand, rejecting unknown fields", () => {
     const ok = { name: "A", description: "", targetBand: 6.5 };
     expect(createClassSchema.safeParse(ok).success).toBe(true);
     expect(createClassSchema.safeParse({ ...ok, targetBand: 9.5 }).success).toBe(false);
@@ -46,14 +49,14 @@ describe("[UC-02][US-CLS-01][FR-CLS-01] tạo, sửa và lưu trữ lớp", () =
     });
   });
 
-  it("[TC-005] requires the Idempotency-Key header on API-04", async () => {
+  it("[TECH] requires the Idempotency-Key header on API-04", async () => {
     const res = await post("/api/v1/classes", teacherCookie).send({ name: "A", description: "", targetBand: 7 });
     expect(res.status).toBe(422);
     expect(res.body.error.details[0].path).toBe("/headers/Idempotency-Key");
     expect(await prisma.class.count()).toBe(0);
   });
 
-  it("[TC-005] replays the same response for a repeated key and rejects a different payload with 409", async () => {
+  it("[TECH] replays the same response for a repeated key and rejects a different payload with 409", async () => {
     const key = randomUUID();
     const body = { name: "IELTS 7.0", description: "", targetBand: 7 };
     const first = await post("/api/v1/classes", teacherCookie).set("Idempotency-Key", key).send(body);
@@ -68,7 +71,7 @@ describe("[UC-02][US-CLS-01][FR-CLS-01] tạo, sửa và lưu trữ lớp", () =
     expect(await prisma.class.count()).toBe(1);
   });
 
-  it("[TC-005] updates class fields and blocks edits on an archived class", async () => {
+  it("[TC-090][AC1-US-CLS-01] updates class fields", async () => {
     const cls = await createClassAs("Lớp cũ");
     const res = await request(app)
       .patch(`/api/v1/classes/${cls.id}`)
@@ -77,7 +80,10 @@ describe("[UC-02][US-CLS-01][FR-CLS-01] tạo, sửa và lưu trữ lớp", () =
       .send({ name: "Lớp mới" });
     expect(res.status).toBe(200);
     expect(res.body.data.name).toBe("Lớp mới");
+  });
 
+  it("[TC-094][AC4-US-CLS-01] blocks edits on an archived class", async () => {
+    const cls = await createClassAs("Lớp cũ");
     await post(`/api/v1/classes/${cls.id}/archive`, teacherCookie).expect(204);
     const blocked = await request(app)
       .patch(`/api/v1/classes/${cls.id}`)
@@ -88,7 +94,7 @@ describe("[UC-02][US-CLS-01][FR-CLS-01] tạo, sửa và lưu trữ lớp", () =
     expect(blocked.body.error.code).toBe("CLASS_ARCHIVED");
   });
 
-  it("[TC-005][AC2-US-CLS-01] archives with 204, hides the class from students, invalidates the code and stays readable", async () => {
+  it("[TC-091][AC2-US-CLS-01] archives with 204, hides the class from students, invalidates the code and stays readable", async () => {
     const cls = await createClassAs("IELTS 7.0");
     await joinAs(studentCookie, cls.joinCode);
 
@@ -109,7 +115,7 @@ describe("[UC-02][US-CLS-01][FR-CLS-01] tạo, sửa và lưu trữ lớp", () =
     expect(teacherView.body.data.archivedAt).not.toBeNull();
   });
 
-  it("[TC-005][AC2-US-CLS-01] returns 409 CLASS_BUSY when archive is blocked by open work", async () => {
+  it("[TC-092][AC3-US-CLS-01] returns 409 CLASS_BUSY when archive is blocked by open work", async () => {
     const cls = await createClassAs("IELTS 7.0");
     const res = await request(appWithPorts({ hasOpenWork: async () => true, hasOpenAttempt: async () => false }))
       .post(`/api/v1/classes/${cls.id}/archive`)
@@ -117,5 +123,14 @@ describe("[UC-02][US-CLS-01][FR-CLS-01] tạo, sửa và lưu trữ lớp", () =
       .set("Cookie", teacherCookie);
     expect(res.status).toBe(409);
     expect(res.body.error.code).toBe("CLASS_BUSY");
+  });
+
+  it("[TC-095][AC4-US-CLS-01] blocks creating a session in an archived class", async () => {
+    const cls = await createClassAs("Lớp cũ");
+    await post(`/api/v1/classes/${cls.id}/archive`, teacherCookie).expect(204);
+    const res = await createSessionAs(cls.id, { startsAt: hoursFromNow(4), endsAt: hoursFromNow(5), meetingUrl: MEET });
+    expect(res.status).toBe(409);
+    expect(res.body.error.code).toBe("CLASS_ARCHIVED");
+    expect(await prisma.classSession.count()).toBe(0);
   });
 });
