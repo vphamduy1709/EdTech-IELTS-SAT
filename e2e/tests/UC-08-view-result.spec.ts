@@ -5,7 +5,7 @@ import { assignReading, mutate, signIn } from "../fixtures/reading-assignment";
 test.setTimeout(90_000);
 
 test.describe("[UC-08][US-GRD-02][FR-GRD-01][FR-GRD-06][NFR-SEC-02] xem kết quả Reading", () => {
-  test("[TC-026][AC1-US-GRD-02][AC2-US-GRD-02] Reading chặn đáp án khi in_progress và mở đáp án ngay sau khi nộp trước deadline (CR-11)", async ({ browser, baseURL }) => {
+  test("[TC-026][TC-208][AC1-US-GRD-02][AC2-US-GRD-02] Reading chặn đáp án khi in_progress và mở đáp án ngay sau khi nộp trước deadline (CR-11)", async ({ browser, baseURL }) => {
     const origin = new URL(baseURL!).origin;
     const teacher = await signIn(browser, origin, "TEACHER");
     const student = await signIn(browser, origin, "STUDENT");

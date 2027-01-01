@@ -4,8 +4,8 @@ import { mutate, signIn } from "../fixtures/reading-assignment";
 
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-/i;
 
-test.describe("[UC-08][US-GRD-02][FR-GRD-06] xem lại câu trắc nghiệm", () => {
-  test("[TC-056][AC1-US-GRD-02] học sinh xem lại câu trắc nghiệm bằng nhãn và nội dung lựa chọn ngay sau khi nộp (CR-11)", async ({ browser, baseURL }) => {
+test.describe("[UC-08][US-GRD-09][FR-GRD-06] xem lại câu trắc nghiệm", () => {
+  test("[TC-220][AC2-US-GRD-09] học sinh xem lại câu trắc nghiệm bằng nhãn và nội dung lựa chọn ngay sau khi nộp (CR-11)", async ({ browser, baseURL }) => {
     const origin = new URL(baseURL!).origin;
     const teacher = await signIn(browser, origin, "TEACHER");
     const student = await signIn(browser, origin, "STUDENT");

@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { mutate, signIn } from "../fixtures/reading-assignment";
 
 test.describe("[UC-07][US-GRD-09][FR-GRD-12] đề bài cạnh bài làm khi chấm", () => {
-  test("[TC-056] giáo viên thấy đề bài và số từ tối thiểu cạnh bài làm", async ({ browser, baseURL }) => {
+  test("[TC-056][AC1-US-GRD-09] giáo viên thấy đề bài và số từ tối thiểu cạnh bài làm", async ({ browser, baseURL }) => {
     const origin = new URL(baseURL!).origin;
     const teacher = await signIn(browser, origin, "TEACHER");
     const student = await signIn(browser, origin, "STUDENT");

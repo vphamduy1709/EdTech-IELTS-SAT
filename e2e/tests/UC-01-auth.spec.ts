@@ -6,7 +6,7 @@ test.setTimeout(60_000);
 const PASSWORD = "TestPassword123!";
 
 test.describe("[UC-01][US-AUTH-01][US-AUTH-02][US-AUTH-04][FR-AUTH-01][FR-AUTH-02][FR-AUTH-04] đăng ký, đăng nhập và trang giới thiệu", () => {
-  test("[AC1-US-AUTH-01][AC2-US-AUTH-01] register validates fields, keeps inputs on error, rejects duplicate email and routes by role", async ({ browser, baseURL }) => {
+  test("[TC-001][TC-070][TC-071][TC-072][AC1-US-AUTH-01][AC2-US-AUTH-01] register validates fields, keeps inputs on error, rejects duplicate email and routes by role", async ({ browser, baseURL }) => {
     const teacherEmail = `teacher-${randomUUID()}@example.com`;
     const studentEmail = `student-${randomUUID()}@example.com`;
 
@@ -67,7 +67,7 @@ test.describe("[UC-01][US-AUTH-01][US-AUTH-02][US-AUTH-04][FR-AUTH-01][FR-AUTH-0
     }
   });
 
-  test("[TC-002][AC1-US-AUTH-02][AC2-US-AUTH-02] login persists across reload, logout revokes session and blocks protected routes", async ({ browser, baseURL }) => {
+  test("[TC-074][TC-002][TC-075][AC1-US-AUTH-02][AC2-US-AUTH-02] login persists across reload, logout revokes session and blocks protected routes", async ({ browser, baseURL }) => {
     const origin = new URL(baseURL!).origin;
     const studentEmail = `tc002-student-${randomUUID()}@example.com`;
     const teacherEmail = `tc002-teacher-${randomUUID()}@example.com`;
@@ -156,7 +156,7 @@ test.describe("[UC-01][US-AUTH-01][US-AUTH-02][US-AUTH-04][FR-AUTH-01][FR-AUTH-0
     }
   });
 
-  test("[TC-067][AC2-US-AUTH-04] Esc and the browser Back button close the form without leaving the landing page", async ({ page }) => {
+  test("[TC-083][AC2-US-AUTH-04] Esc and the browser Back button close the form without leaving the landing page", async ({ page }) => {
     const headline = page.getByRole("heading", { level: 1 });
     await page.goto("/");
 
@@ -171,7 +171,7 @@ test.describe("[UC-01][US-AUTH-01][US-AUTH-02][US-AUTH-04][FR-AUTH-01][FR-AUTH-0
     }
   });
 
-  test("[AC10-US-AUTH-04] a 375 px wide phone can read the page and register without sideways scrolling", async ({ page }) => {
+  test("[TC-089][AC10-US-AUTH-04] a 375 px wide phone can read the page and register without sideways scrolling", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 740 });
     const sideways = () => page.evaluate(() => {
       window.scrollTo(200, window.scrollY);

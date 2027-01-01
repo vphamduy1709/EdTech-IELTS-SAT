@@ -5,7 +5,7 @@ import { actor, createClass, join } from "../fixtures/classroom";
 test.setTimeout(60_000);
 
 test.describe("[UC-03][US-CLS-02][US-CLS-03][FR-CLS-02][FR-CLS-03] tham gia lớp bằng mã", () => {
-  test("[TC-006][AC1-US-CLS-02][AC1-US-CLS-03] preview, confirm, regenerate code, join several classes and keep existing membership", async ({ browser, baseURL }) => {
+  test("[TC-006][TC-097][TC-098][TC-101][AC1-US-CLS-03][AC1-US-CLS-02][AC2-US-CLS-03] preview, confirm, regenerate code, join several classes and keep existing membership", async ({ browser, baseURL }) => {
     const teacher = await actor(browser, baseURL!, "TEACHER");
     const student = await actor(browser, baseURL!, "STUDENT");
     try {

@@ -66,7 +66,7 @@ async function seedThirteenQuestionExam(context: BrowserContext, baseURL: string
 }
 
 test.describe("[UC-04][US-EXM-02][US-EXM-05][US-EXM-04][FR-EXM-01][FR-EXM-02][FR-EXM-04][FR-EXM-03] soạn và xuất bản đề", () => {
-  test("[TC-008][AC1-US-EXM-02][AC2-US-EXM-02] Reading form changes with the question type and new questions inherit it", async ({ browser, baseURL }) => {
+  test("[TC-008][TC-118][AC1-US-EXM-02][AC2-US-EXM-02] Reading form changes with the question type and new questions inherit it", async ({ browser, baseURL }) => {
     const { context, page } = await teacher(browser, baseURL!);
     await createExam(page, `Reading Mock ${randomUUID().slice(0, 8)}`, "Reading");
 
@@ -172,7 +172,7 @@ test.describe("[UC-04][US-EXM-02][US-EXM-05][US-EXM-04][FR-EXM-01][FR-EXM-02][FR
     await context.close();
   });
 
-  test("[TC-009][AC1-US-EXM-04][AC2-US-EXM-04] Writing Task 2 defaults to 250 words, cannot publish an empty prompt, then publishes", async ({ browser, baseURL }) => {
+  test("[TC-009][TC-122][TC-131][AC1-US-EXM-04][AC2-US-EXM-04][AC4-US-EXM-05] Writing Task 2 defaults to 250 words, cannot publish an empty prompt, then publishes", async ({ browser, baseURL }) => {
     const { context, page } = await teacher(browser, baseURL!);
     await createExam(page, `Writing Task 2 ${randomUUID().slice(0, 8)}`, "Writing");
     await expect(page.getByLabel("Số từ tối thiểu")).toHaveValue("250");

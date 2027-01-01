@@ -17,8 +17,8 @@ test.beforeEach(async ({ page, baseURL }) => {
   await expect(page).toHaveURL(/\/student$/);
 });
 
-test.describe("[UC-06][US-TAKE-02][US-TAKE-03][FR-TAKE-02][FR-TAKE-03][FR-TAKE-10][FR-TAKE-05][FR-TAKE-08][NFR-REL-02] phòng thi với dữ liệu mẫu", () => {
-  test("[TC-016][AC1-US-TAKE-02][AC2-US-TAKE-02] resize, scroll independently and navigate Reading states", async ({ page }) => {
+test.describe("[UC-06][US-TAKE-02][US-TAKE-03][US-TAKE-07][FR-TAKE-02][FR-TAKE-03][FR-TAKE-10][FR-TAKE-05][FR-TAKE-08][NFR-REL-02] phòng thi với dữ liệu mẫu", () => {
+  test("[TC-016][TC-168][TC-169][AC1-US-TAKE-02][AC2-US-TAKE-02] resize, scroll independently and navigate Reading states", async ({ page }) => {
     await page.goto("/student/exam-room/reading");
     const passage = page.getByRole("region", { name: "Bài đọc" });
     const questions = page.getByRole("region", { name: "Câu hỏi" });
@@ -86,7 +86,7 @@ test.describe("[UC-06][US-TAKE-02][US-TAKE-03][FR-TAKE-02][FR-TAKE-03][FR-TAKE-1
     expect(await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight])).toEqual([1280, 720]);
   });
 
-  test("[AC1-US-TAKE-03] confirm or cancel a mock submission through the native dialog", async ({ page, context }) => {
+  test("[TC-185][TC-186][AC1-US-TAKE-07] confirm or cancel a mock submission through the native dialog", async ({ page, context }) => {
     await page.goto("/student/exam-room/writing");
     const editor = page.getByRole("textbox", { name: "Bài luận của bạn" });
     await editor.fill("Public transport matters.");

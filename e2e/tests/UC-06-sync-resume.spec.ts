@@ -19,7 +19,7 @@ interface SyncAck {
 }
 
 test.describe("[UC-06][FR-TAKE-01][FR-TAKE-06][FR-TAKE-07] lưu và đọc lại bài qua API thật", () => {
-  test("UC-06 lưu và đọc lại Attempt Reading qua API thật", async ({ browser, baseURL }) => {
+  test("[TECH] UC-06 lưu và đọc lại Attempt Reading qua API thật", async ({ browser, baseURL }) => {
     test.setTimeout(60_000);
     const origin = new URL(baseURL!).origin;
     const teacher = await signIn(browser, origin, "TEACHER");

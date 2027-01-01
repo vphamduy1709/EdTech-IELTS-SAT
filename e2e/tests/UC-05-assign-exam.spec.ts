@@ -20,7 +20,7 @@ async function submitWriting(context: BrowserContext, origin: string, id: string
 const rubric = (score: number) => ["TR", "CC", "LR", "GRA"].map(criterion => ({ criterion, score, comment: "" }));
 
 test.describe("[UC-05][US-ASG-01][US-ASG-04][US-ASG-03][FR-ASG-01][FR-ASG-04][FR-ASG-03] giao bài và theo dõi trạng thái", () => {
-  test("[TC-014][AC1-US-ASG-01][AC1-US-ASG-04] giáo viên giao đề đã xuất bản và xem học sinh chưa nộp", async ({ browser, baseURL }) => {
+  test("[TC-012][TC-014][AC1-US-ASG-01][AC1-US-ASG-04] giáo viên giao đề đã xuất bản và xem học sinh chưa nộp", async ({ browser, baseURL }) => {
     const origin = new URL(baseURL!).origin;
     const teacher = await signIn(browser, origin, "TEACHER");
     const student = await signIn(browser, origin, "STUDENT");

@@ -73,8 +73,8 @@ async function serverAnswers(context: BrowserContext, attemptId: string, expecte
   }, { timeout, intervals: [100, 250, 500] }).toBe(true);
 }
 
-test.describe("[UC-06][US-TAKE-01][US-TAKE-05][US-TAKE-06][US-TAKE-07][FR-TAKE-04][NFR-TIME-01][FR-TAKE-06][NFR-REL-01][NFR-REL-02][FR-TAKE-07][NFR-REL-03][FR-TAKE-08] phòng thi thật", () => {
-  test("[TC-017][AC3-US-TAKE-01][AC2-US-TAKE-05] đồng hồ phòng thi thật theo server và cảnh báo mốc 5 phút", async ({ browser, baseURL }) => {
+test.describe("[UC-06][US-TAKE-01][US-TAKE-04][US-TAKE-05][US-TAKE-06][US-TAKE-07][FR-TAKE-04][NFR-TIME-01][FR-TAKE-06][NFR-REL-01][NFR-REL-02][FR-TAKE-07][NFR-REL-03][FR-TAKE-08] phòng thi thật", () => {
+  test("[TC-158][TC-017][TC-178][AC3-US-TAKE-01][AC1-US-TAKE-04][AC7-US-TAKE-05] đồng hồ phòng thi thật theo server và cảnh báo mốc 5 phút", async ({ browser, baseURL }) => {
     test.setTimeout(70_000);
     const origin = new URL(baseURL!).origin;
     const teacher = await signIn(browser, origin, "TEACHER");

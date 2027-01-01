@@ -3,8 +3,8 @@ import { signIn, mutate, exam } from "../fixtures/writing-assignment";
 
 test.setTimeout(60_000);
 
-test.describe("[UC-07][US-GRD-03][US-GRD-04][US-TAKE-07][FR-TAKE-05][FR-GRD-02][FR-GRD-03][FR-GRD-05] chấm và công bố Writing", () => {
-  test("[TC-018][TC-027][TC-029][AC2-US-GRD-03][AC1-US-GRD-04][AC1-US-TAKE-07] làm Writing, chấm từ danh sách nộp đến công bố", async ({ browser, baseURL }, testInfo) => {
+test.describe("[UC-07][US-GRD-03][US-GRD-04][US-TAKE-03][US-TAKE-07][FR-TAKE-05][FR-GRD-02][FR-GRD-03][FR-GRD-05] chấm và công bố Writing", () => {
+  test("[TC-018][TC-185][TC-188][TC-027][TC-029][TC-211][AC1-US-TAKE-03][AC1-US-TAKE-07][AC2-US-TAKE-07][AC2-US-GRD-03][AC1-US-GRD-04] làm Writing, chấm từ danh sách nộp đến công bố", async ({ browser, baseURL }, testInfo) => {
     const origin = new URL(baseURL!).origin;
     const teacher = await signIn(browser, origin, "TEACHER");
     const student = await signIn(browser, origin, "STUDENT");
