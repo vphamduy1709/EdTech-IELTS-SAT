@@ -19,12 +19,12 @@ describe("[FR-ASG-01] ràng buộc form giao bài", () => {
     });
   });
 
-  it.each(["0", "1.5", "", "999999999999"])("báo lỗi ngay tại thời lượng: %s", (durationMinutes) => {
+  it.each(["0", "1.5", "", "999999999999"])("[TC-146][AC2-US-ASG-01] báo lỗi ngay tại thời lượng: %s", (durationMinutes) => {
     const result = assignmentFormSchema.safeParse({ ...input, durationMinutes });
     expect(result.error?.issues[0]?.path).toEqual(["durationMinutes"]);
   });
 
-  it("báo lỗi tại hạn nộp khi thời gian không theo thứ tự", () => {
+  it("[TC-145][AC2-US-ASG-01] báo lỗi tại hạn nộp khi thời gian không theo thứ tự", () => {
     const result = assignmentFormSchema.safeParse({ ...input, deadline: input.opensAt });
     expect(result.error?.issues[0]?.path).toEqual(["deadline"]);
   });

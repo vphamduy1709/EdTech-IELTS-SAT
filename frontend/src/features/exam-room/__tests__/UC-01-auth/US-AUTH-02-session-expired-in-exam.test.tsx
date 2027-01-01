@@ -15,7 +15,7 @@ import {
 setupLiveRoomTest();
 
 describe("[UC-01][US-AUTH-02][FR-AUTH-02][NFR-SEC-01] hết phiên khi đang thi", { timeout: 15_000 }, () => {
-  it("[AC3-US-AUTH-02] keeps the draft and offers to sign in again when the session expires mid-exam", async () => {
+  it("[TC-076][AC3-US-AUTH-02] keeps the draft and offers to sign in again when the session expires mid-exam", async () => {
     openApp();
     await waitUntilEditable();
     server.failNext.sync = { status: 401, code: "UNAUTHENTICATED" };

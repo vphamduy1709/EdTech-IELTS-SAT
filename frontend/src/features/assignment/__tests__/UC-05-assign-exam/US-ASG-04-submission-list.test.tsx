@@ -5,7 +5,7 @@ import { activeClass, assignment, json, pageResponse, open, setupAssignmentPageT
 setupAssignmentPageTest();
 
 describe("[UC-05][US-ASG-04][FR-ASG-04] danh sách nộp", () => {
-  it("phân trang danh sách và giữ band 0 khi đã chấm", async () => {
+  it("[TC-014][AC1-US-ASG-04] phân trang danh sách và giữ band 0 khi đã chấm", async () => {
     vi.stubGlobal("fetch", vi.fn(async (input: string) => {
       const url = new URL(input, "http://localhost");
       if (url.pathname === "/api/v1/classes") return pageResponse([activeClass]);

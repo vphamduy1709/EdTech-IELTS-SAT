@@ -6,7 +6,7 @@ import { STORAGE_KEY, student, EXPIRES, json, go, fetchMock, setupAuthPageTest }
 setupAuthPageTest();
 
 describe("[UC-01][US-AUTH-01][FR-AUTH-01] form đăng ký", () => {
-  it("shows an error on each empty field and does not call the API", async () => {
+  it("[TC-073][AC2-US-AUTH-01] shows an error on each empty field and does not call the API", async () => {
     go("/register");
     render(<App />);
 
@@ -18,7 +18,7 @@ describe("[UC-01][US-AUTH-01][FR-AUTH-01] form đăng ký", () => {
     expect(fetchMock()).not.toHaveBeenCalled();
   });
 
-  it("[AC2-US-AUTH-01] rejects a password shorter than 8 characters at the password field", async () => {
+  it("[TC-072][AC2-US-AUTH-01] rejects a password shorter than 8 characters at the password field", async () => {
     go("/register");
     render(<App />);
 
@@ -34,7 +34,7 @@ describe("[UC-01][US-AUTH-01][FR-AUTH-01] form đăng ký", () => {
     expect(fetchMock()).not.toHaveBeenCalled();
   });
 
-  it("[AC2-US-AUTH-01] shows a duplicate email error at the email field and keeps other values except password", async () => {
+  it("[TC-071][AC2-US-AUTH-01] shows a duplicate email error at the email field and keeps other values except password", async () => {
     fetchMock().mockResolvedValueOnce(
       json(409, {
         error: {
@@ -61,7 +61,7 @@ describe("[UC-01][US-AUTH-01][FR-AUTH-01] form đăng ký", () => {
     expect(screen.getByLabelText("Mật khẩu")).toHaveValue("");
   });
 
-  it("[AC1-US-AUTH-01] creates a student account, stores the session and lands on the student home", async () => {
+  it("[TC-070][AC1-US-AUTH-01] creates a student account, stores the session and lands on the student home", async () => {
     fetchMock().mockResolvedValueOnce(json(201, { data: { user: student, expiresAt: EXPIRES } }));
     go("/register");
     render(<App />);

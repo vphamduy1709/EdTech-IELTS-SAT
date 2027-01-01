@@ -8,7 +8,7 @@ const teacher = { id: "u2", fullName: "Cô Lan", email: "lan@demo.com", role: "T
 setupAuthPageTest();
 
 describe("[UC-01][US-AUTH-02][FR-AUTH-02] đăng nhập và đăng xuất", () => {
-  it("[AC2-US-AUTH-02] shows one generic message for wrong credentials without marking any field", async () => {
+  it("[TC-075][AC2-US-AUTH-02] shows one generic message for wrong credentials without marking any field", async () => {
     fetchMock().mockResolvedValueOnce(
       json(401, { error: { code: "INVALID_CREDENTIALS", message: "Email hoặc mật khẩu không đúng.", details: [] } }),
     );
@@ -25,7 +25,7 @@ describe("[UC-01][US-AUTH-02][FR-AUTH-02] đăng nhập và đăng xuất", () =
     expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
   });
 
-  it("[AC1-US-AUTH-02] logs in a teacher and routes to the teacher home", async () => {
+  it("[TC-074][AC1-US-AUTH-02] logs in a teacher and routes to the teacher home", async () => {
     fetchMock().mockResolvedValueOnce(json(200, { data: { user: teacher, expiresAt: EXPIRES } }));
     go("/login");
     render(<App />);
@@ -38,7 +38,7 @@ describe("[UC-01][US-AUTH-02][FR-AUTH-02] đăng nhập và đăng xuất", () =
     expect(window.location.pathname).toBe("/teacher/classes");
   });
 
-  it("[AC1-US-AUTH-02] logs out, clears the session and blocks internal pages afterwards", async () => {
+  it("[TC-002][AC1-US-AUTH-02] logs out, clears the session and blocks internal pages afterwards", async () => {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(teacher));
     go("/teacher");
     render(<App />);
@@ -51,5 +51,13 @@ describe("[UC-01][US-AUTH-02][FR-AUTH-02] đăng nhập và đăng xuất", () =
       "/api/v1/auth/logout",
       expect.objectContaining({ method: "POST", credentials: "include" }),
     );
+  });
+
+  it("[TC-002][AC1-US-AUTH-02] sends a guest from an internal page to /login", async () => {
+    go("/teacher");
+    render(<App />);
+
+    expect(await screen.findByRole("heading", { name: "Đăng nhập" })).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/login");
   });
 });

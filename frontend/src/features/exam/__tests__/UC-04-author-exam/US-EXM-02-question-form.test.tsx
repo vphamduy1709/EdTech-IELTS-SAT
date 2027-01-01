@@ -22,7 +22,7 @@ vi.mock("../../exam.api.ts", () => ({
 setupExamPageTest();
 
 describe("[UC-04][US-EXM-02][FR-EXM-02] form câu hỏi đổi theo dạng câu", () => {
-  it("[AC1-US-EXM-02] switches an empty question to TFNG without asking and shows statement, variant and 3 answers only", async () => {
+  it("[TC-008][AC1-US-EXM-02] switches an empty question to TFNG without asking and shows statement, variant and 3 answers only", async () => {
     vi.mocked(api.getExam).mockResolvedValue(readingExam([
       { id: "q-1", type: "MULTIPLE_CHOICE", number: 1, content: "", options: [{ id: "o1", text: "" }, { id: "o2", text: "" }], correctOptionId: null },
     ]));
@@ -47,7 +47,7 @@ describe("[UC-04][US-EXM-02][FR-EXM-02] form câu hỏi đổi theo dạng câu"
     expect(within(questionCard(2)).getByRole("button", { name: "Yes / No / NG" })).toHaveAttribute("aria-pressed", "true");
   });
 
-  it("[AC2-US-EXM-02] asks before clearing a question that has data; keeping the old type changes nothing", async () => {
+  it("[TC-119][AC2-US-EXM-02] asks before clearing a question that has data; keeping the old type changes nothing", async () => {
     vi.mocked(api.getExam).mockResolvedValue(readingExam([
       { id: "q-6", type: "TRUE_FALSE_NOT_GIVEN", number: 1, content: "Mineral wool is heavier.", variant: "TFNG", correctValue: "FALSE" },
     ]));
@@ -62,7 +62,8 @@ describe("[UC-04][US-EXM-02][FR-EXM-02] form câu hỏi đổi theo dạng câu"
     expect(within(questionCard(1)).getByLabelText("Câu có chỗ trống")).toHaveValue("");
   });
 
-  it("edits Multiple Choice options and Gap Fill answers, renumbers on reorder and saves the tree without numbers", async () => {
+  /** Đề có câu 1 trắc nghiệm và câu 2 điền từ. */
+  function openTwoQuestionExam() {
     const exam = readingExam([
       { id: "q-1", type: "MULTIPLE_CHOICE", number: 1, content: "When?", options: [{ id: "o1", text: "Monday" }, { id: "o2", text: "Tuesday" }], correctOptionId: null },
       gapQuestion(2, []),
@@ -70,12 +71,34 @@ describe("[UC-04][US-EXM-02][FR-EXM-02] form câu hỏi đổi theo dạng câu"
     vi.mocked(api.getExam).mockResolvedValue(exam);
     vi.mocked(api.saveDraft).mockImplementation(async () => exam);
     openAsTeacher(`/teacher/exams/${EXAM_ID}`);
+  }
+
+  /** Lưu nháp và trả về các câu hỏi đã gửi lên API. */
+  async function saveAndReadQuestions() {
+    expect(screen.getByText("Có thay đổi chưa lưu")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Lưu nháp" }));
+    await waitFor(() => expect(api.saveDraft).toHaveBeenCalledTimes(1));
+    const [examId, body] = vi.mocked(api.saveDraft).mock.calls[0];
+    expect(examId).toBe(EXAM_ID);
+    expect(await screen.findByText("Đã lưu nháp")).toBeInTheDocument();
+    return "passages" in body ? body.passages[0].groups[0].questions : [];
+  }
+
+  it("[TC-116][AC1-US-EXM-02] edits Multiple Choice options and clears the correct answer when its option is removed", async () => {
+    openTwoQuestionExam();
     const mcqCard = await screen.findByRole("article", { name: "Câu 1" });
     fireEvent.click(within(mcqCard).getByLabelText("Câu 1: đáp án đúng là B"));
     fireEvent.click(within(mcqCard).getByRole("button", { name: "+ Thêm lựa chọn" }));
     fireEvent.change(within(mcqCard).getByLabelText("Câu 1: lựa chọn C"), { target: { value: "Friday" } });
     fireEvent.click(within(mcqCard).getByRole("button", { name: "Câu 1: xóa lựa chọn B" }));
 
+    const questions = await saveAndReadQuestions();
+    expect(questions[0]).toMatchObject({ id: "q-1", options: [{ id: "o1", text: "Monday" }, { text: "Friday" }], correctOptionId: null });
+  });
+
+  it("[TC-117][AC1-US-EXM-02] edits Gap Fill answers, renumbers on reorder and saves the tree without numbers", async () => {
+    openTwoQuestionExam();
+    await screen.findByRole("article", { name: "Câu 1" });
     const gapCard = questionCard(2);
     const answerInput = within(gapCard).getByLabelText(/Cách điền được chấp nhận/);
     fireEvent.change(answerInput, { target: { value: "sleep" } });
@@ -86,16 +109,9 @@ describe("[UC-04][US-EXM-02][FR-EXM-02] form câu hỏi đổi theo dạng câu"
 
     fireEvent.click(screen.getByRole("button", { name: "Đưa câu 2 lên" }));
     expect(within(questionCard(1)).getByLabelText("Câu có chỗ trống")).toBeInTheDocument();
-    expect(screen.getByText("Có thay đổi chưa lưu")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Lưu nháp" }));
-    await waitFor(() => expect(api.saveDraft).toHaveBeenCalledTimes(1));
-    const [examId, body] = vi.mocked(api.saveDraft).mock.calls[0];
-    expect(examId).toBe(EXAM_ID);
-    const questions = "passages" in body ? body.passages[0].groups[0].questions : [];
+    const questions = await saveAndReadQuestions();
     expect(questions.map((q) => q.id)).toEqual(["q-2", "q-1"]);
     expect(questions[0]).toEqual({ id: "q-2", type: "GAP_FILL", content: "Sentence 2 ___", wordLimit: 2, acceptedAnswers: ["sleep"] });
-    expect(questions[1]).toMatchObject({ options: [{ id: "o1", text: "Monday" }, { text: "Friday" }], correctOptionId: null });
-    expect(await screen.findByText("Đã lưu nháp")).toBeInTheDocument();
   });
 });

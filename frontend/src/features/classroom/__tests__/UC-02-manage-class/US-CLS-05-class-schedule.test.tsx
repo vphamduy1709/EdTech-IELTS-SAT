@@ -12,7 +12,7 @@ vi.mock("../../classroom.api.ts", async (importOriginal) => {
 setupClassroomPageTest();
 
 describe("[UC-02][US-CLS-05][FR-CLS-05] lịch buổi học trên trang lớp", () => {
-  it("[AC1-US-CLS-05] shows the class schedule from API-06, saves edits and creates a session", async () => {
+  it("[TC-107][AC1-US-CLS-05] shows the class schedule from API-06, saves edits and creates a session", async () => {
     vi.mocked(api.updateClass).mockResolvedValue(cls);
     vi.mocked(api.createSession).mockResolvedValue(session);
     open("TEACHER", "/teacher/classes/class-a");

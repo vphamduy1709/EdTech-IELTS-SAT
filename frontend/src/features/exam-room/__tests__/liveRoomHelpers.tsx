@@ -12,10 +12,11 @@ export const EXAM_PATH = `/student/assignments/${ASSIGNMENT_ID}/exam`;
 export let server: FakeAttemptServer;
 export let online: ReturnType<typeof vi.spyOn>;
 
-export function openApp(path = EXAM_PATH) {
+/** `Root` chỉ cần truyền khi test nạp lại module để có trạng thái mới. */
+export function openApp(path = EXAM_PATH, Root = App) {
   window.localStorage.setItem("edtech.auth.user", JSON.stringify(USER));
   window.history.replaceState({}, "", path);
-  return render(<App />);
+  return render(<Root />);
 }
 
 export async function draftRows() {

@@ -13,7 +13,7 @@ const archivedClass: TeacherClass = {
 setupAssignmentPageTest();
 
 describe("[UC-05][US-ASG-01][FR-ASG-01] giao bài từ ngân hàng đề", () => {
-  it("lấy đề ở trang sau và đưa lỗi server về đúng ô mà vẫn giữ dữ liệu", async () => {
+  it("[TC-145][AC2-US-ASG-01] lấy đề ở trang sau và đưa lỗi server về đúng ô mà vẫn giữ dữ liệu", async () => {
     const fetchMock = vi.fn(async (input: string, init: RequestInit) => {
       const url = new URL(input, "http://localhost");
       if (url.pathname === "/api/v1/classes") return pageResponse([activeClass, archivedClass], 1, 100);

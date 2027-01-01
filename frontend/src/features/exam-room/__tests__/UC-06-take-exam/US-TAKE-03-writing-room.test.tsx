@@ -7,7 +7,7 @@ import { candidateName, setupMockRoomTest } from "../mockRoomHelpers.ts";
 setupMockRoomTest();
 
 describe("[UC-06][US-TAKE-03][FR-TAKE-05] phòng thi Writing và bộ đếm từ (dữ liệu mẫu)", () => {
-  it("[AC1-US-TAKE-03] counts words, warns below the minimum and confirms mock submission", () => {
+  it("[TC-018][AC1-US-TAKE-03] counts words, warns below the minimum and confirms mock submission", () => {
     render(<MemoryRouter><WritingExamRoom candidateName={candidateName} /></MemoryRouter>);
     const editor = screen.getByRole("textbox", { name: "Bài luận của bạn" });
     const count = screen.getByRole("status", { name: "Số từ" });

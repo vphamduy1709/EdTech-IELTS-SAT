@@ -12,7 +12,7 @@ const review = vi.mocked(api.getReadingReview);
 setupResultPageTest();
 
 describe("[UC-08][US-GRD-02][FR-GRD-06] trang kết quả của học sinh", () => {
-  it("shows loading and a retryable result error", async () => {
+  it("[TECH] shows loading and a retryable result error", async () => {
     result.mockRejectedValueOnce(new Error("Server unavailable"));
     result.mockResolvedValueOnce({ attemptId: "a", skill: "WRITING", status: "SUBMITTED" });
     render(<StudentResultPage attemptId="a" />);
@@ -23,7 +23,7 @@ describe("[UC-08][US-GRD-02][FR-GRD-06] trang kết quả của học sinh", () 
     expect(await screen.findByText("Bài Writing đang chờ chấm")).toBeInTheDocument();
   });
 
-  it("[AC1-US-GRD-02] shows Reading score, T-013 metadata, and immediate per-question answers with segmented filter tabs", async () => {
+  it("[TC-026][AC1-US-GRD-02] shows Reading score, T-013 metadata, and immediate per-question answers with segmented filter tabs", async () => {
     result.mockResolvedValue({
       attemptId: "a",
       skill: "READING",
@@ -67,7 +67,7 @@ describe("[UC-08][US-GRD-02][FR-GRD-06] trang kết quả của học sinh", () 
     expect(screen.getByText("Câu 1")).toBeInTheDocument();
   });
 
-  it("[AC2-US-GRD-02] shows a retryable review error without leaking answers when API-36 fails", async () => {
+  it("[TC-208][AC2-US-GRD-02] shows a retryable review error without leaking answers when API-36 fails", async () => {
     result.mockResolvedValue({ attemptId: "a", skill: "READING", status: "GRADED", rawCorrect: 1, totalQuestions: 1, band: 4 });
     review.mockRejectedValueOnce(new Error("Network unavailable"));
     review.mockResolvedValueOnce({ attemptId: "a", questions: [{ questionId: "q", number: 1, studentAnswer: "A", correctAnswers: ["B"], studentAnswerLabel: "A", correctAnswerLabels: ["B"], correct: false }] });
@@ -78,7 +78,7 @@ describe("[UC-08][US-GRD-02][FR-GRD-06] trang kết quả của học sinh", () 
     expect(await screen.findByText("Đáp án đúng")).toBeInTheDocument();
   });
 
-  it("[AC1-US-GRD-02] shows option labels and text instead of internal ids", async () => {
+  it("[TC-026][AC1-US-GRD-02] shows option labels and text instead of internal ids", async () => {
     result.mockResolvedValue({ attemptId: "a", skill: "READING", status: "GRADED", rawCorrect: 0, totalQuestions: 1, band: 4 });
     review.mockResolvedValue({
       attemptId: "a",
@@ -98,7 +98,7 @@ describe("[UC-08][US-GRD-02][FR-GRD-06] trang kết quả của học sinh", () 
     expect(screen.queryByText(/uuid-/)).not.toBeInTheDocument();
   });
 
-  it("[AC2-US-GRD-02] keeps an error response from revealing old review data", async () => {
+  it("[TC-208][AC2-US-GRD-02] keeps an error response from revealing old review data", async () => {
     result.mockResolvedValue({ attemptId: "a", skill: "READING", status: "GRADED", rawCorrect: 1, totalQuestions: 1, band: 4 });
     review.mockResolvedValueOnce({ attemptId: "a", questions: [{ questionId: "q", number: 1, studentAnswer: "A", correctAnswers: ["B"], studentAnswerLabel: "A", correctAnswerLabels: ["B"], correct: false }] })
       .mockRejectedValueOnce(new ApiError(409, "ATTEMPT_NOT_SUBMITTED", "Not submitted", {}));

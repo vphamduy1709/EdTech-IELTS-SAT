@@ -12,7 +12,7 @@ vi.mock("../../classroom.api.ts", async (importOriginal) => {
 setupClassroomPageTest();
 
 describe("[UC-03][US-CLS-06][FR-CLS-06] học sinh xem lịch học", () => {
-  it("[AC1-US-CLS-06] shows paginated upcoming sessions with the class name", async () => {
+  it("[TC-109][AC1-US-CLS-06] shows paginated upcoming sessions with the class name", async () => {
     vi.mocked(api.listUpcomingSessions).mockResolvedValue({ data: [session], pagination: { page: 1, pageSize: 10, total: 11 } });
     open("STUDENT", "/student/schedule");
     const schedule = await screen.findByRole("region", { name: "Buổi học sắp tới" });
@@ -21,7 +21,7 @@ describe("[UC-03][US-CLS-06][FR-CLS-06] học sinh xem lịch học", () => {
     await waitFor(() => expect(api.listUpcomingSessions).toHaveBeenLastCalledWith({ page: 2, pageSize: 10 }));
   });
 
-  it("shows empty states and allows retrying a failed schedule load", async () => {
+  it("[TECH] shows empty states and allows retrying a failed schedule load", async () => {
     vi.mocked(api.listClasses).mockResolvedValue({ data: [], pagination: { ...pagination, total: 0 } });
     vi.mocked(api.listUpcomingSessions).mockRejectedValueOnce(new Error("Mất kết nối lịch học."));
     open("STUDENT");

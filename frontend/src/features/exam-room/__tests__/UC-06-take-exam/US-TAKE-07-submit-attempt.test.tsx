@@ -18,7 +18,8 @@ function expectReadingResult() {
 setupLiveRoomTest();
 
 describe("[UC-06][US-TAKE-07][FR-TAKE-08] nộp bài từ phòng thi thật", { timeout: 15_000 }, () => {
-  it("[AC1-US-TAKE-07][AC5-US-TAKE-07] submits through API-30 with the changes still waiting to sync, then clears the device draft", async () => {
+  /** Trả lời câu 2, chờ bản nháp nằm trên máy rồi xác nhận nộp. */
+  async function submitWithPendingChange() {
     openApp();
     await waitUntilEditable();
     fireEvent.click(within(questionGroup(2)).getByRole("radio", { name: "True" }));
@@ -27,17 +28,24 @@ describe("[UC-06][US-TAKE-07][FR-TAKE-08] nộp bài từ phòng thi thật", { 
     const dialog = within(screen.getByRole("dialog"));
     expect(dialog.getByText(/Sau khi nộp bạn không sửa được bài làm/)).toBeInTheDocument();
     fireEvent.click(dialog.getByRole("button", { name: "Nộp bài" }));
-
     expect(await screen.findByRole("heading", { name: "Đã nộp bài" })).toBeInTheDocument();
+  }
+
+  it("[TC-187][AC2-US-TAKE-07] submits through API-30 with the changes still waiting to sync and shows the Reading result", async () => {
+    await submitWithPendingChange();
     expect(server.submitCalls).toHaveLength(1);
     expect(server.submitCalls[0].submissionType).toBe("MANUAL");
     expect(server.answers.get(Q_TFNG)?.value).toBe("TRUE");
-    await waitFor(async () => expect(await draftRows()).toEqual([]));
-    expect(screen.getByRole("link", { name: "Xem bài được giao" })).toHaveAttribute("href", `/student/assignments/${ASSIGNMENT_ID}`);
     expectReadingResult();
   });
 
-  it("[AC5-US-TAKE-07] still shows the result when the submit response was lost and the attempt is already closed", async () => {
+  it("[TC-192][AC5-US-TAKE-07] clears the device draft after submitting and links back to the assignment", async () => {
+    await submitWithPendingChange();
+    await waitFor(async () => expect(await draftRows()).toEqual([]));
+    expect(screen.getByRole("link", { name: "Xem bài được giao" })).toHaveAttribute("href", `/student/assignments/${ASSIGNMENT_ID}`);
+  });
+
+  it("[TC-192][AC5-US-TAKE-07] still shows the result when the submit response was lost and the attempt is already closed", async () => {
     openApp();
     await waitUntilEditable();
     server.status = "SUBMITTED";
@@ -48,7 +56,7 @@ describe("[UC-06][US-TAKE-07][FR-TAKE-08] nộp bài từ phòng thi thật", { 
     expectReadingResult();
   });
 
-  it("[AC1-US-TAKE-07] keeps the dialog open with a retry when the submit request cannot reach the server", async () => {
+  it("[TC-193][AC6-US-TAKE-07] keeps the dialog open with a retry when the submit request cannot reach the server", async () => {
     openApp();
     await waitUntilEditable();
     server.failNext.submit = "network";

@@ -24,7 +24,7 @@ describe("[UC-01][US-AUTH-04][FR-AUTH-04] trang giới thiệu và hộp thoại
     expect(screen.getByRole("heading", { name: HEADLINE })).toBeInTheDocument();
   });
 
-  it("[TC-067][AC2-US-AUTH-04] goes back to / when the dialog is closed", async () => {
+  it("[TC-083][AC2-US-AUTH-04] goes back to / when the dialog is closed", async () => {
     open("/login");
     fireEvent.click(screen.getByRole("button", { name: "Đóng" }));
 
@@ -32,7 +32,7 @@ describe("[UC-01][US-AUTH-04][FR-AUTH-04] trang giới thiệu và hộp thoại
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("[TC-067][AC3-US-AUTH-04] preselects the teacher role from the teacher call to action and lets the guest change it", () => {
+  it("[TC-084][AC3-US-AUTH-04] preselects the teacher role from the teacher call to action and lets the guest change it", () => {
     open("/");
     fireEvent.click(screen.getAllByRole("link", { name: "Tạo tài khoản giáo viên" })[0]);
 
@@ -42,14 +42,14 @@ describe("[UC-01][US-AUTH-04][FR-AUTH-04] trang giới thiệu và hộp thoại
     expect(screen.getByLabelText("Học sinh")).toBeChecked();
   });
 
-  it.each([["/login", "Đăng nhập"], ["/register", "Tạo tài khoản"]])("[TC-067][AC6-US-AUTH-04] opens %s with its form over the landing page", (path, name) => {
+  it.each([["/login", "Đăng nhập"], ["/register", "Tạo tài khoản"]])("[TC-085][AC6-US-AUTH-04] opens %s with its form over the landing page", (path, name) => {
     open(path);
 
     expect(screen.getByRole("dialog", { name })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: HEADLINE })).toBeInTheDocument();
   });
 
-  it.each([["TEACHER", "/teacher/classes"], ["STUDENT", "/student"]])("[TC-067][AC7-US-AUTH-04] sends a signed-in %s from / to the role home", async (role, home) => {
+  it.each([["TEACHER", "/teacher/classes"], ["STUDENT", "/student"]])("[TC-086][AC7-US-AUTH-04] sends a signed-in %s from / to the role home", async (role, home) => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ data: [], pagination: { page: 1, pageSize: 10, total: 0 } }), { status: 200, headers: { "Content-Type": "application/json" } })));
     window.localStorage.setItem("edtech.auth.user", JSON.stringify({ id: "u1", fullName: "Cô Lan", email: "lan@demo.com", role, organizationId: "org-1", timezone: "Asia/Ho_Chi_Minh" }));
     open("/");
@@ -85,14 +85,14 @@ describe("[UC-01][US-AUTH-04][FR-AUTH-04] trang giới thiệu và hộp thoại
     expect(document.querySelectorAll(".lp img")).toHaveLength(3);
   });
 
-  it("[TC-069][AC8-US-AUTH-04] says nothing about AI suggestions, including in hidden tabs", () => {
+  it("[TC-087][AC8-US-AUTH-04] says nothing about AI suggestions, including in hidden tabs", () => {
     open("/");
 
     const alts = [...document.querySelectorAll("img")].map((image) => image.alt).join(" ");
     expect(`${document.body.textContent} ${alts}`).not.toMatch(/(?<!\p{L})AI(?!\p{L})/u);
   });
 
-  it("keeps offline answers in the exam room demo and reports them once back online", () => {
+  it("[TECH] keeps offline answers in the exam room demo and reports them once back online", () => {
     open("/");
     fireEvent.click(screen.getByRole("tab", { name: /Phòng thi/ }));
     const network = screen.getByRole("switch");
@@ -106,7 +106,7 @@ describe("[UC-01][US-AUTH-04][FR-AUTH-04] trang giới thiệu và hộp thoại
     expect(screen.getByText("Đã trả lời 1 trên 3 câu")).toBeInTheDocument();
   });
 
-  it("rounds the demo overall band the IELTS way", () => {
+  it("[TECH] rounds the demo overall band the IELTS way", () => {
     open("/");
     fireEvent.click(screen.getByRole("tab", { name: /Chấm Writing/ }));
     expect(screen.getByLabelText("Band tổng")).toHaveTextContent("6.5");

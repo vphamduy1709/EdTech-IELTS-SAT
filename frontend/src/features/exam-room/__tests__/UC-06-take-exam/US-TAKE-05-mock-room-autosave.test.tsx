@@ -47,7 +47,7 @@ afterEach(() => {
 });
 
 describe("[UC-06][US-TAKE-05][FR-TAKE-06][NFR-REL-01][NFR-REL-03][NFR-REL-02] tự lưu trên máy trong phòng thi mẫu (T-023)", { timeout: 15_000 }, () => {
-  it("[AC1-US-TAKE-05] saves Reading answers and review flags on the device and restores them after a reload", async () => {
+  it("[TC-019][AC1-US-TAKE-05] saves Reading answers and review flags on the device and restores them after a reload", async () => {
     const transport = new MockSyncTransport();
     const first = renderRoom("reading", transport);
     await waitUntilEditable();
@@ -69,7 +69,7 @@ describe("[UC-06][US-TAKE-05][FR-TAKE-06][NFR-REL-01][NFR-REL-03][NFR-REL-02] t�
     expect(screen.getByRole("button", { name: "Bỏ đánh dấu xem lại câu 2", exact: true })).toHaveAttribute("aria-pressed", "true");
   });
 
-  it("[AC2-US-TAKE-05] keeps saving on the device while offline and shows the approved offline banner", async () => {
+  it("[TC-020][AC2-US-TAKE-05] keeps saving on the device while offline and shows the approved offline banner", async () => {
     const transport = new MockSyncTransport();
     renderRoom("reading", transport);
     await waitUntilEditable();
@@ -89,7 +89,7 @@ describe("[UC-06][US-TAKE-05][FR-TAKE-06][NFR-REL-01][NFR-REL-03][NFR-REL-02] t�
     expect(screen.queryByText("Đang offline – bài vẫn được lưu trên máy")).not.toBeInTheDocument();
   });
 
-  it("restores the draft but locks editing after an offline reload until the server re-anchors the timer", async () => {
+  it("[TC-020][AC2-US-TAKE-05] restores the draft but locks editing after an offline reload until the server re-anchors the timer", async () => {
     const transport = new MockSyncTransport();
     const first = renderRoom("writing", transport);
     const editor = await screen.findByRole("textbox", { name: "Bài luận của bạn" });
@@ -111,7 +111,7 @@ describe("[UC-06][US-TAKE-05][FR-TAKE-06][NFR-REL-01][NFR-REL-03][NFR-REL-02] t�
     await waitFor(() => expect(transport.committed(scope.attemptId)).toMatchObject([{ value: "Universities should" }]));
   });
 
-  it("keeps writing the essay to the device while the student types without pausing", async () => {
+  it("[TC-019][AC1-US-TAKE-05] keeps writing the essay to the device while the student types without pausing", async () => {
     const transport = new MockSyncTransport();
     renderRoom("writing", transport);
     const editor = await screen.findByRole("textbox", { name: "Bài luận của bạn" });
@@ -130,7 +130,7 @@ describe("[UC-06][US-TAKE-05][FR-TAKE-06][NFR-REL-01][NFR-REL-03][NFR-REL-02] t�
     await waitFor(async () => expect((await pendingRows())[0]?.answer).toEqual({ kind: "writing", essay: text }));
   });
 
-  it("clears the local draft after the mock submission", async () => {
+  it("[TECH] clears the local draft after the mock submission", async () => {
     const transport = new MockSyncTransport();
     renderRoom("writing", transport);
     const editor = await screen.findByRole("textbox", { name: "Bài luận của bạn" });
@@ -143,7 +143,7 @@ describe("[UC-06][US-TAKE-05][FR-TAKE-06][NFR-REL-01][NFR-REL-03][NFR-REL-02] t�
     await waitFor(async () => expect(await pendingRows()).toEqual([]));
   });
 
-  it("cancels a pending throttled Writing save when the student submits immediately", async () => {
+  it("[TECH] cancels a pending throttled Writing save when the student submits immediately", async () => {
     const transport = new MockSyncTransport();
     renderRoom("writing", transport);
     const editor = await screen.findByRole("textbox", { name: "Bài luận của bạn" });
@@ -157,7 +157,7 @@ describe("[UC-06][US-TAKE-05][FR-TAKE-06][NFR-REL-01][NFR-REL-03][NFR-REL-02] t�
     expect(await pendingRows()).toEqual([]);
   });
 
-  it("warns in the top bar when writing to IndexedDB fails and recovers on the next save", async () => {
+  it("[TC-179][AC8-US-TAKE-05] warns in the top bar when writing to IndexedDB fails and recovers on the next save", async () => {
     const transport = new MockSyncTransport();
     renderRoom("reading", transport);
     await waitUntilEditable();
@@ -172,7 +172,7 @@ describe("[UC-06][US-TAKE-05][FR-TAKE-06][NFR-REL-01][NFR-REL-03][NFR-REL-02] t�
     await waitFor(() => expect(screen.getByText("Đã lưu")).toBeInTheDocument(), { timeout: 3000 });
   });
 
-  it("shows the spike measurement panel on the mock exam room page with ?debug=autosave", async () => {
+  it("[TECH] shows the spike measurement panel on the mock exam room page with ?debug=autosave", async () => {
     const user = { id: "student-1", fullName: "Thảo", email: "t@example.com", role: "STUDENT" as const, organizationId: "org-1", timezone: "Asia/Saigon" };
     render(
       <AuthContext.Provider value={{ user, setSession: () => {}, signOut: async () => {} }}>

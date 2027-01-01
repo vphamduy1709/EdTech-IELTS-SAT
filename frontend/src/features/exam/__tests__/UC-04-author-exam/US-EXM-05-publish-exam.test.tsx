@@ -52,7 +52,7 @@ describe("[UC-04][US-EXM-05][FR-EXM-04] xuất bản và khóa đề đã giao",
     await waitFor(() => expect(scrollIntoView).toHaveBeenCalled());
   });
 
-  it("[TC-010] saves pending changes before publishing, then shows the published state", async () => {
+  it("[TC-130][AC4-US-EXM-05] saves pending changes before publishing, then shows the published state", async () => {
     const fixed = thirteen();
     const published = { ...fixed, status: "PUBLISHED" as const };
     vi.mocked(api.getExam).mockResolvedValue(fixed);
@@ -70,7 +70,7 @@ describe("[UC-04][US-EXM-05][FR-EXM-04] xuất bản và khóa đề đã giao",
     expect(screen.getByRole("button", { name: "Đã xuất bản" })).toBeDisabled();
   });
 
-  it("[TC-010] asks before saving a published exam because it goes back to draft", async () => {
+  it("[TC-132][AC5-US-EXM-05] asks before saving a published exam because it goes back to draft", async () => {
     vi.mocked(api.getExam).mockResolvedValue(readingExam([gapQuestion(1)], { status: "PUBLISHED" }));
     vi.mocked(api.saveDraft).mockResolvedValue(readingExam([gapQuestion(1)]));
     openAsTeacher(`/teacher/exams/${EXAM_ID}`);
@@ -86,7 +86,7 @@ describe("[UC-04][US-EXM-05][FR-EXM-04] xuất bản và khóa đề đã giao",
     expect(await screen.findByText("Nháp")).toBeInTheDocument();
   });
 
-  it("[TC-010][AC3-US-EXM-05] makes an assigned exam read-only except for its title (BR-EXM-07)", async () => {
+  it("[TC-128][AC3-US-EXM-05] makes an assigned exam read-only except for its title (BR-EXM-07)", async () => {
     const locked = readingExam([gapQuestion(1)], { status: "PUBLISHED", contentLocked: true });
     vi.mocked(api.getExam).mockResolvedValue(locked);
     vi.mocked(api.updateTitle).mockResolvedValue({ ...locked, title: "Reading Mock 02 (2026)" });
@@ -103,7 +103,7 @@ describe("[UC-04][US-EXM-05][FR-EXM-04] xuất bản và khóa đề đã giao",
     expect(await screen.findByText("Đã đổi tiêu đề")).toBeInTheDocument();
   });
 
-  it("[TC-010] reloads the exam when the server reports EXAM_LOCKED during save", async () => {
+  it("[TC-128][AC3-US-EXM-05] reloads the exam when the server reports EXAM_LOCKED during save", async () => {
     const before = readingExam([gapQuestion(1)]);
     vi.mocked(api.getExam).mockResolvedValueOnce(before).mockResolvedValueOnce({ ...before, contentLocked: true });
     vi.mocked(api.saveDraft).mockRejectedValue(new ApiError(409, "EXAM_LOCKED", "Đề đã được giao.", {}));

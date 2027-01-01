@@ -6,7 +6,7 @@ import { activeClass, assignment, json, pageResponse, open, setupAssignmentPageT
 setupAssignmentPageTest();
 
 describe("[UC-05][US-ASG-02][FR-ASG-02] cổng vào bài dựa vào API chi tiết", () => {
-  it("kiểm tra lại khi mở bài và hiển thị quá hạn nếu server đã đóng cổng", async () => {
+  it("[TC-150][AC1-US-ASG-02] kiểm tra lại khi mở bài và hiển thị quá hạn nếu server đã đóng cổng", async () => {
     const openRow: StudentAssignment = {
       ...assignment, status: "OPEN", attemptId: null, canStartOrResume: true, serverNow: assignment.opensAt,
     };

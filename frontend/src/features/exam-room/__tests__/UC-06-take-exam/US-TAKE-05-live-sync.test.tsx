@@ -1,6 +1,6 @@
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ESSAY_ID, OPTION_B, Q_GAP, Q_MCQ, Q_TFNG, writingExamDto } from "../liveFixtures.ts";
+import { OPTION_B, Q_GAP, Q_MCQ, Q_TFNG } from "../liveFixtures.ts";
 import {
   server,
   openApp,
@@ -15,7 +15,7 @@ import {
 setupLiveRoomTest();
 
 describe("[UC-06][US-TAKE-05][FR-TAKE-06][NFR-REL-01][NFR-REL-02] tự lưu và đồng bộ trong phòng thi thật", { timeout: 15_000 }, () => {
-  it("[AC1-US-TAKE-05] saves each answer on the device first, then syncs it through API-29 with anchorToken and elapsedMs only", async () => {
+  it("[TC-019][AC1-US-TAKE-05] saves each answer on the device first, then syncs it through API-29 with anchorToken and elapsedMs only", async () => {
     openApp();
     await waitUntilEditable();
     fireEvent.click(within(questionGroup(1)).getByRole("radio", { name: /To improve access/ }));
@@ -35,7 +35,7 @@ describe("[UC-06][US-TAKE-05][FR-TAKE-06][NFR-REL-01][NFR-REL-02] tự lưu và 
     await waitFor(() => expect(screen.getByText("Đã lưu")).toBeInTheDocument());
   });
 
-  it("[AC2-US-TAKE-05] warns that answers only count if reconnected before time runs out when offline in the last five minutes", async () => {
+  it("[TC-178][AC7-US-TAKE-05] warns that answers only count if reconnected before time runs out when offline in the last five minutes", async () => {
     server.endsAt = server.now + 4 * 60_000;
     openApp();
     await waitUntilEditable();
@@ -46,18 +46,5 @@ describe("[UC-06][US-TAKE-05][FR-TAKE-06][NFR-REL-01][NFR-REL-02] tự lưu và 
     goOnline();
     await waitFor(() => expect(server.answers.get(Q_TFNG)?.value).toBe("NOT_GIVEN"), { timeout: 3000 });
     expect(screen.queryByText(/Cần kết nối lại/)).not.toBeInTheDocument();
-  });
-
-  it("applies a newer canonical essay from another device and restores the Writing task", async () => {
-    server.exam = writingExamDto;
-    server.answers.set(ESSAY_ID, { value: "Draft from the laptop", markedForReview: false, clientSeq: 4 });
-    openApp();
-    const editor = await screen.findByRole("textbox", { name: "Bài luận của bạn" });
-    expect(editor).toHaveValue("Draft from the laptop");
-    expect(screen.getByText("Some people think universities should teach practical skills.")).toBeInTheDocument();
-    expect(screen.getByRole("status", { name: "Số từ" })).toHaveTextContent("4 / 250 từ");
-    await waitFor(() => expect(editor).not.toHaveAttribute("readonly"));
-    fireEvent.change(editor, { target: { value: "Draft from the laptop, continued here" } });
-    await waitFor(() => expect(server.answers.get(ESSAY_ID)?.value).toBe("Draft from the laptop, continued here"), { timeout: 3000 });
   });
 });

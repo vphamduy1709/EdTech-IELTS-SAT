@@ -16,17 +16,12 @@ vi.mock("../../exam.api.ts", () => ({
 setupExamPageTest();
 
 describe("[UC-04][US-EXM-04][FR-EXM-03] soạn đề Writing Task 2", () => {
-  it("[AC1-US-EXM-04][AC2-US-EXM-04] leaves minWords to the server default, previews the prompt and flags an empty prompt on publish", async () => {
+  it("[TC-009][AC1-US-EXM-04] leaves minWords to the server default of 250 and previews the prompt", async () => {
     vi.mocked(api.getExam).mockResolvedValue(writingExam);
     vi.mocked(api.saveDraft).mockImplementation(async (_id, body) => ({ ...writingExam, prompt: "prompt" in body ? body.prompt : "" }));
-    vi.mocked(api.publishExam).mockRejectedValueOnce(new ApiError(422, "EXAM_INVALID", "Đề chưa đủ điều kiện.", { prompt: "Đề bài không được rỗng." }));
     openAsTeacher(`/teacher/exams/${EXAM_ID}`);
     expect(await screen.findByLabelText("Số từ tối thiểu")).toHaveValue(250);
     expect(screen.getByText("Write at least 250 words.")).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: "Xuất bản" }));
-    expect(await screen.findByText("Đề bài không được rỗng.")).toBeInTheDocument();
-    expect(screen.getByLabelText("Đề bài")).toHaveAttribute("aria-invalid", "true");
 
     fireEvent.change(screen.getByLabelText("Đề bài"), { target: { value: "Discuss both views.\n\nGive your opinion." } });
     fireEvent.change(screen.getByLabelText("Số từ tối thiểu"), { target: { value: "" } });
@@ -35,7 +30,16 @@ describe("[UC-04][US-EXM-04][FR-EXM-03] soạn đề Writing Task 2", () => {
     await waitFor(() => expect(api.saveDraft).toHaveBeenCalledWith(EXAM_ID, { prompt: "Discuss both views.\n\nGive your opinion." }));
   });
 
-  it("rejects a non-positive minimum word count before calling the server", async () => {
+  it("[TC-122][AC2-US-EXM-04] flags an empty prompt on publish", async () => {
+    vi.mocked(api.getExam).mockResolvedValue(writingExam);
+    vi.mocked(api.publishExam).mockRejectedValueOnce(new ApiError(422, "EXAM_INVALID", "Đề chưa đủ điều kiện.", { prompt: "Đề bài không được rỗng." }));
+    openAsTeacher(`/teacher/exams/${EXAM_ID}`);
+    fireEvent.click(await screen.findByRole("button", { name: "Xuất bản" }));
+    expect(await screen.findByText("Đề bài không được rỗng.")).toBeInTheDocument();
+    expect(screen.getByLabelText("Đề bài")).toHaveAttribute("aria-invalid", "true");
+  });
+
+  it("[TC-123][AC3-US-EXM-04] rejects a non-positive minimum word count before calling the server", async () => {
     vi.mocked(api.getExam).mockResolvedValue({ ...writingExam, prompt: "Prompt" });
     openAsTeacher(`/teacher/exams/${EXAM_ID}`);
     fireEvent.change(await screen.findByLabelText("Số từ tối thiểu"), { target: { value: "0" } });
@@ -44,7 +48,7 @@ describe("[UC-04][US-EXM-04][FR-EXM-03] soạn đề Writing Task 2", () => {
     expect(api.saveDraft).not.toHaveBeenCalled();
   });
 
-  it("shows a load error with a link back to the list", async () => {
+  it("[TECH] shows a load error with a link back to the list", async () => {
     vi.mocked(api.getExam).mockRejectedValue(new ApiError(404, "NOT_FOUND", "Không tìm thấy đề.", {}));
     openAsTeacher(`/teacher/exams/${EXAM_ID}`);
     expect(await screen.findByRole("alert")).toHaveTextContent("Không tìm thấy đề.");

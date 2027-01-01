@@ -36,13 +36,13 @@ afterEach(() => {
 });
 
 describe("[UC-07][US-GRD-05][FR-GRD-07] khung gợi ý AI", () => {
-  it("[AC2-US-GRD-05] hides AI and sends only the work request when disabled", async () => {
+  it("[TC-219][AC4-US-GRD-05] hides AI and sends only the work request when disabled", async () => {
     const fetch = await open("false");
     expect(screen.queryByText("Gợi ý AI")).toBeNull();
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
-  it("[AC1-US-GRD-05] polls serially, saves manual work and applies only selected empty fields", async () => {
+  it("[TC-214][AC1-US-GRD-05] polls serially, saves manual work and applies only selected empty fields", async () => {
     const fetch = await open();
     fetch.mockResolvedValueOnce(response(ack, 202))
       .mockResolvedValueOnce(response({ status: "DRAFT", criteria: [{ ...scores[0], score: 5, comment: "" }] }))
@@ -76,7 +76,7 @@ describe("[UC-07][US-GRD-05][FR-GRD-07] khung gợi ý AI", () => {
     expect(fetch).toHaveBeenCalledTimes(5);
   });
 
-  it.each(["FAILED", "FEATURE_DISABLED", "AI_JOB_IN_PROGRESS"])("isolates %s from grading", async code => {
+  it.each(["FAILED", "FEATURE_DISABLED", "AI_JOB_IN_PROGRESS"])("[TC-217][AC2-US-GRD-05] isolates %s from grading", async code => {
     const fetch = await open();
     if (code === "FAILED") {
       fetch.mockResolvedValueOnce(response(ack, 202))
@@ -92,7 +92,7 @@ describe("[UC-07][US-GRD-05][FR-GRD-07] khung gợi ý AI", () => {
     expect(fetch).toHaveBeenCalledTimes(code === "FAILED" ? 3 : 2);
   });
 
-  it("discards a late cached result after navigation", async () => {
+  it("[TECH] discards a late cached result after navigation", async () => {
     const fetch = await open();
     const late = Promise.withResolvers<Response>();
     fetch.mockResolvedValueOnce(response({ ...ack, status: "SUCCEEDED" }))
@@ -109,7 +109,7 @@ describe("[UC-07][US-GRD-05][FR-GRD-07] khung gợi ý AI", () => {
     expect(fetch).toHaveBeenCalledTimes(4);
   });
 
-  it("[AC1-US-GRD-05] accepts manual publication while pending and cancels polling", async () => {
+  it("[TC-214][AC1-US-GRD-05] accepts manual publication while pending and cancels polling", async () => {
     const fetch = await open();
     fetch.mockResolvedValueOnce(response(ack, 202))
       .mockResolvedValueOnce(response({ status: "PUBLISHED", criteria: scores, overallBand: 7 }));

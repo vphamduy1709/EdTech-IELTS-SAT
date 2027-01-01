@@ -15,7 +15,7 @@ vi.mock("../../exam.api.ts", () => ({
 setupExamPageTest();
 
 describe("[UC-04][US-EXM-03][FR-EXM-05] thêm, xóa, đổi thứ tự passage và nhóm câu", () => {
-  it("[AC1-US-EXM-03] adds, reorders and removes passages and groups with continuous numbering", async () => {
+  it("[TC-120][AC1-US-EXM-03] adds, reorders and removes passages and groups with continuous numbering", async () => {
     vi.mocked(api.getExam).mockResolvedValue(readingExam([gapQuestion(1)]));
     openAsTeacher(`/teacher/exams/${EXAM_ID}`);
     await screen.findByLabelText("Nội dung passage 1");

@@ -8,11 +8,17 @@ vi.mock("../../grading.api.ts", () => ({ getStudentResult: vi.fn(), getReadingRe
 setupResultPageTest();
 
 describe("[UC-07][US-GRD-04][FR-GRD-05] học sinh xem điểm Writing", () => {
-  it("[AC1-US-GRD-04] shows pending without grades and published with four criteria", async () => {
+  it("[TC-029][AC1-US-GRD-04] shows pending without grades", async () => {
     result.mockResolvedValueOnce({ attemptId: "a", skill: "WRITING", status: "SUBMITTED" });
-    const view = render(<StudentResultPage attemptId="a" />);
+    render(<StudentResultPage attemptId="a" />);
     expect(await screen.findByText("Bài Writing đang chờ chấm")).toBeInTheDocument();
     expect(screen.queryByText("Band Writing")).not.toBeInTheDocument();
+  });
+
+  it("[TC-211][AC1-US-GRD-04] shows the published band and four criteria, also when switching from a pending attempt", async () => {
+    result.mockResolvedValueOnce({ attemptId: "a", skill: "WRITING", status: "SUBMITTED" });
+    const view = render(<StudentResultPage attemptId="a" />);
+    await screen.findByText("Bài Writing đang chờ chấm");
     result.mockResolvedValueOnce({
       attemptId: "a",
       skill: "WRITING",
@@ -30,6 +36,6 @@ describe("[UC-07][US-GRD-04][FR-GRD-05] học sinh xem điểm Writing", () => {
     });
     view.rerender(<StudentResultPage attemptId="b" />);
     expect(await screen.findByText("Band Writing")).toBeInTheDocument();
-    expect(screen.getByText("TR note")).toBeInTheDocument();
+    for (const note of ["TR note", "CC note", "LR note", "GRA note"]) expect(screen.getByText(note)).toBeInTheDocument();
   });
 });

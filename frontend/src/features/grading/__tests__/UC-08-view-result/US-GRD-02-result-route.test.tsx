@@ -32,7 +32,7 @@ afterEach(() => {
 });
 
 describe("[UC-08][US-GRD-02][FR-GRD-06] đường dẫn tới trang kết quả", () => {
-  it("[AC1-US-GRD-02] opens the direct URL with the route attemptId and renders immediate API-36 review (with retry on transient error)", async () => {
+  it("[TC-026][AC1-US-GRD-02] opens the direct URL with the route attemptId and renders immediate API-36 review (with retry on transient error)", async () => {
     let reviewCalls = 0;
     const fetchMock = vi.fn(async (path: string) => {
       if (path === `/api/v1/attempts/${attemptId}/result`) return json({ data: result });
@@ -55,7 +55,7 @@ describe("[UC-08][US-GRD-02][FR-GRD-06] đường dẫn tới trang kết quả"
     expect(reviewCalls).toBe(2);
   });
 
-  it("[AC2-US-GRD-02] uses the existing student route guard on direct access", async () => {
+  it("[TC-209][AC2-US-GRD-02] uses the existing student route guard on direct access", async () => {
     const fetchMock = vi.fn(async () => json({ data: [] }));
     vi.stubGlobal("fetch", fetchMock);
     open(resultPath, null);
@@ -64,7 +64,7 @@ describe("[UC-08][US-GRD-02][FR-GRD-06] đường dẫn tới trang kết quả"
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("[AC1-US-GRD-02] opens results from a submitted assignment row with its real attemptId", async () => {
+  it("[TC-207][AC1-US-GRD-02] opens results from a submitted assignment row with its real attemptId", async () => {
     vi.stubGlobal("fetch", vi.fn(async (path: string) => {
       if (path.startsWith("/api/v1/classes?")) return json({ data: [], pagination: { page: 1, pageSize: 100, total: 0 } });
       if (path.startsWith("/api/v1/assignments?")) return json({ data: [assignment], pagination: { page: 1, pageSize: 10, total: 1 } });
@@ -80,7 +80,7 @@ describe("[UC-08][US-GRD-02][FR-GRD-06] đường dẫn tới trang kết quả"
     expect(await screen.findByText("Đáp án đúng")).toBeVisible();
   });
 
-  it("[AC1-US-GRD-02] offers a result link in the submitted assignment detail", async () => {
+  it("[TC-207][AC1-US-GRD-02] offers a result link in the submitted assignment detail", async () => {
     vi.stubGlobal("fetch", vi.fn(async (path: string) => {
       if (path === `/api/v1/assignments/${assignmentId}`) return json({ data: { ...assignment, status: "SUBMITTED" } });
       if (path === `/api/v1/attempts/${attemptId}/result`) return json({ data: result });

@@ -15,7 +15,7 @@ vi.mock("../../exam.api.ts", () => ({
 setupExamPageTest();
 
 describe("[UC-04][US-EXM-01][FR-EXM-01] danh sách và tạo đề", () => {
-  it("lists exams with skill, status and lock badges, filters on the client and by status on the server", async () => {
+  it("[TECH] lists exams with skill, status and lock badges, filters on the client and by status on the server", async () => {
     openAsTeacher("/teacher/exams");
     const table = await screen.findByRole("table");
     expect(within(table).getByRole("link", { name: "Reading Mock 01" })).toBeInTheDocument();
@@ -31,7 +31,7 @@ describe("[UC-04][US-EXM-01][FR-EXM-01] danh sách và tạo đề", () => {
     await waitFor(() => expect(api.listExams).toHaveBeenLastCalledWith({ status: "DRAFT", page: 1, pageSize: 20 }));
   });
 
-  it("requires a title, then creates a Writing exam with an Idempotency-Key and opens the editor", async () => {
+  it("[TECH] requires a title, then creates a Writing exam with an Idempotency-Key and opens the editor", async () => {
     vi.mocked(api.createExam).mockResolvedValue(writingExam);
     vi.mocked(api.getExam).mockResolvedValue(writingExam);
     openAsTeacher("/teacher/exams");
@@ -44,7 +44,7 @@ describe("[UC-04][US-EXM-01][FR-EXM-01] danh sách và tạo đề", () => {
     expect(window.location.pathname).toBe(`/teacher/exams/${EXAM_ID}`);
   });
 
-  it("reuses the Idempotency-Key when the network fails before an answer", async () => {
+  it("[TECH] reuses the Idempotency-Key when the network fails before an answer", async () => {
     vi.mocked(api.createExam).mockRejectedValueOnce(new TypeError("Failed to fetch")).mockResolvedValueOnce(writingExam);
     vi.mocked(api.getExam).mockResolvedValue(writingExam);
     openAsTeacher("/teacher/exams");
